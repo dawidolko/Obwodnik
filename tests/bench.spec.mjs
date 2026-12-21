@@ -2,7 +2,8 @@
  * The bench driven like a visitor would: a mouse, a finger, the keyboard and
  * the text list each wire a real circuit in the built site, and the lamp has
  * to answer. Also undo, moving, panning, the schematic view, sharing by link,
- * saving, the files, faults and their explanation, and progress of the tasks.
+ * saving, the files, faults and their explanation, progress of the tasks and
+ * work without a network.
  *
  *   npm run build && npm run serve & npm run test:bench
  */
@@ -230,6 +231,21 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   const words = await page.locator('#bench-panel').innerText();
   check(/zwarci/i.test(words), 'bench: a short circuit trips and is explained', words.slice(0, 90));
   check(page.errors.length === 0, 'bench: no errors in the console', page.errors.join('; '));
+  await page.context().close();
+}
+
+/* Without a network the bench works after one visit to the home page. */
+{
+  const page = await open(browser, '/');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.context().setOffline(true);
+  await page.goto(`${HOME}/bench/`);
+  const ready = await page
+    .locator('.bench[data-ready="yes"]')
+    .waitFor({ timeout: 8000 })
+    .then(() => true)
+    .catch(() => false);
+  check(ready, 'offline: the bench starts without a network');
   await page.context().close();
 }
 

@@ -230,6 +230,11 @@ export const ARTICLES_EN: Record<ArticleId, Article> = {
           '**N and PE bars** collect the returning and the protective conductors.',
         ],
       },
+      {
+        scene: 'smallBoard',
+        caption:
+          'A small consumer unit from one of the tasks: a disconnector, a residual-current device and two circuits. The light is on.',
+      },
       { lesson: 'smallBoard' },
       { h: 'Why there are so many circuits', id: 'circuits' },
       {

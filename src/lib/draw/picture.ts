@@ -163,7 +163,7 @@ const PICTURES: Record<Part['type'], Drawing> = {
         ) +
         small(179, 76, 'IΔn') +
         small(179, 90, '30 mA') +
-        text(120, 108, 'RCD', 'a-print'),
+        text(120, 111, 'RCD', 'a-print'),
     ),
   busN: () => rect(1, 6, 238, 28, 'a-bus a-bus-n', 3) + bars('n'),
   busPE: () => rect(1, 6, 238, 28, 'a-bus a-bus-pe', 3) + bars('pe'),
@@ -307,7 +307,7 @@ const PICTURES: Record<Part['type'], Drawing> = {
             : 'M120 48v10L100 76M100 82V76M140 82V76',
           'a-line a-bold',
         ) +
-        text(90, 108, '230 V~', 'a-print'),
+        text(90, 111, '230 V~', 'a-print'),
     ),
   stairTimer: (part, { state }) =>
     module(
@@ -324,7 +324,7 @@ const PICTURES: Record<Part['type'], Drawing> = {
         rect(120, 50, 60, state.energised ? 14 : 24, 'a-lever', 2) +
         indicator(40, 64, Boolean(state.energised)) +
         text(248, 70, state.energised ? 'I' : 'O', 'a-print') +
-        text(150, 108, '230 V~', 'a-print'),
+        text(150, 111, '230 V~', 'a-print'),
     ),
   bellTransformer: (_, { state }) =>
     module(

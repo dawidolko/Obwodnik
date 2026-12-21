@@ -62,6 +62,8 @@
   let tab = $state<Tab>(lesson ? 'task' : 'palette');
   let ready = $state(false);
   let helped = $state(false);
+  /* On a wide screen the parts have a column of their own, so their tab is not shown. */
+  let wide = $state(true);
   let board = $state<Board>();
 
   /* The checks look at wiring and settings only, so moving a part costs nothing. */
@@ -112,6 +114,10 @@
   }
 
   onMount(() => {
+    const query = window.matchMedia('(min-width: 64rem)');
+    const measure = () => (wide = query.matches);
+    measure();
+    query.addEventListener('change', measure);
     void openLink().then((opened) => {
       const old = opened ? null : kept();
       if (old && (old.parts.length > 0 || lesson)) model.load(old);
@@ -120,6 +126,7 @@
     const onHash = () => void openLink();
     window.addEventListener('hashchange', onHash);
     return () => {
+      query.removeEventListener('change', measure);
       window.removeEventListener('hashchange', onHash);
       model.stop();
     };
@@ -169,12 +176,12 @@
     <div class="chosen"><Inspector {model} {t} {lang} /></div>
     <div class="tabs" role="tablist" aria-label={t.bench.tabs} tabindex="-1" onkeydown={onTabKey}>
       {#each tabs as item (item.id)}
-        {@const on = tab === item.id || (tab === 'palette' && item.id === 'check')}
+        {@const on = tab === item.id || (wide && tab === 'palette' && item.id === 'check')}
         <button
           type="button"
           role="tab"
           id="tab-{item.id}"
-          class={[`tab-${item.id}`, { behind: tab === 'palette' && item.id === 'check' }]}
+          class="tab-{item.id}"
           aria-selected={on}
           aria-controls="bench-panel"
           tabindex={on ? 0 : -1}
@@ -326,10 +333,6 @@
     .bench[data-tab='palette'] .panel {
       display: none;
     }
-    .tabs button.behind {
-      background: none;
-      box-shadow: none;
-    }
   }
   @media (max-width: 63.99rem) and (min-width: 45rem) {
     .stage {
@@ -387,6 +390,7 @@
     .palette,
     .tabs,
     .said,
+    .chosen,
     .desk > :global(.bar) {
       display: none;
     }

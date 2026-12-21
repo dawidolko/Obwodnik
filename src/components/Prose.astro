@@ -10,8 +10,10 @@ import { SOURCES, type SourceId } from '../lib/content/sources';
 import { figure } from '../lib/draw/figures';
 import { texts } from '../lib/i18n';
 import { lessonPath, lessonWords } from '../lib/lesson-texts';
+import { lessonById, solvedCircuit } from '../lib/lessons';
 import { type Lang, link } from '../lib/site';
 import Safety from './Safety.astro';
+import Scene from './Scene.astro';
 
 interface Props {
   lang: Lang;
@@ -97,6 +99,19 @@ const mark = (value: string) => inline(value, context);
         </figure>
       );
     }
+    if ('scene' in block)
+      return (
+        <figure class="drawing">
+          <div class="scroll" tabindex="0" role="group" aria-label={block.caption}>
+            <Scene
+              circuit={solvedCircuit(lessonById(block.scene)!)}
+              on={['S1']}
+              label={block.caption}
+            />
+          </div>
+          <figcaption>{block.caption}</figcaption>
+        </figure>
+      );
     const { caption, head, rows } = block.table;
     return (
       <div
@@ -249,6 +264,13 @@ const mark = (value: string) => inline(value, context);
     width: 100%;
     min-width: 34rem;
     height: auto;
+  }
+  .prose .drawing .scroll {
+    background:
+      linear-gradient(to right, var(--wall) 40%, transparent) 0 0 / 3rem 100% no-repeat local,
+      linear-gradient(to left, var(--wall) 40%, transparent) 100% 0 / 3rem 100% no-repeat local,
+      linear-gradient(to right, var(--line), transparent) 0 0 / 0.9rem 100% no-repeat scroll,
+      linear-gradient(to left, var(--line), transparent) 100% 0 / 0.9rem 100% no-repeat scroll;
   }
   .prose .drawing-plan svg {
     min-width: 0;

@@ -230,6 +230,10 @@
     .size select {
       padding-inline: 0.25rem;
     }
+    .pair button {
+      padding-inline: 0.5rem;
+      font-stretch: 84%;
+    }
   }
   @media (max-width: 44.99rem) {
     .bar {

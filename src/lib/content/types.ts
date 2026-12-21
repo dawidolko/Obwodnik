@@ -14,6 +14,7 @@ export type Block =
   | { table: { caption: string; head: string[]; rows: string[][] } }
   | { note: 'safety' | 'limit'; text: string }
   | { figure: FigureId; caption: string }
+  | { scene: string; caption: string }
   | { formula: string; where: string }
   | { lesson: string };
 

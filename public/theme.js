@@ -1,6 +1,7 @@
 /*
  * Sets the day or night theme before the first paint, from the saved choice
- * or the system setting, and handles the switch in the header.
+ * or the system setting, handles the switch in the header, and prints in the
+ * day theme whatever is on the screen.
  */
 (function () {
   var KEY = 'obwodnik:theme';
@@ -23,6 +24,10 @@
   apply();
   if (system.addEventListener) system.addEventListener('change', apply);
   document.addEventListener('DOMContentLoaded', apply);
+  window.addEventListener('beforeprint', function () {
+    root.dataset.theme = 'light';
+  });
+  window.addEventListener('afterprint', apply);
   document.addEventListener('click', function (event) {
     var button = event.target.closest && event.target.closest('[data-theme-toggle]');
     if (!button) return;

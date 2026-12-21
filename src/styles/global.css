@@ -296,8 +296,8 @@ abbr {
   .site-head,
   .site-foot,
   .no-print,
-  .a11y-panel,
-  .support-button {
+  .a11yp,
+  .supb {
     display: none !important;
   }
 }

@@ -228,6 +228,11 @@ export const ARTICLES_PL: Record<ArticleId, Article> = {
           '**Szyny N i PE** zbierają przewody powrotne i ochronne.',
         ],
       },
+      {
+        scene: 'smallBoard',
+        caption:
+          'Mała rozdzielnica z jednego z zadań: rozłącznik, wyłącznik różnicowoprądowy i dwa obwody. Światło jest włączone.',
+      },
       { lesson: 'smallBoard' },
       { h: 'Dlaczego obwodów jest tyle', id: 'circuits' },
       {

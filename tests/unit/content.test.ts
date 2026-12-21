@@ -79,6 +79,7 @@ for (const [id, pl, en] of pairs)
         assert.ok(source! in SOURCES, `unknown source ${source}`);
       for (const block of article.blocks) {
         if ('lesson' in block) assert.ok(lessonById(block.lesson), block.lesson);
+        if ('scene' in block) assert.ok(lessonById(block.scene), block.scene);
         if ('table' in block)
           for (const row of block.table.rows)
             assert.equal(row.length, block.table.head.length, block.table.caption);

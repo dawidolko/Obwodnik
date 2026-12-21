@@ -2,19 +2,22 @@
  * Service worker for the installable app.
  *
  * Pages are fetched network-first, so a reader always gets the latest deploy;
- * the cached copy is used only when the network fails. Only content-hashed build assets are served
- * cache-first, because a new deploy gives them new names. Cross-origin
- * requests are never touched. Paths are relative to the folder the worker is
- * served from, so the site can live under a project path or a domain root. The cache name
- * carries the build version stamped in after the build, and an activated
- * worker deletes the caches of older versions. The start pages, the
- * bench and the shared scripts are cached at install. A new worker waits until the
- * page asks it to take over, after the reader accepts the update notice.
+ * the cached copy is used only when the network fails. Content-hashed build
+ * files are served cache-first, because a new deploy gives them new names.
+ * Cross-origin requests are never touched. Paths are relative to the folder
+ * the worker is served from, so the site can live under a project path or a
+ * domain root. The cache name carries the build version stamped in after the
+ * build, and an activated worker deletes the caches of older versions. The
+ * start pages, the bench, the shared scripts and all hashed files (their list
+ * is stamped in as well) are cached at install, so the bench works offline
+ * even if it was never opened. A new worker waits until the page asks it to
+ * take over, after the reader accepts the update notice.
  */
 const VERSION = '__PWA_VERSION__';
 const PREFIX = 'obwodnik-';
 const CACHE = PREFIX + VERSION;
 const BASE = new URL('./', self.location.href).pathname;
+const BUILD_FILES = ['__PWA_FILES__'];
 const START_PAGES = [BASE, `${BASE}en/`];
 const PRECACHE = [
   ...START_PAGES,
@@ -26,6 +29,7 @@ const PRECACHE = [
   `${BASE}a11y/a11y-panel.css`,
   `${BASE}support/support-button.js`,
   `${BASE}support/support-button.css`,
+  ...BUILD_FILES.map((name) => `${BASE}_astro/${name}`),
 ];
 const IMMUTABLE = `${BASE}_astro/`;
 
