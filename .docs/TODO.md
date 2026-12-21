@@ -18,6 +18,7 @@
 - [ ] Turning a part by 90 degrees and mirroring it.
 - [ ] Choosing several parts at once and moving them together.
 - [ ] A hand-set corner on a wire when the automatic path is not the wanted one.
+- [ ] On a phone the two floating buttons (support, accessibility) can cover the lower left corner of the circuit on the home page until one scrolls. On the bench and task pages they already wait at the end of the page.
 
 ## Content
 
