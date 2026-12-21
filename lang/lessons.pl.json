@@ -1,0 +1,254 @@
+{
+  "checks": {
+    "pressLights": "Dioda świeci tylko przy wciśniętym przycisku",
+    "resistorInLine": "Prąd diody idzie przez rezystor i dioda się nie pali",
+    "goesOut": "Po puszczeniu przycisku dioda gaśnie",
+    "bothWork": "Dioda i brzęczyk działają razem",
+    "bothStop": "Bez przycisku nie działa nic",
+    "fullVoltage": "Każdy odbiornik ma pełne napięcie",
+    "switchWorks": "Łącznik zapala i gasi lampę",
+    "breakerCuts": "Wyłącznik nadprądowy odcina cały obwód",
+    "earthed": "Metalowe obudowy są połączone z PE",
+    "clean": "Symulacja nie widzi zagrożeń ani błędów",
+    "lampDead": "Po zgaszeniu lampa jest bez napięcia",
+    "eachOwn": "Każdy klawisz włącza inną grupę",
+    "together": "Oba klawisze razem zapalają całość",
+    "bothLight": "Jeden łącznik steruje obiema lampami",
+    "fullBrightness": "Obie lampy świecą pełnym światłem",
+    "everyFlip": "Każde przełączenie, w każdym położeniu, zmienia stan lampy",
+    "dims": "Pokrętło zmienia jasność lampy",
+    "deviceWorks": "Urządzenie w gnieździe działa",
+    "size25": "Przewody gniazd mają co najmniej 2,5 mm²",
+    "allWork": "Działają wszystkie gniazda",
+    "ownBreakers": "Każdy obwód ma swój wyłącznik",
+    "heats": "Grzejnik grzeje",
+    "leakTrips": "Przy upływie prądu wyłącza wyłącznik różnicowoprądowy",
+    "allThroughRcd": "Oba obwody idą przez wyłącznik różnicowoprądowy",
+    "isolatorCuts": "Rozłącznik odcina wszystko",
+    "rings": "Dzwonek dzwoni tylko przy wciśniętym przycisku",
+    "lowSide": "Dzwonek i przycisk nie mają połączenia z siecią 230 V",
+    "lightsOnMotion": "Ruch zapala lampę",
+    "goesOutLater": "Po nastawionym czasie lampa gaśnie sama",
+    "eitherButton": "Każdy przycisk zapala światło",
+    "motorRuns": "Łącznik uruchamia i zatrzymuje silnik",
+    "ownControl": "Sterowanie ma własny wyłącznik"
+  },
+  "lessons": {
+    "led": {
+      "title": "Pierwsza dioda",
+      "goal": "Zapal diodę przyciskiem tak, żeby jej nie spalić.",
+      "intro": "Na planszy jest bateria 9 V, przycisk, rezystor i dioda. Prąd ma wyjść z plusa, przejść przez wszystko po kolei i wrócić do minusa.",
+      "hints": [
+        "Zacznij od plusa baterii i poprowadź przewód do przycisku.",
+        "Z przycisku idź do rezystora, a z rezystora do plusa diody.",
+        "Minus diody wraca do minusa baterii."
+      ],
+      "why": "Dioda bierze tyle prądu, ile dostanie. Rezystor 470 Ω zostawia go około 15 mA: na diodzie zostają 2 V, reszta napięcia odkłada się na rezystorze.",
+      "real": "Bateria 9 V jest bezpieczna do ćwiczeń na stole. To dobry pierwszy krok, zanim ktokolwiek pomyśli o sieci 230 V."
+    },
+    "parallel": {
+      "title": "Dwa odbiorniki obok siebie",
+      "goal": "Jednym przyciskiem włącz diodę i brzęczyk, każde z pełnym napięciem.",
+      "intro": "Połącz dwie gałęzie równolegle: jedna to rezystor z diodą, druga to brzęczyk.",
+      "hints": [
+        "Z zacisku 2 przycisku mogą wychodzić dwa przewody.",
+        "Pierwszy idzie przez rezystor do diody, drugi wprost do plusa brzęczyka.",
+        "Oba minusy wracają do minusa baterii."
+      ],
+      "why": "W połączeniu równoległym każda gałąź dostaje całe napięcie źródła i swój prąd. Gdyby brzęczyk stał w szeregu z diodą, dzieliłyby się napięciem.",
+      "real": "Tak samo są połączone lampy i gniazda w domu: obok siebie, dlatego wyjęcie jednej żarówki nie gasi reszty."
+    },
+    "lamp": {
+      "title": "Jedna lampa, jeden łącznik",
+      "goal": "Połącz obwód lampy sterowanej łącznikiem, z zabezpieczeniem i przewodem ochronnym.",
+      "intro": "Zasilanie jest u góry, wyłącznik B10 pod nim. Faza ma przejść przez wyłącznik i łącznik, a N i PE idą prosto do lampy.",
+      "hints": [
+        "L zasilania do zacisku 1 wyłącznika, z zacisku 2 do L łącznika.",
+        "Z zacisku ze strzałką w łączniku idź do L lampy.",
+        "N zasilania do N lampy, PE do PE. Tych dwóch przewodów łącznik nie przerywa."
+      ],
+      "why": "Łącznik przerywa fazę, więc po zgaszeniu na lampie nie ma napięcia. Wyłącznik nadprądowy stoi pierwszy, bo ma chronić wszystko, co jest za nim.",
+      "real": "Obwód oświetlenia jest osobny od gniazd. Połączenia robi się w puszkach i oprawach, nigdy w ścianie bez puszki."
+    },
+    "neutral": {
+      "title": "Znajdź błąd: lampa gaśnie, a jednak",
+      "goal": "Lampa daje się włączyć i wyłączyć, ale obwód jest niebezpieczny. Popraw go.",
+      "intro": "Ktoś połączył to przed Tobą. Sprawdź listę połączeń: którym przewodem idzie prąd przez łącznik?",
+      "hints": [
+        "Zgaś lampę i zobacz, które przewody dalej są podświetlone.",
+        "Faza dochodzi do lampy wprost z wyłącznika, a łącznik siedzi na N.",
+        "Usuń trzy przewody przy łączniku i lampie. Fazę daj przez łącznik, N prosto do lampy."
+      ],
+      "why": "Przerwany N gasi lampę, bo prąd nie ma powrotu. Oprawka zostaje jednak pod napięciem i czeka na czyjąś rękę.",
+      "real": "Materiały szkoleniowe SEP mówią wprost: łączniki jednobiegunowe włącza się tylko w przewody fazowe. Przy odbiorze instalacji się to sprawdza."
+    },
+    "twoGang": {
+      "title": "Żyrandol z dwóch klawiszy",
+      "goal": "Lewy klawisz zapala jedną grupę żarówek, prawy drugą.",
+      "intro": "Łącznik świecznikowy ma wspólny zacisk L i dwa wyjścia. Żyrandol ma dwa zaciski fazowe i jeden N.",
+      "hints": [
+        "Do L łącznika prowadzi jeden przewód z wyłącznika.",
+        "Wyjście 1 łącz z L1, wyjście 2 z L2.",
+        "N i PE są wspólne dla całego żyrandola."
+      ],
+      "why": "Każda grupa ma własny przewód fazowy za łącznikiem, a wraca wspólnym N. Dlatego do takiej lampy idzie o jeden przewód więcej.",
+      "real": "Dwa przewody za łącznikiem dobrze mieć w różnych kolorach, na przykład czarnym i szarym. Łatwiej je potem odróżnić w puszce."
+    },
+    "twoLamps": {
+      "title": "Dwie lampy i złączki",
+      "goal": "Jednym łącznikiem zapal dwie lampy, rozdzielając przewody złączkami.",
+      "intro": "Masz trzy złączki, każdą na trzy przewody: jedną na fazę zza łącznika, jedną na N i jedną na PE.",
+      "hints": [
+        "Zdecyduj, która złączka jest do czego, i trzymaj się tego.",
+        "Przewód z łącznika wchodzi do złączki, a z niej wychodzą dwa: do L każdej lampy.",
+        "To samo zrób z N i z PE."
+      ],
+      "why": "Lampy połączone równolegle dostają po 230 V. Połączone szeregowo podzieliłyby napięcie i obie świeciłyby słabo.",
+      "real": "Taka trójka złączek to typowe wnętrze puszki rozgałęźnej. Puszka musi zostać dostępna, żeby dało się do niej zajrzeć."
+    },
+    "twoWay": {
+      "title": "Układ schodowy",
+      "goal": "Steruj jedną lampą z dwóch miejsc.",
+      "intro": "Łącznik schodowy ma zacisk wspólny P i dwa wyjścia, 1 i 2. Między łącznikami biegną dwa przewody.",
+      "hints": [
+        "Faza z wyłącznika wchodzi na P pierwszego łącznika.",
+        "Połącz 1 z 1 i 2 z 2 między łącznikami.",
+        "Z P drugiego łącznika idź do lampy."
+      ],
+      "why": "W każdym położeniu faza jest na jednym z dwóch przewodów między łącznikami. Lampa świeci, gdy oba łączniki wskazują ten sam przewód, więc zmiana któregokolwiek zawsze zmienia stan.",
+      "real": "Zamiana 1 z 2 niczego nie psuje. Pomylenie P z 1 już tak: lampa działa tylko w niektórych położeniach. To częsty błąd po wymianie łącznika."
+    },
+    "intermediate": {
+      "title": "Układ krzyżowy, trzy miejsca",
+      "goal": "Steruj jedną lampą z trzech miejsc.",
+      "intro": "Między dwoma łącznikami schodowymi stoi krzyżowy. Zamienia przewody miejscami: raz łączy 1 z 3 i 2 z 4, raz na krzyż.",
+      "hints": [
+        "Zacznij jak w układzie schodowym: faza na P pierwszego, lampa z P ostatniego.",
+        "Oba przewody z pierwszego łącznika idą do 1 i 2 krzyżowego.",
+        "Z 3 i 4 krzyżowego idź do 1 i 2 ostatniego łącznika."
+      ],
+      "why": "Krzyżowy zamienia, na którym przewodzie jest faza, więc działa jak dodatkowe przełączenie. Każdy kolejny krzyżowy dodaje następne miejsce.",
+      "real": "Oznaczenia zacisków krzyżowego różnią się między producentami, dlatego przed montażem czyta się schemat z opakowania."
+    },
+    "dimmer": {
+      "title": "Lampa ze ściemniaczem",
+      "goal": "Zamiast zwykłego łącznika podłącz ściemniacz i zmień jasność.",
+      "intro": "Ściemniacz wchodzi w to samo miejsce co łącznik: w przewód fazowy. Poziom ustawisz po zaznaczeniu ściemniacza.",
+      "hints": [
+        "Faza z wyłącznika idzie na L ściemniacza.",
+        "Zacisk ze strzałką to wyjście do lampy.",
+        "N i PE prowadź prosto do lampy."
+      ],
+      "why": "W symulacji ściemniacz obniża napięcie na lampie. Przy połowie napięcia lampa żarowa bierze ćwierć mocy.",
+      "real": "Prawdziwe ściemniacze obcinają fragmenty przebiegu napięcia, a źródło LED musi być opisane jako ściemnialne i pasować do ściemniacza."
+    },
+    "socket": {
+      "title": "Jedno gniazdo z uziemieniem",
+      "goal": "Zasil czajnik z gniazda chronionego wyłącznikiem B16.",
+      "intro": "Gniazdo ma trzy zaciski. Ustaw przekrój 2,5 mm² i poprowadź L przez wyłącznik, a N i PE wprost.",
+      "hints": [
+        "L zasilania do wyłącznika, z wyłącznika do L gniazda.",
+        "N do N, PE do PE.",
+        "Jeśli lista kontrolna narzeka na przekrój, zaznacz przewód i zmień go na 2,5 mm²."
+      ],
+      "why": "Czajnik 2200 W pobiera prawie 10 A. Przewód 2,5 mm² w rurce na ścianie wytrzymuje długo około 23 A, więc wyłącznik 16 A zadziała, zanim przewód się przegrzeje.",
+      "real": "W mieszkaniu przed takim obwodem stoi jeszcze wyłącznik różnicowoprądowy 30 mA. Dołożysz go w dziale o rozdzielnicy."
+    },
+    "socketRow": {
+      "title": "Trzy gniazda w obwodzie",
+      "goal": "Podłącz trzy gniazda do jednego wyłącznika, wszystkie z pełnym napięciem.",
+      "intro": "Przewody przechodzą z gniazda do gniazda: L do L, N do N, PE do PE.",
+      "hints": [
+        "Najpierw zrób pierwsze gniazdo tak jak w poprzednim zadaniu.",
+        "Z zacisków pierwszego gniazda poprowadź trzy przewody do drugiego, a z drugiego do trzeciego.",
+        "Wszystkie przewody mają 2,5 mm²."
+      ],
+      "why": "Gniazda są połączone równolegle, choć przewód idzie od jednego do drugiego. Każde widzi to samo 230 V, a prądy się dodają w pierwszym odcinku.",
+      "real": "Przerwany przewód PE w jednym gnieździe odcina ochronę we wszystkich następnych. Dlatego ciągłość PE mierzy się w każdym punkcie."
+    },
+    "overload": {
+      "title": "Dwa czajniki i jeden wyłącznik",
+      "goal": "Rozdziel dwa mocne odbiorniki na dwa obwody i popraw przekroje.",
+      "intro": "Dwa czajniki wiszą na jednym B16 i na przewodzie 1,5 mm². Wszystko działa, a jednak symulacja ostrzega. Drugi wyłącznik już czeka.",
+      "hints": [
+        "Usuń połączenie L między gniazdami.",
+        "Zasil drugi wyłącznik mostkiem z zacisku 1 pierwszego i poprowadź z niego L do drugiego gniazda.",
+        "Zmień przekrój wszystkich przewodów gniazd na 2,5 mm²."
+      ],
+      "why": "Razem płynie około 18 A. Wyłącznik 16 A może tak małe przekroczenie znosić nawet ponad godzinę, a przewód 1,5 mm² jest już wtedy przeciążony.",
+      "real": "Przepisy wymagają osobnego obwodu dla gniazd w kuchni i dla urządzeń, które potrzebują własnego zabezpieczenia."
+    },
+    "residual": {
+      "title": "Wyłącznik różnicowoprądowy",
+      "goal": "Poprowadź obwód grzejnika przez wyłącznik różnicowoprądowy i sprawdź, czy reaguje na upływ.",
+      "intro": "Przez ten aparat przechodzą oba przewody, L i N. Dopiero za nim stoi wyłącznik nadprądowy, przez który idzie sama faza.",
+      "hints": [
+        "L i N zasilania wchodzą od góry na 1 i N aparatu różnicowego.",
+        "Z dolnego zacisku 2 idź na wyłącznik nadprądowy, a z niego do L grzejnika.",
+        "N grzejnika łącz z dolnym N aparatu. PE omija oba aparaty."
+      ],
+      "why": "Aparat porównuje prąd wychodzący z powracającym. Gdy N odbiornika ominie aparat, różnica jest zawsze i wyłącza on od razu. Zaznacz grzejnik i ustaw upływ, żeby zobaczyć prawdziwe zadziałanie.",
+      "real": "Wyłącznik różnicowoprądowy nie chroni przed zwarciem ani przed dotknięciem naraz L i N. Uzupełnia PE i wyłączniki nadprądowe, a nie zastępuje ich."
+    },
+    "smallBoard": {
+      "title": "Mała rozdzielnica",
+      "goal": "Połącz rozdzielnicę z rozłącznikiem, wyłącznikiem różnicowoprądowym i dwoma obwodami: światła i gniazda.",
+      "intro": "Najdłuższe zadanie. Idź od góry: zasilanie, rozłącznik, aparat różnicowy, wyłączniki, szyny N i PE, a na końcu odbiorniki.",
+      "hints": [
+        "L i N przechodzą przez rozłącznik i aparat różnicowy. PE idzie z zasilania prosto na szynę PE.",
+        "N z dołu aparatu różnicowego wchodzi na szynę N, a z niej do lampy i gniazda.",
+        "Fazę za aparatem rozdziel mostkiem na oba wyłączniki. B10 to światło przez łącznik, 1,5 mm². B16 to gniazdo, 2,5 mm²."
+      ],
+      "why": "Kolejność ma sens: rozłącznik odcina wszystko, aparat różnicowy pilnuje upływu w obu obwodach, a każdy wyłącznik chroni swój przewód. Zwarcie w lampie nie gasi gniazda.",
+      "real": "Prawdziwa rozdzielnica ma też ochronę przeciwprzepięciową, zwykle kilka aparatów różnicowych i opis każdego obwodu. Jej układ wynika z projektu."
+    },
+    "bell": {
+      "title": "Dzwonek z transformatorem",
+      "goal": "Podłącz dzwonek na 8 V tak, żeby przycisk przy drzwiach nie miał kontaktu z siecią.",
+      "intro": "Transformator ma dwie strony: górną na 230 V i dolną na 8 V. Przycisk i dzwonek są tylko po dolnej.",
+      "hints": [
+        "L przez wyłącznik do L transformatora, N wprost do N.",
+        "Z jednego zacisku 8 V idź przez przycisk do dzwonka.",
+        "Drugi zacisk dzwonka wraca do drugiego zacisku 8 V."
+      ],
+      "why": "Uzwojenia transformatora nie są ze sobą połączone przewodem, więc obwód dzwonka jest oddzielony od sieci. W przycisku jest tylko kilka woltów.",
+      "real": "Mieszkanie w budynku wielorodzinnym ma mieć dzwonek, a jego przycisk umieszcza się od 0,8 do 1,2 m nad podłogą."
+    },
+    "motion": {
+      "title": "Światło na ruch",
+      "goal": "Lampa ma się zapalić, gdy ktoś przejdzie, i zgasnąć sama.",
+      "intro": "Czujnik zasila się na stałe z L i N. Dopiero jego wyjście L' prowadzi fazę do lampy.",
+      "hints": [
+        "Czujnik potrzebuje zarówno L, jak i N, inaczej nic nie wykryje.",
+        "Wyjście L' łącz z L lampy.",
+        "N zasilania idzie w dwa miejsca: do czujnika i do lampy. Potem kliknij czujnik, żeby ktoś przeszedł."
+      ],
+      "why": "Czujnik to łącznik, który sam potrzebuje prądu. Dlatego doprowadza się do niego N, choć zwykły łącznik go nie potrzebuje.",
+      "real": "Starsze puszki łącznikowe często nie mają N, i wtedy taki czujnik nie zadziała bez dołożenia przewodu."
+    },
+    "stairs": {
+      "title": "Automat schodowy",
+      "goal": "Dwa przyciski na klatce zapalają światło na 20 sekund.",
+      "intro": "Automat potrzebuje stałego L i N. Przyciski podają mu na chwilę fazę na zacisk S.",
+      "hints": [
+        "L zza wyłącznika idzie w dwa miejsca: do automatu i do przycisków.",
+        "Oba przyciski łącz równolegle: wspólna faza z jednej strony, wspólny przewód do S z drugiej.",
+        "Wyjście automatu prowadzi do L lampy."
+      ],
+      "why": "Przycisk daje tylko sygnał, a prąd lampy płynie przez automat. Dlatego przycisków może być wiele i mogą być na każdym piętrze.",
+      "real": "Producenci różnie oznaczają zaciski i oferują układ trzy- albo czteroprzewodowy. Obowiązuje schemat z instrukcji danego automatu."
+    },
+    "contactor": {
+      "title": "Silnik ze stycznikiem",
+      "goal": "Uruchom silnik trójfazowy małym łącznikiem, przez stycznik.",
+      "intro": "Są tu dwa obwody. Główny: trzy fazy przez wyłącznik C10 i styki stycznika do silnika. Sterowanie: jedna faza przez B6 i łącznik do cewki.",
+      "hints": [
+        "Trzy fazy: zasilanie, wyłącznik, styki 1, 3, 5 stycznika, a z 2, 4, 6 do U, V, W silnika.",
+        "Wyłącznik sterowania zasil z L1. Z niego przez łącznik idź do A1.",
+        "A2 cewki łącz z N. Silnik nie ma N, ma za to PE."
+      ],
+      "why": "Łącznik przewodzi tylko mały prąd cewki, a duży prąd silnika płynie przez styki stycznika. Sterowanie ma własny, mniejszy wyłącznik.",
+      "real": "Silnik potrzebuje jeszcze zabezpieczenia przed przeciążeniem dobranego do jego prądu, zwykle wyłącznika silnikowego. Ta symulacja go nie ma."
+    }
+  }
+}

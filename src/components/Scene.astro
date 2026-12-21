@@ -1,0 +1,37 @@
+---
+/*
+ * A circuit drawn at build time, for pages where nothing has to be moved.
+ * `on` lists the parts to switch on before drawing.
+ */
+import { act, type Circuit, simulate } from '../lib/sim';
+import { sceneMarkup, type View } from '../lib/draw/scene';
+
+interface Props {
+  circuit: Circuit;
+  label: string;
+  view?: View;
+  on?: string[];
+}
+const { circuit, label, view = 'picture', on = [] } = Astro.props;
+let result = simulate(circuit);
+for (const part of on) result = act(circuit, result.state, { kind: 'toggle', part });
+const { box, inner } = sceneMarkup(circuit, result, { view, margin: 20 });
+---
+
+<svg
+  viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
+  width={Math.round(box.w)}
+  height={Math.round(box.h)}
+  role="img"
+  aria-label={label}
+  class="scene"
+  set:html={inner}
+/>
+
+<style>
+  .scene {
+    display: block;
+    height: auto;
+    margin-inline: auto;
+  }
+</style>

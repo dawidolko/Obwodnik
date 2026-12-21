@@ -1,0 +1,131 @@
+---
+/*
+ * The footer: what the site is not, the chapters, the pages about the site,
+ * and the install and support buttons. The install button shows only when
+ * public/pwa.js finds that the browser can install the app.
+ */
+import { ARTICLES, AUTHOR, EXTRA, type Lang, link, REPO } from '../lib/site';
+import { texts } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = texts(lang);
+---
+
+<footer class="site-foot">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="shell cols">
+    <div class="about">
+      <p class="name">{t.site.name}</p>
+      <p>{t.footer.about}</p>
+      <div class="actions">
+        <button type="button" class="btn install" data-pwa-install>
+          {t.footer.install}
+        </button>
+        <a class="btn" href={link(lang, 'support')}>
+          {t.footer.support}
+        </a>
+      </div>
+    </div>
+    <nav aria-label={t.footer.learn}>
+      <h2>{t.footer.learn}</h2>
+      <ul>
+        {ARTICLES.map((id) => (
+          <li>
+            <a href={link(lang, id)}>{t.articles[id]}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <nav aria-label={t.footer.site}>
+      <h2>{t.footer.site}</h2>
+      <ul>
+        {EXTRA.map((id) => (
+          <li>
+            <a href={link(lang, id)}>{t.pages[id].name}</a>
+          </li>
+        ))}
+        <li>
+          <a href={REPO}>{t.footer.code}</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div class="shell base">
+    <p>
+      <a href={AUTHOR}>{t.footer.author}</a>
+    </p>
+    <p>{t.footer.licence}</p>
+  </div>
+</footer>
+
+<style>
+  .site-foot {
+    margin-top: 4.5rem;
+    background: var(--plate);
+    padding-bottom: 9.5rem;
+  }
+  .stripe {
+    height: 10px;
+    background: repeating-linear-gradient(115deg, #2f8a3a 0 26px, #f2c400 26px 52px);
+  }
+  .cols {
+    display: grid;
+    gap: 2rem;
+    padding-block: 2.2rem 1.6rem;
+  }
+  .name {
+    font-size: 1.3rem;
+    font-weight: 740;
+    font-stretch: 116%;
+  }
+  .about p + p {
+    max-width: 44ch;
+    margin-top: 0.4rem;
+    color: var(--ink-soft);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .install {
+    display: none;
+  }
+  :global(html[data-pwa]) .install {
+    display: inline-flex;
+  }
+  h2 {
+    font-size: 1.02rem;
+    margin-bottom: 0.4rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  li a {
+    display: inline-block;
+    padding: 0.28rem 0;
+    color: var(--ink);
+  }
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  @media (min-width: 45rem) {
+    .cols {
+      grid-template-columns: 1.6fr 1fr 1fr;
+    }
+    nav:first-of-type ul {
+      columns: 1;
+    }
+  }
+</style>

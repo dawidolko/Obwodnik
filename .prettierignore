@@ -1,0 +1,9 @@
+node_modules
+dist
+.astro
+package-lock.json
+public/a11y
+public/support
+.github/FUNDING.yml
+CHANGELOG.md
+.tmp

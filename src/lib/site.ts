@@ -1,0 +1,48 @@
+/*
+ * The map of the site: pages, their order in the navigation and the two
+ * languages. Polish lives at the root, English under /en/, with the same
+ * English slugs in both, so a language switch only changes the prefix.
+ */
+export type Lang = 'pl' | 'en';
+export const LANGS: Lang[] = ['pl', 'en'];
+
+export const REPO = 'https://github.com/dawidolko/Obwodnik';
+export const AUTHOR = 'https://dawidolko.pl';
+
+export const NAV = ['bench', 'lessons', 'knowledge', 'symbols', 'calculators'] as const;
+
+export const ARTICLES = [
+  'basics',
+  'conductors',
+  'protection',
+  'consumer-unit',
+  'rooms',
+  'measurements',
+  'faults',
+  'tools',
+] as const;
+export type ArticleId = (typeof ARTICLES)[number];
+
+export const EXTRA = ['glossary', 'about', 'sources', 'support', 'accessibility'] as const;
+
+export type PageId = 'home' | (typeof NAV)[number] | ArticleId | (typeof EXTRA)[number];
+
+export const PAGES: PageId[] = ['home', ...NAV, ...ARTICLES, ...EXTRA];
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/* Any file or path of the site with the deployment's base path in front. */
+export const at = (path: string): string => `${base}${path}`;
+
+/* The path of a page without the base, as the sitemap and the tests need it. */
+export const pathOf = (lang: Lang, page: string): string =>
+  `${lang === 'en' ? '/en' : ''}/${page === 'home' ? '' : `${page}/`}`;
+
+export const link = (lang: Lang, page: string): string => at(pathOf(lang, page));
+
+/* The two languages of a [...lang] route: the root for Polish, en for English. */
+export const langPaths = () =>
+  LANGS.map((lang) => ({ params: { lang: lang === 'pl' ? undefined : lang }, props: { lang } }));
+
+/* Pages made of typed text blocks: the chapters and two pages about the site. */
+export const TEXT_PAGES = [...ARTICLES, 'about', 'accessibility'] as const;

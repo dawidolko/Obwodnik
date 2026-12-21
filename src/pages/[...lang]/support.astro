@@ -1,0 +1,80 @@
+---
+/*
+ * Ways to support the site, with money or without.
+ */
+import PageHead from '../../components/PageHead.astro';
+import Layout from '../../layouts/Layout.astro';
+import { texts } from '../../lib/i18n';
+import { langPaths, REPO } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.support;
+const ways = [
+  {
+    href: 'https://github.com/sponsors/dawidolko',
+    name: t.support.github,
+    text: t.support.githubText,
+  },
+  { href: 'https://buycoffee.to/dawidolko', name: t.support.coffee, text: t.support.coffeeText },
+];
+---
+
+<Layout
+  lang={lang}
+  page="support"
+  title={page.title}
+  description={page.description}
+  crumbs={[{ name: page.name, page: 'support' }]}
+>
+  <PageHead title={page.name} lead={t.support.intro} />
+  <div class="shell body">
+    <ul class="ways">
+      {ways.map((way) => (
+        <li>
+          <a class="btn btn-main" href={way.href}>
+            {way.name}
+          </a>
+          <span>{way.text}</span>
+        </li>
+      ))}
+    </ul>
+    <h2>{t.support.other}</h2>
+    <ul class="other">
+      {t.support.otherList.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <p>
+      <a href={`${REPO}/issues`}>{t.support.issues}</a>
+    </p>
+  </div>
+</Layout>
+
+<style>
+  .body > * + * {
+    margin-top: 1rem;
+  }
+  h2 {
+    padding-top: 1.5rem;
+  }
+  .ways {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .ways li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .ways .btn {
+    min-width: 13rem;
+  }
+  .other {
+    padding-left: 1.2rem;
+  }
+</style>

@@ -1,0 +1,120 @@
+---
+/*
+ * The atlas: each part of the bench as a device and as its symbol, with its
+ * terminals. Drawn at rest, as diagrams are.
+ */
+import PageHead from '../../components/PageHead.astro';
+import Layout from '../../layouts/Layout.astro';
+import { picture } from '../../lib/draw/picture';
+import { terminalMarkup } from '../../lib/draw/scene';
+import { symbol } from '../../lib/draw/symbol';
+import { texts } from '../../lib/i18n';
+import { CATALOG, defaultParams, GROUPS, type Part, PART_TYPES } from '../../lib/sim';
+import { langPaths } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.symbols;
+const at = (type: (typeof PART_TYPES)[number]): Part => ({
+  id: CATALOG[type].prefix,
+  type,
+  x: 0,
+  y: 0,
+  params: defaultParams(type),
+});
+const drawings = (type: (typeof PART_TYPES)[number]) => {
+  const part = at(type);
+  const { terminals } = CATALOG[type];
+  const ends = (view: 'picture' | 'schematic') =>
+    terminals.map((terminal) => terminalMarkup(part, terminal, view)).join('');
+  return [
+    { label: t.symbols.looks, view: 'picture', inner: picture(part) + ends('picture') },
+    { label: t.symbols.symbol, view: 'schematic', inner: symbol(part) + ends('schematic') },
+  ];
+};
+const marks = (type: (typeof PART_TYPES)[number]) =>
+  [...new Set(CATALOG[type].terminals.map((terminal) => terminal.mark))].join(', ');
+---
+
+<Layout
+  lang={lang}
+  page="symbols"
+  title={page.title}
+  description={page.description}
+  crumbs={[{ name: page.name, page: 'symbols' }]}
+>
+  <PageHead title={page.name} lead={t.symbols.intro}>
+    <p class="soft note">{t.symbols.stateNote}</p>
+  </PageHead>
+  <div class="shell">
+    {GROUPS.map((group) => (
+      <section>
+        <h2 id={group}>{t.groups[group]}</h2>
+        <ul>
+          {PART_TYPES.filter((type) => CATALOG[type].group === group).map((type) => (
+            <li id={type}>
+              <div class="pair">
+                {drawings(type).map(({ label, view, inner }) => (
+                  <svg
+                    viewBox={`-14 -24 ${CATALOG[type].w + 34} ${CATALOG[type].h + 48}`}
+                    role="img"
+                    aria-label={`${t.parts[type].name}, ${label}`}
+                    class={view}
+                    set:html={inner}
+                  />
+                ))}
+              </div>
+              <h3>{t.parts[type].name}</h3>
+              <p>{t.parts[type].does}</p>
+              <p class="soft small">
+                {t.symbols.terminals}: {marks(type) || t.symbols.none}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .note {
+    margin-top: 0.6rem;
+    max-width: 66ch;
+  }
+  section + section {
+    margin-top: 3rem;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: 1.8rem 2rem;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    scroll-margin-top: 1rem;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 11.5rem;
+    border: 1.5px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--board);
+    overflow: hidden;
+  }
+  .pair svg {
+    width: 100%;
+    height: 11.3rem;
+    padding: 0.5rem;
+  }
+  .pair svg + svg {
+    border-left: 1.5px dashed var(--edge);
+  }
+  h3 {
+    margin: 0.8rem 0 0.2rem;
+  }
+</style>

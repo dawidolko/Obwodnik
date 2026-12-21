@@ -1,0 +1,133 @@
+---
+/*
+ * The tasks written like the circuit schedule on the door of a consumer unit:
+ * number, circuit, level, time. The state column is filled in the browser
+ * from the saved progress.
+ */
+import { fill, texts } from '../lib/i18n';
+import { lessonPath, lessonWords } from '../lib/lesson-texts';
+import { LESSON_GROUPS, LESSONS } from '../lib/lessons';
+import { type Lang, link } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  goals?: boolean;
+  heading?: 'h2' | 'h3';
+}
+const { lang, goals = false, heading: Heading = 'h2' } = Astro.props;
+const t = texts(lang).lessonUi;
+const levels = { 1: t.level1, 2: t.level2, 3: t.level3 };
+---
+
+<div class="schedule" data-schedule>
+  {LESSON_GROUPS.map((group) => (
+    <section>
+      <Heading>{t.groups[group]}</Heading>
+      <ul>
+        {LESSONS.filter((lesson) => lesson.group === group).map((lesson) => (
+          <li data-lesson={lesson.id}>
+            <span class="number">{LESSONS.indexOf(lesson) + 1}</span>
+            <span class="what">
+              <a href={link(lang, lessonPath(lesson.id))}>{lessonWords(lang, lesson.id).title}</a>
+              {goals && <span class="goal">{lessonWords(lang, lesson.id).goal}</span>}
+            </span>
+            <span class="meta">
+              {levels[lesson.level]}, {fill(t.minutes, { n: lesson.minutes })}
+            </span>
+            <span class="done" hidden>
+              <svg viewBox="0 0 22 22" width="18" height="18" aria-hidden="true">
+                <path d="M4 11.5l4.5 4.5L18 6.5" />
+              </svg>
+              {t.done}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<script>
+  import { readDone } from '../lib/storage';
+  const done = new Set(readDone());
+  document.querySelectorAll<HTMLElement>('[data-schedule] [data-lesson]').forEach((row) => {
+    const mark = row.querySelector<HTMLElement>('.done');
+    if (mark) mark.hidden = !done.has(row.dataset.lesson!);
+  });
+  document.querySelectorAll<HTMLElement>('[data-progress]').forEach((line) => {
+    if (done.size === 0) return;
+    line.textContent = line.dataset.progress!.replace('{done}', String(done.size));
+    line.hidden = false;
+  });
+</script>
+
+<style>
+  section {
+    margin-bottom: 1.8rem;
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    font-size: 1.16rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2.5px solid var(--ink);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 2.4rem 1fr auto;
+    align-items: baseline;
+    gap: 0 0.6rem;
+    padding: 0.62rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .number {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-stretch: 85%;
+    color: var(--phase);
+  }
+  .what a {
+    font-weight: 620;
+    color: var(--ink);
+  }
+  .goal {
+    display: block;
+    max-width: 52ch;
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+  }
+  .meta {
+    grid-column: 2;
+    font-size: 0.88rem;
+    font-stretch: 90%;
+    color: var(--ink-soft);
+  }
+  .done {
+    grid-column: 3;
+    grid-row: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+    font-weight: 650;
+    color: var(--good);
+  }
+  .done[hidden] {
+    display: none;
+  }
+  .done path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+  }
+  @media (min-width: 52rem) {
+    .schedule {
+      columns: 2;
+      column-gap: 2.5rem;
+    }
+  }
+</style>

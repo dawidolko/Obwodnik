@@ -1,0 +1,860 @@
+/*
+ * The guided tasks. Each one places its parts, may start with some wiring
+ * already done (sometimes wrong on purpose), and lists checks. A check runs
+ * the visitor's own circuit through the simulation in the positions that
+ * matter; it never compares wires with a stored answer, so any correct wiring
+ * passes. The stored solution serves the "show me" button and the tests.
+ *
+ * Texts are in the language files under lessons.<id>.
+ */
+import {
+  act,
+  type Action,
+  advance,
+  type Circuit,
+  diagnose,
+  initialState,
+  type Params,
+  type Part,
+  type PartType,
+  simulate,
+  type SimState,
+  splitRef,
+  type Wire,
+  type WireColor,
+} from './sim/index.ts';
+import { buildNets, everyContact, supplyTerminals } from './sim/nets.ts';
+
+export interface Check {
+  id: string;
+  parts?: string[];
+  run: (circuit: Circuit) => boolean;
+}
+
+export type LessonGroup = 'first' | 'light' | 'sockets' | 'board' | 'automation';
+
+export interface Lesson {
+  id: string;
+  slug: string;
+  group: LessonGroup;
+  level: 1 | 2 | 3;
+  minutes: number;
+  parts: Part[];
+  start: Wire[];
+  solution: Wire[];
+  checks: Check[];
+  mute: string[];
+  mm2: number;
+}
+
+type PartRow = [id: string, type: PartType, x: number, y: number, params?: Params];
+
+const place = (rows: PartRow[]): Part[] =>
+  rows.map(([id, type, x, y, params = {}]) => ({ id, type, x, y, params }));
+
+/* "X.L F1.i1 brown 1.5; ..." becomes a list of wires. */
+export function wires(text: string, mm2 = 1.5): Wire[] {
+  return text
+    .split(';')
+    .map((row) => row.trim())
+    .filter(Boolean)
+    .map((row, i) => {
+      const [a, b, color, size] = row.split(/\s+/) as [string, string, WireColor, string?];
+      return { id: `w${i + 1}`, a, b, color, mm2: Number(size ?? mm2) };
+    });
+}
+
+/* Runs a list of actions from rest and returns the last result. */
+function play(circuit: Circuit, actions: Action[] = []) {
+  let result = simulate(circuit, initialState(circuit));
+  for (const action of actions) result = act(circuit, result.state, action);
+  return result;
+}
+
+const toggle = (part: string, second = false): Action => ({ kind: 'toggle', part, second });
+const press = (part: string): Action => ({ kind: 'press', part, down: true });
+const release = (part: string): Action => ({ kind: 'press', part, down: false });
+
+const lit = (circuit: Circuit, actions: Action[], load: string) =>
+  play(circuit, actions).solution.readings[load]?.works === true;
+
+/* All on and off combinations of the given switches, as lists of toggles. */
+const combinations = (switches: string[]): string[][] =>
+  switches.reduce<string[][]>((all, id) => all.concat(all.map((chosen) => [...chosen, id])), [[]]);
+
+const check = (id: string, run: Check['run'], parts?: string[]): Check => ({ id, run, parts });
+
+const follows = (id: string, control: string, load: string) =>
+  check(id, (circuit) => !lit(circuit, [], load) && lit(circuit, [toggle(control)], load), [
+    control,
+    load,
+  ]);
+
+const alwaysOn = (id: string, loads: string[]) =>
+  check(id, (circuit) => loads.every((load) => lit(circuit, [], load)), loads);
+
+/* Every flip of any switch, from any position, must change the lamp. */
+const everyFlipCounts = (id: string, switches: string[], load: string) =>
+  check(
+    id,
+    (circuit) =>
+      combinations(switches).every((chosen) => {
+        const before = lit(
+          circuit,
+          chosen.map((item) => toggle(item)),
+          load,
+        );
+        return switches.every((flip) => {
+          const after = chosen.includes(flip)
+            ? chosen.filter((item) => item !== flip)
+            : [...chosen, flip];
+          return (
+            lit(
+              circuit,
+              after.map((item) => toggle(item)),
+              load,
+            ) !== before
+          );
+        });
+      }),
+    [...switches, load],
+  );
+
+const breakerCuts = (id: string, breaker: string, loads: string[], actions: Action[] = []) =>
+  check(
+    id,
+    (circuit) =>
+      loads.every((load) => lit(circuit, actions, load)) &&
+      loads.every((load) => !lit(circuit, [...actions, toggle(breaker)], load)),
+    [breaker, ...loads],
+  );
+
+const EARTH_CODES = ['missingEarth', 'earthOnNeutral', 'earthOnLine', 'liveCase'];
+
+const earthed = (ids: string[]) =>
+  check(
+    'earthed',
+    (circuit) => {
+      const { earths } = supplyTerminals(circuit);
+      const nets = buildNets(circuit);
+      const found = diagnose(circuit, simulate(circuit));
+      return ids.every(
+        (id) =>
+          nets.has(`${id}.PE`, earths) &&
+          !found.some((item) => EARTH_CODES.includes(item.code) && item.parts.includes(id)),
+      );
+    },
+    ids,
+  );
+
+/* No dangers and no warnings in any listed position. */
+const clean = (positions: Action[][] = [[]], mute: string[] = []) =>
+  check(
+    'clean',
+    (circuit) =>
+      circuit.wires.length > 0 &&
+      positions.every((actions) =>
+        diagnose(circuit, play(circuit, actions)).every(
+          (item) => item.severity === 'info' || mute.includes(item.code),
+        ),
+      ),
+  );
+
+const withFault = (circuit: Circuit, id: string, fault: string): Circuit => ({
+  ...circuit,
+  parts: circuit.parts.map((part) =>
+    part.id === id ? { ...part, params: { ...part.params, fault } } : part,
+  ),
+});
+
+const leakTrips = (id: string, rcd: string, load: string) =>
+  check(
+    id,
+    (circuit) => {
+      const healthy = play(circuit);
+      const faulty = play(withFault(circuit, load, 'leak'));
+      return (
+        healthy.solution.readings[load]?.works === true &&
+        !healthy.state.parts[rcd]?.tripped &&
+        faulty.state.parts[rcd]?.tripped === 'residual'
+      );
+    },
+    [rcd, load],
+  );
+
+/*
+ * Every wire of the loads' own circuit has the size. The walk starts at the
+ * loads and passes through sockets, lamps and connectors, and stops at
+ * breakers, bars and the supply, where other circuits begin.
+ */
+const thickEnough = (id: string, loads: string[], mm2: number) =>
+  check(
+    id,
+    (circuit) => {
+      const passable = new Set(
+        circuit.parts
+          .filter((part) => loads.includes(part.id) || part.type.startsWith('joint'))
+          .map((part) => part.id),
+      );
+      const joints = new Set(
+        circuit.parts.filter((part) => part.type.startsWith('joint')).map((part) => part.id),
+      );
+      const touches = (wire: Wire, point: string) =>
+        [wire.a, wire.b].some(
+          (end) => end === point || (joints.has(point) && splitRef(end)[0] === point),
+        );
+      return loads.every((load) =>
+        ['L', 'N', 'PE'].every((mark) => {
+          const queue = [`${load}.${mark}`];
+          const seen = new Set(queue);
+          let count = 0;
+          for (const point of queue)
+            for (const wire of circuit.wires.filter((item) => touches(item, point))) {
+              count += 1;
+              if (wire.mm2 < mm2) return false;
+              for (const end of [wire.a, wire.b]) {
+                const [owner] = splitRef(end);
+                const next = joints.has(owner) ? owner : end;
+                if (passable.has(owner) && !seen.has(next)) {
+                  seen.add(next);
+                  queue.push(next);
+                }
+              }
+            }
+          return count > 0;
+        }),
+      );
+    },
+    loads,
+  );
+
+const separateCircuits = (
+  id: string,
+  pairs: [breaker: string, load: string, actions: Action[]][],
+) =>
+  check(
+    id,
+    (circuit) =>
+      pairs.every(([breaker, load, actions]) =>
+        pairs.every(([, other, otherActions]) => {
+          const works = lit(circuit, [...otherActions, ...actions, toggle(breaker)], other);
+          return other === load ? !works : works;
+        }),
+      ),
+    pairs.flatMap(([breaker, load]) => [breaker, load]),
+  );
+
+const passesResidual = (id: string, rcd: string, loads: string[], actions: Action[] = []) =>
+  check(
+    id,
+    (circuit) =>
+      loads.every((load) => lit(circuit, actions, load)) &&
+      loads.every((load) => !lit(circuit, [...actions, toggle(rcd)], load)),
+    [rcd, ...loads],
+  );
+
+const later = (circuit: Circuit, state: SimState, seconds: number) =>
+  advance(circuit, state, seconds);
+
+const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
+  {
+    id: 'led',
+    slug: 'first-led',
+    group: 'first',
+    level: 1,
+    minutes: 3,
+    parts: place([
+      ['G1', 'battery', 40, 230],
+      ['S1', 'button', 40, 60],
+      ['R1', 'resistor', 220, 170, { ohms: 470 }],
+      ['D1', 'led', 400, 40],
+    ]),
+    start: [],
+    solution: wires('G1.+ S1.1 red; S1.2 R1.1 red; R1.2 D1.+ red; D1.- G1.- black'),
+    checks: [
+      check('pressLights', (c) => !lit(c, [], 'D1') && lit(c, [press('S1')], 'D1'), ['S1', 'D1']),
+      check(
+        'resistorInLine',
+        (c) => lit(c, [press('S1')], 'D1') && !play(c, [press('S1')]).state.parts.D1?.damaged,
+        ['R1', 'D1'],
+      ),
+      check(
+        'goesOut',
+        (c) => lit(c, [press('S1')], 'D1') && !lit(c, [press('S1'), release('S1')], 'D1'),
+        ['S1'],
+      ),
+    ],
+  },
+  {
+    id: 'parallel',
+    slug: 'parallel-led-and-buzzer',
+    group: 'first',
+    level: 1,
+    minutes: 4,
+    parts: place([
+      ['G1', 'battery', 40, 270],
+      ['S1', 'button', 40, 60],
+      ['R1', 'resistor', 200, 150, { ohms: 330 }],
+      ['D1', 'led', 370, 30, { colour: 'green' }],
+      ['P1', 'buzzer', 380, 270],
+    ]),
+    start: [],
+    solution: wires(
+      'G1.+ S1.1 red; S1.2 R1.1 red; R1.2 D1.+ red; D1.- G1.- black; S1.2 P1.+ red; P1.- G1.- black',
+    ),
+    checks: [
+      check('bothWork', (c) => ['D1', 'P1'].every((id) => lit(c, [press('S1')], id)), ['D1', 'P1']),
+      check(
+        'bothStop',
+        (c) =>
+          c.wires.length > 0 &&
+          ['D1', 'P1'].every((id) => !lit(c, [], id)) &&
+          lit(c, [press('S1')], 'P1'),
+        ['S1'],
+      ),
+      check(
+        'fullVoltage',
+        (c) => (play(c, [press('S1')]).solution.readings.P1?.voltage ?? 0) > 8.5,
+        ['P1'],
+      ),
+    ],
+  },
+  {
+    id: 'lamp',
+    slug: 'one-lamp',
+    group: 'light',
+    level: 1,
+    minutes: 5,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 40, 210, { curve: 'B', rating: 10 }],
+      ['S1', 'switch1', 170, 330],
+      ['E1', 'lamp', 330, 210],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 S1.L brown; S1.1 E1.L black; X1.N E1.N blue; X1.PE E1.PE gy',
+    ),
+    checks: [
+      follows('switchWorks', 'S1', 'E1'),
+      breakerCuts('breakerCuts', 'F1', ['E1'], [toggle('S1')]),
+      earthed(['E1']),
+      clean([[], [toggle('S1')]]),
+    ],
+  },
+  {
+    id: 'neutral',
+    slug: 'find-the-fault-switched-neutral',
+    group: 'light',
+    level: 1,
+    minutes: 4,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 40, 210, { curve: 'B', rating: 10 }],
+      ['S1', 'switch1', 170, 330],
+      ['E1', 'lamp', 330, 210],
+    ]),
+    start: wires(
+      'X1.L F1.i1 brown; F1.o1 E1.L brown; X1.N S1.L blue; S1.1 E1.N blue; X1.PE E1.PE gy',
+    ),
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 S1.L brown; S1.1 E1.L black; X1.N E1.N blue; X1.PE E1.PE gy',
+    ),
+    checks: [
+      follows('switchWorks', 'S1', 'E1'),
+      check(
+        'lampDead',
+        (c) => {
+          const off = play(c).solution.volts;
+          return (
+            lit(c, [toggle('S1')], 'E1') &&
+            ['L', 'N'].every((id) => Math.hypot(...(off[`E1.${id}`] ?? [0, 0, 0])) < 25)
+          );
+        },
+        ['E1'],
+      ),
+      clean([[], [toggle('S1')]]),
+    ],
+  },
+  {
+    id: 'twoGang',
+    slug: 'two-gang-switch',
+    group: 'light',
+    level: 1,
+    minutes: 5,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 40, 210, { curve: 'B', rating: 10 }],
+      ['S1', 'switch2', 170, 370],
+      ['E1', 'chandelier', 340, 200],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 S1.L brown; S1.1 E1.L1 black; S1.2 E1.L2 grey; X1.N E1.N blue; X1.PE E1.PE gy',
+    ),
+    checks: [
+      check(
+        'eachOwn',
+        (c) => {
+          const level = (actions: Action[]) => play(c, actions).solution.readings.E1?.level ?? 0;
+          const one = level([toggle('S1')]);
+          const two = level([toggle('S1', true)]);
+          return level([]) === 0 && one !== two && [1, 2].includes(one) && [1, 2].includes(two);
+        },
+        ['S1', 'E1'],
+      ),
+      check(
+        'together',
+        (c) => play(c, [toggle('S1'), toggle('S1', true)]).solution.readings.E1?.level === 3,
+        ['E1'],
+      ),
+      earthed(['E1']),
+      clean([[], [toggle('S1')], [toggle('S1', true)]]),
+    ],
+  },
+  {
+    id: 'twoLamps',
+    slug: 'two-lamps-in-parallel',
+    group: 'light',
+    level: 2,
+    minutes: 7,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 40, 200, { curve: 'B', rating: 10 }],
+      ['S1', 'switch1', 40, 400],
+      ['Z1', 'joint3', 250, 60],
+      ['Z2', 'joint3', 410, 60],
+      ['Z3', 'joint3', 570, 60],
+      ['E1', 'lamp', 270, 290],
+      ['E2', 'lamp', 490, 290],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 S1.L brown; S1.1 Z1.1 black; Z1.2 E1.L black; Z1.3 E2.L black; X1.N Z2.1 blue; Z2.2 E1.N blue; Z2.3 E2.N blue; X1.PE Z3.1 gy; Z3.2 E1.PE gy; Z3.3 E2.PE gy',
+    ),
+    checks: [
+      check(
+        'bothLight',
+        (c) => ['E1', 'E2'].every((id) => !lit(c, [], id) && lit(c, [toggle('S1')], id)),
+        ['E1', 'E2'],
+      ),
+      check(
+        'fullBrightness',
+        (c) =>
+          ['E1', 'E2'].every(
+            (id) => (play(c, [toggle('S1')]).solution.readings[id]?.voltage ?? 0) > 215,
+          ),
+        ['E1', 'E2'],
+      ),
+      earthed(['E1', 'E2']),
+      clean([[], [toggle('S1')]]),
+    ],
+  },
+  {
+    id: 'twoWay',
+    slug: 'two-way-switching',
+    group: 'light',
+    level: 2,
+    minutes: 8,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 40, 200, { curve: 'B', rating: 10 }],
+      ['S1', 'switchTwoWay', 40, 400],
+      ['S2', 'switchTwoWay', 260, 400],
+      ['E1', 'lamp', 350, 180],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 S1.P brown; S1.1 S2.1 black; S1.2 S2.2 grey; S2.P E1.L black; X1.N E1.N blue; X1.PE E1.PE gy',
+    ),
+    checks: [
+      everyFlipCounts('everyFlip', ['S1', 'S2'], 'E1'),
+      earthed(['E1']),
+      clean([[], [toggle('S1')], [toggle('S2')], [toggle('S1'), toggle('S2')]]),
+    ],
+  },
+  {
+    id: 'intermediate',
+    slug: 'intermediate-switch',
+    group: 'light',
+    level: 3,
+    minutes: 10,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 40, 190, { curve: 'B', rating: 10 }],
+      ['S1', 'switchTwoWay', 40, 400],
+      ['S2', 'switchInter', 220, 400],
+      ['S3', 'switchTwoWay', 440, 400],
+      ['E1', 'lamp', 400, 170],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 S1.P brown; S1.1 S2.1 black; S1.2 S2.2 grey; S2.3 S3.1 black; S2.4 S3.2 grey; S3.P E1.L black; X1.N E1.N blue; X1.PE E1.PE gy',
+    ),
+    checks: [
+      everyFlipCounts('everyFlip', ['S1', 'S2', 'S3'], 'E1'),
+      earthed(['E1']),
+      clean([[], [toggle('S1')], [toggle('S2')], [toggle('S3')]]),
+    ],
+  },
+  {
+    id: 'dimmer',
+    slug: 'dimmer',
+    group: 'light',
+    level: 1,
+    minutes: 4,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 40, 210, { curve: 'B', rating: 10 }],
+      ['S1', 'dimmer', 170, 330, { level: 50 }],
+      ['E1', 'lamp', 330, 210],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 S1.L brown; S1.1 E1.L black; X1.N E1.N blue; X1.PE E1.PE gy',
+    ),
+    checks: [
+      check(
+        'dims',
+        (c) => {
+          const at = (level: number) => {
+            const set = {
+              ...c,
+              parts: c.parts.map((part) =>
+                part.id === 'S1' ? { ...part, params: { level } } : part,
+              ),
+            };
+            return play(set, [toggle('S1')]).solution.readings.E1?.voltage ?? 0;
+          };
+          return at(50) > 80 && at(100) > at(50) + 60;
+        },
+        ['S1', 'E1'],
+      ),
+      earthed(['E1']),
+      clean([[], [toggle('S1')]]),
+    ],
+  },
+  {
+    id: 'socket',
+    slug: 'one-socket',
+    group: 'sockets',
+    level: 1,
+    minutes: 5,
+    mm2: 2.5,
+    mute: ['socketNoRcd'],
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 40, 210, { curve: 'B', rating: 16 }],
+      ['XS1', 'socket', 240, 200, { device: 'kettle' }],
+    ]),
+    start: [],
+    solution: wires('X1.L F1.i1 brown; F1.o1 XS1.L brown; X1.N XS1.N blue; X1.PE XS1.PE gy', 2.5),
+    checks: [
+      alwaysOn('deviceWorks', ['XS1']),
+      breakerCuts('breakerCuts', 'F1', ['XS1']),
+      earthed(['XS1']),
+      thickEnough('size25', ['XS1'], 2.5),
+      clean(),
+    ],
+  },
+  {
+    id: 'socketRow',
+    slug: 'sockets-in-a-row',
+    group: 'sockets',
+    level: 2,
+    minutes: 8,
+    mm2: 2.5,
+    mute: ['socketNoRcd'],
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 260, 40, { curve: 'B', rating: 16 }],
+      ['XS1', 'socket', 40, 250, { device: 'lamp' }],
+      ['XS2', 'socket', 230, 250, { device: 'laptop' }],
+      ['XS3', 'socket', 420, 250, { device: 'kettle' }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 XS1.L brown; XS1.L XS2.L brown; XS2.L XS3.L brown; X1.N XS1.N blue; XS1.N XS2.N blue; XS2.N XS3.N blue; X1.PE XS1.PE gy; XS1.PE XS2.PE gy; XS2.PE XS3.PE gy',
+      2.5,
+    ),
+    checks: [
+      alwaysOn('allWork', ['XS1', 'XS2', 'XS3']),
+      check(
+        'fullVoltage',
+        (c) =>
+          ['XS1', 'XS2', 'XS3'].every((id) => (play(c).solution.readings[id]?.voltage ?? 0) > 210),
+        ['XS1', 'XS2', 'XS3'],
+      ),
+      earthed(['XS1', 'XS2', 'XS3']),
+      thickEnough('size25', ['XS1', 'XS2', 'XS3'], 2.5),
+      clean(),
+    ],
+  },
+  {
+    id: 'overload',
+    slug: 'overload-and-cable-size',
+    group: 'sockets',
+    level: 2,
+    minutes: 6,
+    mm2: 2.5,
+    mute: ['socketNoRcd'],
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 60, 210, { curve: 'B', rating: 16 }],
+      ['F2', 'mcb', 160, 210, { curve: 'B', rating: 16 }],
+      ['XS1', 'socket', 280, 190, { device: 'kettle' }],
+      ['XS2', 'socket', 460, 190, { device: 'kettle' }],
+    ]),
+    start: wires(
+      'X1.L F1.i1 brown 2.5; F1.o1 XS1.L brown 1.5; XS1.L XS2.L brown 1.5; X1.N XS1.N blue 1.5; XS1.N XS2.N blue 1.5; X1.PE XS1.PE gy 1.5; XS1.PE XS2.PE gy 1.5',
+    ),
+    solution: wires(
+      'X1.L F1.i1 brown; F1.i1 F2.i1 brown; F1.o1 XS1.L brown; F2.o1 XS2.L brown; X1.N XS1.N blue; XS1.N XS2.N blue; X1.PE XS1.PE gy; XS1.PE XS2.PE gy',
+      2.5,
+    ),
+    checks: [
+      alwaysOn('allWork', ['XS1', 'XS2']),
+      separateCircuits('ownBreakers', [
+        ['F1', 'XS1', []],
+        ['F2', 'XS2', []],
+      ]),
+      thickEnough('size25', ['XS1', 'XS2'], 2.5),
+      earthed(['XS1', 'XS2']),
+      clean(),
+    ],
+  },
+  {
+    id: 'residual',
+    slug: 'residual-current-device',
+    group: 'board',
+    level: 2,
+    minutes: 8,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'rcd2', 40, 200],
+      ['F2', 'mcb', 220, 200, { curve: 'B', rating: 16 }],
+      ['E1', 'heater', 380, 180, { watts: 2000 }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.li brown; X1.N F1.ni blue; F1.lo F2.i1 brown; F2.o1 E1.L brown; F1.no E1.N blue; X1.PE E1.PE gy',
+      2.5,
+    ),
+    checks: [
+      alwaysOn('heats', ['E1']),
+      leakTrips('leakTrips', 'F1', 'E1'),
+      breakerCuts('breakerCuts', 'F2', ['E1']),
+      earthed(['E1']),
+      clean(),
+    ],
+  },
+  {
+    id: 'smallBoard',
+    slug: 'small-consumer-unit',
+    group: 'board',
+    level: 3,
+    minutes: 15,
+    parts: place([
+      ['X1', 'supply1', 40, 20],
+      ['TH1', 'rail', 30, 170],
+      ['Q1', 'isolator', 40, 170],
+      ['F1', 'rcd2', 200, 170],
+      ['F2', 'mcb', 360, 170, { curve: 'B', rating: 10 }],
+      ['F3', 'mcb', 440, 170, { curve: 'B', rating: 16 }],
+      ['N1', 'busN', 40, 380],
+      ['PE1', 'busPE', 40, 480],
+      ['S1', 'switch1', 330, 470],
+      ['E1', 'lamp', 460, 390],
+      ['XS1', 'socket', 620, 380, { device: 'kettle' }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L Q1.li brown 6; X1.N Q1.ni blue 6; Q1.lo F1.li brown 6; Q1.no F1.ni blue 6; F1.lo F2.i1 brown 4; F2.i1 F3.i1 brown 4; F1.no N1.1 blue 4; X1.PE PE1.1 gy 6; F2.o1 S1.L brown 1.5; S1.1 E1.L black 1.5; N1.2 E1.N blue 1.5; PE1.2 E1.PE gy 1.5; F3.o1 XS1.L brown 2.5; N1.3 XS1.N blue 2.5; PE1.3 XS1.PE gy 2.5',
+    ),
+    checks: [
+      follows('switchWorks', 'S1', 'E1'),
+      alwaysOn('deviceWorks', ['XS1']),
+      separateCircuits('ownBreakers', [
+        ['F2', 'E1', [toggle('S1')]],
+        ['F3', 'XS1', []],
+      ]),
+      passesResidual('allThroughRcd', 'F1', ['E1', 'XS1'], [toggle('S1')]),
+      leakTrips('leakTrips', 'F1', 'XS1'),
+      passesResidual('isolatorCuts', 'Q1', ['E1', 'XS1'], [toggle('S1')]),
+      earthed(['E1', 'XS1']),
+      thickEnough('size25', ['XS1'], 2.5),
+      clean([[], [toggle('S1')]]),
+    ],
+  },
+  {
+    id: 'bell',
+    slug: 'doorbell',
+    group: 'automation',
+    level: 2,
+    minutes: 6,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 40, 210, { curve: 'B', rating: 6 }],
+      ['T1', 'bellTransformer', 180, 210],
+      ['S1', 'push', 200, 420],
+      ['P1', 'bell', 390, 260],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 T1.L brown; X1.N T1.N blue; T1.s1 S1.1 black; S1.2 P1.1 black; P1.2 T1.s2 grey',
+    ),
+    checks: [
+      check('rings', (c) => !lit(c, [], 'P1') && lit(c, [press('S1')], 'P1'), ['S1', 'P1']),
+      check(
+        'lowSide',
+        (c) => {
+          const { lines, neutrals } = supplyTerminals(c);
+          const nets = buildNets(c, everyContact);
+          const ends = new Set(
+            c.wires.flatMap((wire) => [splitRef(wire.a)[0], splitRef(wire.b)[0]]),
+          );
+          return (
+            ends.has('P1') &&
+            ['P1.1', 'P1.2', 'S1.1', 'S1.2'].every((ref) => !nets.has(ref, [...lines, ...neutrals]))
+          );
+        },
+        ['T1', 'S1', 'P1'],
+      ),
+      breakerCuts('breakerCuts', 'F1', ['P1'], [press('S1')]),
+      clean([[], [press('S1')]]),
+    ],
+  },
+  {
+    id: 'motion',
+    slug: 'motion-light',
+    group: 'automation',
+    level: 2,
+    minutes: 6,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 40, 210, { curve: 'B', rating: 10 }],
+      ['B1', 'motion', 180, 340, { hold: 10 }],
+      ['E1', 'lamp', 370, 210],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 B1.L brown; X1.N B1.N blue; B1.O E1.L black; X1.N E1.N blue; X1.PE E1.PE gy',
+    ),
+    checks: [
+      check(
+        'lightsOnMotion',
+        (c) => !lit(c, [], 'E1') && lit(c, [{ kind: 'motion', part: 'B1' }], 'E1'),
+        ['B1', 'E1'],
+      ),
+      check(
+        'goesOutLater',
+        (c) => {
+          const now = play(c, [{ kind: 'motion', part: 'B1' }]);
+          return (
+            now.solution.readings.E1?.works === true &&
+            later(c, now.state, 11).solution.readings.E1?.works === false
+          );
+        },
+        ['B1', 'E1'],
+      ),
+      earthed(['E1']),
+      clean([[], [{ kind: 'motion', part: 'B1' }]]),
+    ],
+  },
+  {
+    id: 'stairs',
+    slug: 'stairwell-timer',
+    group: 'automation',
+    level: 2,
+    minutes: 8,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 40, 200, { curve: 'B', rating: 10 }],
+      ['K1', 'stairTimer', 160, 200, { time: 20 }],
+      ['S1', 'push', 40, 430],
+      ['S2', 'push', 180, 430],
+      ['E1', 'lamp', 380, 240],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 K1.L brown; X1.N K1.N blue; F1.o1 S1.1 brown; S1.1 S2.1 brown; S1.2 K1.S black; S2.2 S1.2 black; K1.O E1.L black; X1.N E1.N blue; X1.PE E1.PE gy',
+    ),
+    checks: [
+      check(
+        'eitherButton',
+        (c) =>
+          !lit(c, [], 'E1') && ['S1', 'S2'].every((id) => lit(c, [press(id), release(id)], 'E1')),
+        ['S1', 'S2', 'E1'],
+      ),
+      check(
+        'goesOutLater',
+        (c) => {
+          const now = play(c, [press('S1'), release('S1')]);
+          return (
+            now.solution.readings.E1?.works === true &&
+            later(c, now.state, 21).solution.readings.E1?.works === false
+          );
+        },
+        ['K1', 'E1'],
+      ),
+      earthed(['E1']),
+      clean([[], [press('S1')]]),
+    ],
+  },
+  {
+    id: 'contactor',
+    slug: 'motor-with-contactor',
+    group: 'automation',
+    level: 3,
+    minutes: 12,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply3', 40, 20],
+      ['F1', 'mcb3', 40, 170, { curve: 'C', rating: 10 }],
+      ['F2', 'mcb', 280, 170, { curve: 'B', rating: 6 }],
+      ['K1', 'contactor', 40, 390],
+      ['S1', 'switch1', 400, 200],
+      ['M1', 'motor', 90, 600, { watts: 1500 }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L1 F1.i1 brown 2.5; X1.L2 F1.i2 black 2.5; X1.L3 F1.i3 grey 2.5; F1.o1 K1.1 brown 2.5; F1.o2 K1.3 black 2.5; F1.o3 K1.5 grey 2.5; K1.2 M1.U brown 2.5; K1.4 M1.V black 2.5; K1.6 M1.W grey 2.5; X1.PE M1.PE gy 2.5; F1.i1 F2.i1 brown 2.5; F2.o1 S1.L brown 1.5; S1.1 K1.A1 black 1.5; X1.N K1.A2 blue 1.5',
+    ),
+    checks: [
+      follows('motorRuns', 'S1', 'M1'),
+      check(
+        'ownControl',
+        (c) => lit(c, [toggle('S1')], 'M1') && !lit(c, [toggle('S1'), toggle('F2')], 'M1'),
+        ['F2', 'K1'],
+      ),
+      breakerCuts('breakerCuts', 'F1', ['M1'], [toggle('S1')]),
+      earthed(['M1']),
+      clean([[], [toggle('S1')]]),
+    ],
+  },
+];
+
+export const LESSONS: Lesson[] = LESSON_ROWS.map((row) => ({
+  mute: [],
+  mm2: 1.5,
+  ...row,
+}));
+
+export const LESSON_GROUPS: LessonGroup[] = ['first', 'light', 'sockets', 'board', 'automation'];
+
+export const lessonById = (id: string): Lesson | undefined =>
+  LESSONS.find((lesson) => lesson.id === id);
+
+export const startCircuit = (lesson: Lesson): Circuit => ({
+  parts: lesson.parts.map((part) => ({ ...part, params: { ...part.params } })),
+  wires: lesson.start.map((wire) => ({ ...wire })),
+});
+
+export const solvedCircuit = (lesson: Lesson): Circuit => ({
+  parts: lesson.parts.map((part) => ({ ...part, params: { ...part.params } })),
+  wires: lesson.solution.map((wire) => ({ ...wire })),
+});
+
+export const runChecks = (lesson: Lesson, circuit: Circuit): boolean[] =>
+  lesson.checks.map((item) => item.run(circuit));

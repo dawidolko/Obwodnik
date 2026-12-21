@@ -1,0 +1,421 @@
+/*
+ * How parts, symbols and wires look. Kept apart from the page styles because
+ * the export writes this file into the saved SVG. The plastic keeps its pale
+ * colour in both themes, as real devices do; only the wall behind changes.
+ */
+.a-body,
+.a-raised,
+.a-rocker,
+.a-back,
+.a-button,
+.a-recess,
+.a-plug,
+.a-metal,
+.a-metal-body,
+.a-shade-metal,
+.a-slot,
+.a-lever,
+.a-test,
+.a-ceramic,
+.a-clear,
+.a-clamp,
+.a-bus,
+.a-dome,
+.a-bulb,
+.a-resistor,
+.a-battery,
+.a-battery-top,
+.a-buzzer,
+.a-led,
+.a-flag,
+.a-pin,
+.a-hole,
+.a-hand {
+  stroke: var(--part-ink);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.a-body {
+  fill: var(--part);
+}
+.a-raised,
+.a-rocker,
+.a-button,
+.a-test,
+.a-ceramic {
+  fill: var(--part-high);
+}
+.a-back,
+.a-recess,
+.a-shade {
+  fill: var(--part-low);
+}
+.a-shade {
+  opacity: 0.8;
+}
+.a-pressed {
+  fill: var(--part-low);
+}
+.a-metal,
+.a-metal-body,
+.a-shade-metal {
+  fill: var(--part-metal);
+}
+.a-slot,
+.a-hole {
+  fill: var(--part-ink);
+}
+.a-pin {
+  fill: #d8b25a;
+}
+.a-lever {
+  fill: #24446b;
+}
+.a-lever-off {
+  fill: #6d777c;
+}
+.a-lever-mark,
+.a-plug-mark,
+.a-battery-mark {
+  fill: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.a-plug {
+  fill: #3a444a;
+}
+.a-battery {
+  fill: #35424b;
+}
+.a-battery-top {
+  fill: #b98a2e;
+}
+.a-battery-mark {
+  font-size: 24px;
+}
+.a-flag {
+  fill: #ffd34d;
+}
+.a-clear {
+  fill: var(--part-high);
+  fill-opacity: 0.85;
+}
+.a-clamp {
+  fill: #e08a2c;
+}
+.a-copper {
+  fill: none;
+  stroke: #a9602c;
+  stroke-width: 6;
+}
+.a-bus {
+  fill: #cfa94f;
+}
+.a-bus-n {
+  stroke: #0b5cad;
+  stroke-width: 3;
+}
+.a-bus-pe {
+  stroke: #2b7a33;
+  stroke-width: 3;
+}
+.a-pe-stripe {
+  stroke: #2b7a33;
+  stroke-width: 2;
+  fill: none;
+}
+.a-dome {
+  fill: #f6f8f7;
+}
+.a-line {
+  fill: none;
+  stroke: var(--part-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.a-bold {
+  stroke-width: 2.6;
+}
+.a-cord,
+.a-lead {
+  fill: none;
+  stroke: var(--part-cord);
+  stroke-width: 4;
+}
+.a-lead {
+  stroke-width: 3;
+}
+.a-bulb {
+  fill: #eef1f0;
+}
+.a-lit {
+  fill: #ffd34d;
+}
+.a-ray {
+  fill: none;
+  stroke: var(--live-ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.a-heat {
+  fill: none;
+  stroke: var(--part-ink);
+  stroke-width: 2;
+}
+.a-heat-on {
+  stroke: #b3261e;
+  stroke-width: 5;
+}
+.a-lamp-on {
+  fill: #ffb300;
+  stroke: var(--part-ink);
+  stroke-width: 1.4;
+}
+.a-lamp-off {
+  fill: var(--part-low);
+  stroke: var(--part-ink);
+  stroke-width: 1.4;
+}
+.a-warn {
+  fill: #ffd34d;
+  stroke: #8c1d18;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.a-broken {
+  fill: none;
+  stroke: #b3261e;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.a-hand {
+  fill: #f0c9a4;
+}
+.a-resistor {
+  fill: #dcc79c;
+}
+.a-buzzer {
+  fill: #4a555b;
+}
+.a-led {
+  fill-opacity: 0.45;
+}
+.a-led-lit {
+  fill-opacity: 1;
+}
+.led-red {
+  fill: #e2453b;
+}
+.led-green {
+  fill: #35a853;
+}
+.led-yellow {
+  fill: #f3b91c;
+}
+.a-hit {
+  fill: transparent;
+  stroke: none;
+}
+.act {
+  cursor: pointer;
+}
+.a-print,
+.a-small,
+.s-text,
+.t-mark,
+.b-name {
+  font-family: 'Encode Sans', 'Encode Sans Fallback', Arial, sans-serif;
+  font-stretch: 85%;
+  fill: var(--part-ink);
+}
+.a-print {
+  font-size: 14px;
+  font-weight: 650;
+}
+.a-small {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.a-lever-mark,
+.a-plug-mark,
+.a-battery-mark {
+  font-family: 'Encode Sans', 'Encode Sans Fallback', Arial, sans-serif;
+}
+.band-black {
+  fill: #1a1a1a;
+}
+.band-brown {
+  fill: #74421f;
+}
+.band-red {
+  fill: #c4291c;
+}
+.band-orange {
+  fill: #e87722;
+}
+.band-yellow {
+  fill: #f2c718;
+}
+.band-green {
+  fill: #2f8f3e;
+}
+.band-blue {
+  fill: #1f5fae;
+}
+.band-violet {
+  fill: #7a3f98;
+}
+.band-grey {
+  fill: #80878a;
+}
+.band-white {
+  fill: #fafafa;
+}
+.band-gold {
+  fill: #b98a2e;
+}
+.band-silver {
+  fill: #b9c0c3;
+}
+
+.s-line,
+.s-box,
+.s-ring,
+.s-dash,
+.s-bar {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.s-dash {
+  stroke-dasharray: 5 5;
+}
+.s-bar {
+  stroke-width: 6;
+  stroke-linecap: butt;
+}
+.s-box {
+  fill: var(--board);
+}
+.s-clear {
+  fill: none;
+}
+.s-ring {
+  fill: var(--board);
+}
+.s-dot {
+  fill: var(--ink);
+}
+.s-fill {
+  fill: var(--live);
+}
+.s-lit {
+  fill: var(--live);
+}
+.s-text {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.s-on-lit {
+  fill: #18242b;
+}
+
+.t-clamp {
+  fill: #d8b25a;
+  stroke: var(--part-ink);
+  stroke-width: 1.8;
+}
+.t-slot {
+  stroke: var(--part-ink);
+  stroke-width: 1.8;
+}
+.t-mark {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.t-open {
+  fill: var(--board);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.schematic .t-mark {
+  fill: var(--ink-soft);
+}
+.b-name {
+  fill: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.w-live {
+  fill: none;
+  stroke: var(--live);
+  stroke-linejoin: round;
+}
+.w-edge {
+  fill: none;
+  stroke: var(--wire-edge);
+  stroke-linejoin: round;
+}
+.w-core {
+  fill: none;
+  stroke-linejoin: round;
+}
+.w-flow {
+  fill: none;
+  stroke: var(--live);
+  stroke-width: 2.4;
+  stroke-dasharray: 2 12;
+  stroke-linecap: round;
+}
+.w-brown {
+  stroke: #7a4524;
+}
+.w-black {
+  stroke: #1d2326;
+}
+.w-grey {
+  stroke: #8d979b;
+}
+.w-blue {
+  stroke: #1766b8;
+}
+.w-red {
+  stroke: #c4291c;
+}
+.w-gy {
+  stroke: #2f8a3a;
+}
+.w-gy-dash {
+  fill: none;
+  stroke: #ffd92e;
+  stroke-dasharray: 9 9;
+}
+.w-plan {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.b-name-in {
+  fill: var(--part-ink);
+}
+.b-wall {
+  fill: var(--board);
+}
+.t-mark,
+.b-name {
+  paint-order: stroke;
+  stroke: var(--board);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.b-name-in {
+  stroke: none;
+}

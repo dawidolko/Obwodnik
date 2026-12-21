@@ -1,0 +1,61 @@
+---
+/*
+ * The calculators page around the Svelte island.
+ */
+import Calculators from '../../components/Calculators.svelte';
+import PageHead from '../../components/PageHead.astro';
+import Safety from '../../components/Safety.astro';
+import Layout from '../../layouts/Layout.astro';
+import { HOUSEHOLD_PRICE } from '../../lib/content/sources';
+import { texts } from '../../lib/i18n';
+import { langPaths, link } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.calculators;
+const list = ['power', 'drop', 'section', 'cost', 'ohm', 'resistor'] as const;
+---
+
+<Layout
+  lang={lang}
+  page="calculators"
+  title={page.title}
+  description={page.description}
+  crumbs={[{ name: page.name, page: 'calculators' }]}
+>
+  <PageHead title={page.name} lead={t.calculators.intro}>
+    <ul class="jump">
+      {list.map((id) => (
+        <li>
+          <a href={`#${id}`}>{t.calculators[id].title}</a>
+        </li>
+      ))}
+    </ul>
+  </PageHead>
+  <div class="shell">
+    <Safety lang={lang} text={t.calculators.warning} />
+    <Calculators client:load lang={lang} t={t.calculators} price={HOUSEHOLD_PRICE} />
+    <p class="soft">
+      <a href={link(lang, 'sources')}>{t.pages.sources.title.split(' | ')[0]}</a>
+    </p>
+  </div>
+</Layout>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.4rem;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .jump a {
+    display: inline-block;
+    padding: 0.3rem 0;
+  }
+  .shell > :global(.safety) {
+    margin-bottom: 2rem;
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+/*
+ * Every source with what was taken from it and the day it was read.
+ */
+import PageHead from '../../components/PageHead.astro';
+import Layout from '../../layouts/Layout.astro';
+import { CHECKED, type Source, SOURCES } from '../../lib/content/sources';
+import { fill, texts } from '../../lib/i18n';
+import { langPaths } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.sources;
+const list: [string, Source][] = Object.entries(SOURCES);
+const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
+  dateStyle: 'long',
+}).format(new Date(CHECKED));
+---
+
+<Layout
+  lang={lang}
+  page="sources"
+  title={page.title}
+  description={page.description}
+  crumbs={[{ name: page.name, page: 'sources' }]}
+>
+  <PageHead title={page.name} lead={page.description}>
+    <p class="date">{fill(t.knowledge.checked, { date: checked })}.</p>
+  </PageHead>
+  <ul class="shell">
+    {list.map(([id, item]) => (
+      <li id={id}>
+        <a href={item.url}>{item.title[lang]}</a>
+        <span class="soft">{item.publisher}</span>
+        <p>{item.gives[lang]}</p>
+      </li>
+    ))}
+  </ul>
+</Layout>
+
+<style>
+  .date {
+    margin-top: 0.6rem;
+    font-weight: 620;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  li {
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--line);
+  }
+  li a {
+    font-weight: 650;
+  }
+  li span {
+    display: block;
+    font-size: 0.92rem;
+  }
+  li p {
+    max-width: 70ch;
+    margin-top: 0.2rem;
+  }
+</style>

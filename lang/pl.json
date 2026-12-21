@@ -1,0 +1,878 @@
+{
+  "site": {
+    "name": "Obwodnik",
+    "tagline": "Instalacje elektryczne, które łączysz na ekranie",
+    "ogAlt": "Obwód z lampą, łącznikiem i wyłącznikiem nadprądowym narysowany w Obwodniku",
+    "skip": "Przejdź do treści",
+    "theme": "Tryb nocny",
+    "language": "English version",
+    "languageShort": "EN",
+    "nav": "Główna nawigacja",
+    "here": "jesteś tutaj",
+    "crumbs": "Ścieżka",
+    "home": "Start"
+  },
+  "nav": {
+    "bench": "Stół",
+    "lessons": "Zadania",
+    "knowledge": "Wiedza",
+    "symbols": "Symbole",
+    "calculators": "Kalkulatory"
+  },
+  "pages": {
+    "home": {
+      "name": "Start",
+      "title": "Obwodnik: połącz obwód i zobacz, czy działa",
+      "description": "Nauka instalacji elektrycznych na ekranie: przeciągasz przewody między zaciskami, a symulacja pokazuje, co świeci, co wyłączyło i dlaczego. Bez reklam i kont."
+    },
+    "bench": {
+      "name": "Stół montażowy",
+      "title": "Stół montażowy: zbuduj własny obwód | Obwodnik",
+      "description": "Układaj aparaty na planszy, łącz zaciski przewodami w polskich kolorach i sprawdzaj obwód: zwarcia, prąd upływu, brak PE i przeciążenie z wyjaśnieniem."
+    },
+    "lessons": {
+      "name": "Zadania",
+      "title": "Zadania: od diody do rozdzielnicy | Obwodnik",
+      "description": "Osiemnaście zadań z elektryki: lampa, układ schodowy i krzyżowy, gniazda, wyłącznik różnicowoprądowy, dzwonek i stycznik. Każde sprawdza Twoje połączenia."
+    },
+    "knowledge": {
+      "name": "Wiedza",
+      "title": "Wiedza o instalacjach elektrycznych | Obwodnik",
+      "description": "Podstawy prądu, przewody i kolory, zabezpieczenia, rozdzielnica, wymagania dla pomieszczeń, pomiary, usterki i narzędzia. Liczby z podanych źródeł."
+    },
+    "symbols": {
+      "name": "Symbole",
+      "title": "Symbole elektryczne i wygląd aparatów | Obwodnik",
+      "description": "Atlas symboli na schematach elektrycznych: obok siebie wygląd aparatu, jego symbol, opis zacisków i działanie. Od bezpiecznika po stycznik i transformator."
+    },
+    "calculators": {
+      "name": "Kalkulatory",
+      "title": "Kalkulatory elektryczne z obliczeniami | Obwodnik",
+      "description": "Moc i prąd, spadek napięcia, przekrój przewodu, koszt energii, prawo Ohma i kod barwny rezystorów. Każdy wynik pokazuje wzór i podstawione liczby."
+    },
+    "glossary": {
+      "name": "Słowniczek",
+      "title": "Słowniczek elektryka: pojęcia po ludzku | Obwodnik",
+      "description": "Krótkie wyjaśnienia pojęć z instalacji elektrycznych: faza, PEN, impedancja pętli zwarcia, prąd różnicowy, selektywność i inne, po polsku i po angielsku."
+    },
+    "about": {
+      "name": "Jak działa symulacja",
+      "title": "Jak działa symulacja i co pomija | Obwodnik",
+      "description": "Jak Obwodnik liczy napięcia i prądy, kiedy wyłącza bezpieczniki i co upraszcza. Lista rzeczy, których symulacja nie pokaże, a które liczą się w instalacji."
+    },
+    "sources": {
+      "name": "Źródła",
+      "title": "Źródła liczb i przepisów | Obwodnik",
+      "description": "Skąd pochodzą liczby i wymagania na stronach Obwodnika: polskie rozporządzenia, materiały SEP, katalogi producentów i Eurostat, z datą sprawdzenia."
+    },
+    "support": {
+      "name": "Wsparcie",
+      "title": "Wesprzyj Obwodnik i jego autora",
+      "description": "Obwodnik jest darmowy, bez reklam i bez śledzenia. Jeśli Ci się przydał, możesz wesprzeć dalszą pracę przez GitHub Sponsors albo buycoffee.to."
+    },
+    "accessibility": {
+      "name": "Dostępność",
+      "title": "Dostępność i obsługa z klawiatury | Obwodnik",
+      "description": "Jak korzystać z Obwodnika z klawiatury, z czytnikiem ekranu i na telefonie, co zostało sprawdzone, czego jeszcze brakuje i jak zgłosić problem."
+    },
+    "basics": {
+      "name": "Podstawy",
+      "title": "Podstawy prądu: napięcie, prąd, opór, moc | Obwodnik",
+      "description": "Napięcie, prąd, rezystancja i moc na przykładzie lampy i czajnika. Skąd się bierze 400 V, czym jest zwarcie i dlaczego gniazda łączy się równolegle w domu."
+    },
+    "conductors": {
+      "name": "Przewody i kolory",
+      "title": "Przewody: kolory, przekroje, obciążalność | Obwodnik",
+      "description": "Kolory przewodów w Polsce, znaczenie oznaczenia YDYżo 3x2,5, tabela obciążalności miedzi, spadek napięcia i zasady prowadzenia tras w ścianie i w tynku."
+    },
+    "protection": {
+      "name": "Zabezpieczenia",
+      "title": "Zabezpieczenia: B, C, różnicówka, PE | Obwodnik",
+      "description": "Co chroni wyłącznik nadprądowy, co różnicowoprądowy, a co przewód ochronny. Charakterystyki B, C i D, typy A i AC oraz układy sieci TN-C, TN-S, TN-C-S i TT."
+    },
+    "consumer-unit": {
+      "name": "Rozdzielnica",
+      "title": "Rozdzielnica w mieszkaniu: co jest po co | Obwodnik",
+      "description": "Kolejność aparatów w rozdzielnicy, wymagane osobne obwody, selektywność, moduły na szynie TH 35 i spokojna lista kroków, gdy coś wyłączyło w mieszkaniu."
+    },
+    "rooms": {
+      "name": "Pomieszczenia",
+      "title": "Instalacja w kuchni, łazience i pokojach | Obwodnik",
+      "description": "Czego instalacja wymaga w kuchni, łazience, salonie, pokoju dziecka i przedpokoju: osobne obwody, strefy przy wannie, IPX4, dzwonek i ochrona 30 mA gniazd."
+    },
+    "measurements": {
+      "name": "Pomiary",
+      "title": "Pomiary instalacji elektrycznej: co i kiedy | Obwodnik",
+      "description": "Co mierzy się w instalacji, kto może to robić i jak często. Pętla zwarcia policzona na liczbach oraz kolejność czynności przed pracą przy przewodach."
+    },
+    "faults": {
+      "name": "Usterki",
+      "title": "Usterki elektryczne: objawy i przyczyny | Obwodnik",
+      "description": "Wyłącznik opada, gniazda nie działają, lampa LED żarzy się po zgaszeniu. Tabela objawów z przyczynami i jasna granica: kiedy wyłączyć i wezwać elektryka."
+    },
+    "tools": {
+      "name": "Narzędzia",
+      "title": "Narzędzia elektryka: co naprawdę potrzebne | Obwodnik",
+      "description": "Czym sprawdza się brak napięcia i dlaczego nie próbnikiem neonowym, do czego służą multimetr, miernik instalacji, ściągacz izolacji, tulejki i złączki."
+    }
+  },
+  "footer": {
+    "about": "Strona do nauki. Symulacja nie zastępuje projektu, pomiarów ani osoby z uprawnieniami.",
+    "learn": "Nauka",
+    "site": "O stronie",
+    "install": "Zainstaluj aplikację",
+    "support": "Wesprzyj autora",
+    "code": "Kod na GitHubie",
+    "author": "Autor: Dawid Olko",
+    "licence": "Kod na licencji MIT. Krój pisma Encode Sans na licencji OFL."
+  },
+  "safety": {
+    "label": "Bezpieczeństwo",
+    "title": "Prawdziwej instalacji nie naprawia się metodą prób",
+    "body": "Prace przy instalacji wykonuje osoba ze świadectwem kwalifikacyjnym. Zanim cokolwiek dotknie: wyłącza zasilanie, zabezpiecza je przed ponownym włączeniem i sprawdza, że napięcia nie ma. Po montażu instalację trzeba zmierzyć, a wynik zapisać w protokole.",
+    "more": "Co musi się wydarzyć przed włączeniem",
+    "short": "To strona do nauki, nie instrukcja robót. Pracę przy instalacji wykonuje osoba z uprawnieniami, przy wyłączonym zasilaniu i po sprawdzeniu braku napięcia, a przed użyciem instalację trzeba zmierzyć."
+  },
+  "groups": {
+    "supply": "Zasilanie",
+    "protection": "Zabezpieczenia",
+    "joining": "Złączki i szyny",
+    "switching": "Łączniki",
+    "loads": "Odbiorniki",
+    "automation": "Automatyka",
+    "lowVoltage": "Małe napięcie"
+  },
+  "parts": {
+    "supply1": {
+      "name": "Zasilanie 1-fazowe",
+      "does": "Punkt, z którego wychodzą trzy przewody: fazowy L, neutralny N i ochronny PE. Między L i N jest 230 V."
+    },
+    "supply3": {
+      "name": "Zasilanie 3-fazowe",
+      "does": "Trzy przewody fazowe, N i PE. Między fazą i N jest 230 V, między dwiema fazami 400 V."
+    },
+    "isolator": {
+      "name": "Rozłącznik izolacyjny",
+      "does": "Odcina ręcznie L i N całej rozdzielnicy. Sam nie reaguje na zwarcie ani przeciążenie."
+    },
+    "mcb": {
+      "name": "Wyłącznik nadprądowy",
+      "does": "Wyłącza obwód przy zwarciu i przy długim przeciążeniu. Litera mówi, jak szybko reaguje na zwarcie, liczba to prąd znamionowy."
+    },
+    "mcb3": {
+      "name": "Wyłącznik nadprądowy 3-biegunowy",
+      "does": "Chroni trzy fazy naraz: kłopot na jednej wyłącza wszystkie trzy."
+    },
+    "fuse": {
+      "name": "Bezpiecznik topikowy gG",
+      "does": "Drucik w środku topi się przy zwarciu lub przeciążeniu. Po zadziałaniu wkładkę wymienia się na nową."
+    },
+    "rcd2": {
+      "name": "Wyłącznik różnicowoprądowy 2-biegunowy",
+      "does": "Porównuje prąd w L i N. Gdy różnica dochodzi do 30 mA, część prądu ucieka inną drogą i aparat wyłącza."
+    },
+    "rcd4": {
+      "name": "Wyłącznik różnicowoprądowy 4-biegunowy",
+      "does": "To samo dla trzech faz i N: suma prądów we wszystkich przewodach ma wynosić zero."
+    },
+    "busN": {
+      "name": "Szyna N",
+      "does": "Zbiera przewody neutralne. Wszystkie zaciski są ze sobą połączone."
+    },
+    "busPE": {
+      "name": "Szyna PE",
+      "does": "Zbiera przewody ochronne. Wszystkie zaciski są ze sobą połączone."
+    },
+    "rail": {
+      "name": "Szyna TH 35",
+      "does": "Metalowa listwa w rozdzielnicy, na którą zatrzaskuje się aparaty modułowe."
+    },
+    "joint3": {
+      "name": "Złączka na 3 przewody",
+      "does": "Łączy trzy przewody w puszce. Wszystkie zaciski są ze sobą połączone."
+    },
+    "joint5": {
+      "name": "Złączka na 5 przewodów",
+      "does": "Łączy pięć przewodów w puszce. Wszystkie zaciski są ze sobą połączone."
+    },
+    "switch1": {
+      "name": "Łącznik jednobiegunowy",
+      "does": "Zwykły włącznik światła: przerywa przewód fazowy lampy."
+    },
+    "switch2": {
+      "name": "Łącznik świecznikowy",
+      "does": "Dwa klawisze i wspólny zacisk L. Każdy klawisz włącza swoją część lampy."
+    },
+    "switchTwoWay": {
+      "name": "Łącznik schodowy",
+      "does": "Przełącza zacisk wspólny P na 1 albo 2. Dwa takie łączniki sterują jedną lampą z dwóch miejsc."
+    },
+    "switchInter": {
+      "name": "Łącznik krzyżowy",
+      "does": "Zamienia miejscami dwa przewody między łącznikami schodowymi. Daje kolejne miejsce sterowania."
+    },
+    "push": {
+      "name": "Przycisk dzwonkowy",
+      "does": "Zwiera zaciski tylko wtedy, gdy ktoś go trzyma."
+    },
+    "dimmer": {
+      "name": "Ściemniacz",
+      "does": "Obniża napięcie na lampie, więc świeci słabiej. W symulacji lampa jest żarowa."
+    },
+    "motion": {
+      "name": "Czujnik ruchu",
+      "does": "Potrzebuje stałego L i N. Po wykryciu ruchu podaje fazę na wyjście L' przez nastawiony czas."
+    },
+    "socket": {
+      "name": "Gniazdo z uziemieniem",
+      "does": "Ma zaciski L, N i PE. W symulacji wybierasz, jakie urządzenie jest do niego włączone."
+    },
+    "lamp": {
+      "name": "Lampa",
+      "does": "Oprawa w metalowej obudowie, więc ma też zacisk PE. Świeci, gdy między L i N jest napięcie."
+    },
+    "chandelier": {
+      "name": "Żyrandol z dwiema grupami",
+      "does": "Dwie grupy żarówek z osobnymi zaciskami L1 i L2 oraz wspólnym N."
+    },
+    "heater": {
+      "name": "Grzejnik",
+      "does": "Odbiornik dużej mocy w metalowej obudowie. Możesz w nim ustawić uszkodzenie izolacji."
+    },
+    "motor": {
+      "name": "Silnik 3-fazowy",
+      "does": "Pracuje dopiero, gdy ma wszystkie trzy fazy. Obudowa jest połączona z PE."
+    },
+    "relay": {
+      "name": "Przekaźnik",
+      "does": "Cewka A1, A2 przestawia styk: 11 łączy się z 14 zamiast z 12."
+    },
+    "stairTimer": {
+      "name": "Automat schodowy",
+      "does": "Krótki impuls na S włącza światło na nastawiony czas. Oznaczenia zacisków różnią się między producentami."
+    },
+    "contactor": {
+      "name": "Stycznik",
+      "does": "Mały prąd w cewce A1, A2 zamyka duże styki 1-2, 3-4, 5-6 i pomocniczy 13-14."
+    },
+    "bellTransformer": {
+      "name": "Transformator dzwonkowy",
+      "does": "Z 230 V robi 8 V i oddziela obwód dzwonka od sieci."
+    },
+    "bell": {
+      "name": "Dzwonek 8 V",
+      "does": "Dzwoni przy małym napięciu z transformatora. Napięcie 230 V go niszczy."
+    },
+    "battery": {
+      "name": "Bateria",
+      "does": "Źródło prądu stałego. Długi zacisk na symbolu to plus."
+    },
+    "resistor": {
+      "name": "Rezystor",
+      "does": "Ogranicza prąd. Barwne paski podają wartość w omach."
+    },
+    "led": {
+      "name": "Dioda LED",
+      "does": "Świeci, gdy prąd płynie od plusa do minusa. Bez rezystora prąd rośnie za bardzo i dioda się psuje."
+    },
+    "button": {
+      "name": "Przycisk",
+      "does": "Zwiera obwód małego napięcia, gdy jest wciśnięty."
+    },
+    "buzzer": {
+      "name": "Brzęczyk",
+      "does": "Brzęczy, gdy plus i minus są podłączone we właściwą stronę."
+    }
+  },
+  "params": {
+    "curve": "Charakterystyka",
+    "rating": "Prąd znamionowy",
+    "level": "Poziom",
+    "hold": "Czas świecenia",
+    "device": "Włączone urządzenie",
+    "fault": "Uszkodzenie",
+    "watts": "Moc",
+    "time": "Czas",
+    "volts": "Napięcie",
+    "ohms": "Rezystancja",
+    "colour": "Kolor"
+  },
+  "values": {
+    "device": {
+      "none": "nic",
+      "lamp": "lampka 40 W",
+      "laptop": "laptop 65 W",
+      "kettle": "czajnik 2200 W",
+      "heaters": "dwa grzejniki, razem 5000 W"
+    },
+    "fault": {
+      "none": "sprawny",
+      "leak": "upływ prądu do obudowy",
+      "short": "faza dotyka obudowy"
+    },
+    "colour": {
+      "red": "czerwony",
+      "green": "zielony",
+      "yellow": "żółty"
+    }
+  },
+  "colours": {
+    "auto": "Kolor sam",
+    "brown": "brązowy",
+    "black": "czarny",
+    "grey": "szary",
+    "blue": "niebieski",
+    "gy": "żółto-zielony",
+    "red": "czerwony"
+  },
+  "bench": {
+    "title": "Stół montażowy",
+    "intro": "Wybierz część, potem dotknij jednego zacisku i drugiego: powstanie przewód. Aparaty włączasz, klikając ich dźwignię lub klawisz.",
+    "loading": "Stół uruchomi się po wczytaniu skryptu. Jeśli skrypty są wyłączone, obwody nie zadziałają, ale cała reszta strony tak.",
+    "board": "Plansza obwodu. Strzałki góra i dół wybierają część, lewo i prawo jej zacisk, Enter łączy lub przełącza, Delete usuwa.",
+    "boardRole": "plansza obwodu",
+    "toolbar": "Narzędzia planszy",
+    "palette": "Części",
+    "paletteHint": "Kliknij, aby położyć na planszy, albo przeciągnij.",
+    "add": "Dodaj: {name}",
+    "undo": "Cofnij",
+    "redo": "Ponów",
+    "zoomIn": "Przybliż",
+    "zoomOut": "Oddal",
+    "fit": "Pokaż całość",
+    "view": "Widok",
+    "picture": "Aparaty",
+    "schematic": "Schemat",
+    "wireColour": "Kolor przewodu",
+    "wireSize": "Przekrój",
+    "tabs": "Panel obwodu",
+    "tabPalette": "Części",
+    "tabCheck": "Co się dzieje",
+    "tabList": "Połączenia",
+    "tabFile": "Zapis",
+    "tabTask": "Zadanie",
+    "empty": "Plansza jest pusta. Zacznij od zasilania albo wczytaj przykład z zakładki Zapis.",
+    "examples": "Przykłady",
+    "example": "Wczytaj: {name}",
+    "nothing": "Nie widzę błędów w tym obwodzie. To znaczy tylko tyle, że symulacja nic nie znalazła.",
+    "waitingForWires": "Połącz pierwsze zaciski, a tu pojawi się opis tego, co dzieje się w obwodzie.",
+    "works": "działa",
+    "off": "nie działa",
+    "worksList": "Odbiorniki",
+    "reading": "{volts} V, {amps} A, {watts} W",
+    "live": "pod napięciem",
+    "dead": "bez napięcia",
+    "current": "płynie {amps} A",
+    "noCurrent": "prąd nie płynie",
+    "connections": "Lista połączeń",
+    "connectionsNote": "Lista mówi to samo co rysunek.",
+    "noConnections": "Nie ma jeszcze żadnego przewodu.",
+    "newConnection": "Nowe połączenie",
+    "from": "Od zacisku",
+    "to": "Do zacisku",
+    "choose": "wybierz",
+    "connect": "Połącz",
+    "remove": "Usuń",
+    "removeWire": "Usuń przewód od {a} do {b}",
+    "removePart": "Usuń {name}",
+    "partsList": "Części na planszy",
+    "selected": "Zaznaczone",
+    "wire": "Przewód",
+    "wireBetween": "od {a} do {b}",
+    "colour": "Kolor",
+    "size": "Przekrój",
+    "terminals": "Zaciski",
+    "free": "wolny",
+    "joinedWith": "połączony z {list}",
+    "state": "Stan",
+    "stateOn": "załączony",
+    "stateOff": "wyłączony",
+    "stateTripped": "sam wyłączył",
+    "stateDamaged": "uszkodzony",
+    "statePulled": "cewka przyciągnięta",
+    "stateIdle": "cewka zwolniona",
+    "doToggle": "Przełącz",
+    "doToggle1": "Przełącz klawisz 1",
+    "doToggle2": "Przełącz klawisz 2",
+    "doReset": "Załącz ponownie",
+    "doPress": "Naciśnij",
+    "doTest": "Przycisk TEST",
+    "doMotion": "Przejdź obok czujnika",
+    "doTouch": "Dotknij obudowy (tylko tu wolno)",
+    "doUntouch": "Puść obudowę",
+    "doRepair": "Wymień na sprawny",
+    "save": "Zapisz na tym urządzeniu",
+    "saveName": "Nazwa obwodu",
+    "saveNow": "Zapisz",
+    "saved": "Zapisane obwody",
+    "savedNone": "Nic tu jeszcze nie ma. Bieżący obwód i tak pamięta się sam.",
+    "load": "Wczytaj",
+    "share": "Udostępnij",
+    "copyLink": "Kopiuj link do obwodu",
+    "copied": "Link skopiowany.",
+    "copyFailed": "Przeglądarka nie pozwoliła skopiować. Zaznacz link poniżej.",
+    "linkLabel": "Link do obwodu",
+    "exportSvg": "Pobierz SVG",
+    "exportPng": "Pobierz PNG",
+    "print": "Drukuj",
+    "clear": "Wyczyść planszę",
+    "cleared": "Plansza wyczyszczona. Cofnij przywróci obwód.",
+    "restart": "Zacznij od nowa",
+    "badLink": "Ten link nie zawiera poprawnego obwodu, więc plansza została bez zmian.",
+    "loaded": "Wczytano obwód.",
+    "savedDone": "Zapisano „{name}”.",
+    "problemSame": "To ten sam zacisk.",
+    "problemDouble": "Te zaciski są już połączone.",
+    "problemFull": "Na planszy nie zmieści się więcej części ani przewodów.",
+    "picked": "Zacisk {ref}. Wybierz drugi zacisk.",
+    "connected": "Połączono {a} z {b}, przewód {colour}.",
+    "removed": "Usunięto {name}.",
+    "added": "Dodano {name}, {id}.",
+    "cancelled": "Anulowano.",
+    "undone": "Cofnięto.",
+    "redone": "Ponowiono.",
+    "atTerminal": "{id}, zacisk {mark}, {joined}, {live}",
+    "help": "Skróty i gesty",
+    "helpList": [
+      "Dotknij zacisku, potem drugiego: powstaje przewód. Możesz też przeciągnąć między nimi.",
+      "Przeciągnij część, aby ją przesunąć. Aparaty modułowe przyciąga szyna.",
+      "Dwoma palcami przybliżasz i przesuwasz planszę. Myszą: Ctrl i kółko, przeciąganie tła.",
+      "Klawiatura: strzałki góra i dół zmieniają część, lewo i prawo zacisk, Enter łączy lub przełącza.",
+      "Shift ze strzałką przesuwa część, Delete usuwa, Esc anuluje, Ctrl+Z cofa."
+    ],
+    "more": "Czytaj o tym więcej"
+  },
+  "severity": {
+    "danger": "Niebezpieczne",
+    "warning": "Do poprawy",
+    "info": "Wskazówka",
+    "ok": "W porządku"
+  },
+  "diag": {
+    "mainFuseLN": {
+      "title": "Zwarcie L z N przed zabezpieczeniem",
+      "why": "Faza i neutralny spotkały się bez odbiornika, a po drodze nie ma wyłącznika. Popłynęło {amps} A i zadziałał dopiero bezpiecznik zasilania.",
+      "fix": "Rozłącz te przewody i poprowadź fazę przez wyłącznik nadprądowy, potem przez odbiornik."
+    },
+    "mainFuseLPE": {
+      "title": "Zwarcie L z PE przed zabezpieczeniem",
+      "why": "Faza dotknęła przewodu ochronnego i popłynęło {amps} A. Wyłącznika w tym miejscu nie ma, więc zadziałał bezpiecznik zasilania.",
+      "fix": "Odłącz fazę od PE i zacznij obwód od wyłącznika nadprądowego."
+    },
+    "mainFuseLL": {
+      "title": "Zwarcie dwóch faz przed zabezpieczeniem",
+      "why": "Między fazami jest 400 V. Połączone wprost dały {amps} A.",
+      "fix": "Rozdziel fazy: każda idzie swoim torem przez wyłącznik."
+    },
+    "shortLN": {
+      "title": "{parts} wyłączył: zwarcie L z N",
+      "why": "Prąd z fazy wrócił do neutralnego z pominięciem odbiornika. Opór był tak mały, że popłynęło {amps} A.",
+      "fix": "Poszukaj miejsca, gdzie L i N łączą się wprost. Usuń je i dopiero wtedy załącz wyłącznik."
+    },
+    "shortLPE": {
+      "title": "{parts} wyłączył: zwarcie L z PE",
+      "why": "Faza dotknęła przewodu ochronnego lub uziemionej obudowy i popłynęło {amps} A. Dzięki PE wyłącznik zauważył to od razu.",
+      "fix": "Sprawdź, czy L i PE nie są zamienione i czy odbiornik nie ma uszkodzenia."
+    },
+    "shortLL": {
+      "title": "{parts} wyłączył: zwarcie między fazami",
+      "why": "Dwie fazy spotkały się bez odbiornika i popłynęło {amps} A.",
+      "fix": "Rozdziel przewody fazowe."
+    },
+    "chatter": {
+      "title": "{parts} włącza się i wyłącza bez końca",
+      "why": "Własny styk odcina zasilanie własnej cewki: gdy cewka przyciąga, sama traci prąd.",
+      "fix": "Zasil cewkę sprzed tego styku albo użyj styku, który się zamyka, a nie otwiera."
+    },
+    "ledNoResistor": {
+      "title": "Dioda {parts} się spaliła",
+      "why": "Dioda nie ogranicza prądu sama. Bez rezystora prąd urósł ponad to, co wytrzymuje.",
+      "fix": "Wymień diodę i wstaw rezystor w szereg, na przykład 470 Ω przy baterii 9 V."
+    },
+    "lowVoltageOnMains": {
+      "title": "{parts} nie jest na 230 V",
+      "why": "Ta część pracuje przy kilku woltach, a dostała napięcie sieci.",
+      "fix": "Zasil ją z transformatora albo baterii, z dala od przewodów L i N."
+    },
+    "overvoltage": {
+      "title": "Za wysokie napięcie na {parts}",
+      "why": "Odbiornik na 230 V dostał napięcie między dwiema fazami, czyli około 400 V.",
+      "fix": "Podłącz go między jedną fazę i N."
+    },
+    "residualBypass": {
+      "title": "{parts} wyłączył, bo prąd wraca bokiem",
+      "why": "Wyłącznik różnicowoprądowy zmierzył różnicę {milliamps} mA. Część prądu poszła przewodem N, który go omija.",
+      "fix": "N odbiorników za tym aparatem musi wychodzić z jego dolnego zacisku N, nie sprzed niego."
+    },
+    "residualLeak": {
+      "title": "{parts} wyłączył: prąd ucieka do ziemi",
+      "why": "Różnica prądów w L i N to {milliamps} mA, a aparat reaguje na 30 mA. Tyle prądu płynie przez PE albo przez człowieka.",
+      "fix": "Znajdź odbiornik z uszkodzoną izolacją i go odłącz. Dopiero potem załącz aparat."
+    },
+    "tripOverload": {
+      "title": "{parts} wyłączył: przeciążenie",
+      "why": "Odbiorniki pobierały razem {amps} A, czyli dłużej niż wolno i więcej niż wytrzymuje obwód. W prawdziwym wyłączniku trwa to od sekund do godziny, tu skróciliśmy ten czas.",
+      "fix": "Rozdziel duże odbiorniki na osobne obwody. Większy wyłącznik przy tym samym przewodzie to nie jest rozwiązanie."
+    },
+    "neutralEarthJoined": {
+      "title": "N i PE są połączone",
+      "why": "Za miejscem rozdziału PEN te przewody nie mogą się już spotkać. Prąd roboczy popłynąłby przewodem ochronnym, a wyłącznik różnicowoprądowy nie działałby poprawnie.",
+      "fix": "Usuń połączenie między niebieskim i żółto-zielonym."
+    },
+    "liveCase": {
+      "title": "Obudowa {parts} jest pod napięciem",
+      "why": "Na metalowej obudowie jest {volts} V, bo faza trafiła na zacisk PE albo izolacja jest uszkodzona i nie ma dokąd odpłynąć.",
+      "fix": "Połącz zacisk PE z przewodem ochronnym, a uszkodzony odbiornik wymień."
+    },
+    "shock": {
+      "title": "Porażenie przy {parts}",
+      "why": "Przez człowieka w tej symulacji płynie około {milliamps} mA. W prawdziwej instalacji może to zabić.",
+      "fix": "Puść obudowę, popraw PE i dodaj wyłącznik różnicowoprądowy 30 mA."
+    },
+    "earthOnNeutral": {
+      "title": "Obudowa {parts} jest podłączona do N",
+      "why": "Gdy przewód N się przerwie, na obudowie pojawi się pełne napięcie.",
+      "fix": "Zacisk PE łącz tylko z żółto-zielonym przewodem ochronnym."
+    },
+    "earthOnLine": {
+      "title": "Zacisk PE w {parts} łączy się z fazą",
+      "why": "Po załączeniu metalowa obudowa będzie pod napięciem.",
+      "fix": "Przepnij: do PE idzie wyłącznie przewód ochronny."
+    },
+    "missingEarth": {
+      "title": "Brakuje PE w {parts}",
+      "why": "Wszystko działa, ale gdy w środku uszkodzi się izolacja, obudowa zostanie pod napięciem i nic się nie wyłączy.",
+      "fix": "Połącz zacisk PE odbiornika z PE zasilania przewodem żółto-zielonym."
+    },
+    "swapped": {
+      "title": "L i N zamienione w {parts}",
+      "why": "Odbiornik zadziała, ale faza jest na zacisku, który powinien być bezpieczny po wyłączeniu.",
+      "fix": "Zamień miejscami dwa przewody w tej części."
+    },
+    "noLine": {
+      "title": "Do {parts} nie dochodzi faza",
+      "why": "Zacisk {terminal} nie ma drogi do L, nawet przy zamkniętych łącznikach.",
+      "fix": "Poprowadź przewód fazowy przez wyłącznik i łącznik do tego zacisku."
+    },
+    "noNeutral": {
+      "title": "Do {parts} nie dochodzi N",
+      "why": "Prąd musi mieć drogę powrotną, a zacisk {terminal} jest wolny.",
+      "fix": "Połącz go z N zasilania niebieskim przewodem."
+    },
+    "noBreaker": {
+      "title": "{parts} bez wyłącznika nadprądowego",
+      "why": "Między zasilaniem i tą częścią nie ma nic, co wyłączy prąd przy zwarciu.",
+      "fix": "Fazę zawsze zacznij od wyłącznika nadprądowego."
+    },
+    "socketNoRcd": {
+      "title": "{parts} bez wyłącznika różnicowoprądowego",
+      "why": "Gniazda ogólnego użytku do 20 A chroni się dodatkowo wyłącznikiem o prądzie różnicowym do 30 mA.",
+      "fix": "Dodaj wyłącznik różnicowoprądowy przed wyłącznikiem nadprądowym."
+    },
+    "motorPhases": {
+      "title": "Silnik {parts} nie ma trzech faz",
+      "why": "Bez jednej fazy silnik buczy, nie rusza i się grzeje.",
+      "fix": "Podłącz U, V i W do trzech różnych faz."
+    },
+    "switchShorts": {
+      "title": "Łącznik {parts} zwiera L z N",
+      "why": "Na jego zaciskach są i faza, i neutralny. Po załączeniu będzie zwarcie.",
+      "fix": "Łącznik wstawia się w przerwę przewodu fazowego, a N idzie prosto do lampy."
+    },
+    "neutralSwitched": {
+      "title": "Łącznik {parts} przerywa N zamiast L",
+      "why": "Lampa gaśnie, ale jej oprawka dalej jest pod napięciem. Ktoś, kto wymienia żarówkę po zgaszeniu światła, może dotknąć fazy.",
+      "fix": "Poprowadź przez łącznik fazę, a N prosto do lampy."
+    },
+    "twoWayCommon": {
+      "title": "Zacisk P w {parts} jest na złym miejscu",
+      "why": "Wspólny zacisk trafił między łączniki. Wtedy w niektórych położeniach lampa nie reaguje na jeden z nich.",
+      "fix": "Między łącznikami łącz 1 i 2. Zacisk P pierwszego łącznika dostaje fazę, P drugiego idzie do lampy."
+    },
+    "travellersJoined": {
+      "title": "Dwa przewody między łącznikami są połączone",
+      "why": "Oba tory prowadzą do {parts} razem, więc przełączanie nic nie zmienia.",
+      "fix": "Poprowadź dwa osobne przewody: 1 do 1 i 2 do 2."
+    },
+    "interCommon": {
+      "title": "Do {parts} doszedł zacisk P",
+      "why": "Łącznik krzyżowy łączy się tylko z zaciskami 1 i 2 łączników schodowych.",
+      "fix": "Zaciski P zostaw dla fazy i dla lampy."
+    },
+    "rcdNeutralBridged": {
+      "title": "N omija {parts}",
+      "why": "Neutralny za aparatem łączy się z neutralnym przed nim, więc aparat źle liczy prąd wracający.",
+      "fix": "Usuń to połączenie: N przechodzi przez aparat i dalej już się nie łączy z N zasilania."
+    },
+    "ledReversed": {
+      "title": "Dioda {parts} jest odwrotnie",
+      "why": "Dioda przepuszcza prąd w jedną stronę.",
+      "fix": "Plus diody, dłuższa nóżka, ma być od strony plusa baterii."
+    },
+    "batteryShort": {
+      "title": "Bateria {parts} jest zwarta",
+      "why": "Plus i minus łączą się bez odbiornika. Bateria się grzeje i szybko wyładuje.",
+      "fix": "Usuń przewód, który łączy bieguny wprost."
+    },
+    "overload": {
+      "title": "Za duży prąd w {parts}",
+      "why": "Płynie {amps} A, a wyłącznik ma {rating} A. Za chwilę wyłączy.",
+      "fix": "Odłącz część odbiorników albo daj im osobny obwód."
+    },
+    "overloadEdge": {
+      "title": "{parts} jest lekko przeciążony",
+      "why": "Płynie {amps} A przy {rating} A znamionowych. Tak małe przekroczenie wyłącznik może znosić długo, a przewód się grzeje.",
+      "fix": "Rozdziel duże odbiorniki na dwa obwody."
+    },
+    "colourGreenLive": {
+      "title": "Żółto-zielony przewód prowadzi prąd",
+      "why": "Ten kolor jest zarezerwowany dla przewodu ochronnego. Ktoś kiedyś zaufa kolorowi i dotknie fazy. Dotyczy: {parts}.",
+      "fix": "Zmień kolor na brązowy, czarny lub szary dla fazy, niebieski dla N."
+    },
+    "colourLine": {
+      "title": "Faza w złym kolorze",
+      "why": "Przewód fazowy jest brązowy, czarny albo szary. Dotyczy: {parts}.",
+      "fix": "Zaznacz przewód i zmień mu kolor."
+    },
+    "colourNeutral": {
+      "title": "N w złym kolorze",
+      "why": "Przewód neutralny jest niebieski. Dotyczy: {parts}.",
+      "fix": "Zaznacz przewód i zmień kolor na niebieski."
+    },
+    "colourEarth": {
+      "title": "PE w złym kolorze",
+      "why": "Przewód ochronny jest zawsze żółto-zielony. Dotyczy: {parts}.",
+      "fix": "Zaznacz przewód i zmień kolor na żółto-zielony."
+    },
+    "cableTooThin": {
+      "title": "Za cienki przewód za {parts}",
+      "why": "Przewód {mm2} mm² w rurce na ścianie wytrzymuje długo około {capacity} A, a {rating} pozwoli na więcej. Przewód przegrzeje się, zanim cokolwiek wyłączy.",
+      "fix": "Daj grubszy przewód albo mniejszy wyłącznik."
+    },
+    "belowMinimum": {
+      "title": "Przewód poniżej 1,5 mm²",
+      "why": "W instalacji stałej z miedzi najmniejszy przekrój to 1,5 mm².",
+      "fix": "Zmień przekrój zaznaczonych przewodów."
+    }
+  },
+  "lessonUi": {
+    "heading": "Zadania",
+    "intro": "Części już leżą na planszy, brakuje przewodów. Zadanie sprawdza, jak obwód działa, a nie czy wygląda jak wzór, więc każde poprawne rozwiązanie się liczy.",
+    "progress": "Zrobione {done} z {all}",
+    "done": "zrobione",
+    "open": "Otwórz",
+    "minutes": "około {n} min",
+    "level": "Poziom {n} z 3",
+    "level1": "łatwe",
+    "level2": "średnie",
+    "level3": "trudne",
+    "goal": "Cel",
+    "checks": "Lista kontrolna",
+    "passed": "spełnione",
+    "notYet": "jeszcze nie",
+    "hint": "Pokaż wskazówkę",
+    "nextHint": "Następna wskazówka",
+    "show": "Pokaż rozwiązanie",
+    "shown": "Na planszy jest przykładowe rozwiązanie. Cofnij, aby wrócić do swojego.",
+    "restart": "Zacznij od nowa",
+    "solved": "Zadanie zrobione",
+    "solvedText": "Obwód działa we wszystkich położeniach i symulacja nie znalazła w nim błędów.",
+    "next": "Następne zadanie",
+    "previous": "Poprzednie",
+    "all": "Wszystkie zadania",
+    "toBench": "Otwórz na stole",
+    "why": "Dlaczego tak",
+    "real": "W prawdziwej instalacji",
+    "solution": "Przykładowe rozwiązanie na schemacie",
+    "groups": {
+      "first": "Na próbę, z baterią",
+      "light": "Oświetlenie",
+      "sockets": "Gniazda",
+      "board": "Rozdzielnica",
+      "automation": "Dzwonek, czujnik i silnik"
+    },
+    "schedule": {
+      "number": "Nr",
+      "circuit": "Obwód",
+      "level": "Poziom",
+      "time": "Czas",
+      "state": "Stan"
+    }
+  },
+  "home": {
+    "h1": "Brakuje jednego przewodu.",
+    "lead": "Dotknij zacisku ↓ przy łączniku S1, potem zacisku L przy lampie E1. Jeśli dobrze połączysz, lampa zaświeci.",
+    "waiting": "Lampa czeka na fazę.",
+    "connectedOff": "Przewód jest. Teraz załącz łącznik S1.",
+    "solved": "Świeci. Płynie {amps} A i tak samo działa każdy obwód na tej stronie.",
+    "wrong": "Ten przewód nie prowadzi fazy do lampy. {title}.",
+    "again": "Od początku",
+    "toBench": "Otwórz pusty stół",
+    "toLessons": "Przejdź do zadań",
+    "lessonsTitle": "Osiemnaście obwodów do połączenia",
+    "lessonsText": "Spisane jak w rozdzielnicy: numer, nazwa, poziom. Postęp zapisuje się w Twojej przeglądarce.",
+    "lessonsAll": "Zobacz wszystkie zadania",
+    "planTitle": "Co jest w ścianach mieszkania",
+    "planText": "Wybierz pomieszczenie na planie i zobacz, czego wymaga: osobnych obwodów, stref w łazience, wysokości przycisku dzwonka.",
+    "planLabel": "Plan mieszkania z zaznaczoną instalacją",
+    "knowledgeTitle": "Zanim sięgniesz po przewód",
+    "knowledgeText": "Osiem krótkich rozdziałów. Każda liczba ma źródło i datę sprawdzenia.",
+    "toolsTitle": "Policz i sprawdź",
+    "toolsText": "Kalkulatory pokazują wzór i podstawione liczby, atlas zestawia wygląd aparatu z jego symbolem.",
+    "aboutTitle": "Kto to robi i za ile",
+    "aboutText": "Obwodnik robi Dawid Olko, po technikum elektrycznym, dziś programista. Strona jest darmowa, bez reklam, kont i śledzenia, a jej kod jest otwarty.",
+    "aboutLink": "Jak działa symulacja i co pomija"
+  },
+  "knowledge": {
+    "intro": "Osiem rozdziałów, od napięcia do pomiarów. Możesz czytać po kolei albo wejść prosto w to, czego szukasz.",
+    "more": "Pod ręką",
+    "checked": "Źródła sprawdzone {date}",
+    "sources": "Źródła tego rozdziału",
+    "toc": "W tym rozdziale",
+    "try": "Połącz to samodzielnie",
+    "next": "Następny rozdział",
+    "limit": "Uwaga na uproszczenie",
+    "safety": "Bezpieczeństwo",
+    "lessonDescription": "{goal} Łączysz przewody na ekranie, a symulacja sprawdza obwód i podpowiada."
+  },
+  "symbols": {
+    "intro": "Po lewej aparat, po prawej jego symbol na schemacie. Rysunki są własne, w stylu znanym z norm serii PN-EN 60617, ale nie są ich kopią. Kształty u producentów i w programach mogą się nieco różnić.",
+    "looks": "wygląd",
+    "symbol": "symbol",
+    "terminals": "Zaciski",
+    "none": "bez zacisków",
+    "on": "Pokaż załączone",
+    "stateNote": "Schemat rysuje się zwykle w stanie spoczynku: bez napięcia i z łącznikami wyłączonymi."
+  },
+  "calculators": {
+    "intro": "Wpisz swoje liczby, wynik zmienia się od razu. Pod każdym jest wzór i podstawienie, żeby dało się go sprawdzić na kartce.",
+    "warning": "Wynik jest do nauki i wstępnego oszacowania. Przekroje i zabezpieczenia prawdziwej instalacji dobiera osoba z uprawnieniami, bo liczą się też sposób ułożenia, temperatura, grupowanie i impedancja pętli zwarcia.",
+    "working": "Obliczenie",
+    "result": "Wynik",
+    "bad": "Wpisz liczbę większą od zera.",
+    "power": {
+      "title": "Moc i prąd",
+      "text": "Ile amperów pobierze urządzenie o znanej mocy.",
+      "watts": "Moc",
+      "system": "Zasilanie",
+      "one": "1 faza, 230 V",
+      "three": "3 fazy, 400 V",
+      "cos": "Współczynnik mocy cos φ",
+      "cosHint": "1 dla grzałki i czajnika, dla silnika odczytaj z tabliczki",
+      "answer": "Prąd {amps} A",
+      "breaker": "Najbliższy typowy wyłącznik o prądzie nie mniejszym: {rating} A."
+    },
+    "drop": {
+      "title": "Spadek napięcia",
+      "text": "Ile woltów gubi się w przewodzie, zanim prąd dojdzie do odbiornika.",
+      "length": "Długość w jedną stronę",
+      "size": "Przekrój miedzi",
+      "answer": "Spadek {percent} %, czyli {volts} V",
+      "good": "Mieści się w 3 % zalecanych przez N SEP-E-002 od licznika do odbiornika.",
+      "bad3": "To więcej niż 3 % zalecane przez N SEP-E-002 od licznika do odbiornika. Pomoże grubszy przewód albo krótsza trasa.",
+      "note": "Dla miedzi przyjęto γ = 56 m/(Ω·mm²). Pominięto reaktancję, co przy tych przekrojach zmienia niewiele."
+    },
+    "section": {
+      "title": "Przekrój przewodu",
+      "text": "Najmniejszy przekrój miedzi, który wytrzyma prąd i nie przekroczy 3 % spadku napięcia.",
+      "method": "Sposób ułożenia",
+      "conduit": "w rurce na ścianie",
+      "wall": "kabel wprost na ścianie",
+      "insulated": "w ścianie z izolacją cieplną",
+      "ambient": "Temperatura otoczenia",
+      "answer": "Przekrój {mm2} mm² i wyłącznik {rating} A",
+      "none": "Żaden przekrój do 10 mm² nie wystarczy. Potrzebny jest projekt.",
+      "rule": "Warunek: prąd obliczeniowy IB ≤ prąd wyłącznika In ≤ obciążalność przewodu Iz.",
+      "note": "Obciążalności dla przewodów w izolacji PVC z dwiema obciążonymi żyłami, z katalogu Elpar. Nie sprawdzamy tu grupowania kabli ani pętli zwarcia."
+    },
+    "cost": {
+      "title": "Koszt energii",
+      "text": "Ile kosztuje praca urządzenia.",
+      "hours": "Godzin dziennie",
+      "days": "Dni w roku",
+      "price": "Cena za kWh",
+      "answer": "{year} zł rocznie, {month} zł miesięcznie",
+      "note": "Wpisana cena to średnia dla gospodarstw domowych w Polsce z podatkami: Eurostat nrg_pc_204, pierwsze półrocze 2026, wartość wstępna. Wpisz swoją z rachunku."
+    },
+    "ohm": {
+      "title": "Prawo Ohma",
+      "text": "Podaj dwie wartości, trzecia i moc policzą się same.",
+      "find": "Szukam",
+      "volts": "Napięcie",
+      "amps": "Prąd",
+      "ohms": "Rezystancja",
+      "answerVolts": "Napięcie {value} V",
+      "answerAmps": "Prąd {value} A",
+      "answerOhms": "Rezystancja {value} Ω",
+      "power": "Moc {watts} W"
+    },
+    "resistor": {
+      "title": "Kod barwny rezystora",
+      "text": "Cztery paski: dwie cyfry, mnożnik i tolerancja.",
+      "first": "Pasek 1, cyfra",
+      "second": "Pasek 2, cyfra",
+      "multiplier": "Pasek 3, mnożnik",
+      "tolerance": "Pasek 4, tolerancja",
+      "answer": "{value}, tolerancja {tolerance} %",
+      "range": "Prawdziwa wartość leży między {low} i {high}."
+    },
+    "bands": {
+      "black": "czarny",
+      "brown": "brązowy",
+      "red": "czerwony",
+      "orange": "pomarańczowy",
+      "yellow": "żółty",
+      "green": "zielony",
+      "blue": "niebieski",
+      "violet": "fioletowy",
+      "grey": "szary",
+      "white": "biały",
+      "gold": "złoty",
+      "silver": "srebrny"
+    }
+  },
+  "glossary": {
+    "intro": "Pojęcia, które wracają w zadaniach i rozdziałach. Obok polskiej nazwy jest angielska, bo często trafisz na nią w katalogach.",
+    "find": "Szukaj pojęcia",
+    "none": "Nie ma takiego pojęcia."
+  },
+  "support": {
+    "intro": "Obwodnik nie ma reklam, płatnych części ani zbierania danych. Utrzymuje go czas autora.",
+    "github": "GitHub Sponsors",
+    "githubText": "Jednorazowo lub co miesiąc, w dowolnej walucie.",
+    "coffee": "buycoffee.to",
+    "coffeeText": "Jednorazowa kawa w złotówkach, BLIK-iem lub kartą.",
+    "other": "Można też pomóc bez pieniędzy",
+    "otherList": [
+      "Zgłoś błąd w obwodzie, liczbie albo tłumaczeniu na GitHubie.",
+      "Pokaż stronę komuś, kto uczy się elektryki albo jej uczy.",
+      "Zaproponuj zadanie: schemat, cel i typowy błąd, który ma wychwycić."
+    ],
+    "issues": "Zgłoś na GitHubie"
+  },
+  "notFound": {
+    "title": "Tu obwód się urywa",
+    "text": "Nie ma takiej strony. Mogła zmienić adres albo w linku jest literówka.",
+    "home": "Wróć na start"
+  },
+  "articles": {
+    "basics": "Podstawy",
+    "conductors": "Przewody i kolory",
+    "protection": "Zabezpieczenia",
+    "consumer-unit": "Rozdzielnica",
+    "rooms": "Pomieszczenia",
+    "measurements": "Pomiary",
+    "faults": "Usterki",
+    "tools": "Narzędzia"
+  },
+  "articleBlurbs": {
+    "basics": "Napięcie, prąd, opór i moc",
+    "conductors": "Kolory, przekroje i trasy",
+    "protection": "Wyłączniki, PE i układy sieci",
+    "consumer-unit": "Kolejność aparatów i obwody",
+    "rooms": "Kuchnia, łazienka, pokoje",
+    "measurements": "Kto, kiedy i co mierzy",
+    "faults": "Objawy, przyczyny, granice",
+    "tools": "Wskaźnik, mierniki, złączki"
+  }
+}

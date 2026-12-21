@@ -1,0 +1,50 @@
+/*
+ * axe-core (WCAG 2.0, 2.1 and 2.2, levels A and AA) on every page in light
+ * and dark, on a desktop and a phone, and on the bench with a circuit, an
+ * open list, the schematic view and a fault. Passing is a floor, not a
+ * certificate.
+ *
+ *   npm run build && npm run serve & npm run test:a11y
+ */
+import { AxeBuilder } from '@axe-core/playwright';
+import { HOME, launch, open, pagePaths, reporter } from './pages.mjs';
+
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+const browser = await launch();
+const { check, finish } = reporter();
+
+async function audit(page, name) {
+  const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  check(
+    violations.length === 0,
+    name,
+    violations
+      .map((item) => `${item.id} ×${item.nodes.length} ${item.nodes[0]?.html.slice(0, 140)}`)
+      .join('\n      '),
+  );
+}
+
+const sizes = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
+for (const colorScheme of ['light', 'dark']) {
+  for (const [size, viewport] of Object.entries(sizes)) {
+    const page = await open(browser, '/', { colorScheme, viewport });
+    for (const path of [...pagePaths(), '/404.html']) {
+      await page.goto(`${HOME}${path}`, { waitUntil: 'networkidle' });
+      await audit(page, `${colorScheme} ${size} ${path}`);
+    }
+    await page.goto(`${HOME}/bench/`, { waitUntil: 'networkidle' });
+    await page.getByRole('tab', { name: 'Zapis' }).click();
+    await page.getByLabel('Przykłady').selectOption('smallBoard');
+    await audit(page, `${colorScheme} ${size} bench with a circuit, files`);
+    await page.getByRole('tab', { name: 'Połączenia' }).click();
+    await page.locator('#bench-panel .line').first().click();
+    await audit(page, `${colorScheme} ${size} bench with a wire selected, list`);
+    await page.getByRole('button', { name: 'Schemat' }).click();
+    await page.getByRole('tab', { name: /Co się dzieje/ }).click();
+    await audit(page, `${colorScheme} ${size} bench as a schematic, findings`);
+    await page.context().close();
+  }
+}
+
+await browser.close();
+finish();

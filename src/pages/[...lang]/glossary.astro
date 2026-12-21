@@ -1,0 +1,138 @@
+---
+/*
+ * The glossary with a small filter that works on the terms already on the page.
+ */
+import PageHead from '../../components/PageHead.astro';
+import Layout from '../../layouts/Layout.astro';
+import { sortedTerms } from '../../lib/content/glossary';
+import { texts } from '../../lib/i18n';
+import { langPaths, link } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.glossary;
+const terms = sortedTerms(lang);
+const other = lang === 'pl' ? 'en' : 'pl';
+---
+
+<Layout
+  lang={lang}
+  page="glossary"
+  title={page.title}
+  description={page.description}
+  crumbs={[
+    { name: t.pages.knowledge.name, page: 'knowledge' },
+    { name: page.name, page: 'glossary' },
+  ]}
+  schema={[
+    {
+      '@type': 'DefinedTermSet',
+      name: page.name,
+      inLanguage: lang,
+      hasDefinedTerm: terms.map((item) => ({
+        '@type': 'DefinedTerm',
+        name: item.term[lang],
+        description: item.text[lang],
+      })),
+    },
+  ]}
+>
+  <PageHead title={page.name} lead={t.glossary.intro} />
+  <div class="shell">
+    <label class="find" hidden>
+      <span>{t.glossary.find}</span>
+      <input type="search" data-find autocomplete="off" />
+    </label>
+    <dl>
+      {terms.map((item) => (
+        <div data-term={`${item.term.pl} ${item.term.en}`.toLowerCase()} id={item.id}>
+          <dt>
+            {item.term[lang]} <span lang={other}>{item.term[other]}</span>
+          </dt>
+          <dd>
+            {item.text[lang]}
+            {item.see && <a href={link(lang, item.see)}>{t.articles[item.see]}</a>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p data-none hidden role="status">
+      {t.glossary.none}
+    </p>
+  </div>
+</Layout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-find]')!;
+  const none = document.querySelector<HTMLElement>('[data-none]')!;
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-term]')];
+  input.closest('label')!.hidden = false;
+  input.addEventListener('input', () => {
+    const wanted = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const row of rows) {
+      row.hidden = !row.dataset.term!.includes(wanted);
+      if (!row.hidden) shown += 1;
+    }
+    none.hidden = shown > 0;
+  });
+</script>
+
+<style>
+  .find {
+    display: block;
+    max-width: 24rem;
+    margin-bottom: 1.4rem;
+  }
+  .find[hidden] {
+    display: none;
+  }
+  .find span {
+    display: block;
+    font-weight: 600;
+  }
+  input {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.35rem 0.8rem;
+    border: 1.5px solid var(--edge);
+    border-radius: 4px;
+    background: var(--plate);
+  }
+  dl {
+    border-top: 2.5px solid var(--ink);
+  }
+  dl > div {
+    display: grid;
+    gap: 0.1rem 2rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 1rem;
+  }
+  dl > div[hidden] {
+    display: none;
+  }
+  dt {
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  dt span {
+    display: block;
+    font-weight: 450;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  dd {
+    margin: 0;
+    max-width: 64ch;
+  }
+  dd a {
+    white-space: nowrap;
+  }
+  @media (min-width: 52rem) {
+    dl > div {
+      grid-template-columns: 19rem 1fr;
+    }
+  }
+</style>

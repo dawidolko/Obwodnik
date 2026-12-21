@@ -1,0 +1,68 @@
+---
+/*
+ * The not-found page. GitHub Pages serves this one file for both languages,
+ * so it speaks Polish first and English below.
+ */
+import Layout from '../layouts/Layout.astro';
+import { texts } from '../lib/i18n';
+import { LANGS, link } from '../lib/site';
+
+const pl = texts('pl');
+---
+
+<Layout
+  lang="pl"
+  page="404"
+  title={`${pl.notFound.title} | Obwodnik`}
+  description={pl.notFound.text}
+  noindex
+>
+  <div class="shell">
+    <svg viewBox="0 0 460 90" width="460" height="90" aria-hidden="true">
+      <path d="M10 60H190" class="wire"></path>
+      <path d="M250 60H450" class="wire"></path>
+      <path
+        d="M190 60l12-9M190 60l14 1M190 60l11 10M250 60l-12-10M250 60l-14 0M250 60l-11 9"
+        class="strands"
+      ></path>
+    </svg>
+    {LANGS.map((lang, i) => {
+      const t = texts(lang).notFound;
+      return (
+        <section lang={lang}>
+          {i === 0 ? <h1>{t.title}</h1> : <h2>{t.title}</h2>}
+          <p>{t.text}</p>
+          <p>
+            <a class="btn" href={link(lang, 'home')}>
+              {t.home}
+            </a>
+          </p>
+        </section>
+      );
+    })}
+  </div>
+</Layout>
+
+<style>
+  .shell {
+    padding-top: 2.5rem;
+  }
+  svg {
+    height: auto;
+  }
+  .wire {
+    stroke: var(--phase);
+    stroke-width: 14;
+    stroke-linecap: butt;
+  }
+  .strands {
+    stroke: #c57b45;
+    stroke-width: 4;
+  }
+  section {
+    margin-top: 2rem;
+  }
+  p {
+    margin-top: 0.7rem;
+  }
+</style>

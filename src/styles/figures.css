@@ -1,0 +1,203 @@
+/*
+ * Styles of the explanatory drawings. Line kinds differ in shape as well as
+ * colour (solid, dashed, dotted, striped), so they can be told apart in print.
+ */
+.f-text,
+.f-strong,
+.f-big {
+  font-family: 'Encode Sans', 'Encode Sans Fallback', Arial, sans-serif;
+  fill: var(--ink);
+  font-size: 15px;
+}
+.f-strong {
+  font-weight: 700;
+}
+.f-big {
+  font-size: 18px;
+  font-weight: 700;
+  font-stretch: 108%;
+}
+.f-text {
+  fill: var(--ink-soft);
+}
+.f-on {
+  fill: #18242b;
+}
+.f-axis {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.f-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.f-none {
+  fill: none;
+}
+.f-thick {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.f-dot {
+  fill: var(--ink);
+}
+.f-lead {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.f-wave {
+  fill: none;
+  stroke-width: 3.5;
+}
+.f-l1 {
+  stroke: var(--phase);
+}
+.f-l2 {
+  stroke: var(--ink);
+  stroke-dasharray: 12 5;
+}
+.f-l3 {
+  stroke: var(--edge);
+  stroke-dasharray: 3 5;
+}
+.f-sheath {
+  fill: var(--part);
+  stroke: var(--part-ink);
+  stroke-width: 2;
+}
+.f-core {
+  stroke: #18242b;
+  stroke-width: 2;
+}
+.f-brown {
+  fill: #7a4524;
+}
+.f-blue {
+  fill: #1766b8;
+}
+.f-green {
+  fill: #2f8a3a;
+}
+.f-yellow {
+  fill: #ffd92e;
+}
+.f-copper {
+  fill: #c57b45;
+  stroke: #18242b;
+  stroke-width: 1.5;
+}
+.f-plate {
+  fill: var(--plate);
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.f-frame {
+  fill: var(--plate-low);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.f-hold {
+  fill: var(--plate-low);
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.f-band {
+  fill: #f2b600;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.f-trip {
+  fill: var(--edge);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.f-wire {
+  fill: none;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.f-brown-line {
+  stroke: var(--phase);
+}
+.f-blue-line {
+  stroke: var(--neutral);
+}
+.f-green-line {
+  stroke: #2f8a3a;
+}
+.f-yellow-dash {
+  stroke: #ffd92e;
+  stroke-dasharray: 8 8;
+}
+.f-zone0 {
+  fill: #7db3e6;
+  stroke: #18242b;
+  stroke-width: 1.5;
+}
+.f-zone0 ~ .f-strong {
+  fill: #18242b;
+}
+.f-zone0 ~ .f-big ~ .f-strong {
+  fill: var(--ink);
+}
+.f-zone1 {
+  fill: var(--neutral);
+  fill-opacity: 0.22;
+}
+.f-zone2 {
+  fill: var(--neutral);
+  fill-opacity: 0.1;
+  stroke: var(--neutral);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+.f-tub {
+  fill: var(--part-high);
+  stroke: var(--part-ink);
+  stroke-width: 2;
+}
+.f-wall {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 7;
+  stroke-linecap: square;
+}
+.f-room {
+  fill: var(--plate);
+}
+.f-room-link:hover .f-room {
+  fill: var(--board);
+}
+.f-room-link:hover .f-big {
+  text-decoration: underline;
+}
+.f-room-link .f-big {
+  fill: var(--neutral);
+}
+.f-room-link:focus-visible {
+  outline: none;
+}
+.f-room-link:focus-visible .f-room {
+  stroke: var(--neutral);
+  stroke-width: 7;
+}
+.f-door {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.8;
+}
+.f-inst .f-line {
+  stroke: var(--phase);
+}
+.f-inst .f-dot {
+  fill: var(--phase);
+}
+.f-inst {
+  pointer-events: none;
+}

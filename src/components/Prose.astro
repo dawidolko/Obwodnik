@@ -1,0 +1,274 @@
+---
+/*
+ * Renders the typed blocks of a long text: headings with anchors, lists,
+ * tables that scroll on narrow screens, formulas, notices, drawings and links
+ * to the matching task. Sources are numbered in the order they appear.
+ */
+import type { Article } from '../lib/content/types';
+import { inline, type InlineContext, sourcesIn } from '../lib/content/render';
+import { SOURCES, type SourceId } from '../lib/content/sources';
+import { figure } from '../lib/draw/figures';
+import { texts } from '../lib/i18n';
+import { lessonPath, lessonWords } from '../lib/lesson-texts';
+import { type Lang, link } from '../lib/site';
+import Safety from './Safety.astro';
+
+interface Props {
+  lang: Lang;
+  article: Article;
+}
+const { lang, article } = Astro.props;
+const t = texts(lang).knowledge;
+const order = sourcesIn(article.blocks);
+const context: InlineContext = {
+  page: (id) => link(lang, id),
+  lesson: (id) => link(lang, lessonPath(id)),
+  source: (id) => {
+    const found = SOURCES[id as SourceId];
+    if (!found) throw new Error(`Unknown source: ${id}`);
+    return { number: order.indexOf(id) + 1, title: found.title[lang] };
+  },
+};
+const mark = (value: string) => inline(value, context);
+---
+
+<div class="prose">
+  {article.blocks.map((block) => {
+    if ('h' in block) return <h2 id={block.id}>{block.h}</h2>;
+    if ('p' in block) return <p set:html={mark(block.p)} />;
+    if ('list' in block)
+      return (
+        <ul>
+          {block.list.map((item) => (
+            <li set:html={mark(item)} />
+          ))}
+        </ul>
+      );
+    if ('steps' in block)
+      return (
+        <ol>
+          {block.steps.map((item) => (
+            <li set:html={mark(item)} />
+          ))}
+        </ol>
+      );
+    if ('formula' in block)
+      return (
+        <div class="formula">
+          <p class="law">{block.formula}</p>
+          <p set:html={mark(block.where)} />
+        </div>
+      );
+    if ('note' in block)
+      return block.note === 'safety' ? (
+        <Safety lang={lang} text={block.text} />
+      ) : (
+        <aside class="limit" aria-label={t.limit}>
+          <p>
+            <strong>{t.limit}.</strong> {block.text}
+          </p>
+        </aside>
+      );
+    if ('lesson' in block)
+      return (
+        <p class="try">
+          {t.try}:{' '}
+          <a href={context.lesson(block.lesson)}>{lessonWords(lang, block.lesson).title}</a>
+        </p>
+      );
+    if ('figure' in block) {
+      const drawing = figure(block.figure, lang);
+      return (
+        <figure class={`drawing drawing-${block.figure}`}>
+          <div
+            class="scroll"
+            tabindex="0"
+            role="group"
+            aria-label={block.caption.replace(/ ?\[\^\w+\]/g, '')}
+          >
+            <svg
+              viewBox={drawing.viewBox}
+              role="img"
+              aria-label={drawing.label}
+              set:html={drawing.inner}
+            />
+          </div>
+          <figcaption set:html={mark(block.caption)} />
+        </figure>
+      );
+    }
+    const { caption, head, rows } = block.table;
+    return (
+      <div
+        class="scroll"
+        tabindex="0"
+        role="group"
+        aria-label={caption.replace(/ ?\[\^\w+\]/g, '')}
+      >
+        <table>
+          <caption set:html={mark(caption)} />
+          <thead>
+            <tr>
+              {head.map((cell) => (
+                <th scope="col">{cell}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                {row.map((cell, i) =>
+                  i === 0 ? <th scope="row" set:html={mark(cell)} /> : <td set:html={mark(cell)} />,
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  })}
+  {order.length > 0 && (
+    <section class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">{t.sources}</h2>
+      <ol>
+        {order.map((id) => {
+          const item = SOURCES[id as SourceId];
+          return (
+            <li id={`source-${id}`}>
+              <a href={item.url}>{item.title[lang]}</a>
+              <span class="soft"> {item.publisher}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="soft small">
+        <slot name="checked" />
+      </p>
+    </section>
+  )}
+</div>
+
+<style is:global>
+  .prose > * + * {
+    margin-top: 1.05rem;
+  }
+  .prose > h2 {
+    margin-top: 2.6rem;
+    scroll-margin-top: 1rem;
+  }
+  .prose > h2:first-child {
+    margin-top: 0;
+  }
+  .prose > p,
+  .prose > ul,
+  .prose > ol,
+  .prose .sources {
+    max-width: 68ch;
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: 1.35rem;
+  }
+  .prose li + li {
+    margin-top: 0.45rem;
+  }
+  .prose ul > li::marker {
+    color: var(--phase);
+    content: '▪  ';
+  }
+  .prose ol > li::marker {
+    font-weight: 700;
+    color: var(--phase);
+  }
+  .prose .ref {
+    font-size: 0.8em;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .prose .ref:hover {
+    text-decoration: underline;
+  }
+  .prose .formula {
+    max-width: 46rem;
+    padding: 0.9rem 1.2rem;
+    border: 1.5px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--plate);
+  }
+  .prose .law {
+    font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.8rem);
+    font-weight: 700;
+    font-stretch: 108%;
+    line-height: 1.3;
+  }
+  .prose .limit {
+    max-width: 70ch;
+    padding: 0.85rem 1.1rem;
+    border: 1.5px dashed var(--edge);
+    border-radius: var(--radius);
+  }
+  .prose .try {
+    font-weight: 620;
+  }
+  .prose .scroll {
+    overflow-x: auto;
+  }
+  .prose table {
+    min-width: min(36rem, 175vw);
+    border-collapse: collapse;
+    background: var(--plate);
+    font-size: 0.96rem;
+    line-height: 1.45;
+  }
+  .prose caption {
+    padding-bottom: 0.5rem;
+    text-align: left;
+    font-weight: 650;
+  }
+  .prose th,
+  .prose td {
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose thead th {
+    background: var(--part);
+    color: var(--part-ink);
+    font-stretch: 90%;
+  }
+  .prose tbody th {
+    font-weight: 620;
+  }
+  .prose .drawing {
+    max-width: 46rem;
+  }
+  .prose .drawing svg {
+    display: block;
+    width: 100%;
+    min-width: 34rem;
+    height: auto;
+  }
+  .prose .drawing-plan svg {
+    min-width: 0;
+  }
+  .prose figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+  }
+  .prose .sources {
+    margin-top: 3rem;
+    padding-top: 1.2rem;
+    border-top: 1.5px solid var(--line);
+  }
+  .prose .sources h2 {
+    font-size: 1.15rem;
+  }
+  .prose .sources ol,
+  .prose .sources p {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+  }
+</style>

@@ -1,0 +1,133 @@
+/*
+ * The data model of a circuit, shared by the simulation, the drawings, the
+ * lessons and the bench. A circuit is plain JSON: parts with a position and
+ * parameters, and wires between two terminals written as "partId.terminal".
+ * What changes while the circuit runs (lever positions, tripped breakers,
+ * timers) lives apart in SimState, so undo and sharing never carry it.
+ */
+export type PartType =
+  | 'supply1'
+  | 'supply3'
+  | 'isolator'
+  | 'mcb'
+  | 'mcb3'
+  | 'fuse'
+  | 'rcd2'
+  | 'rcd4'
+  | 'busN'
+  | 'busPE'
+  | 'rail'
+  | 'joint3'
+  | 'joint5'
+  | 'switch1'
+  | 'switch2'
+  | 'switchTwoWay'
+  | 'switchInter'
+  | 'push'
+  | 'dimmer'
+  | 'motion'
+  | 'socket'
+  | 'lamp'
+  | 'chandelier'
+  | 'heater'
+  | 'motor'
+  | 'relay'
+  | 'stairTimer'
+  | 'contactor'
+  | 'bellTransformer'
+  | 'bell'
+  | 'battery'
+  | 'resistor'
+  | 'led'
+  | 'button'
+  | 'buzzer';
+
+export type WireColor = 'brown' | 'black' | 'grey' | 'blue' | 'gy' | 'red';
+
+export type Params = Record<string, string | number>;
+
+export interface Part {
+  id: string;
+  type: PartType;
+  x: number;
+  y: number;
+  params: Params;
+}
+
+export interface Wire {
+  id: string;
+  a: string;
+  b: string;
+  color: WireColor;
+  mm2: number;
+}
+
+export interface Circuit {
+  parts: Part[];
+  wires: Wire[];
+}
+
+export type TripCause = 'short' | 'overload' | 'residual';
+
+export interface PartState {
+  on?: boolean;
+  on2?: boolean;
+  tripped?: TripCause;
+  pressed?: boolean;
+  test?: boolean;
+  touched?: boolean;
+  motionUntil?: number;
+  runUntil?: number;
+  energised?: boolean;
+  damaged?: boolean;
+  heat?: number;
+  seriesR?: number;
+  emf?: Phasor;
+  conducting?: boolean;
+}
+
+export interface SimState {
+  now: number;
+  parts: Record<string, PartState>;
+}
+
+/* Real and imaginary part of the 50 Hz value, and the direct-current value beside it. */
+export type Phasor = [re: number, im: number, dc: number];
+
+export interface Reading {
+  voltage: number;
+  current: number;
+  power: number;
+  works: boolean;
+  level: number;
+}
+
+export interface Solution {
+  volts: Record<string, Phasor>;
+  wires: Record<string, { amps: number; live: boolean }>;
+  readings: Record<string, Reading>;
+  currents: Record<string, number>;
+}
+
+export type SimEvent =
+  | { kind: 'trip'; part: string; cause: TripCause; path: FaultPath; amps: number }
+  | { kind: 'mainFuse'; part: string; path: FaultPath; amps: number }
+  | { kind: 'damaged'; part: string; reason: 'overvoltage' | 'overcurrent' }
+  | { kind: 'chatter'; part: string };
+
+export type FaultPath = 'LN' | 'LPE' | 'LL' | 'load' | 'leak' | 'bypass';
+
+export interface SimResult {
+  state: SimState;
+  solution: Solution;
+  events: SimEvent[];
+}
+
+export type Severity = 'danger' | 'warning' | 'info' | 'ok';
+
+export interface Diagnosis {
+  code: string;
+  severity: Severity;
+  parts: string[];
+  values?: Record<string, string | number>;
+}

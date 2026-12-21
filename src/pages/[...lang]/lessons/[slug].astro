@@ -1,0 +1,162 @@
+---
+/*
+ * One guided task: the bench with the parts laid out, and below it the reason
+ * behind the wiring, what is different in a real installation and the same
+ * circuit as a diagram.
+ */
+import Bench from '../../../components/bench/Bench.svelte';
+import PageHead from '../../../components/PageHead.astro';
+import Safety from '../../../components/Safety.astro';
+import Scene from '../../../components/Scene.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { benchTexts } from '../../../lib/describe';
+import { fill, texts } from '../../../lib/i18n';
+import { checkWords, lessonPath, lessonWords } from '../../../lib/lesson-texts';
+import { LESSONS, solvedCircuit } from '../../../lib/lessons';
+import { langPaths, link } from '../../../lib/site';
+
+export const getStaticPaths = () =>
+  langPaths().flatMap(({ params, props }) =>
+    LESSONS.map((lesson, index) => ({
+      params: { ...params, slug: lesson.slug },
+      props: { ...props, lesson, index },
+    })),
+  );
+const { lang, lesson, index } = Astro.props;
+const t = texts(lang);
+const words = lessonWords(lang, lesson.id);
+const path = lessonPath(lesson.id);
+const next = LESSONS[index + 1];
+const task = {
+  goal: words.goal,
+  intro: words.intro,
+  hints: words.hints,
+  checks: checkWords(lang, lesson),
+  next: next
+    ? { href: link(lang, lessonPath(next.id)), title: lessonWords(lang, next.id).title }
+    : null,
+  all: link(lang, 'lessons'),
+};
+const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
+---
+
+<Layout
+  lang={lang}
+  page={path}
+  title={`${words.title} | ${t.lessonUi.heading} | Obwodnik`}
+  description={description}
+  crumbs={[
+    { name: t.pages.lessons.name, page: 'lessons' },
+    { name: words.title, page: path },
+  ]}
+  schema={[
+    {
+      '@type': 'LearningResource',
+      name: words.title,
+      description,
+      inLanguage: lang,
+      learningResourceType: 'Exercise',
+      isAccessibleForFree: true,
+      timeRequired: `PT${lesson.minutes}M`,
+      author: { '@type': 'Person', name: 'Dawid Olko' },
+    },
+  ]}
+>
+  <PageHead title={words.title} />
+  <div class="wide">
+    <Bench
+      client:load
+      lang={lang}
+      t={benchTexts(t)}
+      benchUrl={link(lang, 'bench')}
+      lessonId={lesson.id}
+      task={task}
+    />
+    <noscript>
+      <p>{t.bench.loading}</p>
+    </noscript>
+  </div>
+  <div class="shell more">
+    <section>
+      <h2>{t.lessonUi.why}</h2>
+      <p>{words.why}</p>
+      <h2>{t.lessonUi.real}</h2>
+      <p>{words.real}</p>
+      <Safety lang={lang} short />
+    </section>
+    <details>
+      <summary>{t.lessonUi.solution}</summary>
+      <Scene
+        circuit={solvedCircuit(lesson)}
+        view="schematic"
+        label={`${t.lessonUi.solution}: ${words.title}`}
+      />
+    </details>
+    <nav aria-label={t.lessonUi.all}>
+      {index > 0 && (
+        <a class="btn" href={link(lang, lessonPath(LESSONS[index - 1]!.id))}>
+          {t.lessonUi.previous}: {lessonWords(lang, LESSONS[index - 1]!.id).title}
+        </a>
+      )}
+      <a class="btn" href={link(lang, 'lessons')}>
+        {t.lessonUi.all}
+      </a>
+      {task.next && (
+        <a class="btn" href={task.next.href}>
+          {t.lessonUi.next}: {task.next.title}
+        </a>
+      )}
+    </nav>
+  </div>
+</Layout>
+
+<style>
+  .wide {
+    width: min(100% - 1rem, 90rem);
+    margin-inline: auto;
+  }
+  .more {
+    display: grid;
+    gap: 2rem;
+    padding-top: 2.2rem;
+  }
+  section > * + * {
+    margin-top: 0.7rem;
+  }
+  section > h2 {
+    font-size: 1.35rem;
+  }
+  section > p + h2 {
+    margin-top: 1.5rem;
+  }
+  section > p {
+    max-width: 66ch;
+  }
+  section > :global(.safety) {
+    margin-top: 1.6rem;
+  }
+  summary {
+    min-height: 2.75rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  @media (min-width: 64rem) {
+    .more {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+    nav {
+      grid-column: 1 / -1;
+    }
+  }
+  @media print {
+    .more {
+      display: none;
+    }
+  }
+</style>

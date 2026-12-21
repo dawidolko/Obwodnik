@@ -1,0 +1,61 @@
+---
+/*
+ * The calm but clear notice about real installations, marked with the stripes
+ * of the protective conductor. The short form fits beside tasks and tools.
+ */
+import { type Lang, link } from '../lib/site';
+import { texts } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  short?: boolean;
+  text?: string;
+}
+const { lang, short = false, text } = Astro.props;
+const t = texts(lang).safety;
+---
+
+<aside class="safety" aria-label={t.label}>
+  {text ? (
+    <p>{text}</p>
+  ) : short ? (
+    <p>
+      {t.short} <a href={link(lang, 'measurements')}>{t.more}</a>
+    </p>
+  ) : (
+    <>
+      <h2>{t.title}</h2>
+      <p>{t.body}</p>
+      <p>
+        <a href={link(lang, 'measurements')}>{t.more}</a>
+      </p>
+    </>
+  )}
+</aside>
+
+<style>
+  .safety {
+    position: relative;
+    padding: 1rem 1.2rem 1.1rem 2rem;
+    background: var(--plate);
+    border: 1.5px solid var(--line);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .safety::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px auto -1.5px -1.5px;
+    width: 0.75rem;
+    background: repeating-linear-gradient(155deg, #2f8a3a 0 12px, #f2c400 12px 24px);
+  }
+  h2 {
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.65rem);
+  }
+  p {
+    max-width: 70ch;
+  }
+  h2 + p,
+  p + p {
+    margin-top: 0.6rem;
+  }
+</style>

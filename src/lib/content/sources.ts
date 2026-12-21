@@ -1,0 +1,231 @@
+/*
+ * Every document the numbers and rules on the site come from. Each was opened
+ * and read on the date given; a claim that no source confirmed was left out.
+ */
+import type { Lang } from '../site.ts';
+
+export interface Source {
+  title: Record<Lang, string>;
+  publisher: string;
+  url: string;
+  gives: Record<Lang, string>;
+}
+
+export const CHECKED = '2026-12-21';
+
+const source = (
+  publisher: string,
+  url: string,
+  pl: [title: string, gives: string],
+  en: [title: string, gives: string],
+): Source => ({
+  publisher,
+  url,
+  title: { pl: pl[0], en: en[0] },
+  gives: { pl: pl[1], en: en[1] },
+});
+
+export const SOURCES = {
+  building: source(
+    'Dziennik Ustaw 2026 poz. 1579',
+    'https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf',
+    [
+      'Rozporządzenie w sprawie warunków technicznych, jakim powinny odpowiadać budynki',
+      'Osobne N i PE, wyłączniki różnicowoprądowe i nadprądowe, osobne obwody, trasy i tynk nad przewodami, dzwonek, pomiary przed użytkowaniem (§ 187, 191 do 194, 382).',
+    ],
+    [
+      'Regulation on the technical conditions for buildings (Poland)',
+      'Separate N and PE, residual-current devices and circuit breakers, separate circuits, cable routes and plaster cover, doorbell, measurements before use (§ 187, 191 to 194, 382).',
+    ],
+  ),
+  qualifications: source(
+    'Dziennik Ustaw 2022 poz. 1392',
+    'https://eli.gov.pl/api/acts/DU/2022/1392/text.html',
+    [
+      'Rozporządzenie w sprawie stwierdzania posiadania kwalifikacji',
+      'Kto i do jakich prac potrzebuje świadectwa kwalifikacyjnego (§ 4 i 5).',
+    ],
+    [
+      'Regulation on confirming qualifications in the energy field (Poland)',
+      'Who needs a qualification certificate and for which work (§ 4 and 5).',
+    ],
+  ),
+  energy: source(
+    'Prawo energetyczne, art. 54',
+    'https://lexlege.pl/prawo-energetyczne/art-54/',
+    ['Ustawa Prawo energetyczne, art. 54', 'Pięć lat ważności świadectw kwalifikacyjnych.'],
+    ['Polish Energy Law, article 54', 'Qualification certificates are valid for five years.'],
+  ),
+  construction: source(
+    'Prawo budowlane, art. 62',
+    'https://lexlege.pl/prawo-budowlane/art-62/',
+    [
+      'Ustawa Prawo budowlane, art. 62',
+      'Kontrola okresowa co najmniej raz na 5 lat, z badaniem instalacji elektrycznej.',
+    ],
+    [
+      'Polish Construction Law, article 62',
+      'Periodic inspection at least every 5 years, including tests of the electrical installation.',
+    ],
+  ),
+  work: source(
+    'Dziennik Ustaw 2021 poz. 1210',
+    'https://eli.gov.pl/api/acts/DU/2021/1210/text.html',
+    [
+      'Rozporządzenie w sprawie bezpieczeństwa i higieny pracy przy urządzeniach energetycznych',
+      'Kolejność czynności przed pracą przy wyłączonych urządzeniach (§ 25).',
+    ],
+    [
+      'Regulation on health and safety at power equipment (Poland)',
+      'The order of steps before work on switched-off equipment (§ 25).',
+    ],
+  ),
+  grid: source(
+    'Dziennik Ustaw 2023 poz. 819',
+    'https://eli.gov.pl/api/acts/DU/2023/819/text.html',
+    [
+      'Rozporządzenie w sprawie funkcjonowania systemu elektroenergetycznego',
+      'Napięcie 230/400 V, częstotliwość 50 Hz i dopuszczalne odchylenia.',
+    ],
+    [
+      'Regulation on the operation of the power system (Poland)',
+      'Voltage 230/400 V, frequency 50 Hz and the permitted deviations.',
+    ],
+  ),
+  eti: source(
+    'ETI Polam',
+    'https://www.etigroup.eu//images/product_db/levels/pl-PL/3449_TD.pdf',
+    [
+      'ETI, katalog wyłączników nadprądowych ASTI',
+      'Charakterystyki B, C, D, prądy 1,13 i 1,45 In, szerokość modułu 18 mm, szyna TH 35.',
+    ],
+    [
+      'ETI, catalogue of ASTI circuit breakers',
+      'Characteristics B, C and D, the 1.13 and 1.45 In currents, module width 18 mm, TH 35 rail.',
+    ],
+  ),
+  elpar: source(
+    'Fabryka Kabli Elpar',
+    'https://www.elpar.pl/uploads/download/parametry_techniczne_kabli_elektroenergetycznych.pdf',
+    [
+      'Elpar, parametry techniczne kabli',
+      'Obciążalność przewodów, współczynniki temperatury, najmniejsze przekroje, spadki napięcia, wzory doboru.',
+    ],
+    [
+      'Elpar, technical data of power cables',
+      'Current-carrying capacity, temperature factors, smallest sizes, voltage drop and the selection formulas.',
+    ],
+  ),
+  networks: source(
+    'CKZ nr 1 w Dębicy',
+    'https://www.ckznr1.debica.pl/wp-content/uploads/2022/05/Aktualne-przepisy-SEP-do-1kV.pdf',
+    [
+      'Materiał szkoleniowy: przepisy SEP do 1 kV',
+      'Układy TN, TT, IT, czasy wyłączenia, przewód PEN i miejsce jego rozdziału.',
+    ],
+    [
+      'Training material: SEP rules up to 1 kV (Poland)',
+      'TN, TT and IT systems, disconnection times, the PEN conductor and where it is split.',
+    ],
+  ),
+  measuring: source(
+    'Stowarzyszenie Elektryków Polskich',
+    'https://sep.com.pl/opracowania/opracowania_wykonywanie_pomiarow2009.pdf',
+    [
+      'SEP, wykonywanie pomiarów w instalacjach',
+      'Zakres i warunki pomiarów, rezystancja izolacji, pętla zwarcia, łączniki w przewodach fazowych.',
+    ],
+    [
+      'SEP (Association of Polish Electrical Engineers), carrying out measurements',
+      'Scope and conditions of measurements, insulation resistance, fault loop, switches in line conductors.',
+    ],
+  ),
+  rcdUse: source(
+    'Inżynier Budownictwa',
+    'https://inzynierbudownictwa.pl/?p=7401',
+    [
+      'Inżynier Budownictwa, zastosowanie wyłączników różnicowoprądowych',
+      'Ochrona 30 mA dla gniazd do 20 A i wszystkich obwodów w łazience.',
+    ],
+    [
+      'Inżynier Budownictwa magazine, use of residual-current devices',
+      '30 mA protection for sockets up to 20 A and for every bathroom circuit.',
+    ],
+  ),
+  bathroom: source(
+    'Inżynier Budownictwa',
+    'https://inzynierbudownictwa.pl/?p=11855',
+    [
+      'Inżynier Budownictwa, instalacje w łazienkach',
+      'Strefy, stopień ochrony IPX4 w strefach 1 i 2, gniazda poza strefami, prysznic bez brodzika.',
+    ],
+    [
+      'Inżynier Budownictwa magazine, bathroom installations',
+      'Zones, IPX4 in zones 1 and 2, sockets outside the zones, showers without a tray.',
+    ],
+  ),
+  bathroomSizes: source(
+    'Inżynier Budownictwa',
+    'https://inzynierbudownictwa.pl/czy-pralka-moze-stac-obok-prysznica/',
+    [
+      'Inżynier Budownictwa, czy pralka może stać obok prysznica',
+      'Wymiary stref: 225 cm wysokości i 60 cm poza strefą 1.',
+    ],
+    [
+      'Inżynier Budownictwa magazine, can a washing machine stand by a shower',
+      'Zone sizes: 225 cm high and 60 cm beyond zone 1.',
+    ],
+  ),
+  zpe: source(
+    'Zintegrowana Platforma Edukacyjna',
+    'https://zpe.gov.pl/pdf/Pczo06Bsa',
+    [
+      'ZPE, materiały dla technika elektryka',
+      'Kolory żył, oznaczenia przewodów, rodzaje wyłączników różnicowoprądowych.',
+    ],
+    [
+      'Polish education platform ZPE, material for electrical technicians',
+      'Conductor colours, cable marking, kinds of residual-current devices.',
+    ],
+  ),
+  hager: source(
+    'Hager',
+    'https://assets1.sc.hager.com/poland/pdf/25PL128_Ulotka_info%20RCCB.pdf',
+    ['Hager, wyłączniki różnicowoprądowe typu A', 'Różnica między typem AC i A.'],
+    ['Hager, type A residual-current devices', 'The difference between types AC and A.'],
+  ),
+  abb: source(
+    'ABB',
+    'https://library.e.abb.com/public/8d7aeb25c10b4a839c43878fa9718de4/FAQ_RCCBs.pdf',
+    [
+      'ABB, pytania o wyłączniki różnicowoprądowe',
+      'Jak często naciskać przycisk TEST, gdy nie mówią o tym przepisy lokalne.',
+    ],
+    [
+      'ABB, frequently asked questions about RCCBs',
+      'How often to press the TEST button where no local rule says so.',
+    ],
+  ),
+  resistors: source(
+    'Southern Illinois University',
+    'https://engr.siu.edu/staff/spezia/Web150/website/references/Widerstandscode.pdf',
+    ['SIU, tablica kodu barwnego rezystorów', 'Cyfry, mnożniki i tolerancje pasków.'],
+    ['SIU, resistor colour code chart', 'Digits, multipliers and tolerances of the bands.'],
+  ),
+  eurostat: source(
+    'Eurostat',
+    'https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table',
+    [
+      'Eurostat nrg_pc_204, ceny energii dla gospodarstw domowych',
+      'Cena w Polsce w pierwszym półroczu 2026: 1,2724 zł/kWh z podatkami, wartość wstępna z 19.10.2026.',
+    ],
+    [
+      'Eurostat nrg_pc_204, electricity prices for households',
+      'The price in Poland in the first half of 2026: 1.2724 PLN/kWh with taxes, provisional, published 2026-10-19.',
+    ],
+  ),
+} satisfies Record<string, Source>;
+
+export type SourceId = keyof typeof SOURCES;
+
+export const HOUSEHOLD_PRICE = 1.2724;

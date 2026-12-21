@@ -1,0 +1,49 @@
+---
+/*
+ * The list of all guided tasks.
+ */
+import PageHead from '../../../components/PageHead.astro';
+import Safety from '../../../components/Safety.astro';
+import Schedule from '../../../components/Schedule.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { fill, texts } from '../../../lib/i18n';
+import { LESSONS } from '../../../lib/lessons';
+import { langPaths } from '../../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.lessons;
+---
+
+<Layout
+  lang={lang}
+  page="lessons"
+  title={page.title}
+  description={page.description}
+  crumbs={[{ name: page.name, page: 'lessons' }]}
+>
+  <PageHead title={t.lessonUi.heading} lead={t.lessonUi.intro}>
+    <p
+      class="progress"
+      data-progress={fill(t.lessonUi.progress, { all: LESSONS.length })}
+      hidden
+    ></p>
+  </PageHead>
+  <div class="shell body">
+    <Schedule lang={lang} goals />
+    <Safety lang={lang} short />
+  </div>
+</Layout>
+
+<style>
+  .progress {
+    margin-top: 0.8rem;
+    font-weight: 650;
+    color: var(--good);
+  }
+  .body {
+    display: grid;
+    gap: 2.5rem;
+  }
+</style>

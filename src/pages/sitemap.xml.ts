@@ -1,0 +1,25 @@
+/*
+ * The sitemap: every page in both languages with its translation beside it.
+ */
+import type { APIRoute } from 'astro';
+import { lessonPath } from '../lib/lesson-texts';
+import { LESSONS } from '../lib/lessons';
+import { at, LANGS, type Lang, PAGES, pathOf } from '../lib/site';
+
+export const GET: APIRoute = ({ site }) => {
+  const url = (lang: Lang, page: string) => new URL(at(pathOf(lang, page)), site).href;
+  const pages = [...PAGES, ...LESSONS.map((lesson) => lessonPath(lesson.id))];
+  const rows = pages.flatMap((page) =>
+    LANGS.map(
+      (lang) =>
+        `  <url>\n    <loc>${url(lang, page)}</loc>\n${LANGS.map(
+          (item) =>
+            `    <xhtml:link rel="alternate" hreflang="${item}" href="${url(item, page)}"/>\n`,
+        ).join('')}  </url>\n`,
+    ),
+  );
+  return new Response(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows.join('')}</urlset>\n`,
+    { headers: { 'Content-Type': 'application/xml' } },
+  );
+};

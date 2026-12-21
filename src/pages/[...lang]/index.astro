@@ -1,0 +1,201 @@
+---
+/*
+ * The home page: a circuit with one wire missing, the tasks as a circuit
+ * schedule, a plan of a flat, the chapters and the reference pages, and a
+ * plain word about real installations.
+ */
+import Hero from '../../components/bench/Hero.svelte';
+import Safety from '../../components/Safety.astro';
+import Schedule from '../../components/Schedule.astro';
+import Layout from '../../layouts/Layout.astro';
+import { benchTexts } from '../../lib/describe';
+import { flat } from '../../lib/draw/figures';
+import { fill, texts } from '../../lib/i18n';
+import { LESSONS } from '../../lib/lessons';
+import { ARTICLES, langPaths, link, NAV } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.home;
+const plan = flat(lang, (room) => `${link(lang, 'rooms')}#${room}`);
+const reference = [NAV[4], NAV[3], 'glossary'] as const;
+---
+
+<Layout
+  lang={lang}
+  page="home"
+  title={page.title}
+  description={page.description}
+  schema={[
+    {
+      '@type': 'WebApplication',
+      name: 'Obwodnik',
+      description: page.description,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Any',
+      inLanguage: ['pl', 'en'],
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'PLN' },
+      author: { '@type': 'Person', name: 'Dawid Olko', url: 'https://dawidolko.pl' },
+    },
+  ]}
+>
+  <section class="shell hero">
+    <div class="words">
+      <h1>{t.home.h1}</h1>
+      <p class="lead" id="hero-lead">
+        {t.home.lead}
+      </p>
+      <p class="go">
+        <a class="btn btn-main" href={link(lang, 'lessons')}>
+          {t.home.toLessons}
+        </a>
+        <a class="btn" href={link(lang, 'bench')}>
+          {t.home.toBench}
+        </a>
+      </p>
+    </div>
+    <Hero client:load lang={lang} t={benchTexts(t)} />
+  </section>
+
+  <section class="shell part">
+    <div class="intro">
+      <h2>{t.home.lessonsTitle}</h2>
+      <p>{t.home.lessonsText}</p>
+      <p
+        class="progress"
+        data-progress={fill(t.lessonUi.progress, { all: LESSONS.length })}
+        hidden
+      ></p>
+    </div>
+    <Schedule lang={lang} heading="h3" />
+  </section>
+
+  <section class="shell part plan">
+    <div class="intro">
+      <h2>{t.home.planTitle}</h2>
+      <p>{t.home.planText}</p>
+    </div>
+    <svg viewBox={plan.viewBox} role="group" aria-label={t.home.planLabel} set:html={plan.inner} />
+  </section>
+
+  <section class="shell part two">
+    <div>
+      <h2>{t.home.knowledgeTitle}</h2>
+      <p>{t.home.knowledgeText}</p>
+      <ul>
+        {ARTICLES.map((id) => (
+          <li>
+            <a href={link(lang, id)}>{t.articles[id]}</a>
+            <span>{t.articleBlurbs[id]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2>{t.home.toolsTitle}</h2>
+      <p>{t.home.toolsText}</p>
+      <ul>
+        {reference.map((id) => (
+          <li>
+            <a href={link(lang, id)}>{t.pages[id].name}</a>
+          </li>
+        ))}
+      </ul>
+      <h2 class="about">{t.home.aboutTitle}</h2>
+      <p>{t.home.aboutText}</p>
+      <p>
+        <a href={link(lang, 'about')}>{t.home.aboutLink}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="shell part">
+    <Safety lang={lang} />
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 1.4rem;
+    padding-top: 1.6rem;
+  }
+  .hero .lead {
+    margin-top: 0.8rem;
+  }
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+  }
+  .part {
+    margin-top: 4.5rem;
+  }
+  .intro {
+    margin-bottom: 1.6rem;
+  }
+  .intro p,
+  .two p {
+    max-width: 58ch;
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+  }
+  .intro .progress {
+    font-weight: 650;
+    color: var(--good);
+  }
+  .plan svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .two {
+    display: grid;
+    gap: 3rem;
+  }
+  .two ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+  }
+  .two li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .two li a {
+    font-weight: 640;
+    color: var(--ink);
+  }
+  .two li span {
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+  }
+  .about {
+    margin-top: 2.6rem;
+  }
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: center;
+      gap: 2.8rem;
+      padding-top: 2.4rem;
+    }
+    .plan {
+      display: grid;
+      grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+      gap: 2.8rem;
+      align-items: center;
+    }
+    .two {
+      grid-template-columns: 1.3fr 1fr;
+      gap: 4.5rem;
+    }
+  }
+</style>

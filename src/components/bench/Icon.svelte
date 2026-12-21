@@ -1,0 +1,35 @@
+<!--
+  Small line icons drawn for the bench controls and the four grades of a
+  finding. Each grade has its own shape, so the colour is only an extra.
+-->
+<script lang="ts">
+  const PATHS: Record<string, string> = {
+    undo: 'M8 5L3.5 9.5 8 14M4 9.5h8.5a4.5 4.5 0 0 1 0 9H9',
+    redo: 'M14 5l4.5 4.5L14 14M18 9.5H9.5a4.5 4.5 0 0 0 0 9H13',
+    plus: 'M11 4.5v13M4.5 11h13',
+    minus: 'M4.5 11h13',
+    fit: 'M4 8V4h4M14 4h4v4M18 14v4h-4M8 18H4v-4',
+    danger: 'M11 2.5L20 18.5H2zM11 8.5v5M11 15.7v.3',
+    warning: 'M7 2.5h8l5 5v7l-5 5H7l-5-5v-7zM11 6.5v6M11 15.200v.3',
+    info: 'M11 2.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17M11 10v5M11 6.7v.3',
+    ok: 'M4 11.5l4.5 4.5L18 6.5',
+    empty: 'M4.5 4.5h13v13h-13z',
+    close: 'M5 5l12 12M17 5L5 17',
+  };
+  let { name }: { name: string } = $props();
+</script>
+
+<svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true" class="icon">
+  <path d={PATHS[name]} />
+</svg>
+
+<style>
+  .icon {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

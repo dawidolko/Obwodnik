@@ -1,0 +1,878 @@
+{
+  "site": {
+    "name": "Obwodnik",
+    "tagline": "Electrical installations you wire on the screen",
+    "ogAlt": "A circuit with a lamp, a switch and a circuit breaker drawn in Obwodnik",
+    "skip": "Skip to content",
+    "theme": "Night mode",
+    "language": "Wersja polska",
+    "languageShort": "PL",
+    "nav": "Main navigation",
+    "here": "you are here",
+    "crumbs": "Breadcrumbs",
+    "home": "Start"
+  },
+  "nav": {
+    "bench": "Bench",
+    "lessons": "Tasks",
+    "knowledge": "Learn",
+    "symbols": "Symbols",
+    "calculators": "Calculators"
+  },
+  "pages": {
+    "home": {
+      "name": "Start",
+      "title": "Obwodnik: wire a circuit and see if it works",
+      "description": "Learn electrical installations on the screen: drag wires between terminals and a simulation shows what lights up, what tripped and why. No ads, no accounts."
+    },
+    "bench": {
+      "name": "Circuit bench",
+      "title": "Circuit bench: build your own circuit | Obwodnik",
+      "description": "Place devices on a board, join terminals with wires in the Polish colours and test the circuit: short circuits, earth leakage, missing PE and overload explained."
+    },
+    "lessons": {
+      "name": "Tasks",
+      "title": "Tasks: from an LED to a consumer unit | Obwodnik",
+      "description": "Eighteen wiring tasks: a lamp, two-way and intermediate switching, sockets, a residual-current device, a doorbell and a contactor. Each one tests your wiring."
+    },
+    "knowledge": {
+      "name": "Learn",
+      "title": "How electrical installations work | Obwodnik",
+      "description": "The basics of current, conductors and colours, protection, the consumer unit, rules for each room, measurements, faults and tools. Every number has a source."
+    },
+    "symbols": {
+      "name": "Symbols",
+      "title": "Electrical symbols beside real devices | Obwodnik",
+      "description": "An atlas of circuit diagram symbols: the device, its symbol, its terminals and what it does side by side. From a fuse to a contactor and a bell transformer."
+    },
+    "calculators": {
+      "name": "Calculators",
+      "title": "Electrical calculators with the working | Obwodnik",
+      "description": "Power and current, voltage drop, conductor size, energy cost, Ohm's law and the resistor colour code. Every result shows the formula and your numbers in it."
+    },
+    "glossary": {
+      "name": "Glossary",
+      "title": "Electrician's glossary in plain words | Obwodnik",
+      "description": "Short explanations of installation terms: line, PEN, earth fault loop impedance, residual current, selectivity and more, each in English and in Polish."
+    },
+    "about": {
+      "name": "How the simulation works",
+      "title": "How the simulation works, and its limits | Obwodnik",
+      "description": "How Obwodnik works out voltages and currents, when it trips breakers and what it simplifies. A list of things it cannot show that matter in a real installation."
+    },
+    "sources": {
+      "name": "Sources",
+      "title": "Sources of the numbers and rules | Obwodnik",
+      "description": "Where the numbers and requirements on Obwodnik come from: Polish regulations, SEP publications, manufacturers' catalogues and Eurostat, with the date checked."
+    },
+    "support": {
+      "name": "Support",
+      "title": "Support Obwodnik and its author",
+      "description": "Obwodnik is free, without ads and without tracking. If it helped you, you can support further work through GitHub Sponsors or buycoffee.to, or just share it."
+    },
+    "accessibility": {
+      "name": "Accessibility",
+      "title": "Accessibility and keyboard use | Obwodnik",
+      "description": "How to use Obwodnik with a keyboard, a screen reader or a phone, what has been tested, what is still missing and how to report a problem you run into."
+    },
+    "basics": {
+      "name": "Basics",
+      "title": "Basics: voltage, current, resistance, power | Obwodnik",
+      "description": "Voltage, current, resistance and power explained with a lamp and a kettle. Where 400 V comes from, what a short circuit is and why sockets are in parallel."
+    },
+    "conductors": {
+      "name": "Conductors and colours",
+      "title": "Conductors: colours, sizes, capacity | Obwodnik",
+      "description": "Conductor colours in Poland, what YDYżo 3x2.5 means, a table of current-carrying capacity for copper, voltage drop and how cable routes run in a wall."
+    },
+    "protection": {
+      "name": "Protection",
+      "title": "Protection: breakers B and C, RCD, earth | Obwodnik",
+      "description": "What a circuit breaker protects, what a residual-current device does and why PE matters. Characteristics B, C, D, types A and AC, and TN-C, TN-S, TN-C-S, TT."
+    },
+    "consumer-unit": {
+      "name": "Consumer unit",
+      "title": "The consumer unit: what each device does | Obwodnik",
+      "description": "The order of devices in a consumer unit, separate circuits, selectivity, modules on a TH 35 rail, and a calm list of steps for when something has tripped."
+    },
+    "rooms": {
+      "name": "Rooms",
+      "title": "Wiring in the kitchen, bathroom and rooms | Obwodnik",
+      "description": "What an installation needs in the kitchen, bathroom, living room, child’s room and hall: separate circuits, bath zones, IPX4, a doorbell and 30 mA protection."
+    },
+    "measurements": {
+      "name": "Measurements",
+      "title": "Testing an installation: what and when | Obwodnik",
+      "description": "What is measured in an electrical installation, who may do it and how often. The fault loop worked out in numbers and the order of steps before any work."
+    },
+    "faults": {
+      "name": "Faults",
+      "title": "Electrical faults: symptoms and causes | Obwodnik",
+      "description": "A breaker drops, sockets are dead, an LED lamp glows after switching off. A table of symptoms with causes and a clear line: when to call an electrician."
+    },
+    "tools": {
+      "name": "Tools",
+      "title": "Electrician’s tools: what is really needed | Obwodnik",
+      "description": "What confirms that there is no voltage and why a neon screwdriver does not, and what a multimeter, installation tester, stripper, ferrules and connectors do."
+    }
+  },
+  "footer": {
+    "about": "A site for learning. The simulation does not replace a design, measurements or a qualified person.",
+    "learn": "Learn",
+    "site": "This site",
+    "install": "Install the app",
+    "support": "Support the author",
+    "code": "Code on GitHub",
+    "author": "Author: Dawid Olko",
+    "licence": "Code under the MIT licence. Encode Sans typeface under the OFL."
+  },
+  "safety": {
+    "label": "Safety",
+    "title": "A real installation is not repaired by trial and error",
+    "body": "Work on an installation is done by a person with a qualification certificate. Before touching anything they switch the supply off, secure it against being switched on again and check that there is no voltage. After the work the installation has to be measured and the result written down in a report.",
+    "more": "What has to happen before switching on",
+    "short": "This is a site for learning, not instructions for doing the work. Work on an installation is for a qualified person, with the supply off and checked for no voltage, and the installation has to be measured before use."
+  },
+  "groups": {
+    "supply": "Supply",
+    "protection": "Protection",
+    "joining": "Connectors and bars",
+    "switching": "Switches",
+    "loads": "Loads",
+    "automation": "Automation",
+    "lowVoltage": "Low voltage"
+  },
+  "parts": {
+    "supply1": {
+      "name": "Single-phase supply",
+      "does": "The point where three conductors start: line L, neutral N and protective earth PE. There are 230 V between L and N."
+    },
+    "supply3": {
+      "name": "Three-phase supply",
+      "does": "Three line conductors, N and PE. There are 230 V between a line and N, and 400 V between two lines."
+    },
+    "isolator": {
+      "name": "Switch-disconnector",
+      "does": "Cuts L and N of the whole consumer unit by hand. It does not react to a short circuit or an overload."
+    },
+    "mcb": {
+      "name": "Circuit breaker",
+      "does": "Switches the circuit off on a short circuit and on a long overload. The letter says how quickly it reacts to a short, the number is the rated current."
+    },
+    "mcb3": {
+      "name": "Three-pole circuit breaker",
+      "does": "Protects three lines at once: trouble on one switches off all three."
+    },
+    "fuse": {
+      "name": "Fuse gG",
+      "does": "The wire inside melts on a short circuit or an overload. After that the fuse link is replaced with a new one."
+    },
+    "rcd2": {
+      "name": "Two-pole residual-current device",
+      "does": "Compares the current in L and N. When the difference reaches 30 mA, some current is escaping another way and the device switches off."
+    },
+    "rcd4": {
+      "name": "Four-pole residual-current device",
+      "does": "The same for three lines and N: the currents in all conductors should add up to zero."
+    },
+    "busN": {
+      "name": "N bar",
+      "does": "Collects the neutral conductors. All its terminals are joined."
+    },
+    "busPE": {
+      "name": "PE bar",
+      "does": "Collects the protective conductors. All its terminals are joined."
+    },
+    "rail": {
+      "name": "TH 35 rail",
+      "does": "The metal strip in a consumer unit that modular devices clip onto."
+    },
+    "joint3": {
+      "name": "Connector for 3 wires",
+      "does": "Joins three wires in a junction box. All its terminals are joined."
+    },
+    "joint5": {
+      "name": "Connector for 5 wires",
+      "does": "Joins five wires in a junction box. All its terminals are joined."
+    },
+    "switch1": {
+      "name": "One-way switch",
+      "does": "An ordinary light switch: it breaks the line conductor of the lamp."
+    },
+    "switch2": {
+      "name": "Two-gang switch",
+      "does": "Two rockers with a common L terminal. Each rocker switches its own part of the lamp."
+    },
+    "switchTwoWay": {
+      "name": "Two-way switch",
+      "does": "Moves the common terminal P to 1 or to 2. Two of them control one lamp from two places."
+    },
+    "switchInter": {
+      "name": "Intermediate switch",
+      "does": "Swaps the two wires that run between two-way switches. It adds one more place to switch from."
+    },
+    "push": {
+      "name": "Bell push",
+      "does": "Joins its terminals only while somebody holds it."
+    },
+    "dimmer": {
+      "name": "Dimmer",
+      "does": "Lowers the voltage at the lamp, so it shines less. The lamp in the simulation is a filament one."
+    },
+    "motion": {
+      "name": "Motion sensor",
+      "does": "Needs a permanent L and N. When it sees movement it passes the line to its L' output for the set time."
+    },
+    "socket": {
+      "name": "Socket with earth",
+      "does": "Has terminals L, N and PE. In the simulation you choose which appliance is plugged in."
+    },
+    "lamp": {
+      "name": "Lamp",
+      "does": "A fitting with a metal case, so it has a PE terminal too. It shines when there is voltage between L and N."
+    },
+    "chandelier": {
+      "name": "Ceiling light with two groups",
+      "does": "Two groups of bulbs with separate terminals L1 and L2 and a shared N."
+    },
+    "heater": {
+      "name": "Heater",
+      "does": "A powerful load in a metal case. You can set an insulation fault in it."
+    },
+    "motor": {
+      "name": "Three-phase motor",
+      "does": "Runs only when it has all three lines. The case is joined to PE."
+    },
+    "relay": {
+      "name": "Relay",
+      "does": "The coil A1, A2 moves the contact: 11 joins 14 instead of 12."
+    },
+    "stairTimer": {
+      "name": "Stairwell timer",
+      "does": "A short pulse on S switches the light on for the set time. Terminal marks differ between makers."
+    },
+    "contactor": {
+      "name": "Contactor",
+      "does": "A small current in the coil A1, A2 closes the large contacts 1-2, 3-4, 5-6 and the auxiliary 13-14."
+    },
+    "bellTransformer": {
+      "name": "Bell transformer",
+      "does": "Turns 230 V into 8 V and separates the bell circuit from the mains."
+    },
+    "bell": {
+      "name": "8 V bell",
+      "does": "Rings on the low voltage from the transformer. 230 V destroys it."
+    },
+    "battery": {
+      "name": "Battery",
+      "does": "A source of direct current. The long line in its symbol is the plus."
+    },
+    "resistor": {
+      "name": "Resistor",
+      "does": "Limits the current. The coloured bands give its value in ohms."
+    },
+    "led": {
+      "name": "LED",
+      "does": "Shines when current flows from plus to minus. Without a resistor the current grows too much and the LED fails."
+    },
+    "button": {
+      "name": "Push button",
+      "does": "Closes a low-voltage circuit while it is pressed."
+    },
+    "buzzer": {
+      "name": "Buzzer",
+      "does": "Buzzes when plus and minus are connected the right way round."
+    }
+  },
+  "params": {
+    "curve": "Characteristic",
+    "rating": "Rated current",
+    "level": "Level",
+    "hold": "Light stays on for",
+    "device": "Appliance plugged in",
+    "fault": "Fault",
+    "watts": "Power",
+    "time": "Time",
+    "volts": "Voltage",
+    "ohms": "Resistance",
+    "colour": "Colour"
+  },
+  "values": {
+    "device": {
+      "none": "nothing",
+      "lamp": "40 W lamp",
+      "laptop": "65 W laptop",
+      "kettle": "2200 W kettle",
+      "heaters": "two heaters, 5000 W together"
+    },
+    "fault": {
+      "none": "healthy",
+      "leak": "current leaks to the case",
+      "short": "line touches the case"
+    },
+    "colour": {
+      "red": "red",
+      "green": "green",
+      "yellow": "yellow"
+    }
+  },
+  "colours": {
+    "auto": "Colour by itself",
+    "brown": "brown",
+    "black": "black",
+    "grey": "grey",
+    "blue": "blue",
+    "gy": "green and yellow",
+    "red": "red"
+  },
+  "bench": {
+    "title": "Circuit bench",
+    "intro": "Pick a part, then tap one terminal and another: a wire appears. Switch devices by clicking their lever or rocker.",
+    "loading": "The bench starts once its script has loaded. With scripts turned off the circuits will not run, but the rest of the site will.",
+    "board": "Circuit board. Up and down arrows choose a part, left and right its terminal, Enter connects or switches, Delete removes.",
+    "boardRole": "circuit board",
+    "toolbar": "Board tools",
+    "palette": "Parts",
+    "paletteHint": "Click to put it on the board, or drag it.",
+    "add": "Add: {name}",
+    "undo": "Undo",
+    "redo": "Redo",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Show all",
+    "view": "View",
+    "picture": "Devices",
+    "schematic": "Diagram",
+    "wireColour": "Wire colour",
+    "wireSize": "Size",
+    "tabs": "Circuit panel",
+    "tabPalette": "Parts",
+    "tabCheck": "What happens",
+    "tabList": "Connections",
+    "tabFile": "Save",
+    "tabTask": "Task",
+    "empty": "The board is empty. Start with a supply or load an example from the Save tab.",
+    "examples": "Examples",
+    "example": "Load: {name}",
+    "nothing": "I see no mistakes in this circuit. That only means the simulation found none.",
+    "waitingForWires": "Join the first terminals and a description of what happens in the circuit will appear here.",
+    "works": "works",
+    "off": "does not work",
+    "worksList": "Loads",
+    "reading": "{volts} V, {amps} A, {watts} W",
+    "live": "live",
+    "dead": "no voltage",
+    "current": "carries {amps} A",
+    "noCurrent": "carries no current",
+    "connections": "List of connections",
+    "connectionsNote": "The list says the same as the drawing.",
+    "noConnections": "There are no wires yet.",
+    "newConnection": "New connection",
+    "from": "From terminal",
+    "to": "To terminal",
+    "choose": "choose",
+    "connect": "Connect",
+    "remove": "Remove",
+    "removeWire": "Remove the wire from {a} to {b}",
+    "removePart": "Remove {name}",
+    "partsList": "Parts on the board",
+    "selected": "Selected",
+    "wire": "Wire",
+    "wireBetween": "from {a} to {b}",
+    "colour": "Colour",
+    "size": "Size",
+    "terminals": "Terminals",
+    "free": "free",
+    "joinedWith": "joined to {list}",
+    "state": "State",
+    "stateOn": "on",
+    "stateOff": "off",
+    "stateTripped": "tripped",
+    "stateDamaged": "damaged",
+    "statePulled": "coil pulled in",
+    "stateIdle": "coil released",
+    "doToggle": "Switch over",
+    "doToggle1": "Switch rocker 1",
+    "doToggle2": "Switch rocker 2",
+    "doReset": "Switch on again",
+    "doPress": "Press",
+    "doTest": "TEST button",
+    "doMotion": "Walk past the sensor",
+    "doTouch": "Touch the case (only allowed here)",
+    "doUntouch": "Let go of the case",
+    "doRepair": "Replace with a new one",
+    "save": "Save on this device",
+    "saveName": "Name of the circuit",
+    "saveNow": "Save",
+    "saved": "Saved circuits",
+    "savedNone": "Nothing here yet. The current circuit is remembered by itself.",
+    "load": "Load",
+    "share": "Share",
+    "copyLink": "Copy a link to the circuit",
+    "copied": "Link copied.",
+    "copyFailed": "The browser did not allow copying. Select the link below.",
+    "linkLabel": "Link to the circuit",
+    "exportSvg": "Download SVG",
+    "exportPng": "Download PNG",
+    "print": "Print",
+    "clear": "Clear the board",
+    "cleared": "Board cleared. Undo brings the circuit back.",
+    "restart": "Start again",
+    "badLink": "This link does not hold a valid circuit, so the board was left as it was.",
+    "loaded": "Circuit loaded.",
+    "savedDone": "Saved “{name}”.",
+    "problemSame": "That is the same terminal.",
+    "problemDouble": "These terminals are already joined.",
+    "problemFull": "The board cannot take any more parts or wires.",
+    "picked": "Terminal {ref}. Choose the second terminal.",
+    "connected": "Joined {a} to {b} with a {colour} wire.",
+    "removed": "Removed {name}.",
+    "added": "Added {name}, {id}.",
+    "cancelled": "Cancelled.",
+    "undone": "Undone.",
+    "redone": "Redone.",
+    "atTerminal": "{id}, terminal {mark}, {joined}, {live}",
+    "help": "Shortcuts and gestures",
+    "helpList": [
+      "Tap one terminal, then another: a wire appears. You can also drag between them.",
+      "Drag a part to move it. Modular devices snap to the rail.",
+      "Two fingers zoom and move the board. With a mouse: Ctrl and the wheel, and dragging the background.",
+      "Keyboard: up and down arrows change the part, left and right the terminal, Enter connects or switches.",
+      "Shift with an arrow moves the part, Delete removes, Esc cancels, Ctrl+Z undoes."
+    ],
+    "more": "Read more about it"
+  },
+  "severity": {
+    "danger": "Dangerous",
+    "warning": "To correct",
+    "info": "Hint",
+    "ok": "Fine"
+  },
+  "diag": {
+    "mainFuseLN": {
+      "title": "L and N shorted before any protection",
+      "why": "Line and neutral met without a load, and there is no breaker on the way. {amps} A flowed and only the supply fuse stopped it.",
+      "fix": "Separate these wires and take the line through a circuit breaker, then through a load."
+    },
+    "mainFuseLPE": {
+      "title": "L and PE shorted before any protection",
+      "why": "The line touched the protective conductor and {amps} A flowed. There is no breaker at this point, so the supply fuse blew.",
+      "fix": "Take the line off PE and start the circuit with a circuit breaker."
+    },
+    "mainFuseLL": {
+      "title": "Two lines shorted before any protection",
+      "why": "There are 400 V between lines. Joined directly they gave {amps} A.",
+      "fix": "Keep the lines apart: each goes its own way through a breaker."
+    },
+    "shortLN": {
+      "title": "{parts} tripped: L and N shorted",
+      "why": "The current from the line went back to neutral without passing a load. The resistance was so small that {amps} A flowed.",
+      "fix": "Find the place where L and N meet directly. Remove it, and only then switch the breaker on."
+    },
+    "shortLPE": {
+      "title": "{parts} tripped: L and PE shorted",
+      "why": "The line touched the protective conductor or an earthed case and {amps} A flowed. Thanks to PE the breaker noticed at once.",
+      "fix": "Check that L and PE are not swapped and that the load has no fault."
+    },
+    "shortLL": {
+      "title": "{parts} tripped: lines shorted together",
+      "why": "Two lines met without a load and {amps} A flowed.",
+      "fix": "Separate the line conductors."
+    },
+    "chatter": {
+      "title": "{parts} keeps switching on and off",
+      "why": "Its own contact cuts the supply of its own coil: when the coil pulls in, it loses its current.",
+      "fix": "Feed the coil from before that contact, or use a contact that closes instead of one that opens."
+    },
+    "ledNoResistor": {
+      "title": "LED {parts} burnt out",
+      "why": "An LED does not limit the current by itself. Without a resistor the current grew beyond what it can take.",
+      "fix": "Replace the LED and put a resistor in series, for example 470 Ω with a 9 V battery."
+    },
+    "lowVoltageOnMains": {
+      "title": "{parts} is not made for 230 V",
+      "why": "This part works at a few volts and got mains voltage.",
+      "fix": "Feed it from the transformer or the battery, away from L and N."
+    },
+    "overvoltage": {
+      "title": "Voltage too high at {parts}",
+      "why": "A 230 V load got the voltage between two lines, about 400 V.",
+      "fix": "Connect it between one line and N."
+    },
+    "residualBypass": {
+      "title": "{parts} tripped because current returns another way",
+      "why": "The residual-current device measured a difference of {milliamps} mA. Part of the current went through an N wire that goes around it.",
+      "fix": "The N of loads behind this device has to come from its lower N terminal, not from before it."
+    },
+    "residualLeak": {
+      "title": "{parts} tripped: current escapes to earth",
+      "why": "The currents in L and N differ by {milliamps} mA and the device reacts to 30 mA. That much flows through PE or through a person.",
+      "fix": "Find the load with damaged insulation and disconnect it. Only then switch the device on."
+    },
+    "tripOverload": {
+      "title": "{parts} tripped: overload",
+      "why": "The loads drew {amps} A together, longer than allowed and more than the circuit can carry. In a real breaker this takes from seconds to an hour; here we shortened it.",
+      "fix": "Give the large loads separate circuits. A bigger breaker on the same cable is not a solution."
+    },
+    "neutralEarthJoined": {
+      "title": "N and PE are joined",
+      "why": "After the point where PEN is split these conductors must not meet again. Working current would flow in the protective conductor and a residual-current device would not work properly.",
+      "fix": "Remove the connection between the blue and the green and yellow wire."
+    },
+    "liveCase": {
+      "title": "The case of {parts} is live",
+      "why": "There are {volts} V on the metal case, because the line reached the PE terminal or the insulation failed and the current has nowhere to go.",
+      "fix": "Join the PE terminal to the protective conductor and replace the faulty load."
+    },
+    "shock": {
+      "title": "Electric shock at {parts}",
+      "why": "About {milliamps} mA flow through the person in this simulation. In a real installation that can kill.",
+      "fix": "Let go of the case, correct PE and add a 30 mA residual-current device."
+    },
+    "earthOnNeutral": {
+      "title": "The case of {parts} is joined to N",
+      "why": "If the N conductor breaks, the full voltage appears on the case.",
+      "fix": "Join the PE terminal only to the green and yellow protective conductor."
+    },
+    "earthOnLine": {
+      "title": "The PE terminal of {parts} is joined to the line",
+      "why": "Once switched on, the metal case will be live.",
+      "fix": "Move the wire: only the protective conductor goes to PE."
+    },
+    "missingEarth": {
+      "title": "PE is missing at {parts}",
+      "why": "Everything works, but if the insulation inside fails, the case stays live and nothing switches off.",
+      "fix": "Join the PE terminal of the load to PE of the supply with a green and yellow wire."
+    },
+    "swapped": {
+      "title": "L and N swapped at {parts}",
+      "why": "The load works, but the line is on the terminal that should be safe after switching off.",
+      "fix": "Swap the two wires at this part."
+    },
+    "noLine": {
+      "title": "No line reaches {parts}",
+      "why": "Terminal {terminal} has no way to L, even with the switches closed.",
+      "fix": "Take the line through a breaker and a switch to this terminal."
+    },
+    "noNeutral": {
+      "title": "No N reaches {parts}",
+      "why": "Current needs a way back, and terminal {terminal} is free.",
+      "fix": "Join it to N of the supply with a blue wire."
+    },
+    "noBreaker": {
+      "title": "{parts} has no circuit breaker",
+      "why": "Nothing between the supply and this part would switch the current off on a short circuit.",
+      "fix": "Always start the line with a circuit breaker."
+    },
+    "socketNoRcd": {
+      "title": "{parts} has no residual-current device",
+      "why": "General-purpose sockets up to 20 A get additional protection from a device with a residual current of at most 30 mA.",
+      "fix": "Add a residual-current device before the circuit breaker."
+    },
+    "motorPhases": {
+      "title": "Motor {parts} does not have three lines",
+      "why": "Without one line the motor hums, does not start and heats up.",
+      "fix": "Join U, V and W to three different lines."
+    },
+    "switchShorts": {
+      "title": "Switch {parts} shorts L and N",
+      "why": "It has both line and neutral on its terminals. Switching it on makes a short circuit.",
+      "fix": "A switch goes into a gap in the line conductor, and N goes straight to the lamp."
+    },
+    "neutralSwitched": {
+      "title": "Switch {parts} breaks N instead of L",
+      "why": "The lamp goes out, but its holder is still live. Somebody who changes the bulb after switching the light off can touch the line.",
+      "fix": "Take the line through the switch and N straight to the lamp."
+    },
+    "twoWayCommon": {
+      "title": "Terminal P of {parts} is in the wrong place",
+      "why": "The common terminal ended up between the switches. In some positions the lamp then ignores one of them.",
+      "fix": "Between the switches join 1 and 2. P of the first switch gets the line, P of the second goes to the lamp."
+    },
+    "travellersJoined": {
+      "title": "The two wires between the switches are joined",
+      "why": "Both ways lead to {parts} together, so switching changes nothing.",
+      "fix": "Run two separate wires: 1 to 1 and 2 to 2."
+    },
+    "interCommon": {
+      "title": "Terminal P reached {parts}",
+      "why": "An intermediate switch joins only terminals 1 and 2 of the two-way switches.",
+      "fix": "Leave the P terminals for the line and for the lamp."
+    },
+    "rcdNeutralBridged": {
+      "title": "N goes around {parts}",
+      "why": "The neutral after the device joins the neutral before it, so the device counts the returning current wrongly.",
+      "fix": "Remove that connection: N passes through the device and does not meet the supply N again."
+    },
+    "ledReversed": {
+      "title": "LED {parts} is the wrong way round",
+      "why": "An LED lets current through in one direction only.",
+      "fix": "The plus of the LED, its longer leg, belongs on the side of the battery plus."
+    },
+    "batteryShort": {
+      "title": "Battery {parts} is shorted",
+      "why": "Plus and minus are joined without a load. The battery heats up and drains quickly.",
+      "fix": "Remove the wire that joins the poles directly."
+    },
+    "overload": {
+      "title": "Too much current in {parts}",
+      "why": "{amps} A flow and the breaker is rated {rating} A. It will trip in a moment.",
+      "fix": "Disconnect some loads or give them their own circuit."
+    },
+    "overloadEdge": {
+      "title": "{parts} is slightly overloaded",
+      "why": "{amps} A flow with a rating of {rating} A. A breaker may put up with such a small excess for a long time while the cable heats up.",
+      "fix": "Split the large loads between two circuits."
+    },
+    "colourGreenLive": {
+      "title": "A green and yellow wire carries current",
+      "why": "This colour is reserved for the protective conductor. One day somebody will trust it and touch the line. Concerns: {parts}.",
+      "fix": "Use brown, black or grey for the line and blue for N."
+    },
+    "colourLine": {
+      "title": "Line in the wrong colour",
+      "why": "A line conductor is brown, black or grey. Concerns: {parts}.",
+      "fix": "Select the wire and change its colour."
+    },
+    "colourNeutral": {
+      "title": "N in the wrong colour",
+      "why": "The neutral conductor is blue. Concerns: {parts}.",
+      "fix": "Select the wire and change its colour to blue."
+    },
+    "colourEarth": {
+      "title": "PE in the wrong colour",
+      "why": "The protective conductor is always green and yellow. Concerns: {parts}.",
+      "fix": "Select the wire and change its colour to green and yellow."
+    },
+    "cableTooThin": {
+      "title": "The cable after {parts} is too thin",
+      "why": "A {mm2} mm² cable in a conduit on a wall carries about {capacity} A for long, and {rating} lets more through. The cable overheats before anything trips.",
+      "fix": "Use a thicker cable or a smaller breaker."
+    },
+    "belowMinimum": {
+      "title": "A wire below 1.5 mm²",
+      "why": "In a fixed copper installation the smallest size is 1.5 mm².",
+      "fix": "Change the size of the wires concerned."
+    }
+  },
+  "lessonUi": {
+    "heading": "Tasks",
+    "intro": "The parts are already on the board, the wires are missing. A task tests how the circuit works, not whether it looks like a model answer, so every correct wiring counts.",
+    "progress": "{done} of {all} done",
+    "done": "done",
+    "open": "Open",
+    "minutes": "about {n} min",
+    "level": "Level {n} of 3",
+    "level1": "easy",
+    "level2": "medium",
+    "level3": "hard",
+    "goal": "Goal",
+    "checks": "Checklist",
+    "passed": "met",
+    "notYet": "not yet",
+    "hint": "Show a hint",
+    "nextHint": "Next hint",
+    "show": "Show a solution",
+    "shown": "An example solution is on the board. Undo brings yours back.",
+    "restart": "Start again",
+    "solved": "Task done",
+    "solvedText": "The circuit works in every position and the simulation found no mistakes in it.",
+    "next": "Next task",
+    "previous": "Previous",
+    "all": "All tasks",
+    "toBench": "Open on the bench",
+    "why": "Why it is done this way",
+    "real": "In a real installation",
+    "solution": "An example solution as a diagram",
+    "groups": {
+      "first": "Warm-up with a battery",
+      "light": "Lighting",
+      "sockets": "Sockets",
+      "board": "Consumer unit",
+      "automation": "Bell, sensor and motor"
+    },
+    "schedule": {
+      "number": "No.",
+      "circuit": "Circuit",
+      "level": "Level",
+      "time": "Time",
+      "state": "State"
+    }
+  },
+  "home": {
+    "h1": "One wire is missing.",
+    "lead": "Tap terminal ↓ of switch S1, then terminal L of lamp E1. If you join them well, the lamp lights up.",
+    "waiting": "The lamp is waiting for the line.",
+    "connectedOff": "The wire is there. Now switch S1 on.",
+    "solved": "It shines. {amps} A flow, and every circuit on this site works the same way.",
+    "wrong": "This wire does not bring the line to the lamp. {title}.",
+    "again": "Start over",
+    "toBench": "Open an empty bench",
+    "toLessons": "Go to the tasks",
+    "lessonsTitle": "Eighteen circuits to wire",
+    "lessonsText": "Listed as in a consumer unit: number, name, level. Your progress is kept in your browser.",
+    "lessonsAll": "See all tasks",
+    "planTitle": "What is in the walls of a flat",
+    "planText": "Pick a room on the plan and see what it requires: separate circuits, bathroom zones, the height of the bell push.",
+    "planLabel": "Plan of a flat with the installation marked",
+    "knowledgeTitle": "Before you reach for a wire",
+    "knowledgeText": "Eight short chapters. Every number has a source and the date it was checked.",
+    "toolsTitle": "Work it out and look it up",
+    "toolsText": "The calculators show the formula and your numbers in it, the atlas puts a device beside its symbol.",
+    "aboutTitle": "Who makes this, and what it costs",
+    "aboutText": "Obwodnik is made by Dawid Olko, who trained as an electrician at a technical school and now writes software. The site is free, with no ads, accounts or tracking, and its code is open.",
+    "aboutLink": "How the simulation works and what it leaves out"
+  },
+  "knowledge": {
+    "intro": "Eight chapters, from voltage to measurements. Read them in order or go straight to what you need.",
+    "more": "Close at hand",
+    "checked": "Sources checked {date}",
+    "sources": "Sources of this chapter",
+    "toc": "In this chapter",
+    "try": "Wire it yourself",
+    "next": "Next chapter",
+    "limit": "A simplification to know about",
+    "safety": "Safety",
+    "lessonDescription": "{goal} You join the wires on the screen, the simulation tests the circuit."
+  },
+  "symbols": {
+    "intro": "The device on the left, its symbol in a circuit diagram on the right. The drawings are our own, in the manner known from the EN 60617 series, but not copies of it. Shapes may differ a little between makers and programs.",
+    "looks": "appearance",
+    "symbol": "symbol",
+    "terminals": "Terminals",
+    "none": "no terminals",
+    "on": "Show switched on",
+    "stateNote": "A diagram is usually drawn at rest: without voltage and with the switches off."
+  },
+  "calculators": {
+    "intro": "Type your numbers and the result changes at once. Below each one is the formula with your numbers in it, so you can check it on paper.",
+    "warning": "The result is for learning and a first estimate. Conductors and protection of a real installation are chosen by a qualified person, because the way of laying, temperature, grouping and loop impedance count too.",
+    "working": "Working",
+    "result": "Result",
+    "bad": "Type a number greater than zero.",
+    "power": {
+      "title": "Power and current",
+      "text": "How many amperes an appliance of known power draws.",
+      "watts": "Power",
+      "system": "Supply",
+      "one": "1 phase, 230 V",
+      "three": "3 phases, 400 V",
+      "cos": "Power factor cos φ",
+      "cosHint": "1 for a heater or a kettle, for a motor read it from the plate",
+      "answer": "Current {amps} A",
+      "breaker": "The nearest common breaker rating that is not smaller: {rating} A."
+    },
+    "drop": {
+      "title": "Voltage drop",
+      "text": "How many volts are lost in the cable before the current reaches the load.",
+      "length": "Length one way",
+      "size": "Copper size",
+      "answer": "A drop of {percent}%, that is {volts} V",
+      "good": "Within the 3% that N SEP-E-002 recommends from the meter to the load.",
+      "bad3": "More than the 3% that N SEP-E-002 recommends from the meter to the load. A thicker cable or a shorter route helps.",
+      "note": "For copper γ = 56 m/(Ω·mm²) is used. Reactance is left out, which changes little at these sizes."
+    },
+    "section": {
+      "title": "Conductor size",
+      "text": "The smallest copper size that carries the current and keeps the voltage drop within 3%.",
+      "method": "Way of laying",
+      "conduit": "in a conduit on a wall",
+      "wall": "cable directly on a wall",
+      "insulated": "in a thermally insulated wall",
+      "ambient": "Surrounding temperature",
+      "answer": "Size {mm2} mm² with a {rating} A breaker",
+      "none": "No size up to 10 mm² is enough. This needs a design.",
+      "rule": "Condition: design current IB ≤ breaker rating In ≤ current-carrying capacity Iz.",
+      "note": "Capacities for PVC-insulated cables with two loaded conductors, from the Elpar catalogue. Cable grouping and the fault loop are not checked here."
+    },
+    "cost": {
+      "title": "Energy cost",
+      "text": "What it costs to run an appliance.",
+      "hours": "Hours a day",
+      "days": "Days a year",
+      "price": "Price per kWh",
+      "answer": "{year} PLN a year, {month} PLN a month",
+      "note": "The price filled in is the average for households in Poland with taxes: Eurostat nrg_pc_204, first half of 2026, provisional value. Type the one from your bill."
+    },
+    "ohm": {
+      "title": "Ohm's law",
+      "text": "Give two values, the third one and the power follow.",
+      "find": "I am looking for",
+      "volts": "Voltage",
+      "amps": "Current",
+      "ohms": "Resistance",
+      "answerVolts": "Voltage {value} V",
+      "answerAmps": "Current {value} A",
+      "answerOhms": "Resistance {value} Ω",
+      "power": "Power {watts} W"
+    },
+    "resistor": {
+      "title": "Resistor colour code",
+      "text": "Four bands: two digits, a multiplier and a tolerance.",
+      "first": "Band 1, digit",
+      "second": "Band 2, digit",
+      "multiplier": "Band 3, multiplier",
+      "tolerance": "Band 4, tolerance",
+      "answer": "{value}, tolerance {tolerance}%",
+      "range": "The real value lies between {low} and {high}."
+    },
+    "bands": {
+      "black": "black",
+      "brown": "brown",
+      "red": "red",
+      "orange": "orange",
+      "yellow": "yellow",
+      "green": "green",
+      "blue": "blue",
+      "violet": "violet",
+      "grey": "grey",
+      "white": "white",
+      "gold": "gold",
+      "silver": "silver"
+    }
+  },
+  "glossary": {
+    "intro": "Terms that come back in the tasks and chapters. The Polish name stands beside the English one, because Polish drawings and labels use it.",
+    "find": "Find a term",
+    "none": "There is no such term."
+  },
+  "support": {
+    "intro": "Obwodnik has no ads, no paid parts and collects no data. It runs on its author's time.",
+    "github": "GitHub Sponsors",
+    "githubText": "Once or every month, in any currency.",
+    "coffee": "buycoffee.to",
+    "coffeeText": "A one-time coffee in PLN, by BLIK or card.",
+    "other": "You can also help without money",
+    "otherList": [
+      "Report a mistake in a circuit, a number or a translation on GitHub.",
+      "Show the site to somebody who learns or teaches electrics.",
+      "Suggest a task: the diagram, the goal and the typical mistake it should catch."
+    ],
+    "issues": "Report on GitHub"
+  },
+  "notFound": {
+    "title": "The circuit breaks off here",
+    "text": "There is no such page. It may have moved, or the link has a typo.",
+    "home": "Back to the start"
+  },
+  "articles": {
+    "basics": "Basics",
+    "conductors": "Conductors and colours",
+    "protection": "Protection",
+    "consumer-unit": "Consumer unit",
+    "rooms": "Rooms",
+    "measurements": "Measurements",
+    "faults": "Faults",
+    "tools": "Tools"
+  },
+  "articleBlurbs": {
+    "basics": "Voltage, current, resistance, power",
+    "conductors": "Colours, sizes and routes",
+    "protection": "Breakers, PE and earthing systems",
+    "consumer-unit": "Order of devices and circuits",
+    "rooms": "Kitchen, bathroom, living rooms",
+    "measurements": "Who measures what, and when",
+    "faults": "Symptoms, causes, limits",
+    "tools": "Testers, meters, connectors"
+  }
+}

@@ -1,0 +1,97 @@
+---
+/*
+ * The way into the chapters, plus the reference pages next to them.
+ */
+import PageHead from '../../components/PageHead.astro';
+import Safety from '../../components/Safety.astro';
+import Layout from '../../layouts/Layout.astro';
+import { texts } from '../../lib/i18n';
+import { ARTICLES, langPaths, link } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.knowledge;
+const more = ['symbols', 'glossary', 'calculators', 'sources', 'about'] as const;
+---
+
+<Layout
+  lang={lang}
+  page="knowledge"
+  title={page.title}
+  description={page.description}
+  crumbs={[{ name: page.name, page: 'knowledge' }]}
+>
+  <PageHead title={page.name} lead={t.knowledge.intro} />
+  <div class="shell body">
+    <ol class="chapters">
+      {ARTICLES.map((id) => (
+        <li>
+          <a href={link(lang, id)}>{t.articles[id]}</a>
+          <span>{t.articleBlurbs[id]}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="side">
+      <h2>{t.knowledge.more}</h2>
+      <ul>
+        {more.map((id) => (
+          <li>
+            <a href={link(lang, id)}>{t.pages[id].name}</a>
+          </li>
+        ))}
+      </ul>
+      <Safety lang={lang} short />
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .body {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .chapters {
+    list-style: none;
+    padding: 0;
+    border-top: 2.5px solid var(--ink);
+  }
+  .chapters li {
+    display: grid;
+    gap: 0.1rem 1.5rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .chapters a {
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-stretch: 108%;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .chapters span {
+    color: var(--ink-soft);
+  }
+  .side ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.4rem 0 1.6rem;
+  }
+  .side li a {
+    display: inline-block;
+    padding: 0.3rem 0;
+  }
+  .side h2 {
+    font-size: 1.2rem;
+  }
+  @media (min-width: 64rem) {
+    .body {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: 4rem;
+    }
+    .chapters li {
+      grid-template-columns: 1fr 1fr;
+      align-items: baseline;
+    }
+  }
+</style>

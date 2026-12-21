@@ -1,0 +1,97 @@
+<!--
+  The first thing on the home page: a real circuit with one wire missing. It
+  is the same board and the same simulation as the bench, without the panels.
+-->
+<script lang="ts">
+  import { ampsText, type BenchTexts, diagText, put } from '../../lib/describe.ts';
+  import { lessonById, solvedCircuit } from '../../lib/lessons.ts';
+  import type { Lang } from '../../lib/site.ts';
+  import type { Circuit } from '../../lib/sim/index.ts';
+  import Board from './Board.svelte';
+  import { BenchModel } from './model.svelte.ts';
+
+  let { lang, t }: { lang: Lang; t: BenchTexts } = $props();
+
+  const MISSING = ['S1.1', 'E1.L'];
+  function almost(): Circuit {
+    const circuit = solvedCircuit(lessonById('lamp')!);
+    return {
+      ...circuit,
+      wires: circuit.wires.filter((wire) => !(wire.a === MISSING[0] && wire.b === MISSING[1])),
+    };
+  }
+  // svelte-ignore state_referenced_locally
+  const model = new BenchModel(almost(), t, { locked: true });
+  model.do({ kind: 'toggle', part: 'S1' });
+
+  const count = almost().wires.length;
+  const lamp = $derived(model.result.solution.readings.E1!);
+  const extra = $derived(model.circuit.wires.length > count);
+  const right = $derived(
+    model.circuit.wires.some((wire) => MISSING.includes(wire.a) && MISSING.includes(wire.b)),
+  );
+  const state = $derived(lamp.works ? 'on' : right ? 'ready' : extra ? 'wrong' : 'waiting');
+  const message = $derived.by(() => {
+    if (state === 'on') return put(t.home.solved, { amps: ampsText(lamp.current, lang) });
+    if (state === 'ready') return t.home.connectedOff;
+    const finding = model.findings.find((item) => item.severity !== 'info') ?? model.findings[0];
+    if (state === 'wrong' && finding)
+      return put(t.home.wrong, { title: diagText(finding, t, lang).title });
+    return model.picked ? model.said : t.home.waiting;
+  });
+  const hint = $derived(state === 'waiting' ? MISSING[0]! : null);
+
+  function again() {
+    model.load(almost());
+    model.do({ kind: 'toggle', part: 'S1' });
+  }
+</script>
+
+<div class="hero-board {state}">
+  <div class="stage"><Board {model} {t} margin={14} {hint} describedBy="hero-lead" /></div>
+  <p class="status" aria-live="polite">
+    <span class="lamp" aria-hidden="true"></span>
+    <span class="words">{message}</span>
+    {#if state !== 'waiting'}
+      <button type="button" class="btn" onclick={again}>{t.home.again}</button>
+    {/if}
+  </p>
+</div>
+
+<style>
+  .hero-board {
+    border: 1.5px solid var(--edge);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--plate);
+  }
+  .stage {
+    height: clamp(21rem, 52vw, 33rem);
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 4rem;
+    padding: 0.6rem 0.9rem;
+    border-top: 1.5px solid var(--edge);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .words {
+    flex: 1;
+  }
+  .lamp {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+  }
+  .on .lamp {
+    background: var(--live);
+  }
+  .wrong .status {
+    color: var(--danger);
+  }
+</style>

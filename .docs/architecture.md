@@ -1,0 +1,48 @@
+# Architecture
+
+## Why Astro with Svelte islands
+
+Most of the site is text and drawings that never change after the build, and one part, the bench, is a small application. Astro sends the text pages as plain HTML with almost no script. Svelte compiles the bench into a small bundle and its fine-grained updates suit a drawing where one wire changes at a time. A full application framework (Next, SvelteKit) would have sent a router and hydration to every page for no gain. There is no server, no database and no third-party request.
+
+## The simulation (`src/lib/sim/`)
+
+Pure TypeScript with no dependency on the page.
+
+| File          | Job                                                                                         |
+| ------------- | ------------------------------------------------------------------------------------------- |
+| `types.ts`    | A circuit (parts, wires), its state (what is on, tripped, damaged) and a result             |
+| `catalog.ts`  | Every part: size, terminals, settings                                                       |
+| `solver.ts`   | Nodal analysis with real sources; three right-hand sides give both parts of a phasor and DC |
+| `engine.ts`   | Turns parts into resistors, solves, lets devices react, and repeats until nothing changes   |
+| `nets.ts`     | Which terminals are joined by wires, connectors and closed contacts                         |
+| `diagnose.ts` | Findings with a severity: faults that trip something and faults that work but are dangerous |
+
+`simulate(circuit, state)` settles a circuit, `act(circuit, state, action)` is a hand on a lever or a button, `advance(circuit, state, seconds)` moves timers and overloads. The model's constants are in `MODEL` in `engine.ts` and are printed on the About page from the same object.
+
+A supply that feeds a short trips the device whose rating is exceeded the most. An overload is accepted between 1.13 and 1.45 times the rating with a note, as a real breaker may hold it for a long time.
+
+## Tasks (`src/lib/lessons.ts`)
+
+A task has parts, an example solution and checks. A check runs the simulation through every switch position and compares what the loads do, so any wiring that behaves correctly passes. The tests prove that each stored solution passes, that the empty board does not, and that typical wrong wirings fail with the right explanation.
+
+## Drawings (`src/lib/draw/`)
+
+`picture.ts` and `symbol.ts` return SVG markup for a part; `router.ts` finds right-angled paths on a 10 unit grid with A* and prices for bends, crossings and shared runs; `scene.ts` puts a circuit together. The bench, the static pictures on the pages, the exported files and the brand images all use the same functions. `figures.ts` holds the explanatory drawings of the chapters.
+
+## The bench (`src/components/bench/`)
+
+`model.svelte.ts` holds the circuit, history, result, findings and the last sentence said aloud. `Board.svelte` handles pointers and keys: a press goes to the nearest terminal within reach, then a lever, a part, a wire or the background. `ListPanel.svelte` is the text equivalent. The hero on the home page is the same board with one wire missing.
+
+A shared circuit travels in the address after `#c=` as compressed JSON. `share.ts` checks every field on the way in and drops the whole link if anything is unknown, too large or malformed.
+
+## Pages
+
+`src/pages/[...lang]/` builds Polish at `/` and English at `/en/` with the same slugs. Interface texts are in `lang/`, chapters are typed blocks in `src/lib/content/` with inline marks for links and sources. Every path goes through `at()` or `link()` in `src/lib/site.ts`, so the site works under a project path or on its own domain.
+
+## Security and privacy
+
+Content-Security-Policy with hashes comes from Astro: scripts and styles only from the site, no inline styles in the markup. Saved circuits and progress stay in `localStorage`. The service worker is written by hand (`public/sw.js`) and stamped with a version after each build.
+
+## Moving to a domain
+
+Two variables decide the address: `SITE_URL` and `BASE_PATH`. The steps are in [TODO](TODO.md).

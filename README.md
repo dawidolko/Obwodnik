@@ -1,0 +1,115 @@
+<p align="center">
+  <a href="https://dawidolko.github.io/Obwodnik/"><img src="docs/readme/banner.png" alt="Obwodnik: circuits you wire on the screen" width="100%"></a>
+</p>
+
+# Obwodnik
+
+> Electrical circuits you wire on the screen
+
+Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Around the bench there are eighteen guided tasks, eight chapters, an atlas of symbols, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
+
+[![Deploy](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml)
+![Astro 7](https://img.shields.io/badge/Astro-7-2f3b52) ![Svelte 5](https://img.shields.io/badge/Svelte-5-2f3b52) ![TypeScript](https://img.shields.io/badge/TypeScript-5-2f3b52) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA_target-16A34A) ![Version](https://img.shields.io/badge/version-1.0.0-blue) ![License](https://img.shields.io/badge/License-MIT-green)
+
+**[Live site](https://dawidolko.github.io/Obwodnik/)** · [Screenshots](#screenshots) · [Safety](#safety-and-limits) · [Getting started](#getting-started)
+
+---
+
+## Features
+
+- **The bench**: 35 parts, from a supply, B and C breakers, fuses and residual-current devices to two-way and intermediate switches, a motion sensor, relay, stairwell timer, contactor, bell with transformer and a low-voltage set. Drag them, or tap one terminal and then another.
+- **A simulation, not an answer key**: nodal analysis of the whole circuit, devices that react to current, leakage and coil voltage, and a separate check for faults that work, such as a switch in the neutral or a missing earth.
+- **Two drawings of one circuit**: the devices as they look and a diagram with standard-style symbols.
+- **Eighteen tasks** from a battery and a diode to a two-way circuit, a small consumer unit and a motor with a contactor. Each one tests your own wiring, whatever order you did it in, and gives hints.
+- **Wires as in Poland**: line brown, black or grey, neutral blue, protective green and yellow, in five sizes, routed at right angles.
+- **Mouse, touch, keyboard, text**: the same circuit can be built with any of them, and a list of connections says the same as the drawing.
+- **Keep and share**: undo, saving in the browser, a link that carries the whole circuit, SVG, PNG and print.
+- **Knowledge with sources**: every number names a source that was opened and the day it was checked.
+- **Works offline** as an installable app, with a light and a dark theme.
+
+## Screenshots
+
+| Home, light                                           | Home, dark                                          |
+| ----------------------------------------------------- | --------------------------------------------------- |
+| ![Home page, light theme](docs/readme/home-light.png) | ![Home page, dark theme](docs/readme/home-dark.png) |
+
+| Two-way switching, light                                  | Two-way switching, dark                                 |
+| --------------------------------------------------------- | ------------------------------------------------------- |
+| ![A solved task, light theme](docs/readme/task-light.png) | ![A solved task, dark theme](docs/readme/task-dark.png) |
+
+| A small consumer unit, devices                         | The same circuit, diagram                             |
+| ------------------------------------------------------ | ----------------------------------------------------- |
+| ![The bench with devices](docs/readme/bench-light.png) | ![The bench with symbols](docs/readme/bench-dark.png) |
+
+| Phone, light                                                        | Phone, dark                                                       |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| ![A task on a phone, light theme](docs/readme/task-phone-light.png) | ![A task on a phone, dark theme](docs/readme/task-phone-dark.png) |
+
+## Safety and limits
+
+This is a site for learning. Work on a real installation belongs to a person with the required qualifications, with the supply switched off, locked and checked for no voltage, and the installation has to be measured before use. Nothing here encourages work on live parts.
+
+The simulation treats every load as a resistance and every wire as five metres of copper. It leaves out reactance, starting currents, surges, tripping times in milliseconds, selectivity, the way cables are laid, the fault loop of a real installation, the types of residual-current devices, and everything mechanical. "No mistakes found" is a statement about the drawing, not an acceptance of an installation. The full list is on the page [How the simulation works](https://dawidolko.github.io/Obwodnik/en/about/).
+
+The site describes rules in its own words and does not reproduce the text of any standard. Sources: Polish regulations from Dziennik Ustaw, manufacturers' catalogues, SEP and trade publications, Eurostat. The list with addresses and dates is in [`.docs/data-sources.md`](.docs/data-sources.md) and on the site.
+
+## Technology Stack
+
+| Area       | Choice                                                                     |
+| ---------- | -------------------------------------------------------------------------- |
+| Framework  | Astro 7, fully static, with Svelte 5 islands for the bench and calculators |
+| Simulation | Plain TypeScript without dependencies, tested on its own                   |
+| Drawings   | SVG written for this site, two views from the same data                    |
+| Tests      | Node test runner, Playwright with axe-core                                 |
+| Hosting    | GitHub Pages, Content-Security-Policy by meta tag                          |
+
+Why this stack: [`.docs/architecture.md`](.docs/architecture.md).
+
+## Design
+
+The look comes from a consumer unit. The navigation is a row of modules on a DIN rail, and the lever of the current page is up. The tasks are listed like the circuit schedule on the door of the unit. Cable colours keep their meaning: brown for the main action, blue for links, green and yellow stripes for safety notes. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. The typeface is Encode Sans with its width axis, served from the site.
+
+## Getting Started
+
+```bash
+nvm use                # Node 24
+npm ci
+npm run dev            # http://localhost:4321/Obwodnik/
+npm run verify         # secrets scan, types, lint, formatting, tests, build, crawl
+npm run serve &        # serves dist/ on 4321
+npm run test:browser   # the bench by mouse, touch and keyboard, axe on every page
+```
+
+## Accessibility
+
+The target is WCAG 2.2 AA in both themes. axe-core runs on every page, on a desktop and a phone, before each deployment; it is a floor, not a certificate, and the site has not been tested by screen reader users yet. The shared accessibility panel adjusts text and contrast and does not make a site compliant.
+
+## Project Structure
+
+```
+Obwodnik/
+├── .docs/               Architecture, data sources, roadmap, TODO
+├── .github/workflows/   deploy.yml
+├── .tools/scripts/      Secrets scan, server, brand assets, screenshots
+├── docs/readme/         Banner and screenshots
+├── lang/                Interface and task texts, Polish and English
+├── public/              Icons, theme, service worker, shared panels
+├── src/lib/sim/         The simulation and the diagnosis
+├── src/lib/draw/        Symbols, pictures, routing, figures
+├── src/lib/content/     Chapters, glossary, sources
+├── src/components/      Bench and page parts
+├── src/pages/           Routes for both languages
+└── tests/               Unit, crawl, bench and axe tests
+```
+
+## Support
+
+Obwodnik is free, without ads and without tracking. You can support it through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko). Corrections from electricians are worth just as much: open an [issue](https://github.com/dawidolko/Obwodnik/issues).
+
+## License
+
+MIT, see [LICENSE](LICENSE). Encode Sans is licensed under the SIL Open Font License.
+
+## Author
+
+**Dawid Olko**: [dawidolko.pl](https://dawidolko.pl) · [GitHub](https://github.com/dawidolko)

@@ -1,0 +1,88 @@
+---
+/*
+ * The free bench. The island gets only the texts it needs, already in the
+ * page's language.
+ */
+import Bench from '../../components/bench/Bench.svelte';
+import PageHead from '../../components/PageHead.astro';
+import Safety from '../../components/Safety.astro';
+import Layout from '../../layouts/Layout.astro';
+import { benchTexts } from '../../lib/describe';
+import { texts } from '../../lib/i18n';
+import { lessonWords } from '../../lib/lesson-texts';
+import { LESSONS } from '../../lib/lessons';
+import { langPaths, link } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.bench;
+---
+
+<Layout
+  lang={lang}
+  page="bench"
+  title={page.title}
+  description={page.description}
+  crumbs={[{ name: page.name, page: 'bench' }]}
+>
+  <PageHead title={t.bench.title} lead={t.bench.intro} />
+  <div class="wide">
+    <Bench
+      client:load
+      lang={lang}
+      t={benchTexts(t)}
+      benchUrl={link(lang, 'bench')}
+      examples={LESSONS.map(({ id }) => ({ id, title: lessonWords(lang, id).title }))}
+    />
+    <noscript>
+      <p>{t.bench.loading}</p>
+    </noscript>
+  </div>
+  <div class="shell after">
+    <details open>
+      <summary>{t.bench.help}</summary>
+      <ul>
+        {t.bench.helpList.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <p>
+        <a href={link(lang, 'about')}>{t.home.aboutLink}</a>
+      </p>
+    </details>
+    <Safety lang={lang} short />
+  </div>
+</Layout>
+
+<style>
+  .wide {
+    width: min(100% - 1rem, 100rem);
+    margin-inline: auto;
+  }
+  .after {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 1.8rem;
+  }
+  summary {
+    min-height: 2.75rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  details ul {
+    padding-left: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+  @media (min-width: 64rem) {
+    .after {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+  @media print {
+    .after {
+      display: none;
+    }
+  }
+</style>

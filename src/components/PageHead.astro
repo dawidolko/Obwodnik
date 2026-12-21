@@ -1,0 +1,25 @@
+---
+/*
+ * The opening of an inner page: its one h1 and a lead sentence.
+ */
+interface Props {
+  title: string;
+  lead?: string;
+}
+const { title, lead } = Astro.props;
+---
+
+<div class="shell head">
+  <h1>{title}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</div>
+
+<style>
+  .head {
+    padding-block: 1.1rem 1.6rem;
+  }
+  .lead {
+    margin-top: 0.8rem;
+  }
+</style>

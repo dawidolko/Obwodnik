@@ -1,0 +1,254 @@
+{
+  "checks": {
+    "pressLights": "The LED shines only while the button is pressed",
+    "resistorInLine": "The LED current passes the resistor and the LED survives",
+    "goesOut": "Letting go of the button switches the LED off",
+    "bothWork": "The LED and the buzzer work together",
+    "bothStop": "Nothing works without the button",
+    "fullVoltage": "Every load gets the full voltage",
+    "switchWorks": "The switch turns the lamp on and off",
+    "breakerCuts": "The circuit breaker cuts the whole circuit",
+    "earthed": "Metal cases are joined to PE",
+    "clean": "The simulation sees no dangers or mistakes",
+    "lampDead": "Switched off, the lamp has no voltage",
+    "eachOwn": "Each rocker switches a different group",
+    "together": "Both rockers together light everything",
+    "bothLight": "One switch controls both lamps",
+    "fullBrightness": "Both lamps shine at full brightness",
+    "everyFlip": "Every flip, in every position, changes the lamp",
+    "dims": "The knob changes the brightness",
+    "deviceWorks": "The appliance in the socket works",
+    "size25": "The socket wires are at least 2.5 mm²",
+    "allWork": "All sockets work",
+    "ownBreakers": "Each circuit has its own breaker",
+    "heats": "The heater heats",
+    "leakTrips": "A leak trips the residual-current device",
+    "allThroughRcd": "Both circuits pass the residual-current device",
+    "isolatorCuts": "The switch-disconnector cuts everything",
+    "rings": "The bell rings only while the push is held",
+    "lowSide": "The bell and the push have no connection to the 230 V mains",
+    "lightsOnMotion": "Movement turns the lamp on",
+    "goesOutLater": "The lamp goes out by itself after the set time",
+    "eitherButton": "Each button turns the light on",
+    "motorRuns": "The switch starts and stops the motor",
+    "ownControl": "The control circuit has its own breaker"
+  },
+  "lessons": {
+    "led": {
+      "title": "The first LED",
+      "goal": "Light the LED with a button without burning it out.",
+      "intro": "On the board are a 9 V battery, a button, a resistor and an LED. Current should leave the plus, pass everything in turn and come back to the minus.",
+      "hints": [
+        "Start at the battery plus and run a wire to the button.",
+        "From the button go to the resistor, and from the resistor to the plus of the LED.",
+        "The minus of the LED goes back to the battery minus."
+      ],
+      "why": "An LED takes as much current as it gets. The 470 Ω resistor leaves about 15 mA: 2 V stay on the LED and the rest of the voltage drops across the resistor.",
+      "real": "A 9 V battery is safe for practice on a table. It is a good first step before anybody thinks about the 230 V mains."
+    },
+    "parallel": {
+      "title": "Two loads side by side",
+      "goal": "Switch an LED and a buzzer with one button, each at full voltage.",
+      "intro": "Connect two branches in parallel: one is the resistor with the LED, the other is the buzzer.",
+      "hints": [
+        "Two wires may leave terminal 2 of the button.",
+        "The first goes through the resistor to the LED, the second straight to the buzzer plus.",
+        "Both minuses go back to the battery minus."
+      ],
+      "why": "In parallel every branch gets the full voltage of the source and its own current. If the buzzer stood in series with the LED, they would share the voltage.",
+      "real": "Lamps and sockets at home are joined the same way, side by side. That is why taking out one bulb does not switch off the rest."
+    },
+    "lamp": {
+      "title": "One lamp, one switch",
+      "goal": "Wire a lamp controlled by a switch, with protection and a protective conductor.",
+      "intro": "The supply is at the top and the B10 breaker below it. The line passes the breaker and the switch, while N and PE go straight to the lamp.",
+      "hints": [
+        "L of the supply to terminal 1 of the breaker, terminal 2 to L of the switch.",
+        "From the switch terminal with the arrow go to L of the lamp.",
+        "N of the supply to N of the lamp, PE to PE. The switch does not break these two."
+      ],
+      "why": "The switch breaks the line, so there is no voltage at the lamp when it is off. The breaker comes first because it has to protect everything behind it.",
+      "real": "A lighting circuit is separate from the sockets. Joints are made in boxes and fittings, never inside a wall without a box."
+    },
+    "neutral": {
+      "title": "Find the fault: the lamp goes out, and yet",
+      "goal": "The lamp switches on and off, but the circuit is dangerous. Correct it.",
+      "intro": "Somebody wired this before you. Check the list of connections: which conductor goes through the switch?",
+      "hints": [
+        "Switch the lamp off and see which wires are still highlighted.",
+        "The line reaches the lamp straight from the breaker, and the switch sits in N.",
+        "Remove the three wires at the switch and the lamp. Take the line through the switch and N straight to the lamp."
+      ],
+      "why": "A broken N puts the lamp out because the current has no way back. The lamp holder stays live, though, and waits for somebody's hand.",
+      "real": "Training material of the Polish association SEP says it plainly: single-pole switches go only into line conductors. This is checked when an installation is accepted."
+    },
+    "twoGang": {
+      "title": "A ceiling light with two rockers",
+      "goal": "The left rocker lights one group of bulbs, the right one the other.",
+      "intro": "A two-gang switch has a common L terminal and two outputs. The ceiling light has two line terminals and one N.",
+      "hints": [
+        "One wire from the breaker goes to L of the switch.",
+        "Join output 1 to L1 and output 2 to L2.",
+        "N and PE are shared by the whole light."
+      ],
+      "why": "Each group has its own line conductor after the switch and comes back through the shared N. That is why such a light needs one more conductor.",
+      "real": "It helps when the two wires after the switch have different colours, for example black and grey. They are easier to tell apart in the box later."
+    },
+    "twoLamps": {
+      "title": "Two lamps and connectors",
+      "goal": "Light two lamps with one switch, splitting the wires with connectors.",
+      "intro": "You have three connectors for three wires each: one for the line after the switch, one for N and one for PE.",
+      "hints": [
+        "Decide which connector is for what and stick to it.",
+        "The wire from the switch enters a connector and two leave it: one to L of each lamp.",
+        "Do the same with N and with PE."
+      ],
+      "why": "Lamps in parallel get 230 V each. In series they would share the voltage and both would be dim.",
+      "real": "Three connectors like these are what a typical junction box holds. The box has to stay accessible so somebody can look inside."
+    },
+    "twoWay": {
+      "title": "Two-way switching",
+      "goal": "Control one lamp from two places.",
+      "intro": "A two-way switch has a common terminal P and two outputs, 1 and 2. Two wires run between the switches.",
+      "hints": [
+        "The line from the breaker goes to P of the first switch.",
+        "Join 1 to 1 and 2 to 2 between the switches.",
+        "From P of the second switch go to the lamp."
+      ],
+      "why": "In every position the line is on one of the two wires between the switches. The lamp shines when both switches point at the same wire, so moving either one always changes the lamp.",
+      "real": "Swapping 1 and 2 does no harm. Mixing up P with 1 does: the lamp then works only in some positions. It is a common mistake after a switch is replaced."
+    },
+    "intermediate": {
+      "title": "Intermediate switch, three places",
+      "goal": "Control one lamp from three places.",
+      "intro": "An intermediate switch stands between two two-way switches. It swaps the wires: once it joins 1 with 3 and 2 with 4, once crosswise.",
+      "hints": [
+        "Start as with two-way switching: line to P of the first, lamp from P of the last.",
+        "Both wires from the first switch go to 1 and 2 of the intermediate one.",
+        "From 3 and 4 of the intermediate switch go to 1 and 2 of the last."
+      ],
+      "why": "The intermediate switch changes which wire carries the line, so it acts as one more flip. Each further intermediate switch adds another place.",
+      "real": "Terminal marks of intermediate switches differ between makers, so the diagram on the package is read before fitting one."
+    },
+    "dimmer": {
+      "title": "A lamp with a dimmer",
+      "goal": "Use a dimmer instead of an ordinary switch and change the brightness.",
+      "intro": "A dimmer goes where a switch goes: into the line conductor. Select the dimmer to set its level.",
+      "hints": [
+        "The line from the breaker goes to L of the dimmer.",
+        "The terminal with the arrow is the output to the lamp.",
+        "Take N and PE straight to the lamp."
+      ],
+      "why": "In the simulation the dimmer lowers the voltage at the lamp. At half the voltage a filament lamp takes a quarter of the power.",
+      "real": "Real dimmers cut away parts of the voltage wave, and an LED source has to be marked as dimmable and match the dimmer."
+    },
+    "socket": {
+      "title": "One socket with earth",
+      "goal": "Supply a kettle from a socket protected by a B16 breaker.",
+      "intro": "The socket has three terminals. Set the size to 2.5 mm² and take L through the breaker, N and PE straight.",
+      "hints": [
+        "L of the supply to the breaker, from the breaker to L of the socket.",
+        "N to N, PE to PE.",
+        "If the checklist complains about the size, select the wire and change it to 2.5 mm²."
+      ],
+      "why": "A 2200 W kettle draws almost 10 A. A 2.5 mm² cable in a conduit on a wall carries about 23 A for long, so a 16 A breaker trips before the cable overheats.",
+      "real": "In a flat a 30 mA residual-current device stands before such a circuit. You will add it in the consumer unit section."
+    },
+    "socketRow": {
+      "title": "Three sockets in one circuit",
+      "goal": "Connect three sockets to one breaker, all at full voltage.",
+      "intro": "The wires pass from socket to socket: L to L, N to N, PE to PE.",
+      "hints": [
+        "First wire one socket as in the previous task.",
+        "From its terminals take three wires to the second socket, and from the second to the third.",
+        "All the wires are 2.5 mm²."
+      ],
+      "why": "The sockets are in parallel although the cable goes from one to the next. Each sees the same 230 V, and the currents add up in the first section.",
+      "real": "A broken PE in one socket removes the protection from all the next ones. That is why PE continuity is measured at every point."
+    },
+    "overload": {
+      "title": "Two kettles and one breaker",
+      "goal": "Split two strong loads between two circuits and correct the wire sizes.",
+      "intro": "Two kettles hang on one B16 and on 1.5 mm² wires. Everything works, and yet the simulation warns. A second breaker is waiting.",
+      "hints": [
+        "Remove the L connection between the sockets.",
+        "Feed the second breaker with a link from terminal 1 of the first, and take L from it to the second socket.",
+        "Change the size of all the socket wires to 2.5 mm²."
+      ],
+      "why": "Together they draw about 18 A. A 16 A breaker may put up with such a small excess for more than an hour, while a 1.5 mm² cable is already overloaded.",
+      "real": "Polish rules ask for a separate circuit for kitchen sockets and for appliances that need their own protection."
+    },
+    "residual": {
+      "title": "Residual-current device",
+      "goal": "Take the heater circuit through a residual-current device and test that it reacts to a leak.",
+      "intro": "Both conductors, L and N, pass through this device. The circuit breaker comes after it, and only the line goes through that.",
+      "hints": [
+        "L and N of the supply enter the residual-current device at the top, at 1 and N.",
+        "From its lower terminal 2 go to the breaker and from there to L of the heater.",
+        "Join N of the heater to the lower N of the device. PE goes around both devices."
+      ],
+      "why": "The device compares the outgoing current with the returning one. If N of the load goes around it, there is always a difference and it trips at once. Select the heater and set a leak to see a genuine trip.",
+      "real": "A residual-current device does not protect against a short circuit or against touching L and N at once. It adds to PE and circuit breakers and does not replace them."
+    },
+    "smallBoard": {
+      "title": "A small consumer unit",
+      "goal": "Wire a consumer unit with a switch-disconnector, a residual-current device and two circuits: light and socket.",
+      "intro": "The longest task. Work from the top: supply, switch-disconnector, residual-current device, breakers, N and PE bars, and the loads at the end.",
+      "hints": [
+        "L and N pass the switch-disconnector and the residual-current device. PE goes from the supply straight to the PE bar.",
+        "N from the bottom of the residual-current device goes to the N bar, and from there to the lamp and the socket.",
+        "Split the line after the device between both breakers with a link. B10 is the light through the switch, 1.5 mm². B16 is the socket, 2.5 mm²."
+      ],
+      "why": "The order makes sense: the switch-disconnector cuts everything, the residual-current device watches both circuits for leaks, and each breaker protects its own cable. A short in the lamp does not switch off the socket.",
+      "real": "A real consumer unit also has surge protection, usually several residual-current devices and a label for every circuit. Its layout comes from a design."
+    },
+    "bell": {
+      "title": "A doorbell with a transformer",
+      "goal": "Connect an 8 V bell so that the push by the door has no contact with the mains.",
+      "intro": "The transformer has two sides: 230 V at the top and 8 V at the bottom. The push and the bell are only on the lower side.",
+      "hints": [
+        "L through the breaker to L of the transformer, N straight to N.",
+        "From one 8 V terminal go through the push to the bell.",
+        "The other bell terminal returns to the other 8 V terminal."
+      ],
+      "why": "The windings of the transformer are not joined by a wire, so the bell circuit is separated from the mains. There are only a few volts in the push.",
+      "real": "In Poland a flat in a multi-family building must have a doorbell, with the push placed 0.8 to 1.2 m above the floor."
+    },
+    "motion": {
+      "title": "A light that sees movement",
+      "goal": "The lamp should light when somebody walks past and go out by itself.",
+      "intro": "The sensor has a permanent supply from L and N. Only its L' output takes the line to the lamp.",
+      "hints": [
+        "The sensor needs both L and N, otherwise it detects nothing.",
+        "Join the L' output to L of the lamp.",
+        "N of the supply goes to two places: the sensor and the lamp. Then click the sensor to let somebody walk past."
+      ],
+      "why": "The sensor is a switch that needs current itself. That is why it gets N, although an ordinary switch does not need it.",
+      "real": "Older switch boxes often have no N, and then such a sensor will not work without adding a conductor."
+    },
+    "stairs": {
+      "title": "Stairwell timer",
+      "goal": "Two buttons on a staircase light the lamp for 20 seconds.",
+      "intro": "The timer needs a permanent L and N. The buttons pass the line to its S terminal for a moment.",
+      "hints": [
+        "L after the breaker goes to two places: the timer and the buttons.",
+        "Join both buttons in parallel: a shared line on one side, a shared wire to S on the other.",
+        "The output of the timer goes to L of the lamp."
+      ],
+      "why": "A button only gives a signal while the lamp current flows through the timer. That is why there can be many buttons, one on every floor.",
+      "real": "Makers mark the terminals differently and offer three-wire and four-wire connections. The diagram in the manual of the given timer applies."
+    },
+    "contactor": {
+      "title": "A motor with a contactor",
+      "goal": "Start a three-phase motor with a small switch, through a contactor.",
+      "intro": "There are two circuits here. Power: three lines through the C10 breaker and the contacts to the motor. Control: one line through B6 and the switch to the coil.",
+      "hints": [
+        "Three lines: supply, breaker, contacts 1, 3, 5 of the contactor, and from 2, 4, 6 to U, V, W of the motor.",
+        "Feed the control breaker from L1. From it go through the switch to A1.",
+        "Join A2 of the coil to N. The motor has no N, but it does have PE."
+      ],
+      "why": "The switch carries only the small coil current, while the large motor current flows through the contacts. The control circuit has its own, smaller breaker.",
+      "real": "A motor also needs overload protection matched to its current, usually a motor protection switch. This simulation does not have one."
+    }
+  }
+}
