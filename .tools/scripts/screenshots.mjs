@@ -1,7 +1,7 @@
 /*
- * Takes the README pictures from the served build: the home page, a solved
- * task, a small consumer unit as devices and as a diagram, a chapter and the
- * phone views.
+ * Takes the README pictures from the served build: the home page, a part in
+ * 3D, a solved task, a small consumer unit as devices and as a diagram, and
+ * the phone views.
  *
  *   npm run build && npm run serve & npm run screenshots
  */
@@ -13,10 +13,19 @@ const phone = { viewport: { width: 390, height: 844 } };
 
 for (const colorScheme of ['light', 'dark']) {
   const home = await open(browser, '/en/', { colorScheme });
+  await home.waitForSelector('.device.live');
+  await home.waitForTimeout(1800);
   await home.screenshot(file(`home-${colorScheme}`));
   await home.context().close();
 
+  const part = await open(browser, '/en/symbols/contactor/', { colorScheme });
+  await part.waitForSelector('.device.live');
+  await part.waitForTimeout(1800);
+  await part.screenshot(file(`part-${colorScheme}`));
+  await part.context().close();
+
   const small = await open(browser, '/en/', { colorScheme, ...phone });
+  await small.waitForTimeout(1800);
   await small.screenshot(file(`home-phone-${colorScheme}`));
   await small.context().close();
 

@@ -3,7 +3,8 @@
  * the text list each wire a real circuit in the built site, and the lamp has
  * to answer. Also undo, moving, panning, the schematic view, sharing by link,
  * saving, the files, faults and their explanation, progress of the tasks and
- * work without a network.
+ * work without a network. And the models: the names on the stage, the choice
+ * by photograph, and the still picture where the browser has no WebGL.
  *
  *   npm run build && npm run serve & npm run test:bench
  */
@@ -33,6 +34,8 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
 {
   const page = await open(browser, '/');
   const status = page.locator('.hero-board .status');
+  await status.scrollIntoViewIfNeeded();
+  await page.waitForSelector('astro-island:not([ssr]) .hero-board');
   await page.mouse.click(...(await spot(page, 'S1.1')));
   await page.mouse.click(...(await spot(page, 'E1.L')));
   check((await status.getAttribute('class')) !== null, 'home: status line is present');
@@ -47,6 +50,48 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   );
   check(page.errors.length === 0, 'home: no errors in the console', page.errors.join('; '));
   await page.context().close();
+}
+
+/* The models: names, choice, turning, the list of terminals, no WebGL. */
+{
+  const page = await open(browser, '/');
+  await page.waitForSelector('.device.live .tag.seen');
+  check((await page.locator('.tag.seen').count()) === 4, 'model: four terminals carry names');
+  await page.getByRole('button', { name: 'Gniazdo z uziemieniem' }).click();
+  check(
+    (await page.locator('.now strong').innerText()) === 'Gniazdo z uziemieniem',
+    'model: a photograph changes the device',
+  );
+  await page.waitForTimeout(900);
+  check((await page.locator('.tag.seen').count()) === 0, 'model: hidden terminals have no names');
+  await page.getByRole('button', { name: 'Pokaż zaciski' }).click();
+  await page.waitForTimeout(1500);
+  check((await page.locator('.tag.seen').count()) === 3, 'model: the back shows L, N and PE');
+  check(page.errors.length === 0, 'model: no errors in the console', page.errors.join('; '));
+
+  await page.goto(`${HOME}/symbols/socket/`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('.device.live');
+  await page.getByRole('button', { name: /^PE Uziemienie/ }).focus();
+  await page.waitForTimeout(1500);
+  check(
+    (await page.locator('.tag.seen.active').count()) === 1,
+    'model: a terminal from the list turns the model to it',
+  );
+  await page.context().close();
+
+  const bare = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await bare.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  const plain = await bare.newPage();
+  await plain.goto(`${HOME}/symbols/mcb/`, { waitUntil: 'networkidle' });
+  await plain.waitForTimeout(400);
+  check(
+    (await plain.locator('.device.live').count()) === 0 &&
+      (await plain.locator('.device img').evaluate((image) => image.naturalWidth > 0)),
+    'model: without WebGL the still picture stays',
+  );
+  await bare.close();
 }
 
 /* A task by mouse: some wires by dragging, some by two clicks. */

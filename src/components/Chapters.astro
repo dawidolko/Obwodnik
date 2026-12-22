@@ -1,9 +1,11 @@
 ---
 /*
- * The chapters as cards, in the order they are meant to be read.
+ * The chapters as cards with a photograph, in the order they are meant to be
+ * read.
  */
+import { ARTICLE_PHOTOS } from '../lib/content/photos';
 import { texts } from '../lib/i18n';
-import { ARTICLES, type Lang, link } from '../lib/site';
+import { ARTICLES, type Lang, link, photoUrl } from '../lib/site';
 
 interface Props {
   lang: Lang;
@@ -16,6 +18,13 @@ const t = texts(lang);
 <ol>
   {ARTICLES.map((id, index) => (
     <li class="sheet">
+      <img
+        src={photoUrl(ARTICLE_PHOTOS[id]![0]!.id, true)}
+        alt=""
+        width="480"
+        height="300"
+        loading="lazy"
+      />
       <span class="number" aria-hidden="true">
         {index + 1}
       </span>
@@ -40,24 +49,33 @@ const t = texts(lang);
     display: grid;
     align-content: start;
     gap: 0.35rem;
-    padding: 1.2rem 1.3rem 1.4rem;
-    transition:
-      border-color 0.2s,
-      translate 0.2s;
+    padding-bottom: 1.4rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  li > :not(img) {
+    margin-inline: 1.2rem;
   }
   li:hover,
   li:focus-within {
-    border-color: var(--neutral);
-    translate: 0 -3px;
+    border-color: var(--ink);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 10rem;
+    object-fit: cover;
   }
   .number {
     display: grid;
     place-items: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    margin-bottom: 0.3rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin-top: -1.5rem;
+    border: 3px solid var(--plate);
     border-radius: 50%;
-    background: var(--tint);
+    background: var(--main);
+    color: var(--on-main);
     font-weight: 740;
     font-variant-numeric: tabular-nums;
   }

@@ -22,7 +22,7 @@
     "home": {
       "name": "Start",
       "title": "Obwodnik: połącz obwód i zobacz, czy działa",
-      "description": "Nauka instalacji elektrycznych na ekranie: przeciągasz przewody między zaciskami, a symulacja pokazuje, co świeci, co wyłączyło i dlaczego. Bez reklam i kont."
+      "description": "Obróć w 3D aparaty z rozdzielnicy, poznaj nazwy zacisków, a potem połącz obwód: symulacja pokaże, co świeci, co wyłączyło i dlaczego. Bez reklam i kont."
     },
     "bench": {
       "name": "Stół montażowy",
@@ -422,7 +422,7 @@
     "problemSame": "To ten sam zacisk.",
     "problemDouble": "Te zaciski są już połączone.",
     "problemFull": "Na planszy nie zmieści się więcej części ani przewodów.",
-    "picked": "Zacisk {ref}. Wybierz drugi zacisk.",
+    "picked": "Zacisk {ref}: {name}. Wybierz drugi zacisk.",
     "connected": "Połączono {a} z {b}, przewód {colour}.",
     "removed": "Usunięto {name}.",
     "added": "Dodano {name}, {id}.",
@@ -448,7 +448,8 @@
     "tipUse": "Klikaj dźwignie i klawisze na aparatach. Pod prądem przewody się poruszają.",
     "wireLabel": "Przewód",
     "aboutPart": "Opis i zdjęcia",
-    "quick": "Szybkie działania"
+    "quick": "Szybkie działania",
+    "endsOf": "Zaciski i przewody"
   },
   "severity": {
     "danger": "Niebezpieczne",
@@ -708,8 +709,6 @@
     }
   },
   "home": {
-    "h1": "Brakuje jednego przewodu.",
-    "lead": "Dotknij zacisku ↓ przy łączniku S1, potem zacisku L przy lampie E1. Jeśli dobrze połączysz, lampa zaświeci.",
     "waiting": "Lampa czeka na fazę.",
     "connectedOff": "Przewód jest. Teraz załącz łącznik S1.",
     "solved": "Świeci. Płynie {amps} A i tak samo działa każdy obwód na tej stronie.",
@@ -733,7 +732,16 @@
     "partsTitle": "Poznaj części, zanim je połączysz",
     "partsText": "Każda ma własną stronę: gdzie się ją spotyka, który przewód gdzie wchodzi, jaki błąd zdarza się najczęściej i jak wygląda na prawdziwych zdjęciach.",
     "partsAll": "Zobacz wszystkie części ({n})",
-    "toLessonsShort": "Zacznij pierwsze zadanie"
+    "toLessonsShort": "Zacznij pierwsze zadanie",
+    "puzzleTitle": "Brakuje jednego przewodu.",
+    "puzzleText": "Dotknij zacisku ↓ przy łączniku S1, potem zacisku L przy lampie E1. Jeśli dobrze połączysz, lampa zaświeci.",
+    "h1": "Obróć, rozpoznaj, podłącz.",
+    "lead": "Obejrzyj z każdej strony aparaty z rozdzielnicy i ze ściany, sprawdź, który przewód wchodzi do którego zacisku, a potem połącz obwód na ekranie.",
+    "devices": "Wybierz aparat",
+    "devicePage": "Opis i podłączenie",
+    "boardTitle": "Tak wygląda prawdziwa rozdzielnica",
+    "boardText": "Zdjęcie z polskiego domu. Wskaż aparat na zdjęciu albo na liście, żeby zobaczyć, co to jest i do czego służy.",
+    "boardAlt": "Otwarta rozdzielnica domowa: trzy rzędy aparatów na szynach, listwy z przewodami niebieskimi i żółto-zielonymi."
   },
   "knowledge": {
     "intro": "Osiem rozdziałów, od napięcia do pomiarów. Możesz czytać po kolei albo wejść prosto w to, czego szukasz.",
@@ -749,7 +757,7 @@
     "photos": "Tak to wygląda naprawdę"
   },
   "symbols": {
-    "intro": "Trzydzieści pięć części, z których składa się domowa instalacja i pierwsze układy na baterię. Otwórz kartę, a zobaczysz symbol, zaciski, sposób łączenia, typowy błąd i zdjęcia prawdziwego aparatu.",
+    "intro": "Trzydzieści pięć części, z których składa się domowa instalacja i pierwsze układy na baterię. Otwórz kartę: obrócisz model, sprawdzisz nazwy zacisków i zobaczysz prawdziwy aparat.",
     "looks": "wygląd",
     "symbol": "symbol",
     "terminals": "Zaciski",
@@ -764,18 +772,20 @@
     "mistake": "Najczęstszy błąd",
     "look": "Jak poznać prawdziwy aparat",
     "photos": "Prawdziwe zdjęcia",
-    "photosNote": "Zdjęcia są na Wikimedia Commons. Odnośnik otwiera ich stronę z autorem i licencją.",
+    "photosNote": "Zdjęcia pochodzą z Wikimedia Commons i zostały pomniejszone. Podpis prowadzi do oryginału i licencji.",
     "photoBy": "Autor: {author}, licencja {licence}",
-    "noPhotos": "Tej części nie ma jeszcze wśród zdjęć na wolnej licencji, które sprawdzono.",
+    "noPhotos": "Tej części nie ma jeszcze wśród sprawdzonych zdjęć na wolnej licencji.",
     "mark": "Oznaczenie zacisku",
     "carries": "Zadania z tą częścią",
     "source": "Źródło",
     "previous": "Poprzednia część",
     "next": "Następna część",
     "title": "{name}: opis i podłączenie | Obwodnik",
-    "description": "Zobacz symbol, zaciski, typowy błąd i zdjęcia.",
+    "description": "Obróć model 3D, sprawdź zaciski i zobacz zdjęcia.",
     "tryIt": "Wypróbuj na stole",
-    "group": "Rodzaj"
+    "group": "Rodzaj",
+    "original": "oryginał",
+    "drawn": "Na schemacie i na stole"
   },
   "calculators": {
     "intro": "Wpisz swoje liczby, wynik zmienia się od razu. Pod każdym jest wzór i podstawienie, żeby dało się go sprawdzić na kartce.",
@@ -907,5 +917,25 @@
     "measurements": "Kto, kiedy i co mierzy",
     "faults": "Objawy, przyczyny, granice",
     "tools": "Wskaźnik, mierniki, złączki"
+  },
+  "model": {
+    "label": "Model 3D: {name}",
+    "drag": "Chwyć i obróć",
+    "left": "Obróć w lewo",
+    "right": "Obróć w prawo",
+    "ends": "Pokaż zaciski",
+    "front": "Pokaż przód",
+    "closer": "Przybliż",
+    "further": "Oddal",
+    "terminals": "Co gdzie podłączyć",
+    "choose": "Wybierz zacisk, a model pokaże jego miejsce.",
+    "noTerminals": "Ta część nie ma zacisków.",
+    "photo": "Zdjęcie: {author}, {licence}",
+    "authors": "Autorzy wszystkich zdjęć",
+    "photoAlt": "Zdjęcie: {text}"
+  },
+  "photoCredits": {
+    "title": "Autorzy zdjęć",
+    "text": "Wszystkie zdjęcia aparatów pochodzą z Wikimedia Commons. Zostały pomniejszone i zapisane w formacie WebP, a poza tym są bez zmian. Licencja MIT kodu strony ich nie obejmuje: każde ma własną."
   }
 }

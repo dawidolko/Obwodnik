@@ -1,21 +1,26 @@
 ---
 /*
- * The home page: a circuit with one wire missing, the tasks as a circuit
- * schedule, a plan of a flat, the chapters and the reference pages, and a
- * plain word about real installations.
+ * The home page: a device to turn with photographs of the real ones, a real
+ * consumer unit with every device named, a circuit with one wire missing, the
+ * tasks as a circuit schedule, a plan of a flat, the chapters and the
+ * reference pages, and a plain word about real installations.
  */
 import Chapters from '../../components/Chapters.astro';
 import Hero from '../../components/bench/Hero.svelte';
+import Showcase from '../../components/model/Showcase.svelte';
 import PartCard from '../../components/PartCard.astro';
+import RealBoard from '../../components/RealBoard.astro';
 import Safety from '../../components/Safety.astro';
 import Schedule from '../../components/Schedule.astro';
 import Layout from '../../layouts/Layout.astro';
+import { SHOTS } from '../../lib/content/photos';
 import { benchTexts } from '../../lib/describe';
+import { deviceOf } from '../../lib/device';
 import { flat } from '../../lib/draw/figures';
 import { fill, texts } from '../../lib/i18n';
 import { LESSONS } from '../../lib/lessons';
 import { PART_TYPES, type PartType } from '../../lib/sim';
-import { langPaths, link, NAV } from '../../lib/site';
+import { langPaths, link, NAV, partPath, photoUrl } from '../../lib/site';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
@@ -32,6 +37,27 @@ const shown: PartType[] = [
   'contactor',
   'led',
 ];
+const exhibits = (
+  [
+    ['rcd2', SHOTS.rcdEaton],
+    ['mcb', SHOTS.mcbHager],
+    ['socket', SHOTS.socketE],
+    ['switchTwoWay', SHOTS.switchMulti],
+    ['contactor', SHOTS.contactorDin],
+    ['joint3', SHOTS.wago3],
+    ['motor', SHOTS.motor],
+  ] as const
+).map(([type, photo]) => ({
+  ...deviceOf(lang, type),
+  href: link(lang, partPath(type)),
+  photo: {
+    src: photoUrl(photo.id, true),
+    page: photo.page,
+    author: photo.author,
+    licence: photo.licence,
+    licenceUrl: photo.licenceUrl,
+  },
+}));
 const reference = [NAV[4], NAV[3], 'glossary'] as const;
 ---
 
@@ -58,9 +84,7 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
     <div class="shell">
       <div class="words">
         <h1>{t.home.h1}</h1>
-        <p class="lead" id="hero-lead">
-          {t.home.lead}
-        </p>
+        <p class="lead">{t.home.lead}</p>
         <p class="go">
           <a class="btn btn-main btn-large" href={link(lang, 'lessons')}>
             {t.home.toLessons}
@@ -70,7 +94,33 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
           </a>
         </p>
       </div>
-      <Hero client:load lang={lang} t={benchTexts(t)} />
+      <Showcase
+        client:load
+        exhibits={exhibits}
+        t={t.model}
+        words={{ devices: t.home.devices, devicePage: t.home.devicePage }}
+        authors={`${link(lang, 'sources')}#photos`}
+      />
+    </div>
+  </section>
+
+  <section class="shell part">
+    <div class="intro">
+      <h2>{t.home.boardTitle}</h2>
+      <p>{t.home.boardText}</p>
+    </div>
+    <RealBoard lang={lang} />
+  </section>
+
+  <section class="band puzzle">
+    <div class="shell">
+      <div>
+        <h2>{t.home.puzzleTitle}</h2>
+        <p class="lead" id="hero-lead">
+          {t.home.puzzleText}
+        </p>
+      </div>
+      <Hero client:visible lang={lang} t={benchTexts(t, lang)} />
     </div>
   </section>
 
@@ -150,33 +200,50 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
 
 <style>
   .hero {
-    padding-block: 1.8rem 3rem;
-    background-image: linear-gradient(to right, transparent 25%, var(--band-high));
+    padding-block: 1.4rem 2.2rem;
+    background-image: radial-gradient(56rem 36rem at 70% 32%, #4a545c, transparent 72%);
+  }
+  .hero > .shell {
+    display: grid;
+    gap: 1rem 2rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4rem);
+    font-weight: 780;
+  }
+  .band .lead {
+    margin-top: 0.9rem;
+    color: var(--on-band-soft);
+  }
+  @media (max-width: 40rem) {
+    .hero .btn {
+      min-height: 3rem;
+      padding-inline: 0.9rem;
+      font-size: 1rem;
+    }
+  }
+  .puzzle {
+    position: relative;
+    margin-top: 4.5rem;
+    padding-block: 2.6rem 3rem;
   }
   /* The room gets lighter when the visitor has lit the lamp. */
-  .hero::before {
+  .puzzle::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(70rem 40rem at 78% 40%, rgb(255 207 26 / 0.42), transparent 70%);
+    background: radial-gradient(70rem 40rem at 78% 40%, rgb(255 194 26 / 0.42), transparent 70%);
     opacity: 0;
     transition: opacity 0.9s;
     pointer-events: none;
   }
-  .hero:has(:global(.hero-board.on))::before {
+  .puzzle:has(:global(.hero-board.on))::before {
     opacity: 1;
   }
-  .hero {
-    position: relative;
-  }
-  .hero > .shell {
+  .puzzle > .shell {
     position: relative;
     display: grid;
     gap: 1.6rem;
-  }
-  .hero .lead {
-    margin-top: 0.8rem;
-    color: var(--on-band-soft);
   }
   .go {
     display: flex;
@@ -186,9 +253,6 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
   }
   .part {
     margin-top: 4.5rem;
-  }
-  .hero + .part {
-    margin-top: 3.2rem;
   }
   .intro {
     margin-bottom: 1.6rem;
@@ -229,11 +293,12 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
     max-width: none;
   }
   @media (min-width: 64rem) {
-    .hero {
-      padding-block: 3rem 3.6rem;
-    }
     .hero > .shell {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+      align-items: center;
+    }
+    .puzzle > .shell {
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
       align-items: center;
       gap: 2.8rem;
     }

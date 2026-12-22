@@ -1,0 +1,194 @@
+---
+/*
+ * A photograph of a real consumer unit with every device on it named. Pointing
+ * at a device lights its name and the other way round. The areas over the
+ * picture are for the pointer only: the same links are in the list.
+ */
+import { BOARD } from '../lib/content/board';
+import { SHOTS } from '../lib/content/photos';
+import { texts } from '../lib/i18n';
+import { CATALOG } from '../lib/sim';
+import { type Lang, link, partPath, photoUrl } from '../lib/site';
+import Credit from './Credit.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = texts(lang);
+const photo = SHOTS.railBoard;
+const items = BOARD.map((item) => ({
+  ...item,
+  href: link(lang, item.page in CATALOG ? partPath(item.page) : item.page),
+}));
+---
+
+<div class="real">
+  <figure>
+    <div class="picture">
+      <img
+        src={photoUrl(photo.id)}
+        alt={t.home.boardAlt}
+        width={photo.width}
+        height={photo.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <svg viewBox={`0 0 ${photo.width} ${photo.height}`} aria-hidden="true">
+        {items.map(({ areas, href }, i) => (
+          <a href={href} tabindex="-1" data-item={i}>
+            {areas.map(([x, y, w, h], n) => (
+              <>
+                <rect x={x} y={y} width={w} height={h} rx="8" />
+                {n === 0 && (
+                  <>
+                    <circle cx={x + w / 2} cy={y + 2} r="21" />
+                    <text x={x + w / 2} y={y + 11} text-anchor="middle">
+                      {i + 1}
+                    </text>
+                  </>
+                )}
+              </>
+            ))}
+          </a>
+        ))}
+      </svg>
+    </div>
+    <figcaption>
+      <Credit lang={lang} photo={photo} />
+    </figcaption>
+  </figure>
+  <ol>
+    {items.map((item, i) => (
+      <li data-item={i}>
+        <b aria-hidden="true">{i + 1}</b>
+        <div>
+          <a href={item.href}>{item[lang][0]}</a>
+          <p>{item[lang][1]}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.real').forEach((real) => {
+    const mark = (event: Event, on: boolean) => {
+      const item = (event.target as Element).closest<HTMLElement>('[data-item]')?.dataset.item;
+      if (item === undefined) return;
+      real
+        .querySelectorAll(`[data-item="${item}"]`)
+        .forEach((element) => element.classList.toggle('on', on));
+    };
+    for (const name of ['pointerover', 'focusin'])
+      real.addEventListener(name, (event) => mark(event, true));
+    for (const name of ['pointerout', 'focusout'])
+      real.addEventListener(name, (event) => mark(event, false));
+  });
+</script>
+
+<style>
+  .real {
+    display: grid;
+    gap: 1.6rem;
+  }
+  .picture {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  rect {
+    fill: rgb(255 194 26 / 0);
+    stroke: rgb(255 255 255 / 0);
+    stroke-width: 5;
+    transition:
+      fill 0.2s,
+      stroke 0.2s;
+  }
+  circle {
+    fill: #15191c;
+    stroke: #ffffff;
+    stroke-width: 3;
+    transition: fill 0.2s;
+  }
+  text {
+    fill: #ffffff;
+    font-size: 25px;
+    font-weight: 760;
+  }
+  .on rect {
+    fill: rgb(255 194 26 / 0.24);
+    stroke: #ffc21a;
+  }
+  .on circle {
+    fill: #ffc21a;
+  }
+  .on text {
+    fill: #15191c;
+  }
+  ol {
+    display: grid;
+    align-content: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.2s;
+  }
+  li.on {
+    background: var(--plate);
+  }
+  b {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--wall);
+    font-weight: 740;
+  }
+  li.on b {
+    background: var(--main);
+    color: var(--on-main);
+  }
+  li a {
+    color: var(--ink);
+    font-size: 1.08rem;
+    font-weight: 680;
+  }
+  li a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  li p {
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  @media (min-width: 60rem) {
+    .real {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+  }
+</style>

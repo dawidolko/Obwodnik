@@ -1,11 +1,12 @@
 ---
 /*
- * One part as a card: its drawing, what it does and the way to its own page.
+ * One part as a card: its model, a photograph of the real device that opens
+ * when the card is pointed at, what the part does and the way to its page.
  */
-import { picture } from '../lib/draw/picture';
+import { PHOTOS } from '../lib/content/photos';
 import { texts } from '../lib/i18n';
-import { CATALOG, defaultParams, type PartType } from '../lib/sim';
-import { type Lang, link, partPath } from '../lib/site';
+import type { PartType } from '../lib/sim';
+import { type Lang, link, partPath, photoUrl, posterUrl } from '../lib/site';
 
 interface Props {
   lang: Lang;
@@ -14,23 +15,28 @@ interface Props {
 }
 const { lang, type, heading: Heading = 'h3' } = Astro.props;
 const t = texts(lang);
-const { w, h, prefix } = CATALOG[type];
-const inner = picture(
-  { id: prefix, type, x: 0, y: 0, params: defaultParams(type) },
-  { state: { on: true } },
-);
+const photo = PHOTOS[type][0];
 ---
 
 <li class="sheet card" id={type}>
-  <svg viewBox={`-6 -6 ${w + 12} ${h + 12}`} aria-hidden="true" set:html={inner} />
-  <div>
+  <div class="view">
+    <img class="model" src={posterUrl(type)} alt="" width="640" height="640" loading="lazy" />
+    {photo && (
+      <img
+        class="photo"
+        src={photoUrl(photo.id, true)}
+        alt=""
+        width="240"
+        height="240"
+        loading="lazy"
+      />
+    )}
+  </div>
+  <div class="words">
     <Heading>
       <a href={link(lang, partPath(type))}>{t.parts[type].name}</a>
     </Heading>
     <p>{t.parts[type].does}</p>
-    <p class="more" aria-hidden="true">
-      {t.symbols.open}
-    </p>
   </div>
 </li>
 
@@ -41,39 +47,64 @@ const inner = picture(
     flex-direction: column;
     overflow: hidden;
     scroll-margin-top: 1rem;
-    transition:
-      border-color 0.2s,
-      translate 0.2s;
+    transition: border-color 0.2s;
   }
   .card:hover,
   .card:focus-within {
-    border-color: var(--neutral);
-    translate: 0 -3px;
+    border-color: var(--ink);
   }
   .card[hidden] {
     display: none;
   }
-  svg {
+  .view {
+    position: relative;
+    height: 13rem;
+    background: radial-gradient(70% 90% at 50% 40%, #4a545c, #2a3035 75%);
+    overflow: hidden;
+  }
+  .model {
+    position: absolute;
+    inset: 0.6rem 0;
     width: 100%;
-    height: 10rem;
-    padding: 1.1rem;
-    border-bottom: 1px solid var(--line);
-    background: radial-gradient(circle, var(--board-dot) 1.2px, transparent 1.7px) 0 0 / 20px 20px
-      var(--board);
+    height: calc(100% - 1.2rem);
+    object-fit: contain;
+    transition: scale 0.35s;
   }
-  svg :global(*) {
-    transition: translate 0.25s;
+  .card:hover .model {
+    scale: 1.05;
   }
-  div {
+  /* The photograph waits in the corner and grows over the model. */
+  .photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    object-fit: cover;
+    transform: translate(-0.6rem, -0.6rem) scale(0.34);
+    transform-origin: 100% 100%;
+    transition:
+      transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-radius 0.4s;
+  }
+  .card:hover .photo,
+  .card:focus-within .photo {
+    border-radius: 0;
+    transform: none;
+  }
+  .words {
     display: flex;
     flex: 1;
     flex-direction: column;
     gap: 0.35rem;
-    padding: 1rem 1.15rem 1.1rem;
+    padding: 1rem 1.15rem 1.2rem;
   }
   a {
     color: var(--ink);
     text-decoration: none;
+  }
+  .card:hover a {
+    text-decoration: underline;
   }
   a::after {
     content: '';
@@ -92,15 +123,5 @@ const inner = picture(
     font-size: 0.97rem;
     line-height: 1.55;
     color: var(--ink-soft);
-  }
-  .more {
-    margin-top: auto;
-    padding-top: 0.4rem;
-    color: var(--neutral);
-    font-weight: 640;
-  }
-  .card:hover .more {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
 </style>

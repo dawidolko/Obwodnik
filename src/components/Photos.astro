@@ -1,12 +1,13 @@
 ---
 /*
- * Real photographs of a device as links to their pages on Wikimedia Commons,
- * each with what to look at, the author and the licence. Nothing is loaded
- * from there: the site makes no request to other servers.
+ * Photographs of a real device, each with what to look at, its author and its
+ * licence. The files are scaled copies kept with the site, so no request goes
+ * to another server.
  */
 import type { Photo } from '../lib/content/photos';
-import { fill, texts } from '../lib/i18n';
-import type { Lang } from '../lib/site';
+import { texts } from '../lib/i18n';
+import { type Lang, photoUrl } from '../lib/site';
+import Credit from './Credit.astro';
 
 interface Props {
   lang: Lang;
@@ -18,19 +19,25 @@ const t = texts(lang).symbols;
 
 {photos.length > 0 ? (
   <>
-    <ul>
+    <ul class:list={{ one: photos.length === 1 }}>
       {photos.map((photo) => (
-        <li class="sheet">
-          <svg viewBox="0 0 22 22" width="28" height="28" aria-hidden="true">
-            <path d="M2.5 6.5h4L8 4h6l1.5 2.5h4v11h-17zM11 8.2a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2" />
-          </svg>
-          <div>
-            <a href={photo.page}>{photo[lang]}</a>
-            <p>
-              {fill(t.photoBy, { author: photo.author, licence: '' })}
-              <a href={photo.licenceUrl}>{photo.licence}</a>
-            </p>
-          </div>
+        <li>
+          <figure>
+            <a class="open" href={photoUrl(photo.id)}>
+              <img
+                src={photoUrl(photo.id)}
+                alt={photo[lang]}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <span aria-hidden="true">{photo[lang]}</span>
+              <Credit lang={lang} photo={photo} />
+            </figcaption>
+          </figure>
         </li>
       ))}
     </ul>
@@ -43,36 +50,38 @@ const t = texts(lang).symbols;
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: 0.9rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.6rem 1.2rem;
     margin-top: 0.9rem;
     padding: 0;
     list-style: none;
   }
-  li {
-    display: flex;
-    gap: 0.9rem;
-    padding: 1rem 1.1rem;
+  .one {
+    max-width: 34rem;
   }
-  svg {
-    flex: none;
-    margin-top: 0.1rem;
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.8;
-    stroke-linejoin: round;
+  .open {
+    display: block;
+    border-radius: var(--radius);
+    background: var(--tint);
+    overflow: hidden;
   }
-  div > a {
-    font-weight: 620;
-    line-height: 1.45;
+  img {
+    display: block;
+    width: 100%;
+    height: 18rem;
+    object-fit: contain;
+    transition: scale 0.4s;
   }
-  p {
-    margin-top: 0.35rem;
-    font-size: 0.92rem;
-    color: var(--ink-soft);
-    overflow-wrap: anywhere;
+  .open:hover img {
+    scale: 1.03;
+  }
+  figcaption {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.6rem;
+    line-height: 1.5;
   }
   .note {
-    margin-top: 0.8rem;
+    margin-top: 1rem;
   }
 </style>

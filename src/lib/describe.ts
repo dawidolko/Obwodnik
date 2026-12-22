@@ -3,11 +3,12 @@
  * shared by the text list, the inspector and the spoken announcements, so
  * all of them say the same as the drawing.
  */
+import { terminalTexts, type TerminalWords } from './content/terminals.ts';
 import type { Texts } from './i18n.ts';
 import type { Lang } from './site.ts';
 import { CATALOG, splitRef, terminalOf } from './sim/catalog.ts';
 import { isProtective } from './sim/engine.ts';
-import type { Circuit, Diagnosis, Part, SimResult, Wire } from './sim/types.ts';
+import type { Circuit, Diagnosis, Part, PartType, SimResult, Wire } from './sim/types.ts';
 
 export type BenchTexts = Pick<
   Texts,
@@ -21,9 +22,9 @@ export type BenchTexts = Pick<
   | 'diag'
   | 'lessonUi'
   | 'home'
->;
+> & { ends: Record<PartType, Record<string, TerminalWords>> };
 
-export const benchTexts = (texts: Texts): BenchTexts => ({
+export const benchTexts = (texts: Texts, lang: Lang): BenchTexts => ({
   bench: texts.bench,
   parts: texts.parts,
   params: texts.params,
@@ -34,6 +35,7 @@ export const benchTexts = (texts: Texts): BenchTexts => ({
   diag: texts.diag,
   lessonUi: texts.lessonUi,
   home: texts.home,
+  ends: terminalTexts(lang),
 });
 
 export const put = (text: string, values: Record<string, string | number> = {}): string =>
@@ -55,6 +57,13 @@ export function refText(circuit: Circuit, ref: string): string {
   const mark = part ? terminalOf(part, terminal)?.mark : undefined;
   const joined = part && ['busN', 'busPE', 'joint3', 'joint5'].includes(part.type);
   return `${id}:${joined ? terminal : (mark ?? terminal)}`;
+}
+
+/* What the terminal is called, for the line that says what is picked. */
+export function endName(circuit: Circuit, ref: string, t: BenchTexts): string {
+  const [id, terminal] = splitRef(ref);
+  const part = circuit.parts.find((item) => item.id === id);
+  return (part && t.ends[part.type][terminal]?.[0].toLowerCase()) ?? '';
 }
 
 export const wiresAt = (circuit: Circuit, ref: string): Wire[] =>

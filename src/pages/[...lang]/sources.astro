@@ -1,12 +1,15 @@
 ---
 /*
- * Every source with what was taken from it and the day it was read.
+ * Every source with what was taken from it and the day it was read, then the
+ * author and the licence of every photograph on the site.
  */
 import PageHead from '../../components/PageHead.astro';
+import Credit from '../../components/Credit.astro';
 import Layout from '../../layouts/Layout.astro';
+import { ALL_PHOTOS } from '../../lib/content/photos';
 import { CHECKED, type Source, SOURCES } from '../../lib/content/sources';
 import { fill, texts } from '../../lib/i18n';
-import { langPaths } from '../../lib/site';
+import { langPaths, photoUrl } from '../../lib/site';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
@@ -28,7 +31,7 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   <PageHead title={page.name} lead={page.description}>
     <p class="date">{fill(t.knowledge.checked, { date: checked })}.</p>
   </PageHead>
-  <ul class="shell">
+  <ul class="shell list">
     {list.map(([id, item]) => (
       <li id={id}>
         <a href={item.url}>{item.title[lang]}</a>
@@ -37,6 +40,21 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
       </li>
     ))}
   </ul>
+  <section class="shell credits">
+    <h2 id="photos">{t.photoCredits.title}</h2>
+    <p class="soft">{t.photoCredits.text}</p>
+    <ul>
+      {ALL_PHOTOS.map((photo) => (
+        <li>
+          <img src={photoUrl(photo.id, true)} alt="" width="112" height="84" loading="lazy" />
+          <div>
+            <p>{photo[lang]}</p>
+            <Credit lang={lang} photo={photo} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Layout>
 
 <style>
@@ -55,7 +73,31 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   li a {
     font-weight: 650;
   }
-  li span {
+  .credits {
+    margin-top: 3.5rem;
+  }
+  .credits > p {
+    max-width: 70ch;
+    margin-top: 0.5rem;
+  }
+  .credits ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 0 2rem;
+    margin-top: 1rem;
+  }
+  .credits li {
+    display: flex;
+    gap: 1rem;
+  }
+  img {
+    flex: none;
+    width: 7rem;
+    height: 5.25rem;
+    border-radius: var(--radius-low);
+    object-fit: cover;
+  }
+  .list span {
     display: block;
     font-size: 0.92rem;
   }

@@ -1,12 +1,14 @@
 /*
  * Photographs of real devices on Wikimedia Commons, for each part of the
- * bench and each chapter. Only links: no picture is copied here. Author and
- * licence are those given on the file page; a public domain file without a
+ * bench and each chapter. `npm run photos` keeps two scaled copies of each in
+ * public/photos; every page that shows one names the author and the licence.
+ * Author and licence are those given on the file page; a public domain file without a
  * licence address points to that page. `pl` and `en` say what to look at.
  */
 import type { PartType } from '../sim/index.ts';
+import SIZES from './photo-sizes.json' with { type: 'json' };
 
-export interface Photo {
+interface Shot {
   page: string;
   title: string;
   author: string;
@@ -16,7 +18,14 @@ export interface Photo {
   en: string;
 }
 
-const SHOTS = {
+/* `id` names the copies in public/photos, `width` and `height` are those of the large one. */
+export interface Photo extends Shot {
+  id: string;
+  width: number;
+  height: number;
+}
+
+const RAW = {
   meterCupboard: {
     page: 'https://commons.wikimedia.org/wiki/File:Rozdzielnica_licznikowa_z_zabezpieczeniem_przedlicznikowym_na_osiedlu_Stare_%C5%BBegrze_w_Poznaniu_-_maj_2023.jpg',
     title:
@@ -749,7 +758,16 @@ const SHOTS = {
     pl: 'Rozdzielnica natynkowa o stopniu ochrony IP54 w garażu. Tam, gdzie jest wilgoć, obudowa osprzętu musi być szczelniejsza.',
     en: 'A surface-mounted board with protection degree IP54 in a garage. Where it is damp, the cases have to be tighter.',
   },
-} satisfies Record<string, Photo>;
+} satisfies Record<string, Shot>;
+
+export const SHOTS = Object.fromEntries(
+  Object.entries(RAW as Record<string, Shot>).map(([id, shot]) => {
+    const [width = 960, height = 720] = (SIZES as Record<string, number[]>)[id] ?? [];
+    return [id, { ...shot, id, width, height }];
+  }),
+) as Record<keyof typeof RAW, Photo>;
+
+export const ALL_PHOTOS: Photo[] = Object.values(SHOTS);
 
 export const PHOTOS: Record<PartType, Photo[]> = {
   supply1: [SHOTS.meterModern, SHOTS.meterCupboard],

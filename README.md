@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.png" alt="Obwodnik: circuits you wire on the screen" width="100%"></a>
+  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.png" alt="Obwodnik: turn it, name it, wire it" width="100%"></a>
 </p>
 
 # Obwodnik
 
-> Electrical circuits you wire on the screen
+> Electrical devices to turn in 3D, and circuits you wire on the screen
 
-Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Around the bench there are eighteen guided tasks, eight chapters, an atlas of 35 parts with their symbols, a page for each part with links to real photographs, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
+Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Around the bench there are eighteen guided tasks, eight chapters, an atlas of 35 parts with a 3D model, named terminals and real photographs of each, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
 
 [![Deploy](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml)
 ![Astro 7](https://img.shields.io/badge/Astro-7-2f3b52) ![Svelte 5](https://img.shields.io/badge/Svelte-5-2f3b52) ![TypeScript](https://img.shields.io/badge/TypeScript-5-2f3b52) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA_target-16A34A) ![Version](https://img.shields.io/badge/version-1.0.0-blue) ![License](https://img.shields.io/badge/License-MIT-green)
@@ -24,7 +24,9 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 - **Wires as in Poland**: line brown, black or grey, neutral blue, protective green and yellow, in five sizes, routed at right angles.
 - **Mouse, touch, keyboard, text**: the same circuit can be built with any of them, and a list of connections says the same as the drawing.
 - **Keep and share**: undo, saving in the browser, a link that carries the whole circuit, SVG, PNG and print.
-- **A page for every part**: picture and symbol, where it is used, how it is wired, how to recognise the real device, the most common mistake and links to real photographs on Wikimedia Commons with author and licence.
+- **Every part in 3D**: a model to turn by hand, with the buttons or the arrow keys. Each terminal has its name and the wire that belongs in it, on the model and in a list beside it.
+- **Real photographs**: 81 pictures of real devices with author and licence, and a real consumer unit on the home page with every device named.
+- **A page for every part**: where it is used, how it is wired, how to recognise the real device, the most common mistake and its symbol.
 - **Knowledge with sources**: every number names a source that was opened and the day it was checked.
 - **Works offline** as an installable app, with a light and a dark theme.
 
@@ -33,6 +35,10 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 | Home, light                                           | Home, dark                                          |
 | ----------------------------------------------------- | --------------------------------------------------- |
 | ![Home page, light theme](docs/readme/home-light.png) | ![Home page, dark theme](docs/readme/home-dark.png) |
+
+| A part in 3D, light                                       | A part in 3D, dark                                      |
+| --------------------------------------------------------- | ------------------------------------------------------- |
+| ![The contactor, light theme](docs/readme/part-light.png) | ![The contactor, dark theme](docs/readme/part-dark.png) |
 
 | Two-way switching, light                                  | Two-way switching, dark                                 |
 | --------------------------------------------------------- | ------------------------------------------------------- |
@@ -61,6 +67,7 @@ The site describes rules in its own words and does not reproduce the text of any
 | Framework  | Astro 7, fully static, with Svelte 5 islands for the bench and calculators |
 | Simulation | Plain TypeScript without dependencies, tested on its own                   |
 | Drawings   | SVG written for this site, two views from the same data                    |
+| Models     | three.js, loaded only when a model comes into view; shapes built in code   |
 | Tests      | Node test runner, Playwright with axe-core                                 |
 | Hosting    | GitHub Pages, Content-Security-Policy by meta tag                          |
 
@@ -68,7 +75,7 @@ Why this stack: [`.docs/architecture.md`](.docs/architecture.md).
 
 ## Design
 
-The look comes from a consumer unit. The navigation is a row of modules on a DIN rail, and the lever of the current page is up. The tasks are listed like the circuit schedule on the door of the unit. Cable colours keep their meaning: brown for the main action, blue for links, green and yellow stripes for safety notes. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. The typeface is Encode Sans with its width axis, served from the site.
+The look comes from an electrical cabinet: graphite for the frame and the stage of the models, light grey for the wall, white sheets for the work and the yellow of a lit lamp for what to press. The tasks are listed like the circuit schedule on the door of the unit. Cable colours keep their meaning and are used for cables only. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. The typeface is Encode Sans with its width axis, served from the site.
 
 ## Getting Started
 
@@ -91,11 +98,12 @@ The target is WCAG 2.2 AA in both themes. axe-core runs on every page, on a desk
 Obwodnik/
 ├── .docs/               Architecture, data sources, roadmap, TODO
 ├── .github/workflows/   deploy.yml
-├── .tools/scripts/      Secrets scan, server, brand assets, screenshots
+├── .tools/scripts/      Secrets scan, server, brand assets, screenshots, photographs, stills
 ├── docs/readme/         Banner and screenshots
 ├── lang/                Interface and task texts, Polish and English
-├── public/              Icons, theme, service worker, shared panels
+├── public/              Icons, theme, service worker, shared panels, photographs, stills of models
 ├── src/lib/sim/         The simulation and the diagnosis
+├── src/lib/three/       The 3D models and their viewer
 ├── src/lib/draw/        Symbols, pictures, routing, figures
 ├── src/lib/content/     Chapters, glossary, sources
 ├── src/components/      Bench and page parts
@@ -109,7 +117,7 @@ Obwodnik is free, without ads and without tracking. You can support it through [
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Encode Sans is licensed under the SIL Open Font License.
+The code is under MIT, see [LICENSE](LICENSE). Encode Sans is licensed under the SIL Open Font License. The photographs in `public/photos/` are not covered by MIT: each keeps the licence of its author, listed with links on the page [Sources](https://obwodnik.dawidolko.pl/en/sources/#photos).
 
 ## Author
 

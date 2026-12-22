@@ -3,7 +3,7 @@
  * simulation, what is picked and selected, and the last thing said aloud.
  * Components only call its methods; all rules live in the pure modules.
  */
-import { put, refText, type BenchTexts, partName } from '../../lib/describe.ts';
+import { endName, put, refText, type BenchTexts, partName } from '../../lib/describe.ts';
 import type { View } from '../../lib/draw/scene.ts';
 import {
   addPart,
@@ -208,7 +208,12 @@ export class BenchModel {
     if (this.picked === null) {
       this.picked = ref;
       this.selected = null;
-      this.say(put(this.t.bench.picked, { ref: refText(this.circuit, ref) }));
+      this.say(
+        put(this.t.bench.picked, {
+          ref: refText(this.circuit, ref),
+          name: endName(this.circuit, ref, this.t),
+        }),
+      );
     } else if (this.picked === ref) this.cancel();
     else this.join(this.picked, ref);
   }

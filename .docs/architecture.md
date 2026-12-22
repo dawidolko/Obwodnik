@@ -27,11 +27,21 @@ A task has parts, an example solution and checks. A check runs the simulation th
 
 ## Drawings (`src/lib/draw/`)
 
-`picture.ts` and `symbol.ts` return SVG markup for a part; `router.ts` finds right-angled paths on a 10 unit grid with A* and prices for bends, crossings and shared runs; `scene.ts` puts a circuit together. The bench, the static pictures on the pages, the exported files and the brand images all use the same functions. `figures.ts` holds the explanatory drawings of the chapters.
+`picture.ts` and `symbol.ts` return SVG markup for a part; `router.ts` finds right-angled paths on a 10 unit grid with A* and prices for bends, crossings and shared runs; `scene.ts` puts a circuit together. The bench, the static pictures on the pages and the exported files all use the same functions. `figures.ts` holds the explanatory drawings of the chapters.
+
+## Models (`src/lib/three/`)
+
+`kit.ts` has the materials and the small shapes, `models.ts` builds each of the 35 parts from them in centimetres, with an anchor at every terminal, and `viewer.ts` holds the light, the camera and the turning. No model file is loaded and no maker's name is printed. The viewer draws only when something moves. It is a chunk of its own, imported when a stage comes near the window, so a page without a model does not pay for three.js.
+
+`src/components/model/Device3D.svelte` is the stage. It starts as a still picture and puts the names of the terminals beside the model as HTML with leader lines; the canvas and these names are hidden from screen readers, which read the list in `Endings.svelte`. The words come from `content/terminals.ts`. `npm run posters` draws the stills to `public/models/`; run it after every change to a model.
+
+## Photographs (`public/photos/`)
+
+`npm run photos` fetches the files listed in `content/photos.ts` from Wikimedia Commons and keeps two scaled WebP copies of each. `RealBoard.astro` puts numbered areas over one of them; the areas and the words are in `content/board.ts`.
 
 ## The bench (`src/components/bench/`)
 
-`model.svelte.ts` holds the circuit, history, result, findings and the last sentence said aloud. `Board.svelte` handles pointers and keys: a press goes to the nearest terminal within reach, then a lever, a part, a wire or the background. `ListPanel.svelte` is the text equivalent. The hero on the home page is the same board with one wire missing.
+`model.svelte.ts` holds the circuit, history, result, findings and the last sentence said aloud. `Board.svelte` handles pointers and keys: a press goes to the nearest terminal within reach, then a lever, a part, a wire or the background. `ListPanel.svelte` is the text equivalent. `Hero.svelte` on the home page is the same board with one wire missing.
 
 A shared circuit travels in the address after `#c=` as compressed JSON. `share.ts` checks every field on the way in and drops the whole link if anything is unknown, too large or malformed.
 
@@ -41,7 +51,7 @@ A shared circuit travels in the address after `#c=` as compressed JSON. `share.t
 
 ## Security and privacy
 
-Content-Security-Policy with hashes comes from Astro: scripts and styles only from the site, no inline styles in the markup. Saved circuits and progress stay in `localStorage`. The service worker is written by hand (`public/sw.js`) and stamped with a version after each build.
+Content-Security-Policy with hashes comes from Astro: scripts and styles only from the site, no inline styles in the markup. The names on a model are placed through the style object from script, which the policy allows. Saved circuits and progress stay in `localStorage`. The service worker is written by hand (`public/sw.js`) and stamped with a version after each build.
 
 ## Address
 

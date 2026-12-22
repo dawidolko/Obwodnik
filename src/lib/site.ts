@@ -38,6 +38,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 /* Any file or path of the site with the deployment's base path in front. */
 export const at = (path: string): string => `${base}${path}`;
 
+/* The pictures of the devices: stills of the models and scaled photographs. */
+export const posterUrl = (type: string, side: 'front' | 'ends' = 'front'): string =>
+  at(`/models/${type}-${side}.webp`);
+export const photoUrl = (id: string, small = false): string =>
+  at(`/photos/${id}${small ? '-s' : ''}.webp`);
+
 /* The path of a page without the base, as the sitemap and the tests need it. */
 export const pathOf = (lang: Lang, page: string): string =>
   `${lang === 'en' ? '/en' : ''}/${page === 'home' ? '' : `${page}/`}`;

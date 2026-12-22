@@ -1,7 +1,8 @@
 /*
- * The look of the site: night blue for the frame, white sheets for the work,
- * the yellow of a lit lamp for the one main action, orange for marks that ask
- * for attention and blue for links. Colours of cables keep their usual meaning
+ * The look of the site: the greys of an electrical cabinet, graphite for the
+ * frame and the stage of the models, white sheets for the work, the yellow of
+ * a lit lamp for the one main action, copper for marks that ask for attention
+ * and blue for links. Colours of cables keep their usual meaning
  * and are used for cables only. One variable typeface does all the work by
  * width and weight. Every pair of text and ground has a contrast of at least
  * 4.5 to 1, every border of a control at least 3 to 1.
@@ -36,19 +37,19 @@
 
 :root {
   color-scheme: light;
-  --wall: #edf2fd;
+  --wall: #eceeed;
   --plate: #ffffff;
-  --plate-low: #f4f7ff;
-  --ink: #0d1b3d;
-  --ink-soft: #46547c;
-  --line: #ccd7f0;
-  --edge: #6b7aa8;
-  --main: #ffcf1a;
-  --main-high: #ffe06a;
-  --on-main: #0d1b3d;
-  --accent: #bf430c;
-  --neutral: #1248c4;
-  --tint: #dfe8ff;
+  --plate-low: #f5f6f5;
+  --ink: #15191c;
+  --ink-soft: #4a5359;
+  --line: #d3d8d6;
+  --edge: #6f7a80;
+  --main: #ffc21a;
+  --main-high: #ffd55c;
+  --on-main: #15191c;
+  --accent: #a8430a;
+  --neutral: #0b4fa6;
+  --tint: #e3e8e6;
   --earth: #1c7d3c;
   --earth-stripe: #f2c400;
   --live: #ffb800;
@@ -58,62 +59,63 @@
   --danger-tint: #ffe8e8;
   --good: #0c6e3f;
   --good-tint: #dff7e9;
-  --board: #f8faff;
-  --board-dot: #bccbee;
-  --part: #edf1fb;
+  --board: #f8f9f8;
+  --board-dot: #c3cac7;
+  --part: #eceeec;
   --part-high: #ffffff;
-  --part-low: #cad5ec;
-  --part-metal: #b9c5de;
-  --part-ink: #0d1b3d;
-  --part-cord: #3a4870;
-  --wire-edge: #0d1b3d;
-  --band: #0d1b45;
-  --band-high: #1c3a96;
-  --band-line: #3d5bb8;
+  --part-low: #cbd1ce;
+  --part-metal: #b7bfbd;
+  --part-ink: #15191c;
+  --part-cord: #3b4449;
+  --wire-edge: #15191c;
+  --band: #191d20;
+  --band-high: #2a3035;
+  --band-line: #3f474d;
   --on-band: #ffffff;
-  --on-band-soft: #cbd7fa;
-  --focus: #1248c4;
-  --shade: 0 1px 2px rgb(13 27 61 / 0.08), 0 12px 28px -16px rgb(13 27 61 / 0.35);
-  --radius: 14px;
-  --radius-low: 9px;
+  --on-band-soft: #c9d0d4;
+  --focus: #0b4fa6;
+  --shade: 0 1px 2px rgb(21 25 28 / 0.08), 0 12px 28px -18px rgb(21 25 28 / 0.35);
+  --radius: 12px;
+  --radius-low: 8px;
   --shell: 78rem;
+  --band-edge: #87939a;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --wall: #0b1330;
-  --plate: #151f47;
-  --plate-low: #101939;
-  --ink: #f0f4ff;
-  --ink-soft: #b6c3ea;
-  --line: #34437a;
-  --edge: #8395d0;
-  --main: #ffd23f;
-  --main-high: #ffe588;
-  --on-main: #0d1b3d;
+  --wall: #121517;
+  --plate: #1f2529;
+  --plate-low: #181c1f;
+  --ink: #f2f4f4;
+  --ink-soft: #b4bdc2;
+  --line: #363f45;
+  --edge: #88949b;
+  --main: #ffc933;
+  --main-high: #ffdc7a;
+  --on-main: #15191c;
   --accent: #ffb27d;
-  --neutral: #9cc0ff;
-  --tint: #22316b;
+  --neutral: #8fc1ff;
+  --tint: #2d363c;
   --earth: #7bd49a;
   --earth-stripe: #f2c400;
   --live: #ffd24a;
   --live-ink: #ffd24a;
-  --live-tint: #3a3216;
+  --live-tint: #38310f;
   --danger: #ffa3a3;
-  --danger-tint: #431f33;
+  --danger-tint: #43242a;
   --good: #7fe0a9;
-  --good-tint: #143b38;
-  --board: #0f1838;
-  --board-dot: #35457f;
-  --part: #d3dcf2;
-  --part-high: #eaf0ff;
-  --part-low: #a6b4d6;
-  --part-metal: #9fb0d6;
-  --part-ink: #0a1330;
-  --part-cord: #a9b9e4;
-  --wire-edge: #e4ebff;
-  --band: #101b48;
-  --band-high: #213f9e;
-  --focus: #ffd23f;
+  --good-tint: #173a2c;
+  --board: #171b1e;
+  --board-dot: #39434a;
+  --part: #d9dddb;
+  --part-high: #f0f2f1;
+  --part-low: #aab2af;
+  --part-metal: #a2acaa;
+  --part-ink: #121517;
+  --part-cord: #a9b4b9;
+  --wire-edge: #e8eceb;
+  --band: #0c0e10;
+  --band-high: #262c31;
+  --focus: #ffc933;
   --shade: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 30px -18px rgb(0 0 0 / 0.8);
 }
 
@@ -284,9 +286,9 @@ abbr {
   font-size: 1.08rem;
 }
 
-/* The night-blue ground of the header, the head of a page and the footer. */
+/* The graphite ground of the header, the head of a page and the footer. */
 .band {
-  --focus: #ffd23f;
+  --focus: #ffc933;
   color: var(--on-band);
   background-color: var(--band);
 }
@@ -353,6 +355,13 @@ abbr {
     animation: flow 0.9s linear infinite;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
 @keyframes flow {
   to {
     stroke-dashoffset: -14;
@@ -373,7 +382,7 @@ abbr {
   }
 }
 
-/* Next to a bench, and on every narrow screen, the two floating buttons wait at the end of the page, so they cover nothing. */
+/* Next to a bench, and on every screen without free margins, the two floating buttons wait at the end of the page, so they cover nothing. */
 body:has(.bench) {
   position: relative;
 }
@@ -381,7 +390,7 @@ body:has(.bench) .a11yp,
 body:has(.bench) .supb {
   position: absolute;
 }
-@media (max-width: 63.99rem) {
+@media (max-width: 87.99rem) {
   body {
     position: relative;
   }

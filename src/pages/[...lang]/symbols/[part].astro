@@ -1,9 +1,10 @@
 ---
 /*
- * One part of the bench: how it looks and its symbol, what it does, where it
- * is met, how it is wired, the common mistake, its terminals, photographs of
- * the real device and the tasks that use it.
+ * One part of the bench: a model to turn with its terminals named, photographs
+ * of the real device, where it is met, how it is wired, the common mistake,
+ * its symbol and the tasks that use it.
  */
+import PartStage from '../../../components/model/PartStage.svelte';
 import PageHead from '../../../components/PageHead.astro';
 import Photos from '../../../components/Photos.astro';
 import Safety from '../../../components/Safety.astro';
@@ -11,6 +12,7 @@ import Layout from '../../../layouts/Layout.astro';
 import { PART_GUIDES } from '../../../lib/content/parts';
 import { PHOTOS } from '../../../lib/content/photos';
 import { SOURCES, type SourceId } from '../../../lib/content/sources';
+import { deviceOf } from '../../../lib/device';
 import { picture } from '../../../lib/draw/picture';
 import { terminalMarkup } from '../../../lib/draw/scene';
 import { symbol } from '../../../lib/draw/symbol';
@@ -18,7 +20,7 @@ import { fill, texts } from '../../../lib/i18n';
 import { lessonPath, lessonWords } from '../../../lib/lesson-texts';
 import { LESSONS } from '../../../lib/lessons';
 import { CATALOG, defaultParams, type Part, PART_TYPES } from '../../../lib/sim';
-import { langPaths, link, partPath } from '../../../lib/site';
+import { langPaths, link, partPath, posterUrl } from '../../../lib/site';
 
 export const getStaticPaths = () =>
   langPaths().flatMap(({ params, props }) =>
@@ -30,7 +32,7 @@ export const getStaticPaths = () =>
 const { lang, type, index } = Astro.props;
 const t = texts(lang);
 const { name, does } = t.parts[type];
-const { w, h, group, prefix, terminals } = CATALOG[type];
+const { w, h, prefix, terminals } = CATALOG[type];
 const guide = PART_GUIDES[lang][type];
 const source = guide.source ? SOURCES[guide.source as SourceId] : undefined;
 const path = partPath(type);
@@ -46,7 +48,6 @@ const drawings = [
   { label: t.symbols.looks, view: 'picture', inner: picture(part) + ends('picture') },
   { label: t.symbols.symbol, view: 'schematic', inner: symbol(part) + ends('schematic') },
 ];
-const marks = [...new Set(terminals.map((terminal) => terminal.mark))].filter(Boolean);
 const facts = [
   { title: t.symbols.uses, text: guide.uses },
   { title: t.symbols.wiring, text: guide.wiring },
@@ -80,35 +81,12 @@ const beside = [
 >
   <PageHead title={name} lead={does} />
   <div class="shell body">
-    <div class="drawings sheet">
-      {drawings.map(({ label, view, inner }) => (
-        <figure>
-          <svg
-            viewBox={`-14 -24 ${w + 34} ${h + 48}`}
-            role="img"
-            aria-label={`${name}, ${label}`}
-            class={view}
-            set:html={inner}
-          />
-          <figcaption>{label}</figcaption>
-        </figure>
-      ))}
-      <dl>
-        <div>
-          <dt>{t.symbols.group}</dt>
-          <dd>{t.groups[group]}</dd>
-        </div>
-        <div>
-          <dt>{t.symbols.terminals}</dt>
-          <dd>{marks.join(', ') || t.symbols.none}</dd>
-        </div>
-      </dl>
-      <p class="soft small rest">{t.symbols.stateNote}</p>
-      <p class="try">
-        <a class="btn btn-main" href={link(lang, 'bench')}>
-          {t.symbols.tryIt}
-        </a>
-      </p>
+    <div class="main">
+      <PartStage client:load device={deviceOf(lang, type)} t={t.model} />
+      <section>
+        <h2>{t.symbols.photos}</h2>
+        <Photos lang={lang} photos={PHOTOS[type]} />
+      </section>
     </div>
 
     <div class="words">
@@ -128,8 +106,27 @@ const beside = [
         </p>
       )}
       <section>
-        <h2>{t.symbols.photos}</h2>
-        <Photos lang={lang} photos={PHOTOS[type]} />
+        <h2>{t.symbols.drawn}</h2>
+        <div class="drawings sheet">
+          {drawings.map(({ label, view, inner }) => (
+            <figure>
+              <svg
+                viewBox={`-14 -24 ${w + 34} ${h + 48}`}
+                role="img"
+                aria-label={`${name}, ${label}`}
+                class={view}
+                set:html={inner}
+              />
+              <figcaption>{label}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="soft small rest">{t.symbols.stateNote}</p>
+        <p class="try">
+          <a class="btn btn-main" href={link(lang, 'bench')}>
+            {t.symbols.tryIt}
+          </a>
+        </p>
       </section>
       {tasks.length > 0 && (
         <section>
@@ -143,13 +140,18 @@ const beside = [
           </ul>
         </section>
       )}
+    </div>
+    <div class="end">
       <Safety lang={lang} short />
       <nav aria-label={t.pages.symbols.name}>
         {beside.map(
           (item) =>
             item.type && (
-              <a class="btn" href={link(lang, partPath(item.type))}>
-                {item.title}: {t.parts[item.type].name}
+              <a class="beside" href={link(lang, partPath(item.type))}>
+                <img src={posterUrl(item.type)} alt="" width="96" height="96" loading="lazy" />
+                <span>
+                  {item.title}: <strong>{t.parts[item.type].name}</strong>
+                </span>
               </a>
             ),
         )}
@@ -161,61 +163,18 @@ const beside = [
 <style>
   .body {
     display: grid;
-    gap: 2rem;
+    gap: 2.4rem;
   }
-  .drawings {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-self: start;
-    overflow: hidden;
+  .body > div {
+    min-width: 0;
   }
-  figure + figure {
-    border-left: 1px dashed var(--edge);
-  }
-  figure svg {
-    display: block;
-    width: 100%;
-    height: 14rem;
-    padding: 0.8rem;
-    background: radial-gradient(circle, var(--board-dot) 1.2px, transparent 1.7px) 0 0 / 20px 20px
-      var(--board);
-  }
-  figcaption {
-    padding: 0.5rem;
-    border-block: 1px solid var(--line);
-    font-size: 0.94rem;
-    font-weight: 620;
-    text-align: center;
-  }
-  dl,
-  .rest,
-  .try {
-    grid-column: 1 / -1;
-    padding: 0.9rem 1.2rem 0;
-  }
-  dl div {
-    display: flex;
-    gap: 0.6rem;
-    padding: 0.25rem 0;
-  }
-  dt {
-    color: var(--ink-soft);
-  }
-  dd {
-    margin: 0;
-    font-weight: 640;
-  }
-  .try {
-    padding-bottom: 1.2rem;
-  }
-  .try .btn {
-    width: 100%;
+  .main > section {
+    margin-top: 2.4rem;
   }
   .words {
     display: grid;
     gap: 1.7rem;
     align-content: start;
-    min-width: 0;
   }
   h2 {
     margin-bottom: 0.35rem;
@@ -233,6 +192,36 @@ const beside = [
   .mistake h2 {
     color: var(--accent);
   }
+  .drawings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 0.7rem;
+    overflow: hidden;
+  }
+  figure + figure {
+    border-left: 1px dashed var(--edge);
+  }
+  figure svg {
+    display: block;
+    width: 100%;
+    height: 12rem;
+    padding: 0.8rem;
+    background: radial-gradient(circle, var(--board-dot) 1.2px, transparent 1.7px) 0 0 / 20px 20px
+      var(--board);
+  }
+  figcaption {
+    padding: 0.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.94rem;
+    font-weight: 620;
+    text-align: center;
+  }
+  .rest {
+    margin-top: 0.7rem;
+  }
+  .try {
+    margin-top: 1rem;
+  }
   .tasks {
     padding-left: 1.2rem;
   }
@@ -240,18 +229,42 @@ const beside = [
     padding: 0.2rem 0;
   }
   nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.6rem;
   }
-  @media (min-width: 60rem) {
+  .beside {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1rem 0.6rem 0.6rem;
+    border-radius: var(--radius);
+    background: #2a3035;
+    color: #ffffff;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .beside:hover strong {
+    text-decoration: underline;
+  }
+  .beside img {
+    flex: none;
+    width: 5rem;
+    height: 5rem;
+    object-fit: contain;
+  }
+  .beside strong {
+    display: block;
+    font-weight: 700;
+  }
+  @media (min-width: 64rem) {
     .body {
-      grid-template-columns: 26rem minmax(0, 1fr);
-      gap: 3.2rem;
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      gap: 3rem;
     }
-    .drawings {
-      position: sticky;
-      top: 1.2rem;
+    .end {
+      grid-column: 1 / -1;
     }
   }
 </style>

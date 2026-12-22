@@ -101,6 +101,20 @@
         </button>
       {/if}
     </div>
+    {#if CATALOG[part.type].terminals.length > 0}
+      <details class="ends">
+        <summary>{t.bench.endsOf}</summary>
+        <dl>
+          {#each CATALOG[part.type].terminals as terminal (terminal.id)}
+            {@const [name, connects] = t.ends[part.type][terminal.id]!}
+            <div>
+              <dt><b>{terminal.mark}</b> {name}</dt>
+              <dd>{connects}</dd>
+            </div>
+          {/each}
+        </dl>
+      </details>
+    {/if}
   </div>
 {:else if wire}
   <div class="box">
@@ -169,6 +183,38 @@
   }
   .row:empty {
     display: none;
+  }
+  .ends {
+    margin-top: 0.7rem;
+  }
+  summary {
+    width: fit-content;
+    min-height: 1.9rem;
+    font-weight: 640;
+    cursor: pointer;
+  }
+  dl > div {
+    padding: 0.4rem 0;
+    border-top: 1px solid var(--line);
+    line-height: 1.4;
+  }
+  dt {
+    font-weight: 640;
+  }
+  dt b {
+    display: inline-block;
+    min-width: 1.7rem;
+    margin-right: 0.35rem;
+    padding: 0.05rem 0.3rem;
+    border-radius: 5px;
+    background: var(--main);
+    color: var(--on-main);
+    text-align: center;
+  }
+  dd {
+    margin: 0.15rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.93rem;
   }
   .field span {
     display: block;

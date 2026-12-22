@@ -31,7 +31,7 @@ const page = t.pages.bench;
     <Bench
       client:load
       lang={lang}
-      t={benchTexts(t)}
+      t={benchTexts(t, lang)}
       benchUrl={link(lang, 'bench')}
       atlasUrl={link(lang, 'symbols')}
       examples={LESSONS.map(({ id }) => ({ id, title: lessonWords(lang, id).title }))}

@@ -67,7 +67,7 @@ const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
     <Bench
       client:load
       lang={lang}
-      t={benchTexts(t)}
+      t={benchTexts(t, lang)}
       benchUrl={link(lang, 'bench')}
       atlasUrl={link(lang, 'symbols')}
       lessonId={lesson.id}

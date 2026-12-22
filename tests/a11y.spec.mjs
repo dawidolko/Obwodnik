@@ -26,7 +26,12 @@ async function audit(page, name) {
 
 const sizes = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
 async function walk(colorScheme, size, viewport) {
-  const page = await open(browser, '/', { colorScheme, viewport });
+  const page = await open(browser, '/', {
+    colorScheme,
+    viewport,
+    /* Without fades, so no colour is measured half way. */
+    reducedMotion: 'reduce',
+  });
   for (const path of [...pagePaths(), '/404.html']) {
     await page.goto(`${HOME}${path}`, { waitUntil: 'networkidle' });
     await audit(page, `${colorScheme} ${size} ${path}`);

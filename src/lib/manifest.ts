@@ -23,7 +23,7 @@ export function manifest(lang: Lang): Response {
     scope: at('/'),
     display: 'standalone',
     background_color: '#edf2fd',
-    theme_color: '#0d1b45',
+    theme_color: '#191d20',
     categories: ['education'],
     icons: [
       icon('/icon-192.png', '192x192'),

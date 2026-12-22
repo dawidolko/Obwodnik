@@ -22,7 +22,7 @@
     "home": {
       "name": "Start",
       "title": "Obwodnik: wire a circuit and see if it works",
-      "description": "Learn electrical installations on the screen: drag wires between terminals and a simulation shows what lights up, what tripped and why. No ads, no accounts."
+      "description": "Turn devices from the consumer unit in 3D, learn their terminals, then wire a circuit: a simulation shows what lights up, what tripped and why. No ads."
     },
     "bench": {
       "name": "Circuit bench",
@@ -422,7 +422,7 @@
     "problemSame": "That is the same terminal.",
     "problemDouble": "These terminals are already joined.",
     "problemFull": "The board cannot take any more parts or wires.",
-    "picked": "Terminal {ref}. Choose the second terminal.",
+    "picked": "Terminal {ref}: {name}. Choose the other terminal.",
     "connected": "Joined {a} to {b} with a {colour} wire.",
     "removed": "Removed {name}.",
     "added": "Added {name}, {id}.",
@@ -448,7 +448,8 @@
     "tipUse": "Click the levers and rockers on the devices. Wires move when current flows.",
     "wireLabel": "Wire",
     "aboutPart": "Description and photos",
-    "quick": "Quick actions"
+    "quick": "Quick actions",
+    "endsOf": "Terminals and wires"
   },
   "severity": {
     "danger": "Dangerous",
@@ -708,8 +709,6 @@
     }
   },
   "home": {
-    "h1": "One wire is missing.",
-    "lead": "Tap terminal ↓ of switch S1, then terminal L of lamp E1. If you join them well, the lamp lights up.",
     "waiting": "The lamp is waiting for the line.",
     "connectedOff": "The wire is there. Now switch S1 on.",
     "solved": "It shines. {amps} A flow, and every circuit on this site works the same way.",
@@ -733,7 +732,16 @@
     "partsTitle": "Meet the parts before you wire them",
     "partsText": "Each one has a page of its own: where you meet it, which conductor goes where, the mistake people make most often and what it looks like in real photographs.",
     "partsAll": "See all parts ({n})",
-    "toLessonsShort": "Start the first task"
+    "toLessonsShort": "Start the first task",
+    "puzzleTitle": "One wire is missing.",
+    "puzzleText": "Tap terminal ↓ of switch S1, then terminal L of lamp E1. If you join them well, the lamp lights up.",
+    "h1": "Turn it, name it, wire it.",
+    "lead": "Look at the devices from the consumer unit and the wall from every side, see which wire goes into which terminal, then join the circuit on the screen.",
+    "devices": "Choose a device",
+    "devicePage": "Description and wiring",
+    "boardTitle": "This is what a real consumer unit looks like",
+    "boardText": "A photograph from a Polish home. Point at a device in the picture or in the list to see what it is and what it is for.",
+    "boardAlt": "An open domestic consumer unit: three rows of devices on rails, bars with blue and with green and yellow wires."
   },
   "knowledge": {
     "intro": "Eight chapters, from voltage to measurements. Read them in order or go straight to what you need.",
@@ -749,7 +757,7 @@
     "photos": "What it really looks like"
   },
   "symbols": {
-    "intro": "Thirty-five parts that make up a home installation and the first battery circuits. Open a card to see the symbol, the terminals, the wiring, a typical mistake and photographs of the real device.",
+    "intro": "Thirty-five parts that make up a home installation and the first battery circuits. Open a card to turn the model, read the names of the terminals and see the real device.",
     "looks": "appearance",
     "symbol": "symbol",
     "terminals": "Terminals",
@@ -764,7 +772,7 @@
     "mistake": "The most common mistake",
     "look": "How to recognise the real one",
     "photos": "Real photographs",
-    "photosNote": "The photographs are on Wikimedia Commons. A link opens their page with the author and the licence.",
+    "photosNote": "The photographs come from Wikimedia Commons and were scaled down. The caption leads to the original and the licence.",
     "photoBy": "Author: {author}, licence {licence}",
     "noPhotos": "No freely licensed photograph of this part has been checked yet.",
     "mark": "Terminal mark",
@@ -773,9 +781,11 @@
     "previous": "Previous part",
     "next": "Next part",
     "title": "{name}: what it does, wiring | Obwodnik",
-    "description": "See its symbol, terminals, a typical mistake and photographs.",
+    "description": "Turn the 3D model, check the terminals and see photographs.",
     "tryIt": "Try it on the bench",
-    "group": "Kind"
+    "group": "Kind",
+    "original": "original",
+    "drawn": "On a diagram and on the bench"
   },
   "calculators": {
     "intro": "Type your numbers and the result changes at once. Below each one is the formula with your numbers in it, so you can check it on paper.",
@@ -907,5 +917,25 @@
     "measurements": "Who measures what, and when",
     "faults": "Symptoms, causes, limits",
     "tools": "Testers, meters, connectors"
+  },
+  "model": {
+    "label": "3D model: {name}",
+    "drag": "Grab and turn",
+    "left": "Turn left",
+    "right": "Turn right",
+    "ends": "Show the terminals",
+    "front": "Show the front",
+    "closer": "Zoom in",
+    "further": "Zoom out",
+    "terminals": "What goes where",
+    "choose": "Choose a terminal and the model shows its place.",
+    "noTerminals": "This part has no terminals.",
+    "photo": "Photo: {author}, {licence}",
+    "authors": "Authors of all photographs",
+    "photoAlt": "Photograph: {text}"
+  },
+  "photoCredits": {
+    "title": "Authors of the photographs",
+    "text": "All photographs of devices come from Wikimedia Commons. They were scaled down and saved as WebP, and are otherwise unchanged. The MIT licence of the site’s code does not cover them: each has its own."
   }
 }

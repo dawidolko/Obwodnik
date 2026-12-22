@@ -30,7 +30,7 @@ const article =
       : (lang === 'pl' ? ARTICLES_PL : ARTICLES_EN)[id as ArticleId];
 const headings = article.blocks.flatMap((block) => ('h' in block ? [block] : []));
 const next = chapter ? ARTICLES[ARTICLES.indexOf(id as ArticleId) + 1] : undefined;
-const photos = ARTICLE_PHOTOS[id] ?? [];
+const [cover, ...photos] = ARTICLE_PHOTOS[id] ?? [];
 const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   dateStyle: 'long',
 }).format(new Date(CHECKED));
@@ -61,7 +61,7 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
       : []
   }
 >
-  <PageHead title={page.name} lead={article.lead} />
+  <PageHead title={page.name} lead={article.lead} photo={cover} lang={lang} />
   <div class="shell layout">
     <nav class="toc" aria-label={t.knowledge.toc}>
       <p>{t.knowledge.toc}</p>

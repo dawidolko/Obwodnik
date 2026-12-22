@@ -1,23 +1,20 @@
 /*
  * Makes the brand files from the site's own drawings: favicon.svg and .ico,
  * the app icons, the sharing images in both languages and the README banner.
- * The circuit on them is a real solved task, simulated and drawn by the same
- * code as the bench. CHROME may name a browser other than Playwright's own.
+ * The devices on them are the stills of the 3D models, so run `npm run
+ * posters` first. CHROME may name a browser other than Playwright's own.
  *
  *   npm run brand:assets
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
-import { sceneMarkup } from '../../src/lib/draw/scene.ts';
-import { lessonById, solvedCircuit } from '../../src/lib/lessons.ts';
-import { initialState, simulate } from '../../src/lib/sim/index.ts';
 
 const mark = (x, y, scale) =>
-  `<g transform="translate(${x} ${y}) scale(${scale})"><rect x="2" y="2" width="36" height="44" rx="4" fill="#ffffff" stroke="#0d1b3d" stroke-width="2.4"/><path d="M2 14H38M2 35H38" stroke="#0d1b3d" stroke-width="1.8"/><rect x="13" y="17.5" width="14" height="14.5" rx="1.5" fill="#0d1b3d"/><rect x="15" y="19" width="10" height="7" rx="1" fill="#f2b600"/><circle cx="20" cy="8" r="2.8" fill="#d8b25a" stroke="#0d1b3d" stroke-width="1.4"/><circle cx="20" cy="40.5" r="2.8" fill="#d8b25a" stroke="#0d1b3d" stroke-width="1.4"/></g>`;
+  `<g transform="translate(${x} ${y}) scale(${scale})"><rect x="2" y="2" width="36" height="44" rx="4" fill="#ffffff" stroke="#15191c" stroke-width="2.4"/><path d="M2 14H38M2 35H38" stroke="#15191c" stroke-width="1.8"/><rect x="13" y="17.5" width="14" height="14.5" rx="1.5" fill="#15191c"/><rect x="15" y="19" width="10" height="7" rx="1" fill="#ffc21a"/><circle cx="20" cy="8" r="2.8" fill="#d8b25a" stroke="#15191c" stroke-width="1.4"/><circle cx="20" cy="40.5" r="2.8" fill="#d8b25a" stroke="#15191c" stroke-width="1.4"/></g>`;
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">${mark(4, 0, 1)}</svg>`;
 const icon = (scale) => {
   const side = 48 * scale;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0H100V100H0z" fill="#0d1b45"/><path d="M0 ${50 - side * 0.2}H100V${50 + side * 0.2}H0z" fill="#b9c5de" stroke="#0d1b3d" stroke-width="1.5"/>${mark(50 - 20 * scale, 50 - 24 * scale, scale)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0H100V100H0z" fill="#191d20"/><path d="M0 ${50 - side * 0.2}H100V${50 + side * 0.2}H0z" fill="#8d989d" stroke="#15191c" stroke-width="1.5"/>${mark(50 - 20 * scale, 50 - 24 * scale, scale)}</svg>`;
 };
 
 /* A Windows icon that wraps one 32 pixel PNG. */
@@ -47,25 +44,24 @@ const fonts = [
   .join('');
 const tokens = readFileSync('src/styles/global.css', 'utf8').match(/:root \{[\s\S]*?\n\}/)[0];
 
-function drawing(id) {
-  const circuit = solvedCircuit(lessonById(id));
-  const result = simulate(circuit, initialState(circuit));
-  const { box, inner } = sceneMarkup(circuit, result, { margin: 12 });
-  return `<svg viewBox="${box.x} ${box.y} ${box.w} ${box.h}">${inner}</svg>`;
-}
+const still = (type) =>
+  `<img class="${type}" src="data:image/webp;base64,${readFileSync(`public/models/${type}-front.webp`).toString('base64')}">`;
 
 const card = (width, height, title, text) =>
-  `<!doctype html><meta charset="utf-8"><style>${fonts}${tokens}${readFileSync('src/styles/drawing.css', 'utf8')}
+  `<!doctype html><meta charset="utf-8"><style>${fonts}${tokens}
 *{box-sizing:border-box;margin:0}
-body{width:${width}px;height:${height}px;display:grid;grid-template-columns:1fr ${Math.round(width * 0.43)}px;background:linear-gradient(100deg,var(--band) 25%,var(--band-high));color:var(--on-band);font-family:'Encode Sans';overflow:hidden}
+body{width:${width}px;height:${height}px;display:grid;grid-template-columns:1fr ${Math.round(width * 0.44)}px;background:radial-gradient(60% 90% at 74% 45%,#56616a,var(--band) 78%);color:var(--on-band);font-family:'Encode Sans';overflow:hidden}
 .words{padding:${height * 0.1}px ${height * 0.06}px 0 ${height * 0.11}px}
 .name{display:flex;align-items:center;gap:${height * 0.025}px;font-weight:740;font-stretch:116%;font-size:${height * 0.06}px}
 .name svg{height:${height * 0.105}px}
 h1{margin-top:${height * 0.1}px;font-size:${width * 0.05}px;font-weight:740;font-stretch:112%;line-height:1.08;letter-spacing:-0.01em}
 p{margin-top:${height * 0.045}px;font-size:${height * 0.045}px;line-height:1.4;color:var(--on-band-soft)}
-.board{background:var(--board);color:var(--ink);margin:${height * 0.06}px ${height * 0.06}px ${height * 0.06}px 0;border-radius:${height * 0.035}px;display:grid;place-items:center;padding:${height * 0.03}px}
-.board svg{width:100%;height:${height * 0.8}px}
-</style><div class="words"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><h1>${title}</h1><p>${text}</p></div><div class="board">${drawing('twoWay')}</div>`;
+.stage{position:relative}
+.stage img{position:absolute;height:${height * 0.98}px}
+.stage .rcd2{left:${-height * 0.22}px;top:${height * 0.01}px}
+.stage .socket{left:${height * 0.3}px;top:${height * 0.36}px;height:${height * 0.62}px}
+.stage .joint3{left:${height * 0.34}px;top:${-height * 0.02}px;height:${height * 0.44}px}
+</style><div class="words"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><h1>${title}</h1><p>${text}</p></div><div class="stage">${still('joint3')}${still('socket')}${still('rcd2')}</div>`;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
 async function shot(html, width, height, options = {}) {
@@ -97,16 +93,16 @@ writeFileSync(
     card(
       1200,
       630,
-      'Obwody, które łączysz na ekranie',
-      'Osiemnaście zadań, od jednej lampy do małej rozdzielnicy. Symulacja mówi, co nie działa i dlaczego.',
+      'Obróć, rozpoznaj, podłącz.',
+      '35 części w 3D z nazwami zacisków i 18 obwodów do połączenia na ekranie.',
     ),
     1200,
     630,
   ),
 );
 const english = [
-  'Circuits you wire on the screen',
-  'Eighteen tasks, from one lamp to a small consumer unit. The simulation says what does not work and why.',
+  'Turn it, name it, wire it.',
+  '35 parts in 3D with every terminal named, and 18 circuits to wire on the screen.',
 ];
 writeFileSync('public/og-en.png', await shot(card(1200, 630, ...english), 1200, 630));
 writeFileSync('docs/readme/banner.png', await shot(card(1600, 640, ...english), 1600, 640));
