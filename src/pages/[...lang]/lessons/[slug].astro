@@ -62,13 +62,14 @@ const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
     },
   ]}
 >
-  <PageHead title={words.title} />
+  <PageHead title={words.title} low />
   <div class="wide">
     <Bench
       client:load
       lang={lang}
       t={benchTexts(t)}
       benchUrl={link(lang, 'bench')}
+      atlasUrl={link(lang, 'symbols')}
       lessonId={lesson.id}
       task={task}
     />

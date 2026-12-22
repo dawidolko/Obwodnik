@@ -108,9 +108,9 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
     hasTouch: true,
     isMobile: true,
   });
-  await page.getByRole('button', { name: /Bateria/ }).tap();
-  await page.getByRole('button', { name: /Rezystor/ }).tap();
-  await page.getByRole('button', { name: /Dioda LED/ }).tap();
+  await page.getByRole('button', { name: /^Dodaj: Bateria/ }).tap();
+  await page.getByRole('button', { name: /^Dodaj: Rezystor/ }).tap();
+  await page.getByRole('button', { name: /^Dodaj: Dioda LED/ }).tap();
   check((await page.locator('[data-part]').count()) === 3, 'touch: three parts land on the board');
   await page.getByRole('button', { name: 'Pokaż całość' }).tap();
   const ends = [
@@ -127,6 +127,28 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   const wide = await page.evaluate(() => document.documentElement.scrollWidth);
   check(wide <= 390, 'touch: nothing is wider than the phone', String(wide));
   check(page.errors.length === 0, 'touch: no errors in the console', page.errors.join('; '));
+  await page.context().close();
+}
+
+/* The free bench for a newcomer: a circuit to open, a search, quick actions. */
+{
+  const page = await open(browser, '/bench/');
+  await page.getByLabel('Szukaj części').fill('lacznik schod');
+  const found = await page.getByRole('button', { name: /^Dodaj:/ }).allInnerTexts();
+  check(
+    found.length < 4 && found.some((text) => text.includes('Łącznik schodowy')),
+    'start: the search finds a part without Polish letters',
+    found.join('; '),
+  );
+  await page.getByLabel('Szukaj części').fill('');
+  await page.locator('.starters .btn').first().click();
+  check((await wires(page)) === 5, 'start: the first ready circuit opens');
+  await page.locator('[data-part="S1"]').click();
+  const quick = page.getByRole('group', { name: /Szybkie działania/ });
+  check(await quick.isVisible(), 'start: the chosen part has its quick actions');
+  await quick.getByRole('button', { name: 'Usuń' }).click();
+  check((await page.locator('[data-part="S1"]').count()) === 0, 'start: a part can be taken away');
+  check(page.errors.length === 0, 'start: no errors in the console', page.errors.join('; '));
   await page.context().close();
 }
 
@@ -185,7 +207,7 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   await page.getByLabel('Przykłady').selectOption('smallBoard');
   const count = await wires(page);
   check(count > 10, 'bench: an example opens', String(count));
-  await page.getByRole('button', { name: 'Schemat' }).click();
+  await page.getByRole('button', { name: 'Schemat', exact: true }).click();
   check((await page.locator('.board.schematic .s-line').count()) > 5, 'bench: the schematic view');
   await page.getByRole('button', { name: 'Kopiuj link do obwodu' }).click();
   const url = await page.locator('input[readonly]').inputValue();
@@ -214,7 +236,7 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   await page.getByRole('button', { name: /Wczytaj.*Moja/ }).click();
   check((await wires(page)) === count, 'bench: a saved copy comes back');
 
-  await page.getByRole('button', { name: 'Aparaty' }).click();
+  await page.getByRole('button', { name: 'Aparaty', exact: true }).click();
   await page.getByLabel('Przykłady').selectOption('lamp');
   const before = await page.locator('[data-part="E1"]').getAttribute('transform');
   const lamp = await page.locator('[data-part="E1"]').boundingBox();

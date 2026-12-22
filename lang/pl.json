@@ -5,18 +5,17 @@
     "ogAlt": "Obwód z lampą, łącznikiem i wyłącznikiem nadprądowym narysowany w Obwodniku",
     "skip": "Przejdź do treści",
     "theme": "Tryb nocny",
-    "language": "English version",
-    "languageShort": "EN",
     "nav": "Główna nawigacja",
     "here": "jesteś tutaj",
     "crumbs": "Ścieżka",
-    "home": "Start"
+    "home": "Start",
+    "languages": "Język"
   },
   "nav": {
     "bench": "Stół",
     "lessons": "Zadania",
     "knowledge": "Wiedza",
-    "symbols": "Symbole",
+    "symbols": "Części",
     "calculators": "Kalkulatory"
   },
   "pages": {
@@ -41,9 +40,9 @@
       "description": "Podstawy prądu, przewody i kolory, zabezpieczenia, rozdzielnica, wymagania dla pomieszczeń, pomiary, usterki i narzędzia. Liczby z podanych źródeł."
     },
     "symbols": {
-      "name": "Symbole",
-      "title": "Symbole elektryczne i wygląd aparatów | Obwodnik",
-      "description": "Atlas symboli na schematach elektrycznych: obok siebie wygląd aparatu, jego symbol, opis zacisków i działanie. Od bezpiecznika po stycznik i transformator."
+      "name": "Części i symbole",
+      "title": "Części instalacji elektrycznej i ich symbole | Obwodnik",
+      "description": "Atlas części: wygląd aparatu, symbol na schemacie, zaciski, sposób łączenia, typowy błąd i prawdziwe zdjęcia. Od bezpiecznika po stycznik i transformator."
     },
     "calculators": {
       "name": "Kalkulatory",
@@ -351,7 +350,6 @@
     "tabList": "Połączenia",
     "tabFile": "Zapis",
     "tabTask": "Zadanie",
-    "empty": "Plansza jest pusta. Zacznij od zasilania albo wczytaj przykład z zakładki Zapis.",
     "examples": "Przykłady",
     "example": "Wczytaj: {name}",
     "nothing": "Nie widzę błędów w tym obwodzie. To znaczy tylko tyle, że symulacja nic nie znalazła.",
@@ -440,7 +438,17 @@
       "Klawiatura: strzałki góra i dół zmieniają część, lewo i prawo zacisk, Enter łączy lub przełącza.",
       "Shift ze strzałką przesuwa część, Delete usuwa, Esc anuluje, Ctrl+Z cofa."
     ],
-    "more": "Czytaj o tym więcej"
+    "more": "Czytaj o tym więcej",
+    "find": "Szukaj części",
+    "noPart": "Nie ma takiej części.",
+    "startTitle": "Od czego zacząć?",
+    "startText": "Otwórz gotowy obwód i sprawdź, co się stanie, gdy coś zmienisz. Albo wybierz zasilanie z listy części i buduj od zera.",
+    "tipParts": "Wybierz część z listy, a pojawi się na planszy.",
+    "tipWires": "Dotknij zacisku przy jednej części, potem przy drugiej. Tak powstaje przewód.",
+    "tipUse": "Klikaj dźwignie i klawisze na aparatach. Pod prądem przewody się poruszają.",
+    "wireLabel": "Przewód",
+    "aboutPart": "Opis i zdjęcia",
+    "quick": "Szybkie działania"
   },
   "severity": {
     "danger": "Niebezpieczne",
@@ -721,7 +729,11 @@
     "toolsText": "Kalkulatory pokazują wzór i podstawione liczby, atlas zestawia wygląd aparatu z jego symbolem.",
     "aboutTitle": "Kto to robi i za ile",
     "aboutText": "Obwodnik robi Dawid Olko, po technikum elektrycznym, dziś programista. Strona jest darmowa, bez reklam, kont i śledzenia, a jej kod jest otwarty.",
-    "aboutLink": "Jak działa symulacja i co pomija"
+    "aboutLink": "Jak działa symulacja i co pomija",
+    "partsTitle": "Poznaj części, zanim je połączysz",
+    "partsText": "Każda ma własną stronę: gdzie się ją spotyka, który przewód gdzie wchodzi, jaki błąd zdarza się najczęściej i jak wygląda na prawdziwych zdjęciach.",
+    "partsAll": "Zobacz wszystkie części ({n})",
+    "toLessonsShort": "Zacznij pierwsze zadanie"
   },
   "knowledge": {
     "intro": "Osiem rozdziałów, od napięcia do pomiarów. Możesz czytać po kolei albo wejść prosto w to, czego szukasz.",
@@ -733,16 +745,37 @@
     "next": "Następny rozdział",
     "limit": "Uwaga na uproszczenie",
     "safety": "Bezpieczeństwo",
-    "lessonDescription": "{goal} Łączysz przewody na ekranie, a symulacja sprawdza obwód i podpowiada."
+    "lessonDescription": "{goal} Łączysz przewody na ekranie, a symulacja sprawdza obwód i podpowiada.",
+    "photos": "Tak to wygląda naprawdę"
   },
   "symbols": {
-    "intro": "Po lewej aparat, po prawej jego symbol na schemacie. Rysunki są własne, w stylu znanym z norm serii PN-EN 60617, ale nie są ich kopią. Kształty u producentów i w programach mogą się nieco różnić.",
+    "intro": "Trzydzieści pięć części, z których składa się domowa instalacja i pierwsze układy na baterię. Otwórz kartę, a zobaczysz symbol, zaciski, sposób łączenia, typowy błąd i zdjęcia prawdziwego aparatu.",
     "looks": "wygląd",
     "symbol": "symbol",
     "terminals": "Zaciski",
     "none": "bez zacisków",
-    "on": "Pokaż załączone",
-    "stateNote": "Schemat rysuje się zwykle w stanie spoczynku: bez napięcia i z łącznikami wyłączonymi."
+    "stateNote": "Symbol rysuje się w stanie spoczynku: bez napięcia i z łącznikami wyłączonymi. Rysunki są własne, w stylu znanym z norm serii PN-EN 60617, ale nie są ich kopią.",
+    "find": "Szukaj części",
+    "found": "Pasujące części: {n}",
+    "noneFound": "Żadna część nie pasuje do tego słowa.",
+    "open": "Opis i zdjęcia",
+    "uses": "Gdzie się przydaje",
+    "wiring": "Jak się łączy",
+    "mistake": "Najczęstszy błąd",
+    "look": "Jak poznać prawdziwy aparat",
+    "photos": "Prawdziwe zdjęcia",
+    "photosNote": "Zdjęcia są na Wikimedia Commons. Odnośnik otwiera ich stronę z autorem i licencją.",
+    "photoBy": "Autor: {author}, licencja {licence}",
+    "noPhotos": "Tej części nie ma jeszcze wśród zdjęć na wolnej licencji, które sprawdzono.",
+    "mark": "Oznaczenie zacisku",
+    "carries": "Zadania z tą częścią",
+    "source": "Źródło",
+    "previous": "Poprzednia część",
+    "next": "Następna część",
+    "title": "{name}: opis i podłączenie | Obwodnik",
+    "description": "Zobacz symbol, zaciski, typowy błąd i zdjęcia.",
+    "tryIt": "Wypróbuj na stole",
+    "group": "Rodzaj"
   },
   "calculators": {
     "intro": "Wpisz swoje liczby, wynik zmienia się od razu. Pod każdym jest wzór i podstawienie, żeby dało się go sprawdzić na kartce.",

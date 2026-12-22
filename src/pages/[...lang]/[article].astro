@@ -3,11 +3,13 @@
  * The chapters and the two long pages about the site, all from typed blocks.
  */
 import PageHead from '../../components/PageHead.astro';
+import Photos from '../../components/Photos.astro';
 import Prose from '../../components/Prose.astro';
 import Layout from '../../layouts/Layout.astro';
 import { ARTICLES_EN } from '../../lib/content/articles.en';
 import { ARTICLES_PL } from '../../lib/content/articles.pl';
 import { ABOUT, ACCESSIBILITY } from '../../lib/content/pages';
+import { ARTICLE_PHOTOS } from '../../lib/content/photos';
 import { CHECKED } from '../../lib/content/sources';
 import { fill, texts } from '../../lib/i18n';
 import { type ArticleId, ARTICLES, langPaths, link, TEXT_PAGES } from '../../lib/site';
@@ -28,6 +30,7 @@ const article =
       : (lang === 'pl' ? ARTICLES_PL : ARTICLES_EN)[id as ArticleId];
 const headings = article.blocks.flatMap((block) => ('h' in block ? [block] : []));
 const next = chapter ? ARTICLES[ARTICLES.indexOf(id as ArticleId) + 1] : undefined;
+const photos = ARTICLE_PHOTOS[id] ?? [];
 const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   dateStyle: 'long',
 }).format(new Date(CHECKED));
@@ -68,12 +71,23 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
             <a href={`#${item.id}`}>{item.h}</a>
           </li>
         ))}
+        {photos.length > 0 && (
+          <li>
+            <a href="#photos">{t.knowledge.photos}</a>
+          </li>
+        )}
       </ul>
     </nav>
     <div>
       <Prose lang={lang} article={article}>
         <Fragment slot="checked">{fill(t.knowledge.checked, { date: checked })}.</Fragment>
       </Prose>
+      {photos.length > 0 && (
+        <section class="photos" aria-labelledby="photos">
+          <h2 id="photos">{t.knowledge.photos}</h2>
+          <Photos lang={lang} photos={photos} />
+        </section>
+      )}
       {next && (
         <p class="next">
           <a class="btn" href={link(lang, next)}>
@@ -110,6 +124,9 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
     display: block;
     padding: 0.32rem 0;
     line-height: 1.35;
+  }
+  .photos {
+    margin-top: 2.6rem;
   }
   .next {
     margin-top: 2.5rem;

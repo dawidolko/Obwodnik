@@ -36,7 +36,8 @@ for (const colorScheme of ['light', 'dark']) {
   await bench.getByRole('tab', { name: 'Save' }).click();
   await bench.getByLabel('Examples').selectOption('smallBoard');
   await bench.getByRole('tab', { name: 'What happens' }).click();
-  if (colorScheme === 'dark') await bench.getByRole('button', { name: 'Diagram' }).click();
+  if (colorScheme === 'dark')
+    await bench.getByRole('button', { name: 'Diagram', exact: true }).click();
   await bench.locator('.bench').screenshot(file(`bench-${colorScheme}`));
   await bench.context().close();
 }

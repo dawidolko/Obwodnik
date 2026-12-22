@@ -56,7 +56,7 @@
   stroke-width: 3.5;
 }
 .f-l1 {
-  stroke: var(--phase);
+  stroke: var(--accent);
 }
 .f-l2 {
   stroke: var(--ink);
@@ -123,7 +123,7 @@
   stroke-linejoin: round;
 }
 .f-brown-line {
-  stroke: var(--phase);
+  stroke: var(--accent);
 }
 .f-blue-line {
   stroke: var(--neutral);
@@ -193,10 +193,10 @@
   stroke-width: 1.8;
 }
 .f-inst .f-line {
-  stroke: var(--phase);
+  stroke: var(--accent);
 }
 .f-inst .f-dot {
-  fill: var(--phase);
+  fill: var(--accent);
 }
 .f-inst {
   pointer-events: none;

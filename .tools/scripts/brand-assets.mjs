@@ -13,11 +13,11 @@ import { lessonById, solvedCircuit } from '../../src/lib/lessons.ts';
 import { initialState, simulate } from '../../src/lib/sim/index.ts';
 
 const mark = (x, y, scale) =>
-  `<g transform="translate(${x} ${y}) scale(${scale})"><rect x="2" y="2" width="36" height="44" rx="4" fill="#fbfcfb" stroke="#18242b" stroke-width="2.4"/><path d="M2 14H38M2 35H38" stroke="#18242b" stroke-width="1.8"/><rect x="13" y="17.5" width="14" height="14.5" rx="1.5" fill="#18242b"/><rect x="15" y="19" width="10" height="7" rx="1" fill="#f2b600"/><circle cx="20" cy="8" r="2.8" fill="#d8b25a" stroke="#18242b" stroke-width="1.4"/><circle cx="20" cy="40.5" r="2.8" fill="#d8b25a" stroke="#18242b" stroke-width="1.4"/></g>`;
+  `<g transform="translate(${x} ${y}) scale(${scale})"><rect x="2" y="2" width="36" height="44" rx="4" fill="#ffffff" stroke="#0d1b3d" stroke-width="2.4"/><path d="M2 14H38M2 35H38" stroke="#0d1b3d" stroke-width="1.8"/><rect x="13" y="17.5" width="14" height="14.5" rx="1.5" fill="#0d1b3d"/><rect x="15" y="19" width="10" height="7" rx="1" fill="#f2b600"/><circle cx="20" cy="8" r="2.8" fill="#d8b25a" stroke="#0d1b3d" stroke-width="1.4"/><circle cx="20" cy="40.5" r="2.8" fill="#d8b25a" stroke="#0d1b3d" stroke-width="1.4"/></g>`;
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">${mark(4, 0, 1)}</svg>`;
 const icon = (scale) => {
   const side = 48 * scale;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0H100V100H0z" fill="#7b3f1d"/><path d="M0 ${50 - side * 0.2}H100V${50 + side * 0.2}H0z" fill="#c3ccca" stroke="#18242b" stroke-width="1.5"/>${mark(50 - 20 * scale, 50 - 24 * scale, scale)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0H100V100H0z" fill="#0d1b45"/><path d="M0 ${50 - side * 0.2}H100V${50 + side * 0.2}H0z" fill="#b9c5de" stroke="#0d1b3d" stroke-width="1.5"/>${mark(50 - 20 * scale, 50 - 24 * scale, scale)}</svg>`;
 };
 
 /* A Windows icon that wraps one 32 pixel PNG. */
@@ -57,16 +57,15 @@ function drawing(id) {
 const card = (width, height, title, text) =>
   `<!doctype html><meta charset="utf-8"><style>${fonts}${tokens}${readFileSync('src/styles/drawing.css', 'utf8')}
 *{box-sizing:border-box;margin:0}
-body{width:${width}px;height:${height}px;display:grid;grid-template-columns:1fr ${Math.round(width * 0.43)}px;background:var(--wall);color:var(--ink);font-family:'Encode Sans';overflow:hidden}
+body{width:${width}px;height:${height}px;display:grid;grid-template-columns:1fr ${Math.round(width * 0.43)}px;background:linear-gradient(100deg,var(--band) 25%,var(--band-high));color:var(--on-band);font-family:'Encode Sans';overflow:hidden}
 .words{padding:${height * 0.1}px ${height * 0.06}px 0 ${height * 0.11}px}
 .name{display:flex;align-items:center;gap:${height * 0.025}px;font-weight:740;font-stretch:116%;font-size:${height * 0.06}px}
 .name svg{height:${height * 0.105}px}
 h1{margin-top:${height * 0.1}px;font-size:${width * 0.05}px;font-weight:740;font-stretch:112%;line-height:1.08;letter-spacing:-0.01em}
-p{margin-top:${height * 0.045}px;font-size:${height * 0.045}px;line-height:1.4;color:var(--ink-soft)}
-.board{background:var(--board);border-left:3px solid var(--edge);display:grid;place-items:center;padding:${height * 0.04}px ${height * 0.04}px ${height * 0.07}px}
-.board svg{width:100%;height:${height * 0.87}px}
-.stripe{position:absolute;inset:auto 0 0;height:${height * 0.03}px;background:repeating-linear-gradient(115deg,#2f8a3a 0 ${height * 0.05}px,#f2c400 ${height * 0.05}px ${height * 0.1}px)}
-</style><div class="words"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><h1>${title}</h1><p>${text}</p></div><div class="board">${drawing('twoWay')}</div><div class="stripe"></div>`;
+p{margin-top:${height * 0.045}px;font-size:${height * 0.045}px;line-height:1.4;color:var(--on-band-soft)}
+.board{background:var(--board);color:var(--ink);margin:${height * 0.06}px ${height * 0.06}px ${height * 0.06}px 0;border-radius:${height * 0.035}px;display:grid;place-items:center;padding:${height * 0.03}px}
+.board svg{width:100%;height:${height * 0.8}px}
+</style><div class="words"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><h1>${title}</h1><p>${text}</p></div><div class="board">${drawing('twoWay')}</div>`;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
 async function shot(html, width, height, options = {}) {

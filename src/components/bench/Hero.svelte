@@ -60,7 +60,9 @@
 
 <style>
   .hero-board {
-    border: 1.5px solid var(--edge);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    --focus: var(--neutral);
     border-radius: var(--radius);
     overflow: hidden;
     background: var(--plate);
@@ -77,6 +79,13 @@
     border-top: 1.5px solid var(--edge);
     font-weight: 600;
     line-height: 1.4;
+  }
+  .status .btn {
+    border-color: var(--edge);
+    color: var(--ink);
+  }
+  .status .btn:hover {
+    background: var(--tint);
   }
   .words {
     flex: 1;

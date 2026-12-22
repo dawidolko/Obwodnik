@@ -1,0 +1,106 @@
+---
+/*
+ * One part as a card: its drawing, what it does and the way to its own page.
+ */
+import { picture } from '../lib/draw/picture';
+import { texts } from '../lib/i18n';
+import { CATALOG, defaultParams, type PartType } from '../lib/sim';
+import { type Lang, link, partPath } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  type: PartType;
+  heading?: 'h2' | 'h3';
+}
+const { lang, type, heading: Heading = 'h3' } = Astro.props;
+const t = texts(lang);
+const { w, h, prefix } = CATALOG[type];
+const inner = picture(
+  { id: prefix, type, x: 0, y: 0, params: defaultParams(type) },
+  { state: { on: true } },
+);
+---
+
+<li class="sheet card" id={type}>
+  <svg viewBox={`-6 -6 ${w + 12} ${h + 12}`} aria-hidden="true" set:html={inner} />
+  <div>
+    <Heading>
+      <a href={link(lang, partPath(type))}>{t.parts[type].name}</a>
+    </Heading>
+    <p>{t.parts[type].does}</p>
+    <p class="more" aria-hidden="true">
+      {t.symbols.open}
+    </p>
+  </div>
+</li>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    scroll-margin-top: 1rem;
+    transition:
+      border-color 0.2s,
+      translate 0.2s;
+  }
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--neutral);
+    translate: 0 -3px;
+  }
+  .card[hidden] {
+    display: none;
+  }
+  svg {
+    width: 100%;
+    height: 10rem;
+    padding: 1.1rem;
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(circle, var(--board-dot) 1.2px, transparent 1.7px) 0 0 / 20px 20px
+      var(--board);
+  }
+  svg :global(*) {
+    transition: translate 0.25s;
+  }
+  div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.15rem 1.1rem;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  a:focus-visible {
+    outline: 0;
+  }
+  a:focus-visible::after {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+  }
+  p {
+    font-size: 0.97rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .more {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    color: var(--neutral);
+    font-weight: 640;
+  }
+  .card:hover .more {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

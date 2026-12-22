@@ -156,7 +156,7 @@
     min-height: 2.75rem;
     padding: 0.3rem 0.6rem;
     border: 1.5px solid var(--edge);
-    border-radius: 4px;
+    border-radius: var(--radius-low);
     background: var(--plate);
   }
   ul {

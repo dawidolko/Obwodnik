@@ -29,6 +29,10 @@ export type PageId = 'home' | (typeof NAV)[number] | ArticleId | (typeof EXTRA)[
 
 export const PAGES: PageId[] = ['home', ...NAV, ...ARTICLES, ...EXTRA];
 
+/* Every part of the bench has a page of its own under the atlas. */
+export const partPath = (type: string): string =>
+  `symbols/${type.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /* Any file or path of the site with the deployment's base path in front. */

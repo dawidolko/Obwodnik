@@ -6,7 +6,7 @@
 
 > Electrical circuits you wire on the screen
 
-Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Around the bench there are eighteen guided tasks, eight chapters, an atlas of symbols, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
+Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Around the bench there are eighteen guided tasks, eight chapters, an atlas of 35 parts with their symbols, a page for each part with links to real photographs, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
 
 [![Deploy](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml)
 ![Astro 7](https://img.shields.io/badge/Astro-7-2f3b52) ![Svelte 5](https://img.shields.io/badge/Svelte-5-2f3b52) ![TypeScript](https://img.shields.io/badge/TypeScript-5-2f3b52) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA_target-16A34A) ![Version](https://img.shields.io/badge/version-1.0.0-blue) ![License](https://img.shields.io/badge/License-MIT-green)
@@ -24,6 +24,7 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 - **Wires as in Poland**: line brown, black or grey, neutral blue, protective green and yellow, in five sizes, routed at right angles.
 - **Mouse, touch, keyboard, text**: the same circuit can be built with any of them, and a list of connections says the same as the drawing.
 - **Keep and share**: undo, saving in the browser, a link that carries the whole circuit, SVG, PNG and print.
+- **A page for every part**: picture and symbol, where it is used, how it is wired, how to recognise the real device, the most common mistake and links to real photographs on Wikimedia Commons with author and licence.
 - **Knowledge with sources**: every number names a source that was opened and the day it was checked.
 - **Works offline** as an installable app, with a light and a dark theme.
 

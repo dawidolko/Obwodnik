@@ -21,6 +21,10 @@ Every source below was opened on 2026-12-21. The same list is on the site; its m
 - **SIU, resistor colour code chart** (`resistors`), Southern Illinois University. Digits, multipliers and tolerances of the bands. <https://engr.siu.edu/staff/spezia/Web150/website/references/Widerstandscode.pdf>
 - **Eurostat nrg_pc_204, electricity prices for households** (`eurostat`), Eurostat. The price in Poland in the first half of 2026: 1.2724 PLN/kWh with taxes, provisional, published 2026-10-19. <https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table>
 
+## Photographs
+
+`src/lib/content/photos.ts` lists photographs on Wikimedia Commons by part and by chapter, each with its page, title, author and licence as the page on Commons gave them on 2026-12-22. Every picture was looked at and its caption says what it shows. The site only links to those pages. It holds no copy of a photograph and loads nothing from Wikimedia. The descriptions of the parts in `src/lib/content/parts.ts` are written for this site and name their source on the page of the part.
+
 ## Left out because no open source confirmed it
 
 - The lower limit of the tripping current of a residual-current device and its maximum time.

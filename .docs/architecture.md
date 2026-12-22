@@ -37,7 +37,7 @@ A shared circuit travels in the address after `#c=` as compressed JSON. `share.t
 
 ## Pages
 
-`src/pages/[...lang]/` builds Polish at `/` and English at `/en/` with the same slugs. Interface texts are in `lang/`, chapters are typed blocks in `src/lib/content/` with inline marks for links and sources. Every path goes through `at()` or `link()` in `src/lib/site.ts`, so the site works under a project path or on its own domain.
+`src/pages/[...lang]/` builds Polish at `/` and English at `/en/` with the same slugs. Interface texts are in `lang/`, chapters are typed blocks in `src/lib/content/` with inline marks for links and sources. Each part has a page at `symbols/<part>/`, built from `catalog.ts`, `content/parts.ts` and `content/photos.ts`. Every path goes through `at()` or `link()` in `src/lib/site.ts`, so the site works under a project path or on its own domain.
 
 ## Security and privacy
 

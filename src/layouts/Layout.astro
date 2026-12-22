@@ -70,8 +70,8 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
         <link rel="alternate" hreflang="x-default" href={absolute(pathOf('pl', page))} />
       </>
     )}
-    <meta name="theme-color" content="#f7f9f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#293944" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0d1b45" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101b48" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href={at('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={at('/favicon.ico')} sizes="32x32" />
     <link rel="apple-touch-icon" href={at('/apple-touch-icon.png')} />
@@ -95,7 +95,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
       <script is:inline type="application/ld+json" set:html={ld} />
     )}
     <link rel="preload" as="font" type="font/woff2" href={latin} crossorigin />
-    <script is:inline src={at('/a11y/a11y-panel.js')} data-accent="#0b5cad" defer></script>
+    <script is:inline src={at('/a11y/a11y-panel.js')} data-accent="#1248c4" defer></script>
     <script is:inline src={at('/support/support-button.js')} defer></script>
     <script is:inline src={at('/pwa.js')} defer></script>
   </head>
@@ -103,15 +103,11 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
     <a class="skip-link" href="#main">
       {t.site.skip}
     </a>
-    <Header
-      lang={lang}
-      page={page}
-      other={link(lang === 'pl' ? 'en' : 'pl', noindex ? 'home' : page)}
-    />
+    <Header lang={lang} page={page} target={noindex ? 'home' : page} />
     <main id="main" tabindex="-1">
-      {trail.length > 1 && (
-        <nav class="crumbs shell" aria-label={t.site.crumbs}>
-          <ol>
+      {trail.length > 1 && page !== 'bench' && (
+        <nav class="crumbs band" aria-label={t.site.crumbs}>
+          <ol class="shell">
             {trail.map((item, i) => (
               <li>
                 {i === trail.length - 1 ? (
@@ -132,8 +128,9 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
 
 <style>
   .crumbs {
-    padding-top: 1rem;
-    font-size: 0.92rem;
+    padding-top: 0.8rem;
+    background-image: linear-gradient(to right, transparent 30%, var(--band-high));
+    font-size: 0.95rem;
   }
   .crumbs ol {
     display: flex;
@@ -145,14 +142,20 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
   .crumbs span {
     display: inline-block;
     padding: 0.2rem 0;
+    color: var(--on-band-soft);
+  }
+  .crumbs a:hover {
+    color: var(--on-band);
   }
   .crumbs li + li::before {
     content: '/';
     margin-inline: 0.55rem;
-    color: var(--edge);
+    color: var(--on-band-soft);
   }
-  .crumbs span {
-    color: var(--ink-soft);
+  @media print {
+    .crumbs {
+      display: none;
+    }
   }
   main > :global(:last-child) {
     margin-bottom: 0;

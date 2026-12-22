@@ -1,25 +1,66 @@
 ---
 /*
- * The opening of an inner page: its one h1 and a lead sentence.
+ * The opening of an inner page on the night-blue ground: its one h1 and a lead
+ * sentence. The low form leaves the height of the window to the bench.
  */
 interface Props {
   title: string;
   lead?: string;
+  low?: boolean;
 }
-const { title, lead } = Astro.props;
+const { title, lead, low = false } = Astro.props;
 ---
 
-<div class="shell head">
-  <h1>{title}</h1>
-  {lead && <p class="lead">{lead}</p>}
-  <slot />
+<div class:list={['band', 'opening', { low }]}>
+  <div class="shell head">
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
 </div>
 
 <style>
-  .head {
-    padding-block: 1.1rem 1.6rem;
+  .opening {
+    margin-bottom: 2.2rem;
+    padding-block: 1.2rem 2.4rem;
+    background-image: linear-gradient(to right, transparent 30%, var(--band-high));
   }
   .lead {
     margin-top: 0.8rem;
+    color: var(--on-band-soft);
+  }
+  .opening :global(a:not(.btn)) {
+    color: inherit;
+  }
+  .low {
+    margin-bottom: 0.75rem;
+    padding-block: 0.5rem 0.8rem;
+  }
+  .low h1 {
+    font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.8rem);
+  }
+  .low .lead {
+    max-width: none;
+    margin-top: 0;
+    font-size: 1rem;
+  }
+  @media (max-width: 63.99rem) {
+    .low .lead {
+      display: none;
+    }
+  }
+  @media (min-width: 64rem) {
+    .low .head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.2rem 1.4rem;
+    }
+  }
+  @media print {
+    .opening {
+      background: none;
+      color: #000000;
+    }
   }
 </style>

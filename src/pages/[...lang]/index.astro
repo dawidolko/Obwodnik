@@ -4,7 +4,9 @@
  * schedule, a plan of a flat, the chapters and the reference pages, and a
  * plain word about real installations.
  */
+import Chapters from '../../components/Chapters.astro';
 import Hero from '../../components/bench/Hero.svelte';
+import PartCard from '../../components/PartCard.astro';
 import Safety from '../../components/Safety.astro';
 import Schedule from '../../components/Schedule.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -12,13 +14,24 @@ import { benchTexts } from '../../lib/describe';
 import { flat } from '../../lib/draw/figures';
 import { fill, texts } from '../../lib/i18n';
 import { LESSONS } from '../../lib/lessons';
-import { ARTICLES, langPaths, link, NAV } from '../../lib/site';
+import { PART_TYPES, type PartType } from '../../lib/sim';
+import { langPaths, link, NAV } from '../../lib/site';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = texts(lang);
 const page = t.pages.home;
 const plan = flat(lang, (room) => `${link(lang, 'rooms')}#${room}`);
+const shown: PartType[] = [
+  'mcb',
+  'rcd2',
+  'switchTwoWay',
+  'socket',
+  'joint3',
+  'lamp',
+  'contactor',
+  'led',
+];
 const reference = [NAV[4], NAV[3], 'glossary'] as const;
 ---
 
@@ -41,22 +54,24 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
     },
   ]}
 >
-  <section class="shell hero">
-    <div class="words">
-      <h1>{t.home.h1}</h1>
-      <p class="lead" id="hero-lead">
-        {t.home.lead}
-      </p>
-      <p class="go">
-        <a class="btn btn-main" href={link(lang, 'lessons')}>
-          {t.home.toLessons}
-        </a>
-        <a class="btn" href={link(lang, 'bench')}>
-          {t.home.toBench}
-        </a>
-      </p>
+  <section class="band hero">
+    <div class="shell">
+      <div class="words">
+        <h1>{t.home.h1}</h1>
+        <p class="lead" id="hero-lead">
+          {t.home.lead}
+        </p>
+        <p class="go">
+          <a class="btn btn-main btn-large" href={link(lang, 'lessons')}>
+            {t.home.toLessons}
+          </a>
+          <a class="btn btn-large" href={link(lang, 'bench')}>
+            {t.home.toBench}
+          </a>
+        </p>
+      </div>
+      <Hero client:load lang={lang} t={benchTexts(t)} />
     </div>
-    <Hero client:load lang={lang} t={benchTexts(t)} />
   </section>
 
   <section class="shell part">
@@ -72,6 +87,23 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
     <Schedule lang={lang} heading="h3" />
   </section>
 
+  <section class="shell part">
+    <div class="intro">
+      <h2>{t.home.partsTitle}</h2>
+      <p>{t.home.partsText}</p>
+    </div>
+    <ul class="cards">
+      {shown.map((type) => (
+        <PartCard lang={lang} type={type} />
+      ))}
+    </ul>
+    <p class="all">
+      <a class="btn" href={link(lang, 'symbols')}>
+        {fill(t.home.partsAll, { n: PART_TYPES.length })}
+      </a>
+    </p>
+  </section>
+
   <section class="shell part plan">
     <div class="intro">
       <h2>{t.home.planTitle}</h2>
@@ -80,33 +112,33 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
     <svg viewBox={plan.viewBox} role="group" aria-label={t.home.planLabel} set:html={plan.inner} />
   </section>
 
-  <section class="shell part two">
-    <div>
+  <section class="shell part">
+    <div class="intro">
       <h2>{t.home.knowledgeTitle}</h2>
       <p>{t.home.knowledgeText}</p>
-      <ul>
-        {ARTICLES.map((id) => (
-          <li>
-            <a href={link(lang, id)}>{t.articles[id]}</a>
-            <span>{t.articleBlurbs[id]}</span>
-          </li>
-        ))}
-      </ul>
     </div>
-    <div>
+    <Chapters lang={lang} />
+  </section>
+
+  <section class="shell part two">
+    <div class="sheet">
       <h2>{t.home.toolsTitle}</h2>
       <p>{t.home.toolsText}</p>
-      <ul>
+      <p class="go">
         {reference.map((id) => (
-          <li>
-            <a href={link(lang, id)}>{t.pages[id].name}</a>
-          </li>
+          <a class="btn" href={link(lang, id)}>
+            {t.pages[id].name}
+          </a>
         ))}
-      </ul>
-      <h2 class="about">{t.home.aboutTitle}</h2>
+      </p>
+    </div>
+    <div class="sheet">
+      <h2>{t.home.aboutTitle}</h2>
       <p>{t.home.aboutText}</p>
-      <p>
-        <a href={link(lang, 'about')}>{t.home.aboutLink}</a>
+      <p class="go">
+        <a class="btn" href={link(lang, 'about')}>
+          {t.home.aboutLink}
+        </a>
       </p>
     </div>
   </section>
@@ -118,34 +150,68 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
 
 <style>
   .hero {
+    padding-block: 1.8rem 3rem;
+    background-image: linear-gradient(to right, transparent 25%, var(--band-high));
+  }
+  /* The room gets lighter when the visitor has lit the lamp. */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(70rem 40rem at 78% 40%, rgb(255 207 26 / 0.42), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.9s;
+    pointer-events: none;
+  }
+  .hero:has(:global(.hero-board.on))::before {
+    opacity: 1;
+  }
+  .hero {
+    position: relative;
+  }
+  .hero > .shell {
+    position: relative;
     display: grid;
-    gap: 1.4rem;
-    padding-top: 1.6rem;
+    gap: 1.6rem;
   }
   .hero .lead {
     margin-top: 0.8rem;
+    color: var(--on-band-soft);
   }
   .go {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 1.2rem;
+    gap: 0.7rem;
+    margin-top: 1.4rem;
   }
   .part {
     margin-top: 4.5rem;
+  }
+  .hero + .part {
+    margin-top: 3.2rem;
   }
   .intro {
     margin-bottom: 1.6rem;
   }
   .intro p,
   .two p {
-    max-width: 58ch;
+    max-width: 62ch;
     margin-top: 0.5rem;
     color: var(--ink-soft);
   }
   .intro .progress {
     font-weight: 650;
     color: var(--good);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 1.1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .all {
+    margin-top: 1.4rem;
   }
   .plan svg {
     display: block;
@@ -154,38 +220,22 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
   }
   .two {
     display: grid;
-    gap: 3rem;
+    gap: 1.1rem;
   }
-  .two ul {
-    list-style: none;
-    padding: 0;
-    margin-top: 1rem;
+  .two > div {
+    padding: 1.5rem 1.6rem 1.7rem;
   }
-  .two li {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 1rem;
-    padding: 0.55rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .two li a {
-    font-weight: 640;
-    color: var(--ink);
-  }
-  .two li span {
-    font-size: 0.93rem;
-    color: var(--ink-soft);
-  }
-  .about {
-    margin-top: 2.6rem;
+  .two .go {
+    max-width: none;
   }
   @media (min-width: 64rem) {
     .hero {
+      padding-block: 3rem 3.6rem;
+    }
+    .hero > .shell {
       grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
       align-items: center;
       gap: 2.8rem;
-      padding-top: 2.4rem;
     }
     .plan {
       display: grid;
@@ -194,8 +244,7 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
       align-items: center;
     }
     .two {
-      grid-template-columns: 1.3fr 1fr;
-      gap: 4.5rem;
+      grid-template-columns: 1fr 1fr;
     }
   }
 </style>

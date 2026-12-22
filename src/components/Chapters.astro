@@ -1,0 +1,92 @@
+---
+/*
+ * The chapters as cards, in the order they are meant to be read.
+ */
+import { texts } from '../lib/i18n';
+import { ARTICLES, type Lang, link } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  heading?: 'h2' | 'h3';
+}
+const { lang, heading: Heading = 'h3' } = Astro.props;
+const t = texts(lang);
+---
+
+<ol>
+  {ARTICLES.map((id, index) => (
+    <li class="sheet">
+      <span class="number" aria-hidden="true">
+        {index + 1}
+      </span>
+      <Heading>
+        <a href={link(lang, id)}>{t.articles[id]}</a>
+      </Heading>
+      <p>{t.articleBlurbs[id]}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 1.1rem;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 1.2rem 1.3rem 1.4rem;
+    transition:
+      border-color 0.2s,
+      translate 0.2s;
+  }
+  li:hover,
+  li:focus-within {
+    border-color: var(--neutral);
+    translate: 0 -3px;
+  }
+  .number {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    margin-bottom: 0.3rem;
+    border-radius: 50%;
+    background: var(--tint);
+    font-weight: 740;
+    font-variant-numeric: tabular-nums;
+  }
+  h2 {
+    font-size: 1.35rem;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  li:hover a {
+    text-decoration: underline;
+  }
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  a:focus-visible {
+    outline: 0;
+  }
+  a:focus-visible::after {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+  }
+  p {
+    font-size: 0.97rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+</style>

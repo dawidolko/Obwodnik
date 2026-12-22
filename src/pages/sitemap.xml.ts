@@ -4,11 +4,16 @@
 import type { APIRoute } from 'astro';
 import { lessonPath } from '../lib/lesson-texts';
 import { LESSONS } from '../lib/lessons';
-import { at, LANGS, type Lang, PAGES, pathOf } from '../lib/site';
+import { PART_TYPES } from '../lib/sim';
+import { at, LANGS, type Lang, PAGES, partPath, pathOf } from '../lib/site';
 
 export const GET: APIRoute = ({ site }) => {
   const url = (lang: Lang, page: string) => new URL(at(pathOf(lang, page)), site).href;
-  const pages = [...PAGES, ...LESSONS.map((lesson) => lessonPath(lesson.id))];
+  const pages = [
+    ...PAGES,
+    ...LESSONS.map((lesson) => lessonPath(lesson.id)),
+    ...PART_TYPES.map(partPath),
+  ];
   const rows = pages.flatMap((page) =>
     LANGS.map(
       (lang) =>

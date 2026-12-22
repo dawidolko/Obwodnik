@@ -414,7 +414,7 @@
     min-height: 2.9rem;
     padding: 0.35rem 0.7rem;
     border: 1.5px solid var(--edge);
-    border-radius: 4px;
+    border-radius: var(--radius-low);
     background: var(--plate);
     font-variant-numeric: tabular-nums;
   }

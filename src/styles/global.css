@@ -1,9 +1,10 @@
 /*
- * The look of the site. The parts come from an installation: a painted wall,
- * pale plastic plates, a rail with modules for the navigation, cable colours
- * with their usual meaning (brown for the main action, blue for links, green
- * and yellow for safety notices). One variable typeface does all the work by
- * width and weight: wide for headings, narrow for labels on devices.
+ * The look of the site: night blue for the frame, white sheets for the work,
+ * the yellow of a lit lamp for the one main action, orange for marks that ask
+ * for attention and blue for links. Colours of cables keep their usual meaning
+ * and are used for cables only. One variable typeface does all the work by
+ * width and weight. Every pair of text and ground has a contrast of at least
+ * 4.5 to 1, every border of a control at least 3 to 1.
  */
 @font-face {
   font-family: 'Encode Sans';
@@ -35,61 +36,85 @@
 
 :root {
   color-scheme: light;
-  --wall: #e3e7e4;
-  --plate: #f7f9f7;
-  --plate-low: #ecf0ed;
-  --ink: #18242b;
-  --ink-soft: #4a5860;
-  --line: #aeb8b5;
-  --edge: #6b7a80;
-  --phase: #7b3f1d;
-  --on-phase: #ffffff;
-  --neutral: #0b5cad;
-  --earth: #2e7d32;
+  --wall: #edf2fd;
+  --plate: #ffffff;
+  --plate-low: #f4f7ff;
+  --ink: #0d1b3d;
+  --ink-soft: #46547c;
+  --line: #ccd7f0;
+  --edge: #6b7aa8;
+  --main: #ffcf1a;
+  --main-high: #ffe06a;
+  --on-main: #0d1b3d;
+  --accent: #bf430c;
+  --neutral: #1248c4;
+  --tint: #dfe8ff;
+  --earth: #1c7d3c;
   --earth-stripe: #f2c400;
-  --live: #f2b600;
-  --live-ink: #835a00;
-  --danger: #b3261e;
-  --good: #1f6b2a;
-  --board: #dfe5e2;
-  --board-dot: #b9c4c0;
-  --part: #eef1ef;
-  --part-high: #fbfcfb;
-  --part-low: #cfd6d3;
-  --part-metal: #c3ccca;
-  --part-ink: #18242b;
-  --part-cord: #39464d;
-  --wire-edge: #18242b;
-  --radius: 6px;
-  --shell: 76rem;
+  --live: #ffb800;
+  --live-ink: #8a5200;
+  --live-tint: #fff3d1;
+  --danger: #b81d2c;
+  --danger-tint: #ffe8e8;
+  --good: #0c6e3f;
+  --good-tint: #dff7e9;
+  --board: #f8faff;
+  --board-dot: #bccbee;
+  --part: #edf1fb;
+  --part-high: #ffffff;
+  --part-low: #cad5ec;
+  --part-metal: #b9c5de;
+  --part-ink: #0d1b3d;
+  --part-cord: #3a4870;
+  --wire-edge: #0d1b3d;
+  --band: #0d1b45;
+  --band-high: #1c3a96;
+  --band-line: #3d5bb8;
+  --on-band: #ffffff;
+  --on-band-soft: #cbd7fa;
+  --focus: #1248c4;
+  --shade: 0 1px 2px rgb(13 27 61 / 0.08), 0 12px 28px -16px rgb(13 27 61 / 0.35);
+  --radius: 14px;
+  --radius-low: 9px;
+  --shell: 78rem;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --wall: #1f2c35;
-  --plate: #293944;
-  --plate-low: #23323c;
-  --ink: #edf2f1;
-  --ink-soft: #b4c2c6;
-  --line: #516673;
-  --edge: #8ea1ab;
-  --phase: #e0a67c;
-  --on-phase: #1c1209;
-  --neutral: #8cc4f5;
-  --earth: #7bc47f;
+  --wall: #0b1330;
+  --plate: #151f47;
+  --plate-low: #101939;
+  --ink: #f0f4ff;
+  --ink-soft: #b6c3ea;
+  --line: #34437a;
+  --edge: #8395d0;
+  --main: #ffd23f;
+  --main-high: #ffe588;
+  --on-main: #0d1b3d;
+  --accent: #ffb27d;
+  --neutral: #9cc0ff;
+  --tint: #22316b;
+  --earth: #7bd49a;
   --earth-stripe: #f2c400;
   --live: #ffd24a;
   --live-ink: #ffd24a;
-  --danger: #ff9a8f;
-  --good: #8fd694;
-  --board: #23323c;
-  --board-dot: #3a4d59;
-  --part: #cdd5d3;
-  --part-high: #e4e9e7;
-  --part-low: #a5b1b0;
-  --part-metal: #9fb0b2;
-  --part-ink: #111b21;
-  --part-cord: #a9b7bb;
-  --wire-edge: #dfe8e8;
+  --live-tint: #3a3216;
+  --danger: #ffa3a3;
+  --danger-tint: #431f33;
+  --good: #7fe0a9;
+  --good-tint: #143b38;
+  --board: #0f1838;
+  --board-dot: #35457f;
+  --part: #d3dcf2;
+  --part-high: #eaf0ff;
+  --part-low: #a6b4d6;
+  --part-metal: #9fb0d6;
+  --part-ink: #0a1330;
+  --part-cord: #a9b9e4;
+  --wire-edge: #e4ebff;
+  --band: #101b48;
+  --band-high: #213f9e;
+  --focus: #ffd23f;
+  --shade: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 30px -18px rgb(0 0 0 / 0.8);
 }
 
 *,
@@ -102,7 +127,7 @@ html {
   color: var(--ink);
   font-family: 'Encode Sans', 'Encode Sans Fallback', Arial, sans-serif;
   font-size: 100%;
-  line-height: 1.6;
+  line-height: 1.65;
   scroll-padding-top: 1.5rem;
   -webkit-text-size-adjust: 100%;
 }
@@ -154,9 +179,8 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 :focus-visible {
-  outline: 3px solid var(--neutral);
-  outline-offset: 2px;
-  border-radius: 3px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 button,
 input,
@@ -188,7 +212,7 @@ abbr {
   color: var(--ink-soft);
 }
 .small {
-  font-size: 0.9rem;
+  font-size: 0.94rem;
 }
 .hidden-text {
   position: absolute;
@@ -205,8 +229,10 @@ abbr {
   top: -4rem;
   z-index: 50;
   padding: 0.6rem 1rem;
-  background: var(--ink);
-  color: var(--wall);
+  border-radius: var(--radius-low);
+  background: var(--main);
+  color: var(--on-main);
+  font-weight: 650;
 }
 .skip-link:focus {
   top: 0.75rem;
@@ -220,31 +246,76 @@ abbr {
   min-height: 2.75rem;
   padding: 0.5rem 1.1rem;
   border: 1.5px solid var(--edge);
-  border-radius: var(--radius);
+  border-radius: var(--radius-low);
   background: var(--plate);
   color: var(--ink);
   font-weight: 620;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    translate 0.15s;
 }
 .btn:hover {
   border-color: var(--ink);
-  background: var(--plate-low);
+  background: var(--tint);
 }
 .btn-main {
-  background: var(--phase);
-  border-color: var(--phase);
-  color: var(--on-phase);
+  background: var(--main);
+  border-color: var(--ink);
+  color: var(--on-main);
 }
 .btn-main:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--wall);
+  background: var(--main-high);
+}
+.btn:active {
+  translate: 0 1px;
 }
 .btn:disabled {
-  opacity: 0.5;
+  border-color: var(--line);
+  color: var(--ink-soft);
   cursor: default;
+}
+.btn-large {
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  font-size: 1.08rem;
+}
+
+/* The night-blue ground of the header, the head of a page and the footer. */
+.band {
+  --focus: #ffd23f;
+  color: var(--on-band);
+  background-color: var(--band);
+}
+.band .soft {
+  color: var(--on-band-soft);
+}
+.band .btn {
+  border-color: var(--on-band-soft);
+  background: transparent;
+  color: var(--on-band);
+}
+.band .btn:hover {
+  border-color: var(--on-band);
+  background: var(--band-high);
+}
+.band .btn-main,
+.band .btn-main:hover {
+  border-color: var(--main);
+  background: var(--main);
+  color: var(--on-main);
+}
+.band .btn-main:hover {
+  background: var(--main-high);
+}
+.sheet {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--plate);
+  box-shadow: var(--shade);
 }
 
 .pwa-toast {
@@ -265,15 +336,15 @@ abbr {
   min-height: 2.5rem;
   min-width: 2.5rem;
   border: 1.5px solid var(--edge);
-  border-radius: var(--radius);
+  border-radius: var(--radius-low);
   background: var(--plate-low);
   cursor: pointer;
 }
 .pwa-toast .pwa-toast-action {
   padding-inline: 0.9rem;
-  background: var(--phase);
-  border-color: var(--phase);
-  color: var(--on-phase);
+  background: var(--main);
+  border-color: var(--main);
+  color: var(--on-main);
   font-weight: 620;
 }
 
@@ -302,11 +373,24 @@ abbr {
   }
 }
 
-/* Next to a bench the two floating buttons wait at the end of the page, off the board. */
+/* Next to a bench, and on every narrow screen, the two floating buttons wait at the end of the page, so they cover nothing. */
 body:has(.bench) {
   position: relative;
 }
 body:has(.bench) .a11yp,
 body:has(.bench) .supb {
   position: absolute;
+}
+@media (max-width: 63.99rem) {
+  body {
+    position: relative;
+  }
+  body .a11yp,
+  body .supb {
+    position: absolute;
+  }
+}
+/* The support button sits on the corner of the open accessibility panel, so it steps aside. */
+body:has(.a11yp__panel:not([hidden])) .supb {
+  visibility: hidden;
 }

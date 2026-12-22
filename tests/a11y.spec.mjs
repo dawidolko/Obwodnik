@@ -25,26 +25,31 @@ async function audit(page, name) {
 }
 
 const sizes = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
-for (const colorScheme of ['light', 'dark']) {
-  for (const [size, viewport] of Object.entries(sizes)) {
-    const page = await open(browser, '/', { colorScheme, viewport });
-    for (const path of [...pagePaths(), '/404.html']) {
-      await page.goto(`${HOME}${path}`, { waitUntil: 'networkidle' });
-      await audit(page, `${colorScheme} ${size} ${path}`);
-    }
-    await page.goto(`${HOME}/bench/`, { waitUntil: 'networkidle' });
-    await page.getByRole('tab', { name: 'Zapis' }).click();
-    await page.getByLabel('Przykłady').selectOption('smallBoard');
-    await audit(page, `${colorScheme} ${size} bench with a circuit, files`);
-    await page.getByRole('tab', { name: 'Połączenia' }).click();
-    await page.locator('#bench-panel .line').first().click();
-    await audit(page, `${colorScheme} ${size} bench with a wire selected, list`);
-    await page.getByRole('button', { name: 'Schemat' }).click();
-    await page.getByRole('tab', { name: /Co się dzieje/ }).click();
-    await audit(page, `${colorScheme} ${size} bench as a schematic, findings`);
-    await page.context().close();
+async function walk(colorScheme, size, viewport) {
+  const page = await open(browser, '/', { colorScheme, viewport });
+  for (const path of [...pagePaths(), '/404.html']) {
+    await page.goto(`${HOME}${path}`, { waitUntil: 'networkidle' });
+    await audit(page, `${colorScheme} ${size} ${path}`);
   }
+  await page.goto(`${HOME}/bench/`, { waitUntil: 'networkidle' });
+  await page.getByRole('tab', { name: 'Zapis' }).click();
+  await page.getByLabel('Przykłady').selectOption('smallBoard');
+  await audit(page, `${colorScheme} ${size} bench with a circuit, files`);
+  await page.getByRole('tab', { name: 'Połączenia' }).click();
+  await page.locator('#bench-panel .line').first().click();
+  await audit(page, `${colorScheme} ${size} bench with a wire selected, list`);
+  await page.getByRole('button', { name: 'Schemat', exact: true }).click();
+  await page.getByRole('tab', { name: /Co się dzieje/ }).click();
+  await audit(page, `${colorScheme} ${size} bench as a schematic, findings`);
+  await page.context().close();
 }
+
+/* The four combinations share nothing, so they run side by side. */
+await Promise.all(
+  ['light', 'dark'].flatMap((scheme) =>
+    Object.entries(sizes).map(([size, viewport]) => walk(scheme, size, viewport)),
+  ),
+);
 
 await browser.close();
 finish();

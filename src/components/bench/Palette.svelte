@@ -1,6 +1,6 @@
 <!--
-  The box of parts, grouped. A click puts a part on a free place of the
-  board; with a mouse a part can be dragged straight to its place.
+  The box of parts, grouped, with a search field. A click puts a part on a free
+  place of the board; with a mouse a part can be dragged straight to its place.
 -->
 <script lang="ts">
   import { type BenchTexts, put } from '../../lib/describe.ts';
@@ -23,6 +23,17 @@
   let ghost = $state.raw<{ type: PartType; x: number; y: number } | null>(null);
   let press: { type: PartType; x: number; y: number } | null = null;
   let dropped = false;
+  let query = $state('');
+
+  const plain = (text: string) =>
+    text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ł/g, 'l');
+  const found = $derived.by(() => {
+    const words = plain(query).split(/\s+/).filter(Boolean);
+    return PART_TYPES.filter((type) => {
+      const text = plain(`${t.parts[type].name} ${t.parts[type].does}`);
+      return words.every((word) => text.includes(word));
+    });
+  });
 
   const image = (type: PartType) =>
     picture({ id: '', type, x: 0, y: 0, params: defaultParams(type) }, { state: { on: true } });
@@ -52,39 +63,52 @@
   }
 </script>
 
-<p class="soft small">{t.bench.paletteHint}</p>
+<label class="find">
+  <span>{t.bench.find}</span>
+  <input type="search" bind:value={query} autocomplete="off" />
+</label>
+<p class="soft small hint" role="status">
+  {found.length === 0 ? t.bench.noPart : t.bench.paletteHint}
+</p>
 {#each GROUPS as group (group)}
-  <h3>{t.groups[group]}</h3>
-  <ul>
-    {#each PART_TYPES.filter((type) => CATALOG[type].group === group) as type (type)}
-      <li>
-        <button
-          type="button"
-          onpointerdown={(event) => down(event, type)}
-          onpointermove={move}
-          onpointerup={up}
-          onpointercancel={() => {
-            ghost = null;
-            press = null;
-          }}
-          onclick={() => click(type)}
-        >
-          <svg
-            viewBox="-4 -4 {CATALOG[type].w + 8} {CATALOG[type].h + 8}"
-            aria-hidden="true"
-            width="62"
-            height="44"
+  {@const types = found.filter((type) => CATALOG[type].group === group)}
+  {#if types.length > 0}
+    <h3>{t.groups[group]}</h3>
+    <ul>
+      {#each types as type (type)}
+        <li>
+          <button
+            type="button"
+            onpointerdown={(event) => down(event, type)}
+            onpointermove={move}
+            onpointerup={up}
+            onpointercancel={() => {
+              ghost = null;
+              press = null;
+            }}
+            onclick={() => click(type)}
           >
-            <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-            {@html image(type)}
-          </svg>
-          <span>
-            <span class="hidden-text">{put(t.bench.add, { name: '' })}</span>{t.parts[type].name}
-          </span>
-        </button>
-      </li>
-    {/each}
-  </ul>
+            <svg
+              viewBox="-4 -4 {CATALOG[type].w + 8} {CATALOG[type].h + 8}"
+              aria-hidden="true"
+              width="76"
+              height="64"
+            >
+              <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+              {@html image(type)}
+            </svg>
+            <span class="words">
+              <span class="name">
+                <span class="hidden-text">{put(t.bench.add, { name: '' })}</span>{t.parts[type]
+                  .name}
+              </span>
+              <span class="does">{t.parts[type].does}</span>
+            </span>
+          </button>
+        </li>
+      {/each}
+    </ul>
+  {/if}
 {/each}
 
 {#if ghost}
@@ -102,40 +126,78 @@
 {/if}
 
 <style>
+  .find span {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-weight: 640;
+  }
+  .find input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.3rem 0.8rem;
+    border: 1.5px solid var(--edge);
+    border-radius: var(--radius-low);
+    background: var(--plate);
+  }
+  .hint {
+    margin-top: 0.4rem;
+  }
   h3 {
-    margin: 1rem 0 0.3rem;
-    font-size: 0.98rem;
+    margin: 1.3rem 0 0.5rem;
+    font-size: 1.06rem;
   }
   ul {
     list-style: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr));
-    gap: 0.4rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 0.5rem;
   }
   button {
     display: grid;
-    align-content: start;
-    justify-items: center;
-    gap: 0.3rem;
+    grid-template-columns: 4.75rem 1fr;
+    align-items: center;
+    gap: 0.8rem;
     width: 100%;
     height: 100%;
-    min-height: 5.4rem;
-    padding: 0.5rem 0.3rem;
+    padding: 0.55rem 0.7rem 0.55rem 0.55rem;
     border: 1.5px solid var(--line);
-    border-radius: 4px;
-    background: var(--board);
-    font-size: 0.82rem;
-    font-stretch: 80%;
-    line-height: 1.2;
-    text-align: center;
-    cursor: pointer;
+    border-radius: var(--radius-low);
+    background: var(--plate-low);
+    text-align: left;
+    cursor: grab;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
   }
   button:hover {
-    border-color: var(--ink);
+    border-color: var(--neutral);
+    background: var(--tint);
   }
   button svg {
     pointer-events: none;
+  }
+  .words {
+    min-width: 0;
+  }
+  .name {
+    display: block;
+    font-size: 1rem;
+    font-weight: 660;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .does {
+    display: -webkit-box;
+    margin-top: 0.15rem;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--ink-soft);
   }
   .ghost {
     position: fixed;

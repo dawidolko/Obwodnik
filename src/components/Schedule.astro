@@ -21,7 +21,7 @@ const levels = { 1: t.level1, 2: t.level2, 3: t.level3 };
 
 <div class="schedule" data-schedule>
   {LESSON_GROUPS.map((group) => (
-    <section>
+    <section class="sheet">
       <Heading>{t.groups[group]}</Heading>
       <ul>
         {LESSONS.filter((lesson) => lesson.group === group).map((lesson) => (
@@ -62,48 +62,67 @@ const levels = { 1: t.level1, 2: t.level2, 3: t.level3 };
 </script>
 
 <style>
+  .schedule {
+    margin-bottom: -1.1rem;
+  }
   section {
-    margin-bottom: 1.8rem;
+    margin-bottom: 1.1rem;
     break-inside: avoid;
+    padding: 1.3rem 1.4rem 0.7rem;
   }
   h2,
   h3 {
-    font-size: 1.16rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2.5px solid var(--ink);
+    padding-bottom: 0.7rem;
+    font-size: 1.22rem;
   }
   ul {
     list-style: none;
     padding: 0;
   }
   li {
+    position: relative;
     display: grid;
-    grid-template-columns: 2.4rem 1fr auto;
-    align-items: baseline;
-    gap: 0 0.6rem;
-    padding: 0.62rem 0;
-    border-bottom: 1px solid var(--line);
+    grid-template-columns: 2.3rem 1fr auto;
+    align-items: start;
+    gap: 0 0.9rem;
+    padding: 0.8rem 0.6rem;
+    margin-inline: -0.6rem;
+    border-top: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  li:hover {
+    background: var(--plate-low);
   }
   .number {
-    font-weight: 700;
+    display: grid;
+    place-items: center;
+    grid-row: 1 / 3;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    background: var(--tint);
+    font-weight: 720;
     font-variant-numeric: tabular-nums;
-    font-stretch: 85%;
-    color: var(--phase);
   }
   .what a {
-    font-weight: 620;
+    font-weight: 640;
     color: var(--ink);
+  }
+  .what a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
   .goal {
     display: block;
-    max-width: 52ch;
-    font-size: 0.94rem;
+    max-width: 56ch;
+    font-size: 0.96rem;
+    line-height: 1.5;
     color: var(--ink-soft);
   }
   .meta {
     grid-column: 2;
-    font-size: 0.88rem;
-    font-stretch: 90%;
+    font-size: 0.93rem;
     color: var(--ink-soft);
   }
   .done {
@@ -112,7 +131,10 @@ const levels = { 1: t.level1, 2: t.level2, 3: t.level3 };
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    font-size: 0.88rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 99px;
+    background: var(--good-tint);
+    font-size: 0.92rem;
     font-weight: 650;
     color: var(--good);
   }
@@ -127,7 +149,7 @@ const levels = { 1: t.level1, 2: t.level2, 3: t.level3 };
   @media (min-width: 52rem) {
     .schedule {
       columns: 2;
-      column-gap: 2.5rem;
+      column-gap: 1.1rem;
     }
   }
 </style>

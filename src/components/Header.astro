@@ -1,52 +1,59 @@
 ---
 /*
- * The navigation as devices on a rail: five modules, each with a lever that
- * is up on the page one is on. Below 64rem the rail takes its own row across
- * the whole width, so all five stay in reach without a menu.
+ * The header: a night-blue bar with the name, five sections with a mark of
+ * their own, both languages side by side and the day and night switch. Below
+ * 64rem the sections take a row across the whole width, so all five stay in
+ * reach without a menu.
  */
 import type { Lang, PageId } from '../lib/site';
-import { ARTICLES, link, NAV } from '../lib/site';
+import { ARTICLES, LANGS, link, NAV } from '../lib/site';
 import { texts } from '../lib/i18n';
 import Logo from './Logo.astro';
 
 interface Props {
   lang: Lang;
   page: string;
-  other: string;
+  target: string;
 }
-const { lang, page, other } = Astro.props;
+const { lang, page, target } = Astro.props;
 const t = texts(lang);
 const section = page.startsWith('lessons')
   ? 'lessons'
-  : (ARTICLES as readonly string[]).includes(page) || page === 'glossary'
-    ? 'knowledge'
-    : page;
+  : page.startsWith('symbols')
+    ? 'symbols'
+    : (ARTICLES as readonly string[]).includes(page) || page === 'glossary'
+      ? 'knowledge'
+      : page;
 const nav: readonly PageId[] = NAV;
+const MARKS: Record<string, string> = {
+  bench: 'M3 6h5v5H3zM14 13h5v5h-5zM5.5 11v3a3 3 0 0 0 3 3H14M8 8.5h5a3 3 0 0 1 3 3V13',
+  lessons: 'M3 5.5l1.7 1.7L8 4M3 15.5l1.7 1.7L8 14M11.5 6H19M11.5 16H19',
+  knowledge: 'M11 5.5C9 4 6 3.5 3 4v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4c-3-.5-6 0-8 1.5zM11 5.5v13',
+  symbols: 'M3 11h4M15 11h4M11 7a4 4 0 1 0 0 8a4 4 0 1 0 0-8M8.3 8.3l5.4 5.4M13.7 8.3l-5.4 5.4',
+  calculators: 'M5 3h12v16H5zM8 6.5h6M8 11h.1M11 11h.1M14 11h.1M8 15h.1M11 15h.1M14 15h.1',
+};
+const names = { pl: 'Polski', en: 'English' };
 ---
 
-<header class="site-head">
+<header class="site-head band">
   <div class="shell row">
     <a class="brand" href={link(lang, 'home')} aria-current={page === 'home' ? 'page' : undefined}>
       <Logo />
       <span>{t.site.name}</span>
     </a>
     <nav aria-label={t.site.nav}>
-      <ul class="rail">
+      <ul>
         {nav.map((id) => {
           const on = section === id;
           return (
             <li>
               <a
                 href={link(lang, id)}
-                class:list={['module', { on }]}
+                class:list={['section', { on }]}
                 aria-current={on ? (page === id ? 'page' : 'true') : undefined}
               >
-                <svg viewBox="0 0 24 26" width="24" height="26" aria-hidden="true">
-                  <rect x="1" y="1" width="22" height="24" rx="2" class="slot" />
-                  <rect x="3" y={on ? 3 : 12} width="18" height="11" rx="1.5" class="lever" />
-                  <text x="12" y={on ? 12 : 21} text-anchor="middle" class="mark">
-                    {on ? 'I' : 'O'}
-                  </text>
+                <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">
+                  <path d={MARKS[id]} />
                 </svg>
                 <span>{t.nav[id as keyof typeof t.nav]}</span>
               </a>
@@ -56,164 +63,169 @@ const nav: readonly PageId[] = NAV;
       </ul>
     </nav>
     <div class="tools">
-      <button type="button" data-theme-toggle aria-pressed="false">
-        <svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true">
-          <path d="M11 2.5a8.5 8.5 0 1 0 0 17z" class="half"></path>
-          <circle cx="11" cy="11" r="8.5" class="ring"></circle>
+      <div class="languages" role="group" aria-label={t.site.languages}>
+        {LANGS.map((code) => (
+          <a
+            href={link(code, target)}
+            hreflang={code}
+            lang={code}
+            aria-current={code === lang ? 'true' : undefined}
+          >
+            <span aria-hidden="true">{code.toUpperCase()}</span>
+            <span class="hidden-text">{names[code]}</span>
+          </a>
+        ))}
+      </div>
+      <button type="button" data-theme-toggle aria-pressed="false" title={t.site.theme}>
+        <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">
+          <path d="M18.5 13.2A8 8 0 0 1 8.8 3.5a8 8 0 1 0 9.7 9.7z" class="moon"></path>
+          <path
+            d="M11 6.8a4.2 4.2 0 1 0 0 8.4a4.2 4.2 0 1 0 0-8.4M11 1.8v2M11 18.2v2M1.8 11h2M18.2 11h2M4.5 4.5l1.4 1.4M16.1 16.1l1.4 1.4M17.5 4.5l-1.4 1.4M5.9 16.1l-1.4 1.4"
+            class="sun"
+          ></path>
         </svg>
         <span class="hidden-text">{t.site.theme}</span>
       </button>
-      <a href={other} hreflang={lang === 'pl' ? 'en' : 'pl'} lang={lang === 'pl' ? 'en' : 'pl'}>
-        <span aria-hidden="true">{t.site.languageShort}</span>
-        <span class="hidden-text">{t.site.language}</span>
-      </a>
     </div>
   </div>
 </header>
 
 <style>
   .site-head {
-    border-bottom: 1.5px solid var(--line);
-    background: var(--plate);
+    border-bottom: 1px solid var(--band-line);
   }
   .row {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 0 1rem;
-    padding-top: 0.55rem;
+    padding-block: 0.55rem;
   }
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.65rem;
     justify-self: start;
     min-height: 2.9rem;
-    color: var(--ink);
-    font-size: 1.32rem;
-    font-weight: 740;
-    font-stretch: 116%;
+    border-radius: var(--radius-low);
+    color: inherit;
+    font-size: 1.38rem;
+    font-weight: 760;
+    font-stretch: 114%;
     letter-spacing: -0.015em;
     text-decoration: none;
   }
   nav {
     grid-column: 1 / -1;
     grid-row: 2;
-    margin-inline: -1rem;
+    margin: 0.4rem -0.5rem 0;
   }
-  .rail {
-    position: relative;
+  ul {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 2px;
-    padding: 0.5rem 0.4rem 0.55rem;
+    gap: 0.2rem;
+    padding: 0;
     list-style: none;
-    isolation: isolate;
   }
-  .rail::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 1.35rem 0 auto;
-    height: 1.35rem;
-    background: var(--part-metal);
-    border-block: 1.5px solid var(--part-ink);
-  }
-  .module {
+  .section {
     display: grid;
     justify-items: center;
-    align-content: start;
-    gap: 0.3rem;
-    height: 100%;
-    padding: 0.45rem 0.1rem 0.4rem;
-    border: 1.5px solid var(--part-ink);
-    border-radius: 3px;
-    background: var(--part);
-    color: var(--part-ink);
-    font-size: clamp(0.72rem, 0.55rem + 0.75vw, 0.95rem);
-    font-weight: 640;
-    font-stretch: 78%;
-    line-height: 1.15;
-    text-align: center;
+    align-content: center;
+    gap: 0.2rem;
+    min-height: 3.4rem;
+    padding: 0.35rem 0.1rem;
+    border-radius: var(--radius-low);
+    color: var(--on-band-soft);
+    font-size: clamp(0.76rem, 0.6rem + 0.75vw, 0.95rem);
+    font-weight: 620;
+    font-stretch: 84%;
+    line-height: 1.2;
     text-decoration: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
   }
-  .module:hover {
-    background: var(--part-high);
+  .section svg,
+  .tools svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
-  .module:hover span {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  .section:hover {
+    background: var(--band-high);
+    color: var(--on-band);
   }
-  .module.on {
-    background: var(--part-high);
-  }
-  .slot {
-    fill: var(--part-ink);
-  }
-  .lever {
-    fill: #8b979c;
-  }
-  .on .lever {
-    fill: #f2b600;
-  }
-  .mark {
-    font-size: 10px;
-    font-weight: 800;
-    fill: #18242b;
+  .section.on {
+    background: var(--main);
+    color: var(--on-main);
   }
   .tools {
     display: flex;
-    gap: 0.4rem;
+    gap: 0.5rem;
   }
-  .tools button,
-  .tools a {
+  .languages {
+    display: flex;
+    border: 1.5px solid var(--on-band-soft);
+    border-radius: var(--radius-low);
+  }
+  .languages a,
+  button {
     display: grid;
     place-items: center;
     min-width: 2.75rem;
     min-height: 2.75rem;
-    border: 1.5px solid var(--edge);
-    border-radius: 4px;
-    background: var(--plate);
-    color: var(--ink);
-    font-weight: 650;
+    color: inherit;
+    font-weight: 700;
     text-decoration: none;
     cursor: pointer;
   }
-  .tools button:hover,
-  .tools a:hover {
-    border-color: var(--ink);
-    background: var(--plate-low);
+  .languages a {
+    border-radius: calc(var(--radius-low) - 2px);
   }
-  .half {
-    fill: currentColor;
+  .languages a:hover,
+  button:hover {
+    background: var(--band-high);
   }
-  .ring {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
+  .languages a[aria-current] {
+    background: var(--on-band);
+    color: #0d1b45;
+  }
+  button {
+    border: 1.5px solid var(--on-band-soft);
+    border-radius: var(--radius-low);
+    background: transparent;
+  }
+  .sun,
+  :global([data-theme='dark']) .moon {
+    display: none;
+  }
+  :global([data-theme='dark']) .sun {
+    display: inline;
   }
   @media (min-width: 64rem) {
     .row {
       grid-template-columns: auto 1fr auto;
-      padding-block: 0.4rem;
+      padding-block: 0.6rem;
     }
     nav {
       grid-column: auto;
       grid-row: auto;
       margin: 0;
     }
-    .rail {
-      width: 40rem;
-      max-width: 100%;
-      margin-inline: auto;
-      padding: 0.3rem 1.2rem;
+    ul {
+      display: flex;
+      justify-content: center;
     }
-    .rail::before {
-      inset: 1.1rem 0 auto;
-    }
-    .module {
-      font-size: 0.95rem;
-      font-stretch: 86%;
+    .section {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      padding: 0.4rem 0.95rem;
+      font-size: 1rem;
+      font-stretch: 96%;
     }
   }
 </style>

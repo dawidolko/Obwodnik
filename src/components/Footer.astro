@@ -14,8 +14,7 @@ const { lang } = Astro.props;
 const t = texts(lang);
 ---
 
-<footer class="site-foot">
-  <div class="stripe" aria-hidden="true"></div>
+<footer class="site-foot band">
   <div class="shell cols">
     <div class="about">
       <p class="name">{t.site.name}</p>
@@ -64,17 +63,12 @@ const t = texts(lang);
 <style>
   .site-foot {
     margin-top: 4.5rem;
-    background: var(--plate);
     padding-bottom: 9.5rem;
-  }
-  .stripe {
-    height: 10px;
-    background: repeating-linear-gradient(115deg, #2f8a3a 0 26px, #f2c400 26px 52px);
   }
   .cols {
     display: grid;
     gap: 2rem;
-    padding-block: 2.2rem 1.6rem;
+    padding-block: 3rem 1.8rem;
   }
   .name {
     font-size: 1.3rem;
@@ -84,7 +78,7 @@ const t = texts(lang);
   .about p + p {
     max-width: 44ch;
     margin-top: 0.4rem;
-    color: var(--ink-soft);
+    color: var(--on-band-soft);
   }
   .actions {
     display: flex;
@@ -109,16 +103,23 @@ const t = texts(lang);
   li a {
     display: inline-block;
     padding: 0.28rem 0;
-    color: var(--ink);
+    color: var(--on-band-soft);
+  }
+  li a:hover,
+  .base a:hover {
+    color: var(--on-band);
+  }
+  .base a {
+    color: inherit;
   }
   .base {
     display: flex;
     flex-wrap: wrap;
     gap: 0.3rem 2rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--line);
-    font-size: 0.9rem;
-    color: var(--ink-soft);
+    border-top: 1px solid var(--band-line);
+    font-size: 0.94rem;
+    color: var(--on-band-soft);
   }
   @media (min-width: 45rem) {
     .cols {

@@ -5,18 +5,17 @@
     "ogAlt": "A circuit with a lamp, a switch and a circuit breaker drawn in Obwodnik",
     "skip": "Skip to content",
     "theme": "Night mode",
-    "language": "Wersja polska",
-    "languageShort": "PL",
     "nav": "Main navigation",
     "here": "you are here",
     "crumbs": "Breadcrumbs",
-    "home": "Start"
+    "home": "Start",
+    "languages": "Language"
   },
   "nav": {
     "bench": "Bench",
     "lessons": "Tasks",
     "knowledge": "Learn",
-    "symbols": "Symbols",
+    "symbols": "Parts",
     "calculators": "Calculators"
   },
   "pages": {
@@ -41,9 +40,9 @@
       "description": "The basics of current, conductors and colours, protection, the consumer unit, rules for each room, measurements, faults and tools. Every number has a source."
     },
     "symbols": {
-      "name": "Symbols",
-      "title": "Electrical symbols beside real devices | Obwodnik",
-      "description": "An atlas of circuit diagram symbols: the device, its symbol, its terminals and what it does side by side. From a fuse to a contactor and a bell transformer."
+      "name": "Parts and symbols",
+      "title": "Parts of an electrical installation, symbols | Obwodnik",
+      "description": "An atlas of parts: the device, its symbol, terminals, wiring, a typical mistake and real photographs. From a fuse to a contactor and a bell transformer."
     },
     "calculators": {
       "name": "Calculators",
@@ -351,7 +350,6 @@
     "tabList": "Connections",
     "tabFile": "Save",
     "tabTask": "Task",
-    "empty": "The board is empty. Start with a supply or load an example from the Save tab.",
     "examples": "Examples",
     "example": "Load: {name}",
     "nothing": "I see no mistakes in this circuit. That only means the simulation found none.",
@@ -440,7 +438,17 @@
       "Keyboard: up and down arrows change the part, left and right the terminal, Enter connects or switches.",
       "Shift with an arrow moves the part, Delete removes, Esc cancels, Ctrl+Z undoes."
     ],
-    "more": "Read more about it"
+    "more": "Read more about it",
+    "find": "Find a part",
+    "noPart": "There is no such part.",
+    "startTitle": "Where to start?",
+    "startText": "Open a finished circuit and see what happens when you change something. Or take a supply from the list of parts and build from nothing.",
+    "tipParts": "Choose a part from the list and it appears on the board.",
+    "tipWires": "Tap a terminal on one part, then one on another. That makes a wire.",
+    "tipUse": "Click the levers and rockers on the devices. Wires move when current flows.",
+    "wireLabel": "Wire",
+    "aboutPart": "Description and photos",
+    "quick": "Quick actions"
   },
   "severity": {
     "danger": "Dangerous",
@@ -721,7 +729,11 @@
     "toolsText": "The calculators show the formula and your numbers in it, the atlas puts a device beside its symbol.",
     "aboutTitle": "Who makes this, and what it costs",
     "aboutText": "Obwodnik is made by Dawid Olko, who trained as an electrician at a technical school and now writes software. The site is free, with no ads, accounts or tracking, and its code is open.",
-    "aboutLink": "How the simulation works and what it leaves out"
+    "aboutLink": "How the simulation works and what it leaves out",
+    "partsTitle": "Meet the parts before you wire them",
+    "partsText": "Each one has a page of its own: where you meet it, which conductor goes where, the mistake people make most often and what it looks like in real photographs.",
+    "partsAll": "See all parts ({n})",
+    "toLessonsShort": "Start the first task"
   },
   "knowledge": {
     "intro": "Eight chapters, from voltage to measurements. Read them in order or go straight to what you need.",
@@ -733,16 +745,37 @@
     "next": "Next chapter",
     "limit": "A simplification to know about",
     "safety": "Safety",
-    "lessonDescription": "{goal} You join the wires on the screen, the simulation tests the circuit."
+    "lessonDescription": "{goal} You join the wires on the screen, the simulation tests the circuit.",
+    "photos": "What it really looks like"
   },
   "symbols": {
-    "intro": "The device on the left, its symbol in a circuit diagram on the right. The drawings are our own, in the manner known from the EN 60617 series, but not copies of it. Shapes may differ a little between makers and programs.",
+    "intro": "Thirty-five parts that make up a home installation and the first battery circuits. Open a card to see the symbol, the terminals, the wiring, a typical mistake and photographs of the real device.",
     "looks": "appearance",
     "symbol": "symbol",
     "terminals": "Terminals",
     "none": "no terminals",
-    "on": "Show switched on",
-    "stateNote": "A diagram is usually drawn at rest: without voltage and with the switches off."
+    "stateNote": "A symbol is drawn at rest: without voltage and with switches off. The drawings are the site's own, in the manner known from the EN 60617 series, but not a copy of it.",
+    "find": "Find a part",
+    "found": "Matching parts: {n}",
+    "noneFound": "No part matches this word.",
+    "open": "Description and photos",
+    "uses": "Where it is used",
+    "wiring": "How it is wired",
+    "mistake": "The most common mistake",
+    "look": "How to recognise the real one",
+    "photos": "Real photographs",
+    "photosNote": "The photographs are on Wikimedia Commons. A link opens their page with the author and the licence.",
+    "photoBy": "Author: {author}, licence {licence}",
+    "noPhotos": "No freely licensed photograph of this part has been checked yet.",
+    "mark": "Terminal mark",
+    "carries": "Tasks with this part",
+    "source": "Source",
+    "previous": "Previous part",
+    "next": "Next part",
+    "title": "{name}: what it does, wiring | Obwodnik",
+    "description": "See its symbol, terminals, a typical mistake and photographs.",
+    "tryIt": "Try it on the bench",
+    "group": "Kind"
   },
   "calculators": {
     "intro": "Type your numbers and the result changes at once. Below each one is the formula with your numbers in it, so you can check it on paper.",

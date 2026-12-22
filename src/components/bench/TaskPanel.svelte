@@ -132,7 +132,7 @@
     margin-top: 1rem;
     padding: 0.9rem 1rem;
     border: 2px solid var(--good);
-    border-radius: 4px;
+    border-radius: var(--radius-low);
   }
   .solved .btn {
     margin-top: 0.7rem;

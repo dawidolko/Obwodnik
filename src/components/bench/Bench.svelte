@@ -1,13 +1,14 @@
 <!--
   The whole bench: toolbar, board, inspector, and a side with tabs. The same
   component serves the free bench and the guided tasks; a task brings its own
-  parts, locks them and adds a panel with the checklist. On a phone the tabs
-  sit under the board and the parts become one more tab.
+  parts, locks them and adds a panel with the checklist. An empty board offers
+  finished circuits to open. On a phone the tabs sit under the board and the
+  parts become one more tab.
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
   import { type BenchTexts, put } from '../../lib/describe.ts';
-  import { lessonById, runChecks, startCircuit } from '../../lib/lessons.ts';
+  import { lessonById, runChecks, solvedCircuit, startCircuit } from '../../lib/lessons.ts';
   import { decodeCircuit } from '../../lib/share.ts';
   import type { Lang } from '../../lib/site.ts';
   import type { Circuit, PartType } from '../../lib/sim/index.ts';
@@ -22,10 +23,12 @@
   import Board from './Board.svelte';
   import CheckPanel from './CheckPanel.svelte';
   import FilePanel from './FilePanel.svelte';
+  import Icon from './Icon.svelte';
   import Inspector from './Inspector.svelte';
   import ListPanel from './ListPanel.svelte';
   import { BenchModel } from './model.svelte.ts';
   import Palette from './Palette.svelte';
+  import Quick from './Quick.svelte';
   import TaskPanel, { type TaskTexts } from './TaskPanel.svelte';
   import Toolbar from './Toolbar.svelte';
 
@@ -33,13 +36,16 @@
     lang: Lang;
     t: BenchTexts;
     benchUrl: string;
+    atlasUrl: string;
     lessonId?: string;
     task?: TaskTexts;
     examples?: { id: string; title: string }[];
   }
-  let { lang, t, benchUrl, lessonId, task, examples = [] }: Props = $props();
+  let { lang, t, benchUrl, atlasUrl, lessonId, task, examples = [] }: Props = $props();
 
   type Tab = 'task' | 'palette' | 'check' | 'list' | 'file';
+  /* The finished circuits an empty board offers, from the simplest one up. */
+  const STARTERS = ['lamp', 'twoWay', 'smallBoard'];
   const blank: Circuit = { parts: [], wires: [] };
   /* The lesson and the texts belong to the page and never change on it. */
   // svelte-ignore state_referenced_locally
@@ -78,6 +84,15 @@
     return lesson ? runChecks(lesson, model.circuit) : [];
   });
   const worst = $derived(model.findings[0]?.severity);
+
+  const starters = $derived(examples.filter((item) => STARTERS.includes(item.id)));
+  const tip = $derived(
+    model.circuit.parts.length === 0
+      ? t.bench.tipParts
+      : model.circuit.wires.length === 0
+        ? t.bench.tipWires
+        : t.bench.tipUse,
+  );
 
   $effect(() => {
     if (!ready || !lesson || helped || !passed.every(Boolean)) return;
@@ -132,6 +147,12 @@
     };
   });
 
+  function example(id: string) {
+    const found = lessonById(id);
+    if (!found) return;
+    model.load(solvedCircuit(found));
+    model.say(t.bench.loaded);
+  }
   function add(type: PartType) {
     model.add(type, board?.centre() ?? { x: 0, y: 0 });
     if (model.circuit.parts.length === 1) board?.fit();
@@ -165,11 +186,26 @@
     <Toolbar {model} {t} {lang} zoom={(factor) => board?.zoom(factor)} fit={() => board?.fit()} />
     <div class="stage">
       <Board bind:this={board} {model} {t} />
-      {#if model.circuit.parts.length === 0}
-        <p class="empty">{t.bench.empty}</p>
+      {#if ready && !lesson && model.circuit.parts.length === 0}
+        <div class="start sheet">
+          <h2>{t.bench.startTitle}</h2>
+          <p>{t.bench.startText}</p>
+          <div class="starters">
+            {#each starters as item (item.id)}
+              <button type="button" class="btn" onclick={() => example(item.id)}>
+                {item.title}
+              </button>
+            {/each}
+          </div>
+        </div>
       {/if}
     </div>
-    <p class="said" aria-live="polite">{model.said}</p>
+    <div class="line">
+      <Icon name="info" />
+      <p class="said" aria-live="polite">{model.said}</p>
+      {#if !model.said}<p>{tip}</p>{/if}
+      <Quick {model} {t} {atlasUrl} />
+    </div>
   </div>
 
   <div class="side">
@@ -222,10 +258,11 @@
 <style>
   .bench {
     display: grid;
-    border: 1.5px solid var(--edge);
+    border: 1px solid var(--edge);
     border-radius: var(--radius);
     overflow: hidden;
     background: var(--plate);
+    box-shadow: var(--shade);
   }
   .desk {
     display: flex;
@@ -234,35 +271,64 @@
   }
   .stage {
     position: relative;
-    height: clamp(20rem, 58svh, 34rem);
+    height: clamp(20rem, 56svh, 34rem);
+    overflow: hidden;
   }
-  .empty {
+  .start {
     position: absolute;
-    inset: auto 1rem 1rem;
-    max-width: 26rem;
-    padding: 0.7rem 0.9rem;
-    border: 1.5px solid var(--edge);
-    border-radius: 4px;
-    background: var(--plate);
-    pointer-events: none;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: min(34rem, calc(100% - 1.5rem));
+    max-height: calc(100% - 1rem);
+    padding: 1.2rem 1.4rem 1.4rem;
+    overflow-y: auto;
   }
-  .said {
-    min-height: 2.2rem;
-    padding: 0.35rem 0.9rem;
-    border-top: 1.5px solid var(--edge);
-    background: var(--plate-low);
-    font-size: 0.92rem;
+  .start h2 {
+    margin-bottom: 0.4rem;
+    font-size: 1.4rem;
+  }
+  .starters {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+  .starters .btn {
+    justify-content: start;
+    text-align: left;
+  }
+  .starters .btn:first-child {
+    border-color: var(--ink);
+    background: var(--main);
+    color: var(--on-main);
+  }
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    min-height: 3.9rem;
+    padding: 0.35rem 0.5rem 0.35rem 0.9rem;
+    border-top: 1px solid var(--line);
+    background: var(--tint);
+    font-weight: 560;
+    line-height: 1.35;
+  }
+  .line p {
+    flex: 1 1 9rem;
+  }
+  .line .said:empty {
+    display: none;
   }
   .side {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    border-top: 1.5px solid var(--edge);
+    border-top: 1px solid var(--line);
   }
   .tabs {
     display: flex;
     background: var(--plate-low);
-    border-bottom: 1.5px solid var(--edge);
+    border-bottom: 1px solid var(--line);
   }
   .tabs button {
     flex: 1 1 auto;
@@ -270,32 +336,34 @@
     align-items: center;
     justify-content: center;
     gap: 0.35rem;
-    min-height: 2.9rem;
+    min-height: 3.1rem;
     padding: 0.3rem 0.4rem;
     border: 0;
-    border-right: 1.5px solid var(--edge);
     background: none;
-    font-size: 0.92rem;
-    font-weight: 600;
-    font-stretch: 86%;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    font-weight: 640;
+    font-stretch: 90%;
     cursor: pointer;
   }
-  .tabs button:last-child {
-    border-right: 0;
-  }
   .tabs button:hover {
-    background: var(--plate);
+    background: var(--tint);
+    color: var(--ink);
+  }
+  .tabs button:focus-visible {
+    outline-offset: -4px;
   }
   .tabs button[aria-selected='true'] {
     background: var(--plate);
-    box-shadow: inset 0 4px 0 var(--phase);
+    color: var(--ink);
+    box-shadow: inset 0 -4px 0 var(--accent);
   }
   .flag {
     display: grid;
     place-items: center;
     width: 1.2rem;
     height: 1.2rem;
-    border-radius: 3px;
+    border-radius: 6px;
     background: var(--live-ink);
     color: var(--plate);
     font-size: 0.85rem;
@@ -342,10 +410,11 @@
   @media (min-width: 64rem) {
     .bench {
       grid-template-columns: minmax(0, 1fr) 23rem;
-      height: clamp(35rem, calc(100svh - 17rem), 54rem);
+      height: clamp(34rem, calc(100svh - 11.6rem), 64rem);
     }
     .bench.free {
-      grid-template-columns: 17rem minmax(0, 1fr) 21rem;
+      grid-template-columns: 20rem minmax(0, 1fr) 21rem;
+      height: clamp(34rem, calc(100svh - 9.3rem), 64rem);
     }
     .palette,
     .panel {
@@ -353,11 +422,11 @@
       overscroll-behavior: contain;
     }
     .palette {
-      border-right: 1.5px solid var(--edge);
+      border-right: 1px solid var(--line);
     }
     .side {
       border-top: 0;
-      border-left: 1.5px solid var(--edge);
+      border-left: 1px solid var(--line);
       min-height: 0;
     }
     .panel {
@@ -389,7 +458,7 @@
     }
     .palette,
     .tabs,
-    .said,
+    .line,
     .chosen,
     .desk > :global(.bar) {
       display: none;

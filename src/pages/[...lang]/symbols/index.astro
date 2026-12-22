@@ -1,0 +1,140 @@
+---
+/*
+ * The atlas: every part of the bench as a card, with a search field. The
+ * description, the symbol, the terminals and the photographs are on the page
+ * of each part.
+ */
+import PageHead from '../../../components/PageHead.astro';
+import PartCard from '../../../components/PartCard.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { texts } from '../../../lib/i18n';
+import { CATALOG, GROUPS, PART_TYPES } from '../../../lib/sim';
+import { langPaths } from '../../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.symbols;
+---
+
+<Layout
+  lang={lang}
+  page="symbols"
+  title={page.title}
+  description={page.description}
+  crumbs={[{ name: page.name, page: 'symbols' }]}
+>
+  <PageHead title={page.name} lead={t.symbols.intro}>
+    <ul class="jump">
+      {GROUPS.map((group) => (
+        <li>
+          <a class="btn" href={`#${group}`}>
+            {t.groups[group]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </PageHead>
+  <div class="shell">
+    <label class="find" hidden>
+      <span>{t.symbols.find}</span>
+      <input
+        type="search"
+        autocomplete="off"
+        data-found={t.symbols.found}
+        data-none={t.symbols.noneFound}
+      />
+    </label>
+    <p class="count" role="status"></p>
+    {GROUPS.map((group) => (
+      <section data-group>
+        <h2 id={group}>{t.groups[group]}</h2>
+        <ul class="cards">
+          {PART_TYPES.filter((type) => CATALOG[type].group === group).map((type) => (
+            <PartCard lang={lang} type={type} />
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Layout>
+
+<script>
+  const field = document.querySelector<HTMLInputElement>('.find input');
+  const count = document.querySelector<HTMLElement>('.count');
+  const plain = (text: string) =>
+    text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ł/g, 'l');
+  if (field && count) {
+    field.closest<HTMLElement>('.find')!.hidden = false;
+    field.addEventListener('input', () => {
+      const words = plain(field.value).split(/\s+/).filter(Boolean);
+      let found = 0;
+      document.querySelectorAll<HTMLElement>('[data-group]').forEach((group) => {
+        let here = 0;
+        group.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+          const text = plain(card.textContent!);
+          card.hidden = !words.every((word) => text.includes(word));
+          if (!card.hidden) here += 1;
+        });
+        group.hidden = here === 0;
+        found += here;
+      });
+      count.textContent =
+        words.length === 0
+          ? ''
+          : found === 0
+            ? field.dataset.none!
+            : field.dataset.found!.replace('{n}', String(found));
+    });
+  }
+</script>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.3rem;
+    padding: 0;
+    list-style: none;
+  }
+  .find {
+    display: block;
+    max-width: 26rem;
+  }
+  .find[hidden] {
+    display: none;
+  }
+  .find span {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 640;
+  }
+  input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.4rem 0.9rem;
+    border: 1.5px solid var(--edge);
+    border-radius: var(--radius-low);
+    background: var(--plate);
+  }
+  .count {
+    min-height: 1.7rem;
+    margin: 0.4rem 0 0.6rem;
+    color: var(--ink-soft);
+  }
+  section + section {
+    margin-top: 3rem;
+  }
+  h2 {
+    scroll-margin-top: 1rem;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1.1rem;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+</style>

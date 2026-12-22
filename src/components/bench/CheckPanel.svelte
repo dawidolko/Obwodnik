@@ -64,6 +64,9 @@
   .fine {
     display: flex;
     gap: 0.5rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: var(--radius-low);
+    background: var(--good-tint);
     color: var(--good);
     font-weight: 600;
   }
@@ -72,18 +75,26 @@
     list-style: none;
     padding: 0;
   }
-  .findings li {
-    padding: 0.75rem 0 0.9rem;
-    border-bottom: 1px solid var(--line);
+  .findings {
+    display: grid;
+    gap: 0.7rem;
   }
-  .findings li:first-child {
-    padding-top: 0;
+  .findings li {
+    padding: 0.8rem 0.95rem 0.95rem;
+    border-radius: var(--radius-low);
+    background: var(--tint);
+  }
+  .findings .danger {
+    background: var(--danger-tint);
+  }
+  .findings .warning {
+    background: var(--live-tint);
   }
   .grade {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.88rem;
+    font-size: 0.94rem;
     font-weight: 650;
   }
   .danger .grade {

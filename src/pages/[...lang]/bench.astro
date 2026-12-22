@@ -26,13 +26,14 @@ const page = t.pages.bench;
   description={page.description}
   crumbs={[{ name: page.name, page: 'bench' }]}
 >
-  <PageHead title={t.bench.title} lead={t.bench.intro} />
+  <PageHead title={t.bench.title} lead={t.bench.intro} low />
   <div class="wide">
     <Bench
       client:load
       lang={lang}
       t={benchTexts(t)}
       benchUrl={link(lang, 'bench')}
+      atlasUrl={link(lang, 'symbols')}
       examples={LESSONS.map(({ id }) => ({ id, title: lessonWords(lang, id).title }))}
     />
     <noscript>

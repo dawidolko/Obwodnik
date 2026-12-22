@@ -594,7 +594,7 @@
     stroke-width: 4.5;
   }
   .hint {
-    stroke: var(--phase);
+    stroke: var(--accent);
     stroke-width: 3.5;
     stroke-dasharray: 7 5;
   }

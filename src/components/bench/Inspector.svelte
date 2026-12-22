@@ -130,11 +130,11 @@
   .box {
     padding: 0.7rem 0.9rem 0.9rem;
     background: var(--plate);
-    border-bottom: 1.5px solid var(--edge);
+    border-bottom: 1px solid var(--line);
   }
   @media (min-width: 64rem) {
     .box {
-      border-top: 1.5px solid var(--edge);
+      border-top: 1px solid var(--line);
       border-bottom: 0;
     }
   }
@@ -146,8 +146,8 @@
     margin-left: 0.6rem;
     padding: 0.05rem 0.5rem;
     border: 1.5px solid var(--edge);
-    border-radius: 3px;
-    font-size: 0.86rem;
+    border-radius: 6px;
+    font-size: 0.92rem;
     font-weight: 600;
     white-space: nowrap;
   }
@@ -172,7 +172,7 @@
   }
   .field span {
     display: block;
-    font-size: 0.82rem;
+    font-size: 0.92rem;
     color: var(--ink-soft);
   }
   select {
@@ -180,7 +180,7 @@
     max-width: 100%;
     padding: 0.3rem 0.5rem;
     border: 1.5px solid var(--edge);
-    border-radius: 4px;
+    border-radius: var(--radius-low);
     background: var(--plate);
   }
 </style>
