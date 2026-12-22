@@ -83,7 +83,7 @@
   }
   ul {
     display: grid;
-    grid-auto-columns: minmax(9.2rem, 1fr);
+    grid-auto-columns: minmax(10.4rem, 1fr);
     grid-auto-flow: column;
     gap: 0.8rem;
     margin: 0;
@@ -132,6 +132,7 @@
     padding: 0.5rem 0.7rem 0.6rem;
     background: var(--band-high);
     font-size: 0.95rem;
+    font-stretch: 90%;
     font-weight: 640;
     line-height: 1.25;
   }
