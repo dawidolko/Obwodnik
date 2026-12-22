@@ -206,7 +206,7 @@
       {/if}
     </div>
     <div class="line">
-      <Icon name="info" />
+      <span class="pilot" aria-hidden="true"></span>
       <p class="said" aria-live="polite">{model.said}</p>
       {#if !model.said}<p>{tip}</p>{/if}
       <Quick {model} {t} {atlasUrl} />
@@ -302,6 +302,38 @@
     justify-content: start;
     text-align: left;
   }
+  /* Power on: once current flows, the enclosure lights up and so does the pilot lamp. */
+  .stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow:
+      inset 0 0 0 3px var(--main),
+      inset 0 0 3.5rem rgb(255 194 26 / 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+  }
+  .stage:has(:global(.w-flow))::after {
+    opacity: 1;
+  }
+  .pilot {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 3px solid var(--edge);
+    border-radius: 50%;
+    background: var(--plate-low);
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35);
+    transition:
+      background-color 0.35s,
+      box-shadow 0.35s;
+  }
+  .desk:has(:global(.w-flow)) .pilot {
+    border-color: #8a6100;
+    background: var(--main);
+    box-shadow: 0 0 0.9rem 0.25rem rgb(255 194 26 / 0.7);
+  }
   .line {
     display: flex;
     align-items: center;
@@ -349,6 +381,13 @@
     font-size: 0.94rem;
     font-weight: 640;
     cursor: pointer;
+  }
+  @media (min-width: 24rem) {
+    .tabs button {
+      padding-inline: 0.2rem;
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
   }
   .tabs button:hover {
     border-color: var(--edge);

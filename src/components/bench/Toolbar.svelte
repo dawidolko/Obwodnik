@@ -38,7 +38,7 @@
   }
 </script>
 
-<div class="bar" role="group" aria-label={t.bench.toolbar}>
+<div class="bar band" role="group" aria-label={t.bench.toolbar}>
   <div class="set history">
     <button
       type="button"
@@ -127,9 +127,23 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1.1rem;
-    padding: 0.55rem 0.7rem;
-    background: var(--plate);
-    border-bottom: 1px solid var(--line);
+    padding: 0.6rem 0.7rem 0.7rem;
+    border-bottom: 2px solid var(--main);
+  }
+  .seg {
+    border-color: var(--band-edge);
+    background: #050607;
+  }
+  .seg > .btn[aria-pressed='true'] {
+    --key-face: var(--main);
+    border-color: var(--main);
+    box-shadow: none;
+    color: var(--on-main);
+  }
+  select {
+    border-color: var(--band-edge);
+    background-color: var(--band-high);
+    color: var(--on-band);
   }
   .set {
     display: flex;
@@ -168,20 +182,20 @@
     place-items: center;
     width: 1.5rem;
     height: 1.5rem;
-    border: 1.5px solid var(--wire-edge);
+    border: 1.5px solid var(--on-band-soft);
     border-radius: 50%;
     font-size: 0.8rem;
     font-weight: 700;
   }
   input:checked + .swatch {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--on-band);
     outline-offset: 2px;
     width: 1.25rem;
     height: 1.25rem;
   }
   input:focus-visible + .swatch {
-    outline: 3px solid var(--neutral);
-    outline-offset: 3px;
+    outline: 3px solid var(--focus);
+    outline-offset: 5px;
   }
   input:disabled + .swatch {
     opacity: 0.35;
