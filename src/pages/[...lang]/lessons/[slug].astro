@@ -13,7 +13,7 @@ import { benchTexts } from '../../../lib/describe';
 import { fill, texts } from '../../../lib/i18n';
 import { checkWords, lessonPath, lessonWords } from '../../../lib/lesson-texts';
 import { LESSONS, solvedCircuit } from '../../../lib/lessons';
-import { langPaths, link } from '../../../lib/site';
+import { langPaths, link, partPath } from '../../../lib/site';
 
 export const getStaticPaths = () =>
   langPaths().flatMap(({ params, props }) =>
@@ -27,6 +27,7 @@ const t = texts(lang);
 const words = lessonWords(lang, lesson.id);
 const path = lessonPath(lesson.id);
 const next = LESSONS[index + 1];
+const parts = [...new Set(solvedCircuit(lesson).parts.map((item) => item.type))];
 const task = {
   goal: words.goal,
   intro: words.intro,
@@ -56,6 +57,8 @@ const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
       description,
       inLanguage: lang,
       learningResourceType: 'Exercise',
+      educationalLevel: [t.lessonUi.level1, t.lessonUi.level2, t.lessonUi.level3][lesson.level - 1],
+      teaches: words.goal,
       isAccessibleForFree: true,
       timeRequired: `PT${lesson.minutes}M`,
       author: { '@type': 'Person', name: 'Dawid Olko' },
@@ -92,6 +95,18 @@ const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
       <h2>{t.lessonUi.real}</h2>
       <p>{words.real}</p>
       <Safety lang={lang} short />
+    </section>
+    <section class="used">
+      <h2>{t.lessonUi.parts}</h2>
+      <ul class="chips">
+        {parts.map((type) => (
+          <li>
+            <a class="btn chip" href={link(lang, partPath(type))}>
+              {t.parts[type].name}
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
     <details>
       <summary>{t.lessonUi.solution}</summary>
@@ -210,6 +225,10 @@ const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
   .turn .all {
     grid-column: 1 / -1;
     min-height: var(--control);
+  }
+  .used {
+    grid-column: 1 / -1;
+    min-width: 0;
   }
   @media (min-width: 64rem) {
     .more {

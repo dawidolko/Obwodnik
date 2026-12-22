@@ -396,6 +396,8 @@
   @media (max-width: 63.99rem) {
     .palette {
       order: 3;
+      max-height: min(26rem, 55svh);
+      overflow-y: auto;
     }
     .side {
       order: 2;

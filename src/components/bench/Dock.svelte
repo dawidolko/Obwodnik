@@ -15,12 +15,22 @@
   }
   let { model, t, zoom, fit }: Props = $props();
 
+  let bar: HTMLDivElement;
+  /* The dock can be used from far down the parts list, so it brings the board back first. */
+  function show() {
+    const stage = bar.parentElement?.querySelector('.stage');
+    if (!stage) return;
+    const { top, bottom, height } = stage.getBoundingClientRect();
+    if (Math.min(bottom, bar.getBoundingClientRect().top) - Math.max(top, 0) < height / 2)
+      stage.scrollIntoView({ block: 'start' });
+  }
+
   const removable = $derived(
     model.selected !== null && !(model.selected.kind === 'part' && model.locked),
   );
 </script>
 
-<div class="dock band" role="group" aria-label={t.bench.dock}>
+<div bind:this={bar} class="dock band" role="group" aria-label={t.bench.dock} onclickcapture={show}>
   <button
     type="button"
     class="btn btn-icon"

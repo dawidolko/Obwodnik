@@ -669,6 +669,7 @@
     }
   },
   "lessonUi": {
+    "parts": "Części w tym zadaniu",
     "position": "Zadanie {n} z {all}",
     "heading": "Zadania",
     "intro": "Części już leżą na planszy, brakuje przewodów. Zadanie sprawdza, jak obwód działa, a nie czy wygląda jak wzór, więc każde poprawne rozwiązanie się liczy.",

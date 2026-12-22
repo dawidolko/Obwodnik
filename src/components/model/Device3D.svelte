@@ -446,6 +446,7 @@
     padding-inline: 0.9rem;
   }
   .face.behind {
+    transition: none;
     border-color: var(--main);
     background: var(--main);
     color: var(--on-main);

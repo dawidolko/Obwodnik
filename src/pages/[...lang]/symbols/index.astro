@@ -9,7 +9,7 @@ import PartCard from '../../../components/PartCard.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { texts } from '../../../lib/i18n';
 import { CATALOG, GROUPS, PART_TYPES } from '../../../lib/sim';
-import { langPaths } from '../../../lib/site';
+import { at, langPaths, partPath, pathOf } from '../../../lib/site';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
@@ -23,6 +23,18 @@ const page = t.pages.symbols;
   title={page.title}
   description={page.description}
   crumbs={[{ name: page.name, page: 'symbols' }]}
+  schema={[
+    {
+      '@type': 'ItemList',
+      name: page.name,
+      itemListElement: PART_TYPES.map((type, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: t.parts[type].name,
+        url: new URL(at(pathOf(lang, partPath(type))), Astro.site).href,
+      })),
+    },
+  ]}
 >
   <PageHead title={page.name} lead={t.symbols.intro}>
     <ul class="chips jump">
