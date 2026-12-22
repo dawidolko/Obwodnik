@@ -74,9 +74,9 @@
     margin-bottom: 0.8rem;
   }
   .now strong {
-    font-size: 1.3rem;
-    font-weight: 720;
-    font-stretch: 112%;
+    font-family: var(--display);
+    font-size: 1.08rem;
+    font-weight: 700;
   }
   a {
     color: inherit;
@@ -132,7 +132,6 @@
     padding: 0.5rem 0.7rem 0.6rem;
     background: var(--band-high);
     font-size: 0.95rem;
-    font-stretch: 90%;
     font-weight: 640;
     line-height: 1.25;
   }

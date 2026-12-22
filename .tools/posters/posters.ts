@@ -13,7 +13,7 @@ viewer.size(1000, 1000, 1);
 Object.assign(window, {
   async snap(type: PartType, side: 'front' | 'ends') {
     await Promise.all(
-      ['700', '800'].map((weight) => document.fonts.load(`${weight} 40px "Encode Sans"`)),
+      ['700', '800'].map((weight) => document.fonts.load(`${weight} 40px "Onest"`)),
     );
     viewer.show(type);
     viewer.face(side);

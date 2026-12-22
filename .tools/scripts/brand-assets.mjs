@@ -31,15 +31,18 @@ function ico(png) {
   return Buffer.concat([header, png]);
 }
 
-const font = (name) =>
-  readFileSync(`src/assets/fonts/encode-sans-${name}-wdth-normal.woff2`).toString('base64');
 const fonts = [
-  ['latin-ext', 'U+0100-02BA'],
-  ['latin', 'U+0000-00FF, U+2190-2193, U+2212'],
+  ['Unbounded', '500 800'],
+  ['Onest', '400 800'],
 ]
-  .map(
-    ([name, range]) =>
-      `@font-face{font-family:'Encode Sans';font-weight:100 900;font-stretch:75% 125%;unicode-range:${range};src:url(data:font/woff2;base64,${font(name)}) format('woff2')}`,
+  .flatMap(([face, weights]) =>
+    [
+      ['polish', 'U+0104-017C'],
+      ['latin', 'U+0000-00FF, U+2013-2212'],
+    ].map(
+      ([part, range]) =>
+        `@font-face{font-family:'${face}';font-weight:${weights};unicode-range:${range};src:url(data:font/woff2;base64,${readFileSync(`src/assets/fonts/${face.toLowerCase()}-${part}.woff2`).toString('base64')}) format('woff2')}`,
+    ),
   )
   .join('');
 const tokens = readFileSync('src/styles/global.css', 'utf8').match(/:root \{[\s\S]*?\n\}/)[0];
@@ -47,21 +50,29 @@ const tokens = readFileSync('src/styles/global.css', 'utf8').match(/:root \{[\s\
 const still = (type) =>
   `<img class="${type}" src="data:image/webp;base64,${readFileSync(`public/models/${type}-front.webp`).toString('base64')}">`;
 
+/* The ground of the site's heroes: the slots of a mounting plate and three wires below. */
+const wires = (width, height) => {
+  const line = (n, colour, dash = '') =>
+    `<path d="M0 ${height * (0.915 + n * 0.028)}H${width}" stroke="${colour}" stroke-width="${height * 0.012}" ${dash}/>`;
+  const slots = `<pattern id="p" width="48" height="40" patternUnits="userSpaceOnUse"><path d="M8 10H20M32 30H44" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/></pattern><rect width="100%" height="100%" fill="url(#p)" opacity="0.07"/>`;
+  return `<svg class="ground" width="${width}" height="${height}" fill="none">${slots}${line(0, '#84532f')}${line(1, '#2b62a8')}${line(2, '#2f7a45')}${line(2, '#c9a81a', 'stroke-dasharray="14 18"')}</svg>`;
+};
+
 const card = (width, height, title, text) =>
   `<!doctype html><meta charset="utf-8"><style>${fonts}${tokens}
 *{box-sizing:border-box;margin:0}
-body{width:${width}px;height:${height}px;display:grid;grid-template-columns:1fr ${Math.round(width * 0.44)}px;background:radial-gradient(60% 90% at 74% 45%,#56616a,var(--band) 78%);color:var(--on-band);font-family:'Encode Sans';overflow:hidden}
+body{width:${width}px;height:${height}px;display:grid;grid-template-columns:1fr ${Math.round(width * 0.44)}px;background:radial-gradient(60% 90% at 74% 45%,#56616a,var(--band) 78%);color:var(--on-band);font-family:'Onest';overflow:hidden}
 .words{padding:${height * 0.1}px ${height * 0.06}px 0 ${height * 0.11}px}
-.name{display:flex;align-items:center;gap:${height * 0.025}px;font-weight:740;font-stretch:116%;font-size:${height * 0.06}px}
+.name{display:flex;align-items:center;gap:${height * 0.025}px;font:700 ${height * 0.05}px Unbounded}
 .name svg{height:${height * 0.105}px}
-h1{margin-top:${height * 0.1}px;font-size:${width * 0.05}px;font-weight:740;font-stretch:112%;line-height:1.08;letter-spacing:-0.01em}
+h1{margin-top:${height * 0.1}px;font:750 ${width * 0.04}px/1.12 Unbounded;letter-spacing:-0.025em}
 p{margin-top:${height * 0.045}px;font-size:${height * 0.045}px;line-height:1.4;color:var(--on-band-soft)}
-.stage{position:relative}
+.ground{position:absolute;inset:0}.words,.stage{position:relative}
 .stage img{position:absolute;height:${height * 0.98}px}
 .stage .rcd2{left:${-height * 0.22}px;top:${height * 0.01}px}
 .stage .socket{left:${height * 0.3}px;top:${height * 0.36}px;height:${height * 0.62}px}
 .stage .joint3{left:${height * 0.34}px;top:${-height * 0.02}px;height:${height * 0.44}px}
-</style><div class="words"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><h1>${title}</h1><p>${text}</p></div><div class="stage">${still('joint3')}${still('socket')}${still('rcd2')}</div>`;
+</style>${wires(width, height)}<div class="words"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><h1>${title}</h1><p>${text}</p></div><div class="stage">${still('joint3')}${still('socket')}${still('rcd2')}</div>`;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
 async function shot(html, width, height, options = {}) {

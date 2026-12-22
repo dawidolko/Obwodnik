@@ -343,7 +343,6 @@
     color: var(--ink-soft);
     font-size: 0.96rem;
     font-weight: 640;
-    font-stretch: 90%;
     cursor: pointer;
   }
   .tabs button:hover {

@@ -1,0 +1,381 @@
+---
+/*
+ * The ground of a hero: a perforated mounting plate with wires laid in tidy
+ * bundles, a switch and lamps on them. Without scripts, or when the visitor
+ * asks for less motion, it is a still drawing; otherwise wiring.ts sends
+ * light along the live and the neutral wires, lights a lamp when it passes
+ * and lets the plate glow round the pointer. No light runs in the green and
+ * yellow wire, because no current flows there in a healthy circuit. All of it
+ * is decoration. The wide drawing is laid out in pixels from the middle of
+ * the page, so its wires keep to the gaps between the words and the model.
+ */
+import { pathData, type Point } from '../lib/draw/router';
+
+interface Props {
+  kind?: 'home' | 'head';
+}
+const { kind = 'home' } = Astro.props;
+
+interface Wire {
+  core: 'l' | 'n' | 'pe';
+  at: Point[];
+}
+interface Drawing {
+  name: string;
+  box: string;
+  width: number;
+  height: number;
+  wires: Wire[];
+  lamps: Point[];
+  joints: Point[];
+  switches?: Point[];
+}
+
+const home: Drawing[] = [
+  {
+    name: 'wide',
+    box: '-676 0 2600 640',
+    width: 2600,
+    height: 640,
+    wires: [
+      {
+        core: 'l',
+        at: [
+          [-676, 14],
+          [421, 14],
+          [421, 262],
+          [1287, 262],
+          [1287, 96],
+          [1924, 96],
+        ],
+      },
+      {
+        core: 'n',
+        at: [
+          [1924, 107],
+          [1298, 107],
+          [1298, 273],
+          [410, 273],
+          [410, 25],
+          [-676, 25],
+        ],
+      },
+      {
+        core: 'pe',
+        at: [
+          [-676, 36],
+          [399, 36],
+          [399, 284],
+          [1309, 284],
+          [1309, 118],
+          [1924, 118],
+        ],
+      },
+      {
+        core: 'l',
+        at: [
+          [421, 262],
+          [421, 568],
+          [1924, 568],
+        ],
+      },
+      {
+        core: 'n',
+        at: [
+          [1924, 579],
+          [-676, 579],
+        ],
+      },
+      {
+        core: 'l',
+        at: [
+          [-676, 330],
+          [-60, 330],
+          [-60, 568],
+          [421, 568],
+        ],
+      },
+      {
+        core: 'n',
+        at: [
+          [-71, 579],
+          [-71, 341],
+          [-676, 341],
+        ],
+      },
+    ],
+    lamps: [
+      [421, 450],
+      [1287, 180],
+      [-60, 450],
+    ],
+    switches: [[421, 350]],
+    joints: [
+      [421, 262],
+      [421, 568],
+      [-71, 579],
+    ],
+  },
+  {
+    name: 'narrow',
+    box: '0 0 1300 1200',
+    width: 1300,
+    height: 1200,
+    wires: [
+      {
+        core: 'l',
+        at: [
+          [0, 9],
+          [1293, 9],
+          [1293, 1200],
+        ],
+      },
+      {
+        core: 'n',
+        at: [
+          [1286, 1200],
+          [1286, 16],
+          [0, 16],
+        ],
+      },
+    ],
+    lamps: [],
+    joints: [],
+  },
+];
+const head: Drawing[] = [
+  {
+    name: 'rails',
+    box: '-676 0 2600 190',
+    width: 2600,
+    height: 190,
+    wires: [
+      {
+        core: 'l',
+        at: [
+          [-676, 160],
+          [1276, 160],
+          [1276, 44],
+          [1924, 44],
+        ],
+      },
+      {
+        core: 'n',
+        at: [
+          [1924, 55],
+          [1287, 55],
+          [1287, 171],
+          [-676, 171],
+        ],
+      },
+      {
+        core: 'pe',
+        at: [
+          [-676, 182],
+          [1298, 182],
+          [1298, 66],
+          [1924, 66],
+        ],
+      },
+    ],
+    lamps: [[1276, 104]],
+    joints: [],
+  },
+];
+const drawings = kind === 'home' ? home : head;
+const id = `plate-${kind}`;
+---
+
+<div class:list={['wiring', kind]} data-wiring aria-hidden="true">
+  <svg class="plate" width="100%" height="100%">
+    <defs>
+      <pattern id={id} width="48" height="40" patternUnits="userSpaceOnUse">
+        <path d="M8 10H20M32 30H44"></path>
+      </pattern>
+      <radialGradient id={`glow-${kind}`}>
+        <stop offset="0.2" stop-color="#ffc933" stop-opacity="0.55"></stop>
+        <stop offset="1" stop-color="#ffc933" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <rect width="100%" height="100%" fill={`url(#${id})`}></rect>
+  </svg>
+  <svg class="plate lit" width="100%" height="100%">
+    <rect width="100%" height="100%" fill={`url(#${id})`}></rect>
+  </svg>
+  {drawings.map((drawing) => (
+    <div class={`run ${drawing.name}`}>
+      <svg viewBox={drawing.box} width={drawing.width} height={drawing.height}>
+        {drawing.wires.map((wire) => (
+          <>
+            <path d={pathData(wire.at, 14)} class={`wire ${wire.core}`} data-core={wire.core} />
+            {wire.core === 'pe' && <path d={pathData(wire.at, 14)} class="stripe" />}
+          </>
+        ))}
+        {drawing.joints.map(([x, y]) => (
+          <circle cx={x} cy={y} r="4.5" class="joint" />
+        ))}
+        {drawing.switches?.map(([x, y]) => (
+          <g transform={`translate(${x} ${y})`}>
+            <path d="M0 -20V20" class="gap" />
+            <path d="M0 20L-15 -15" class="mark" />
+            <circle cy="20" r="3.5" class="joint" />
+            <circle cy="-20" r="3.5" class="joint" />
+          </g>
+        ))}
+        {drawing.lamps.map(([x, y]) => (
+          <g class="lamp" data-lamp={`${x} ${y}`} transform={`translate(${x} ${y})`}>
+            <circle r="64" class="glow" fill={`url(#glow-${kind})`} />
+            <circle r="15" class="bulb" />
+            <path d="M-10.6 -10.6L10.6 10.6M10.6 -10.6L-10.6 10.6" class="mark" />
+          </g>
+        ))}
+      </svg>
+      <canvas />
+    </div>
+  ))}
+</div>
+
+<script>
+  import { wire } from '../lib/wiring';
+
+  for (const box of document.querySelectorAll<HTMLElement>('[data-wiring]')) wire(box);
+</script>
+
+<style>
+  .wiring {
+    --x: 66%;
+    --y: 40%;
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .plate {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+  }
+  .plate path {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .plate {
+    opacity: 0.042;
+  }
+  .plate.lit {
+    opacity: 0.17;
+    mask-image: radial-gradient(17rem 17rem at var(--x) var(--y), #000000, transparent);
+  }
+  .run {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    margin-left: -1300px;
+  }
+  .run svg,
+  canvas {
+    display: block;
+    max-width: none;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+  }
+  .rails {
+    top: auto;
+    bottom: 0;
+  }
+  .narrow {
+    left: auto;
+    right: 0;
+    margin: 0;
+  }
+  @media (min-width: 80rem) {
+    .narrow {
+      display: none;
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .wiring {
+      --y: 62%;
+    }
+  }
+  @media (max-width: 79.99rem) {
+    .wide {
+      display: none;
+    }
+  }
+  .wire,
+  .stripe {
+    opacity: 0.8;
+  }
+  .wire {
+    fill: none;
+    stroke-width: 4;
+  }
+  .l {
+    stroke: #84532f;
+  }
+  .n {
+    stroke: #2b62a8;
+  }
+  .pe {
+    stroke: #2f7a45;
+  }
+  .stripe {
+    fill: none;
+    stroke: #c9a81a;
+    stroke-width: 4;
+    stroke-dasharray: 7 9;
+  }
+  .joint {
+    fill: #d8b25a;
+  }
+  .gap {
+    stroke: var(--band);
+    stroke-width: 8;
+  }
+  .mark {
+    fill: none;
+    stroke: #aab4b9;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+  .bulb {
+    fill: #23292d;
+    stroke: #aab4b9;
+    stroke-width: 2.4;
+    transition: fill 0.9s;
+  }
+  .glow {
+    opacity: 0;
+    transition: opacity 1.1s;
+  }
+  .lamp .mark {
+    transition: stroke 0.9s;
+  }
+  .lamp:global(.on) .bulb {
+    fill: #ffc933;
+    transition-duration: 0.12s;
+  }
+  .lamp:global(.on) .glow {
+    opacity: 1;
+    transition-duration: 0.12s;
+  }
+  .lamp:global(.on) .mark {
+    stroke: #6b4a00;
+    transition-duration: 0.12s;
+  }
+  @media (forced-colors: active) {
+    .wiring {
+      display: none;
+    }
+  }
+  @media print {
+    .wiring {
+      display: none;
+    }
+  }
+</style>

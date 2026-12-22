@@ -75,7 +75,7 @@ Why this stack: [`.docs/architecture.md`](.docs/architecture.md).
 
 ## Design
 
-The look comes from an electrical cabinet: graphite for the frame and the stage of the models, light grey for the wall, white sheets for the work and the yellow of a lit lamp for what to press. The tasks are listed like the circuit schedule on the door of the unit. Cable colours keep their meaning and are used for cables only. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. The typeface is Encode Sans with its width axis, served from the site.
+The look comes from an electrical cabinet: graphite for the frame and the stage of the models, light grey for the wall, white sheets for the work and the yellow of a lit lamp for what to press. The tasks are listed like the circuit schedule on the door of the unit. Cable colours keep their meaning and are used for cables only. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. Headings are set in Unbounded, wide and heavy like the print on a device, and everything else in Onest; both are cut down to the Polish and English letters (`.tools/fonts/subset.py`) and served from the site. Behind the heroes lies a perforated mounting plate with wires: light runs along L and back along N and lights the lamps it passes, none runs in PE, and with reduced motion the drawing stands still.
 
 ## Getting Started
 
@@ -117,7 +117,7 @@ Obwodnik is free, without ads and without tracking. You can support it through [
 
 ## License
 
-The code is under MIT, see [LICENSE](LICENSE). Encode Sans is licensed under the SIL Open Font License. The photographs in `public/photos/` are not covered by MIT: each keeps the licence of its author, listed with links on the page [Sources](https://obwodnik.dawidolko.pl/en/sources/#photos).
+The code is under MIT, see [LICENSE](LICENSE). Unbounded and Onest are licensed under the SIL Open Font License. The photographs in `public/photos/` are not covered by MIT: each keeps the licence of its author, listed with links on the page [Sources](https://obwodnik.dawidolko.pl/en/sources/#photos).
 
 ## Author
 

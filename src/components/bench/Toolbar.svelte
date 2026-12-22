@@ -249,7 +249,6 @@
     }
     .pair button {
       padding-inline: 0.5rem;
-      font-stretch: 84%;
     }
   }
   @media (max-width: 44.99rem) {
@@ -265,7 +264,6 @@
     .pair button {
       padding-inline: 0.45rem;
       font-size: 0.94rem;
-      font-stretch: 78%;
     }
     .set {
       gap: 0.2rem;

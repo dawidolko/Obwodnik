@@ -225,8 +225,7 @@
 .s-text,
 .t-mark,
 .b-name {
-  font-family: 'Encode Sans', 'Encode Sans Fallback', Arial, sans-serif;
-  font-stretch: 85%;
+  font-family: var(--text);
   fill: var(--part-ink);
 }
 .a-print {
@@ -240,7 +239,7 @@
 .a-lever-mark,
 .a-plug-mark,
 .a-battery-mark {
-  font-family: 'Encode Sans', 'Encode Sans Fallback', Arial, sans-serif;
+  font-family: var(--text);
 }
 .band-black {
   fill: #1a1a1a;

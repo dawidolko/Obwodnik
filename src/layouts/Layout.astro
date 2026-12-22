@@ -8,7 +8,8 @@
 import '../styles/global.css';
 import '../styles/drawing.css';
 import '../styles/figures.css';
-import latin from '../assets/fonts/encode-sans-latin-wdth-normal.woff2?url';
+import display from '../assets/fonts/unbounded-latin.woff2?url';
+import text from '../assets/fonts/onest-latin.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { texts } from '../lib/i18n';
@@ -94,7 +95,9 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
     {structured.length > 0 && !noindex && (
       <script is:inline type="application/ld+json" set:html={ld} />
     )}
-    <link rel="preload" as="font" type="font/woff2" href={latin} crossorigin />
+    {[display, text].map((file) => (
+      <link rel="preload" as="font" type="font/woff2" href={file} crossorigin />
+    ))}
     <script is:inline src={at('/a11y/a11y-panel.js')} data-accent="#1248c4" defer></script>
     <script is:inline src={at('/support/support-button.js')} defer></script>
     <script is:inline src={at('/pwa.js')} defer></script>

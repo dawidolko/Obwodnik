@@ -214,7 +214,7 @@ export function print(
   context.textBaseline = 'middle';
   if (typeof draw === 'string') {
     const lines = draw.split('\n');
-    context.font = `${weight} ${size * px}px "Encode Sans", Arial, sans-serif`;
+    context.font = `${weight} ${size * px}px "Onest", Arial, sans-serif`;
     lines.forEach((line, i) =>
       context.fillText(
         line,

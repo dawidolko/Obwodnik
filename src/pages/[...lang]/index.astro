@@ -12,6 +12,7 @@ import PartCard from '../../components/PartCard.astro';
 import RealBoard from '../../components/RealBoard.astro';
 import Safety from '../../components/Safety.astro';
 import Schedule from '../../components/Schedule.astro';
+import Wiring from '../../components/Wiring.astro';
 import Layout from '../../layouts/Layout.astro';
 import { SHOTS } from '../../lib/content/photos';
 import { benchTexts } from '../../lib/describe';
@@ -81,6 +82,7 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
   ]}
 >
   <section class="band hero">
+    <Wiring />
     <div class="shell">
       <div class="words">
         <h1>{t.home.h1}</h1>
@@ -200,16 +202,19 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
 
 <style>
   .hero {
-    padding-block: 1.4rem 2.2rem;
+    position: relative;
+    padding-block: 3rem 2.2rem;
     background-image: radial-gradient(56rem 36rem at 70% 32%, #4a545c, transparent 72%);
   }
   .hero > .shell {
+    position: relative;
     display: grid;
     gap: 1rem 2rem;
   }
   .hero h1 {
-    font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4rem);
-    font-weight: 780;
+    font-size: clamp(1.95rem, 1.2rem + 2.6vw, 3.2rem);
+    font-weight: 760;
+    line-height: 1.12;
   }
   .band .lead {
     margin-top: 0.9rem;

@@ -5,7 +5,7 @@
 .f-text,
 .f-strong,
 .f-big {
-  font-family: 'Encode Sans', 'Encode Sans Fallback', Arial, sans-serif;
+  font-family: var(--text);
   fill: var(--ink);
   font-size: 15px;
 }
@@ -15,7 +15,6 @@
 .f-big {
   font-size: 18px;
   font-weight: 700;
-  font-stretch: 108%;
 }
 .f-text {
   fill: var(--ink-soft);

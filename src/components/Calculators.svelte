@@ -430,7 +430,6 @@
   .answer {
     font-size: 1.4rem;
     font-weight: 720;
-    font-stretch: 108%;
     line-height: 1.3;
   }
   .working {

@@ -134,7 +134,7 @@
         watch.disconnect();
         try {
           const { Viewer } = await import('../../lib/three/viewer.ts');
-          await document.fonts.load('700 40px "Encode Sans"');
+          await document.fonts.load('700 40px "Onest"');
           if (gone) return;
           viewer = new Viewer(canvas, { calm, onSpots: show });
           fit();
@@ -459,6 +459,7 @@
     stroke-linejoin: round;
   }
   .grab {
+    white-space: nowrap;
     position: absolute;
     top: 0.6rem;
     left: 0;
@@ -488,5 +489,18 @@
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  /* Four square buttons leave a small phone too little room for the words in one line. */
+  @media (max-width: 23rem) {
+    .controls {
+      gap: 0.25rem;
+    }
+    .face {
+      flex: 1;
+      min-width: 0;
+      padding-inline: 0.3rem;
+      font-size: 0.9rem;
+      line-height: 1.15;
+    }
   }
 </style>

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New type: Unbounded for headings and Onest for text, together about 56 kB, in place of Encode Sans.
+- Behind the heroes there is a mounting plate with wires. Light runs along the live and the neutral wire, lamps light up when it passes and the plate glows round the pointer. It stands still for visitors who ask for less motion and rests when it is out of sight.
+- The update notice fits a phone: the words and the close button on one row, "Refresh" over the full width below.
 - Every part is a 3D model that can be turned by hand, with buttons or with the arrow keys. Its terminals carry their names and the wire that belongs in them, on the model, in a list and on the bench. Without WebGL a still picture of the model stays.
 - Real photographs on the pages: 81 pictures from Wikimedia Commons, scaled and kept with the site, each with its author and licence. The home page opens with seven of them and shows a real consumer unit with every device named.
 - A new look in the greys of an electrical cabinet, with yellow for what to press and a matching dark theme. The language switch, the theme and the icons of the sections are always in sight.

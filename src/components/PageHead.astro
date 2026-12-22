@@ -7,6 +7,7 @@
 import type { Photo } from '../lib/content/photos';
 import { type Lang, photoUrl } from '../lib/site';
 import Credit from './Credit.astro';
+import Wiring from './Wiring.astro';
 
 interface Props {
   title: string;
@@ -19,6 +20,7 @@ const { title, lead, low = false, photo, lang = 'pl' } = Astro.props;
 ---
 
 <div class:list={['band', 'opening', { low, pictured: photo }]}>
+  {!low && <Wiring kind="head" />}
   <div class="shell head">
     <div class="words">
       <h1>{title}</h1>
@@ -44,8 +46,12 @@ const { title, lead, low = false, photo, lang = 'pl' } = Astro.props;
 
 <style>
   .opening {
+    position: relative;
     margin-bottom: 2.2rem;
-    padding-block: 1.2rem 2.4rem;
+    padding-block: 1.6rem 4rem;
+  }
+  .head {
+    position: relative;
   }
   .lead {
     margin-top: 0.8rem;

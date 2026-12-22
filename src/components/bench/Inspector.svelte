@@ -154,7 +154,6 @@
   }
   .head b {
     margin-right: 0.35rem;
-    font-stretch: 90%;
   }
   .state {
     margin-left: 0.6rem;
