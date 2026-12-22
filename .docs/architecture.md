@@ -43,6 +43,6 @@ A shared circuit travels in the address after `#c=` as compressed JSON. `share.t
 
 Content-Security-Policy with hashes comes from Astro: scripts and styles only from the site, no inline styles in the markup. Saved circuits and progress stay in `localStorage`. The service worker is written by hand (`public/sw.js`) and stamped with a version after each build.
 
-## Moving to a domain
+## Address
 
-Two variables decide the address: `SITE_URL` and `BASE_PATH`. The steps are in [TODO](TODO.md).
+The site is published at `https://obwodnik.dawidolko.pl/`, the custom domain of the repository's Pages; GitHub redirects the former address `dawidolko.github.io/Obwodnik/`. `SITE_URL` and `BASE_PATH` move the build to another address, and the server, the crawl and the browser tests read the same two variables.

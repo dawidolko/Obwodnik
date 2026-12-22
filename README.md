@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://dawidolko.github.io/Obwodnik/"><img src="docs/readme/banner.png" alt="Obwodnik: circuits you wire on the screen" width="100%"></a>
+  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.png" alt="Obwodnik: circuits you wire on the screen" width="100%"></a>
 </p>
 
 # Obwodnik
@@ -11,7 +11,7 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 [![Deploy](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml)
 ![Astro 7](https://img.shields.io/badge/Astro-7-2f3b52) ![Svelte 5](https://img.shields.io/badge/Svelte-5-2f3b52) ![TypeScript](https://img.shields.io/badge/TypeScript-5-2f3b52) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA_target-16A34A) ![Version](https://img.shields.io/badge/version-1.0.0-blue) ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://dawidolko.github.io/Obwodnik/)** · [Screenshots](#screenshots) · [Safety](#safety-and-limits) · [Getting started](#getting-started)
+**[Live site](https://obwodnik.dawidolko.pl/)** · [Screenshots](#screenshots) · [Safety](#safety-and-limits) · [Getting started](#getting-started)
 
 ---
 
@@ -49,7 +49,7 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 
 This is a site for learning. Work on a real installation belongs to a person with the required qualifications, with the supply switched off, locked and checked for no voltage, and the installation has to be measured before use. Nothing here encourages work on live parts.
 
-The simulation treats every load as a resistance and every wire as five metres of copper. It leaves out reactance, starting currents, surges, tripping times in milliseconds, selectivity, the way cables are laid, the fault loop of a real installation, the types of residual-current devices, and everything mechanical. "No mistakes found" is a statement about the drawing, not an acceptance of an installation. The full list is on the page [How the simulation works](https://dawidolko.github.io/Obwodnik/en/about/).
+The simulation treats every load as a resistance and every wire as five metres of copper. It leaves out reactance, starting currents, surges, tripping times in milliseconds, selectivity, the way cables are laid, the fault loop of a real installation, the types of residual-current devices, and everything mechanical. "No mistakes found" is a statement about the drawing, not an acceptance of an installation. The full list is on the page [How the simulation works](https://obwodnik.dawidolko.pl/en/about/).
 
 The site describes rules in its own words and does not reproduce the text of any standard. Sources: Polish regulations from Dziennik Ustaw, manufacturers' catalogues, SEP and trade publications, Eurostat. The list with addresses and dates is in [`.docs/data-sources.md`](.docs/data-sources.md) and on the site.
 
@@ -74,7 +74,7 @@ The look comes from a consumer unit. The navigation is a row of modules on a DIN
 ```bash
 nvm use                # Node 24
 npm ci
-npm run dev            # http://localhost:4321/Obwodnik/
+npm run dev            # http://localhost:4321/
 npm run verify         # secrets scan, types, lint, formatting, tests, build, crawl
 npm run serve &        # serves dist/ on 4321
 npm run test:browser   # the bench by mouse, touch and keyboard, axe on every page

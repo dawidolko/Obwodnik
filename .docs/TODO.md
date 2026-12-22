@@ -2,7 +2,6 @@
 
 ## For the owner
 
-- [ ] **Domain.** In the DNS zone of `dawidolko.pl` add the record `CNAME  obwodnik  dawidolko.github.io.` Then set `obwodnik.dawidolko.pl` as the custom domain in the repository's Pages settings and build with `SITE_URL=https://obwodnik.dawidolko.pl` and `BASE_PATH=/` (two lines under `env` in `deploy.yml`; the crawl and browser tests read the same variables). Until then the address is `https://dawidolko.github.io/Obwodnik/`.
 - [ ] **A read by a practising electrician** of the chapters on protection, rooms and measurements.
 
 ## Simulation

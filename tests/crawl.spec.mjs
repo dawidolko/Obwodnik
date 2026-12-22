@@ -10,8 +10,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const BASE = (process.env.BASE_PATH ?? '/Obwodnik').replace(/\/$/, '');
-const ORIGIN = process.env.SITE_URL ?? 'https://dawidolko.github.io';
+const BASE = (process.env.BASE_PATH ?? '/').replace(/\/$/, '');
+const ORIGIN = process.env.SITE_URL ?? 'https://obwodnik.dawidolko.pl';
 let failures = 0;
 const fail = (message) => {
   failures += 1;

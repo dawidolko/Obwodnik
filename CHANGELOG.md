@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The site has its own address, https://obwodnik.dawidolko.pl/. The former one redirects to it. Circuits and progress saved in the browser belong to an address, so they start empty at the new one.
+
 ## 1.0.0 (2026-12-22)
 
 First public version.

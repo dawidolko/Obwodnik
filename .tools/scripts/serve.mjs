@@ -2,7 +2,7 @@
  * A minimal static server for the built site in dist/, used by the browser
  * tests and the screenshot script locally and in CI. It serves index.html for
  * directory URLs, the 404 page for anything missing, and nothing outside dist.
- * The site is served under BASE_PATH, /Obwodnik unless told otherwise.
+ * The site is served under BASE_PATH, the root unless told otherwise.
  *
  *   node .tools/scripts/serve.mjs [port]
  */
@@ -11,7 +11,7 @@ import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 
 const root = resolve(process.env.SERVE_DIR ?? 'dist');
-const base = (process.env.BASE_PATH ?? '/Obwodnik').replace(/\/$/, '');
+const base = (process.env.BASE_PATH ?? '/').replace(/\/$/, '');
 const port = Number(process.argv[2] ?? process.env.PORT ?? 4321);
 const types = {
   '.html': 'text/html; charset=utf-8',

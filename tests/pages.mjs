@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 export const ORIGIN = process.env.TEST_ORIGIN ?? 'http://localhost:4321';
-export const BASE_PATH = (process.env.BASE_PATH ?? '/Obwodnik').replace(/\/$/, '');
+export const BASE_PATH = (process.env.BASE_PATH ?? '/').replace(/\/$/, '');
 export const HOME = `${ORIGIN}${BASE_PATH}`;
 
 export const pagePaths = () =>

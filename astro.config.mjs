@@ -1,15 +1,15 @@
 /*
- * Astro configuration: a fully static build for GitHub Pages under the
- * project path, Svelte for the bench and the calculators, directory-style
- * URLs with a trailing slash. SITE_URL and BASE_PATH move the whole site to
- * another address (a custom domain uses BASE_PATH=/).
+ * Astro configuration: a fully static build for GitHub Pages at the root of
+ * obwodnik.dawidolko.pl, Svelte for the bench and the calculators,
+ * directory-style URLs with a trailing slash. SITE_URL and BASE_PATH move the
+ * whole site to another address.
  */
 import svelte from '@astrojs/svelte';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://dawidolko.github.io',
-  base: process.env.BASE_PATH ?? '/Obwodnik',
+  site: process.env.SITE_URL ?? 'https://obwodnik.dawidolko.pl',
+  base: process.env.BASE_PATH ?? '/',
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'never' },

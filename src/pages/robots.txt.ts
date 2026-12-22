@@ -1,6 +1,6 @@
 /*
- * robots.txt. Under a project path crawlers read the one at the domain root,
- * so this file starts to matter once the site has a domain of its own.
+ * robots.txt. Crawlers read it at the domain root, so it counts only while the
+ * site has a domain of its own.
  */
 import type { APIRoute } from 'astro';
 import { at } from '../lib/site';
