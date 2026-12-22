@@ -9,7 +9,10 @@
     "here": "jesteś tutaj",
     "crumbs": "Ścieżka",
     "home": "Start",
-    "languages": "Język"
+    "languages": "Język",
+    "menu": "Menu",
+    "closeMenu": "Zamknij menu",
+    "more": "Więcej"
   },
   "nav": {
     "bench": "Stół",
@@ -330,6 +333,7 @@
     "loading": "Stół uruchomi się po wczytaniu skryptu. Jeśli skrypty są wyłączone, obwody nie zadziałają, ale cała reszta strony tak.",
     "board": "Plansza obwodu. Strzałki góra i dół wybierają część, lewo i prawo jej zacisk, Enter łączy lub przełącza, Delete usuwa.",
     "boardRole": "plansza obwodu",
+    "dock": "Cofanie, usuwanie i widok",
     "toolbar": "Narzędzia planszy",
     "palette": "Części",
     "paletteHint": "Kliknij, aby położyć na planszy, albo przeciągnij.",

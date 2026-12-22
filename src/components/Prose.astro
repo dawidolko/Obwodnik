@@ -133,7 +133,13 @@ const mark = (value: string) => inline(value, context);
             {rows.map((row) => (
               <tr>
                 {row.map((cell, i) =>
-                  i === 0 ? <th scope="row" set:html={mark(cell)} /> : <td set:html={mark(cell)} />,
+                  i === 0 ? (
+                    <th scope="row" set:html={mark(cell)} />
+                  ) : (
+                    <td data-label={head[i]}>
+                      <span set:html={mark(cell)} />
+                    </td>
+                  ),
                 )}
               </tr>
             ))}
@@ -290,5 +296,62 @@ const mark = (value: string) => inline(value, context);
   .prose .sources p {
     margin-top: 0.6rem;
     font-size: 0.95rem;
+  }
+  /* On a phone every row of a table is a card of its own: nothing to scroll. */
+  @media (max-width: 40rem) {
+    .prose table,
+    .prose caption,
+    .prose tbody,
+    .prose tr,
+    .prose tbody th,
+    .prose td {
+      display: block;
+      width: auto;
+      min-width: 0;
+    }
+    .prose thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .prose table {
+      background: none;
+    }
+    .prose tr {
+      margin-top: 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-low);
+      background: var(--plate);
+      overflow: hidden;
+    }
+    .prose tbody th {
+      border: 0;
+      background: var(--tint);
+      text-align: left;
+    }
+    .prose td {
+      display: grid;
+      grid-template-columns: minmax(6rem, 2fr) minmax(0, 3fr);
+      gap: 0.75rem;
+      border: 0;
+      border-top: 1px solid var(--line);
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    .prose td::before {
+      content: attr(data-label);
+      color: var(--ink-soft);
+      font-weight: 640;
+      overflow-wrap: normal;
+    }
+    /* With one value per row the column name adds nothing. */
+    .prose td:only-of-type {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .prose td:only-of-type::before {
+      content: none;
+    }
   }
 </style>

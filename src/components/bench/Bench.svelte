@@ -30,6 +30,7 @@
   import Palette from './Palette.svelte';
   import Quick from './Quick.svelte';
   import TaskPanel, { type TaskTexts } from './TaskPanel.svelte';
+  import Dock from './Dock.svelte';
   import Toolbar from './Toolbar.svelte';
 
   interface Props {
@@ -191,8 +192,12 @@
           <h2>{t.bench.startTitle}</h2>
           <p>{t.bench.startText}</p>
           <div class="starters">
-            {#each starters as item (item.id)}
-              <button type="button" class="btn" onclick={() => example(item.id)}>
+            {#each starters as item, i (item.id)}
+              <button
+                type="button"
+                class={['btn', i === 0 && 'btn-main']}
+                onclick={() => example(item.id)}
+              >
                 {item.title}
               </button>
             {/each}
@@ -253,6 +258,7 @@
       {/if}
     </div>
   </div>
+  <Dock {model} {t} zoom={(factor) => board?.zoom(factor)} fit={() => board?.fit()} />
 </div>
 
 <style>
@@ -260,7 +266,7 @@
     display: grid;
     border: 1px solid var(--edge);
     border-radius: var(--radius);
-    overflow: hidden;
+    overflow: clip;
     background: var(--plate);
     box-shadow: var(--shade);
   }
@@ -296,11 +302,6 @@
     justify-content: start;
     text-align: left;
   }
-  .starters .btn:first-child {
-    border-color: var(--ink);
-    background: var(--main);
-    color: var(--on-main);
-  }
   .line {
     display: flex;
     align-items: center;
@@ -327,7 +328,9 @@
   }
   .tabs {
     display: flex;
-    background: var(--plate-low);
+    gap: 4px;
+    padding: 6px;
+    background: var(--tint);
     border-bottom: 1px solid var(--line);
   }
   .tabs button {
@@ -336,26 +339,27 @@
     align-items: center;
     justify-content: center;
     gap: 0.35rem;
-    min-height: 3.1rem;
-    padding: 0.3rem 0.4rem;
-    border: 0;
-    background: none;
+    min-height: var(--control);
+    padding: 0.3rem 0.35rem;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-low);
+    background: var(--plate-low);
+    box-shadow: 0 2px 0 var(--key);
     color: var(--ink-soft);
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     font-weight: 640;
     cursor: pointer;
   }
   .tabs button:hover {
-    background: var(--tint);
+    border-color: var(--edge);
     color: var(--ink);
-  }
-  .tabs button:focus-visible {
-    outline-offset: -4px;
   }
   .tabs button[aria-selected='true'] {
+    translate: 0 1px;
+    border-color: var(--edge);
     background: var(--plate);
     color: var(--ink);
-    box-shadow: inset 0 -4px 0 var(--accent);
+    box-shadow: inset 0 -3px 0 var(--main);
   }
   .flag {
     display: grid;

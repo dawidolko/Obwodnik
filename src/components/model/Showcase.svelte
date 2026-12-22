@@ -54,6 +54,11 @@
 </div>
 
 <style>
+  .now a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control);
+  }
   .stage {
     height: clamp(22rem, 58vh, 35rem);
   }
@@ -106,10 +111,18 @@
     text-align: left;
     overflow: hidden;
     cursor: pointer;
-    transition: border-color 0.2s;
+    box-shadow: 0 3px 0 rgb(0 0 0 / 0.6);
+    transition:
+      border-color 0.2s,
+      translate 0.08s;
   }
   button:hover {
     border-color: var(--on-band-soft);
+  }
+  button:active,
+  button[aria-pressed='true'] {
+    translate: 0 2px;
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.6);
   }
   button[aria-pressed='true'] {
     border-color: var(--main);

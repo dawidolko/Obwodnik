@@ -133,11 +133,6 @@
   }
   .find input {
     width: 100%;
-    min-height: 2.75rem;
-    padding: 0.3rem 0.8rem;
-    border: 1.5px solid var(--edge);
-    border-radius: var(--radius-low);
-    background: var(--plate);
   }
   .hint {
     margin-top: 0.4rem;
@@ -164,6 +159,8 @@
     border: 1.5px solid var(--line);
     border-radius: var(--radius-low);
     background: var(--plate-low);
+    box-shadow: 0 3px 0 var(--key);
+    color: var(--ink);
     text-align: left;
     cursor: grab;
     transition:
@@ -173,6 +170,10 @@
   button:hover {
     border-color: var(--neutral);
     background: var(--tint);
+  }
+  button:active {
+    translate: 0 2px;
+    box-shadow: 0 1px 0 var(--key);
   }
   button svg {
     pointer-events: none;
@@ -198,6 +199,27 @@
     font-size: 0.9rem;
     line-height: 1.4;
     color: var(--ink-soft);
+  }
+  /* On a phone the parts are tiles, two or three to a row: drawing over name. */
+  @media (max-width: 44.99rem) {
+    ul {
+      grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
+    }
+    button {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      justify-items: center;
+      align-content: start;
+      gap: 0.35rem;
+      padding: 0.55rem 0.4rem;
+      text-align: center;
+    }
+    .name {
+      font-size: 0.9rem;
+    }
+    .does {
+      display: none;
+    }
   }
   .ghost {
     position: fixed;

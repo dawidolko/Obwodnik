@@ -384,6 +384,11 @@
 </section>
 
 <style>
+  input,
+  select {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
   .calc {
     padding-block: 2rem;
     border-top: 1.5px solid var(--line);
@@ -407,16 +412,6 @@
     color: var(--ink-soft);
     font-size: 0.83rem;
     line-height: 1.35;
-  }
-  input,
-  select {
-    width: 100%;
-    min-height: 2.9rem;
-    padding: 0.35rem 0.7rem;
-    border: 1.5px solid var(--edge);
-    border-radius: var(--radius-low);
-    background: var(--plate);
-    font-variant-numeric: tabular-nums;
   }
   .out {
     max-width: 60rem;

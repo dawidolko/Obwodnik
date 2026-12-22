@@ -27,11 +27,19 @@
   <div class="quick" role="group" aria-label="{t.bench.quick}: {part.id}">
     <b aria-hidden="true">{part.id}</b>
     {#if name}
-      <button type="button" onclick={() => model.perform(name, part.id)}>
+      <button
+        type="button"
+        class="btn btn-dark btn-quiet"
+        onclick={() => model.perform(name, part.id)}
+      >
         <Icon name="toggle" />{actionText(name, part, model.result, t)}
       </button>
     {/if}
-    <a href="{atlasUrl}{partPath(part.type).slice('symbols/'.length)}/" title={t.bench.aboutPart}>
+    <a
+      class="btn btn-dark btn-quiet"
+      href="{atlasUrl}{partPath(part.type).slice('symbols/'.length)}/"
+      title={t.bench.aboutPart}
+    >
       <Icon name="book" /><span class="hidden-text">
         {t.bench.aboutPart}: {partName(part, t)}
       </span>
@@ -39,6 +47,7 @@
     {#if !model.locked}
       <button
         type="button"
+        class="btn btn-dark btn-quiet"
         title={t.bench.remove}
         onclick={() => model.remove({ kind: 'part', id: part.id })}
       >
@@ -62,27 +71,6 @@
   }
   b {
     padding-inline: 0.7rem 0.3rem;
-  }
-  button,
-  a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    padding: 0 0.7rem;
-    border: 0;
-    border-radius: 7px;
-    background: none;
-    color: inherit;
-    font-size: 0.95rem;
-    font-weight: 620;
-    cursor: pointer;
-  }
-  button:hover,
-  a:hover {
-    background: var(--band-high);
   }
   :is(button, a):focus-visible {
     outline-offset: -3px;

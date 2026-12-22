@@ -64,19 +64,21 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   <PageHead title={page.name} lead={article.lead} photo={cover} lang={lang} />
   <div class="shell layout">
     <nav class="toc" aria-label={t.knowledge.toc}>
-      <p>{t.knowledge.toc}</p>
-      <ul>
-        {headings.map((item) => (
-          <li>
-            <a href={`#${item.id}`}>{item.h}</a>
-          </li>
-        ))}
-        {photos.length > 0 && (
-          <li>
-            <a href="#photos">{t.knowledge.photos}</a>
-          </li>
-        )}
-      </ul>
+      <details open data-toc>
+        <summary>{t.knowledge.toc}</summary>
+        <ul>
+          {headings.map((item) => (
+            <li>
+              <a href={`#${item.id}`}>{item.h}</a>
+            </li>
+          ))}
+          {photos.length > 0 && (
+            <li>
+              <a href="#photos">{t.knowledge.photos}</a>
+            </li>
+          )}
+        </ul>
+      </details>
     </nav>
     <div>
       <Prose lang={lang} article={article}>
@@ -99,6 +101,26 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   </div>
 </Layout>
 
+<script>
+  // Below the two columns the contents fold into one bar that stays at the top.
+  const toc = document.querySelector<HTMLDetailsElement>('[data-toc]');
+  if (toc) {
+    const narrow = matchMedia('(max-width: 63.99rem)');
+    const fold = () => (toc.open = !narrow.matches);
+    fold();
+    narrow.addEventListener('change', fold);
+    toc.addEventListener('click', (event) => {
+      if (narrow.matches && (event.target as Element).closest('a')) toc.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && narrow.matches && toc.open) {
+        toc.open = false;
+        toc.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
+
 <style>
   .layout {
     display: grid;
@@ -108,21 +130,45 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
     min-width: 0;
   }
   .toc {
-    padding: 0.9rem 1.1rem;
-    border: 1.5px solid var(--line);
-    border-radius: var(--radius);
+    position: sticky;
+    z-index: 15;
+    top: 0.5rem;
     align-self: start;
+    border: 1.5px solid var(--edge);
+    border-radius: var(--radius-low);
+    background: var(--plate);
+    box-shadow: 0 3px 0 var(--key);
   }
-  .toc p {
+  .toc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--control);
+    padding: 0.4rem 1rem;
     font-weight: 650;
+    list-style: none;
+  }
+  .toc summary::after {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    rotate: 45deg;
+  }
+  .toc details[open] summary::after {
+    rotate: 225deg;
   }
   .toc ul {
+    max-height: 60svh;
+    overflow-y: auto;
     list-style: none;
-    padding: 0;
+    padding: 0 1rem 0.6rem;
   }
   .toc a {
-    display: block;
-    padding: 0.32rem 0;
+    display: flex;
+    align-items: center;
+    min-height: var(--control);
     line-height: 1.35;
   }
   .photos {
@@ -137,10 +183,31 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
       gap: 3.5rem;
     }
     .toc {
-      position: sticky;
       top: 1.2rem;
-      padding: 0;
       border: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .toc summary {
+      min-height: 0;
+      padding: 0;
+      pointer-events: none;
+    }
+    .toc summary::after {
+      display: none;
+    }
+    .toc ul {
+      max-height: none;
+      padding: 0;
+    }
+    .toc a {
+      min-height: 2.2rem;
+    }
+  }
+  /* A headed section is never left under the folded contents. */
+  @media (max-width: 63.99rem) {
+    .layout :global(h2) {
+      scroll-margin-top: 4.5rem;
     }
   }
 </style>

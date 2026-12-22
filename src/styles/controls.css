@@ -1,0 +1,188 @@
+/*
+ * One family of controls, built like switchgear: every key has a body under it
+ * that goes down when pressed, segmented controls work as rockers with a lamp
+ * on the chosen side, and fields are recessed like terminals.
+ * Variants: btn (secondary), btn-main, btn-quiet, btn-icon, btn-large, btn-dark,
+ * chip, and seg around a row of keys.
+ */
+.btn {
+  --key-face: var(--plate);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--control);
+  min-width: var(--control);
+  padding: 0.45rem 1.1rem;
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius-low);
+  background: var(--key-face);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 3px 0 var(--key);
+  color: var(--ink);
+  font-weight: 640;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.08s,
+    translate 0.08s;
+}
+.btn:hover {
+  --key-face: var(--tint);
+  border-color: var(--ink);
+}
+.btn:active:not(:disabled) {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--key);
+}
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  --key-face: transparent;
+  border-color: var(--line);
+  box-shadow: none;
+  color: var(--ink-soft);
+  opacity: 0.7;
+  cursor: default;
+}
+.btn svg {
+  flex: none;
+}
+
+.btn-main,
+.btn-main:hover {
+  --key-face: var(--main);
+  border-color: var(--on-main);
+  color: var(--on-main);
+}
+.btn-main {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 3px 0 #8a6100;
+}
+.btn-main:hover {
+  --key-face: var(--main-high);
+}
+.btn-quiet {
+  --key-face: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.btn-icon {
+  width: var(--control);
+  padding: 0;
+}
+.btn-large {
+  min-height: var(--control-large);
+  padding-inline: 1.5rem;
+  font-size: 1.08rem;
+}
+.chip {
+  padding-inline: 0.85rem;
+  font-size: var(--step-small);
+  white-space: nowrap;
+}
+
+/* On graphite: the header, the heads of pages, the footer and the model stages. */
+.band .btn,
+.btn-dark {
+  --key: rgb(0 0 0 / 0.65);
+  --key-face: var(--band-high);
+  border-color: var(--band-edge);
+  color: var(--on-band);
+}
+.band .btn:hover,
+.btn-dark:hover {
+  border-color: var(--on-band);
+}
+.band .btn-main,
+.band .btn-main:hover {
+  --key-face: var(--main);
+  border-color: var(--main);
+  color: var(--on-main);
+}
+.band .btn-main:hover {
+  --key-face: var(--main-high);
+}
+.band .btn-quiet {
+  --key-face: transparent;
+  border-color: transparent;
+}
+
+/* A rocker: one track, the chosen side pushed in with its lamp lit. */
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1.5px solid var(--edge);
+  border-radius: calc(var(--radius-low) + 3px);
+  background: var(--tint);
+}
+.seg > .btn {
+  flex: 1 1 auto;
+  min-height: var(--control);
+  border-color: transparent;
+  box-shadow: 0 2px 0 var(--key);
+}
+.seg > .btn[aria-pressed='true'],
+.seg > .btn[aria-selected='true'] {
+  --key-face: var(--band);
+  translate: 0 1px;
+  border-color: var(--band);
+  box-shadow: inset 0 -3px 0 var(--main);
+  color: #ffffff;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+/* On a phone a row of chips slides sideways instead of stacking up. */
+@media (max-width: 40rem) {
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -1rem;
+    padding: 3px 1rem 6px;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .chips > li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
+
+:where(input:not([type='radio'], [type='checkbox'], [type='range']), select, textarea) {
+  min-width: 0;
+  min-height: var(--control);
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius-low);
+  background-color: var(--plate);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.09);
+  color: var(--ink);
+}
+:where(input, select, textarea):where(:hover:not(:disabled)) {
+  border-color: var(--ink);
+}
+:where(select) {
+  cursor: pointer;
+}
+:where(summary) {
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  :where(input:not([type='radio'], [type='checkbox'], [type='range']), select) {
+    font-size: max(1rem, 16px);
+  }
+}

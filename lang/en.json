@@ -9,7 +9,10 @@
     "here": "you are here",
     "crumbs": "Breadcrumbs",
     "home": "Start",
-    "languages": "Language"
+    "languages": "Language",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "more": "More"
   },
   "nav": {
     "bench": "Bench",
@@ -330,6 +333,7 @@
     "loading": "The bench starts once its script has loaded. With scripts turned off the circuits will not run, but the rest of the site will.",
     "board": "Circuit board. Up and down arrows choose a part, left and right its terminal, Enter connects or switches, Delete removes.",
     "boardRole": "circuit board",
+    "dock": "Undo, remove and view",
     "toolbar": "Board tools",
     "palette": "Parts",
     "paletteHint": "Click to put it on the board, or drag it.",

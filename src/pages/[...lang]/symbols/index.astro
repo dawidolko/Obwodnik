@@ -25,10 +25,10 @@ const page = t.pages.symbols;
   crumbs={[{ name: page.name, page: 'symbols' }]}
 >
   <PageHead title={page.name} lead={t.symbols.intro}>
-    <ul class="jump">
+    <ul class="chips jump">
       {GROUPS.map((group) => (
         <li>
-          <a class="btn" href={`#${group}`}>
+          <a class="btn chip" href={`#${group}`}>
             {t.groups[group]}
           </a>
         </li>
@@ -91,12 +91,7 @@ const page = t.pages.symbols;
 
 <style>
   .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.3rem;
-    padding: 0;
-    list-style: none;
+    margin-top: 1rem;
   }
   .find {
     display: block;
@@ -112,11 +107,6 @@ const page = t.pages.symbols;
   }
   input {
     width: 100%;
-    min-height: 3rem;
-    padding: 0.4rem 0.9rem;
-    border: 1.5px solid var(--edge);
-    border-radius: var(--radius-low);
-    background: var(--plate);
   }
   .count {
     min-height: 1.7rem;

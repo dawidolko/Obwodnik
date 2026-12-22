@@ -25,10 +25,12 @@ const list = ['power', 'drop', 'section', 'cost', 'ohm', 'resistor'] as const;
   crumbs={[{ name: page.name, page: 'calculators' }]}
 >
   <PageHead title={page.name} lead={t.calculators.intro}>
-    <ul class="jump">
+    <ul class="chips jump">
       {list.map((id) => (
         <li>
-          <a href={`#${id}`}>{t.calculators[id].title}</a>
+          <a class="btn chip" href={`#${id}`}>
+            {t.calculators[id].title}
+          </a>
         </li>
       ))}
     </ul>
@@ -44,16 +46,7 @@ const list = ['power', 'drop', 'section', 'cost', 'ohm', 'resistor'] as const;
 
 <style>
   .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2rem 1.4rem;
     margin-top: 1rem;
-    padding: 0;
-    list-style: none;
-  }
-  .jump a {
-    display: inline-block;
-    padding: 0.3rem 0;
   }
   .shell > :global(.safety) {
     margin-bottom: 2rem;
