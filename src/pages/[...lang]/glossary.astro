@@ -94,11 +94,6 @@ const other = lang === 'pl' ? 'en' : 'pl';
   }
   input {
     width: 100%;
-    min-height: 2.9rem;
-    padding: 0.35rem 0.8rem;
-    border: 1.5px solid var(--edge);
-    border-radius: var(--radius-low);
-    background: var(--plate);
   }
   dl {
     border-top: 2.5px solid var(--ink);
@@ -128,11 +123,19 @@ const other = lang === 'pl' ? 'en' : 'pl';
     max-width: 64ch;
   }
   dd a {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.5rem;
     white-space: nowrap;
   }
-  @media (min-width: 52rem) {
+  @media (pointer: coarse) {
+    dd a {
+      min-height: var(--control);
+    }
+  }
+  @media (min-width: 44rem) {
     dl > div {
-      grid-template-columns: 19rem 1fr;
+      grid-template-columns: clamp(13rem, 26%, 19rem) 1fr;
     }
   }
 </style>

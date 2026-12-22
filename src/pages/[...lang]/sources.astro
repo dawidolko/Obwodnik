@@ -73,6 +73,13 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   li a {
     font-weight: 650;
   }
+  @media (min-width: 44rem) {
+    .list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+  }
   .credits {
     margin-top: 3.5rem;
   }

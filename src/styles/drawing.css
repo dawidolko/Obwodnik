@@ -418,3 +418,11 @@
 .b-name-in {
   stroke: none;
 }
+
+/* A phone shows the board small, so the names of terminals and parts are set larger. */
+@media screen and (max-width: 40rem) {
+  .t-mark,
+  .b-name {
+    font-size: 17px;
+  }
+}

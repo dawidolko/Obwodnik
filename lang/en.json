@@ -669,6 +669,7 @@
     }
   },
   "lessonUi": {
+    "position": "Task {n} of {all}",
     "heading": "Tasks",
     "intro": "The parts are already on the board, the wires are missing. A task tests how the circuit works, not whether it looks like a model answer, so every correct wiring counts.",
     "progress": "{done} of {all} done",

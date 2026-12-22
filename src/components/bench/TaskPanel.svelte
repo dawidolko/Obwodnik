@@ -107,11 +107,17 @@
   ul li {
     display: flex;
     gap: 0.6rem;
-    padding: 0.4rem 0;
-    border-bottom: 1px solid var(--line);
+    padding: 0.55rem 0.6rem;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-low);
     line-height: 1.4;
   }
+  ul li + li {
+    margin-top: 0.4rem;
+  }
   ul li.passed {
+    border-color: var(--good);
+    background: var(--good-tint);
     color: var(--good);
     font-weight: 600;
   }

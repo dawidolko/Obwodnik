@@ -221,6 +221,13 @@
       justify-content: space-between;
     }
   }
+  @media (min-width: 34rem) and (max-width: 63.99rem) {
+    .colours {
+      order: 0;
+      flex: 0 1 auto;
+      gap: 0.25rem;
+    }
+  }
   @media (pointer: coarse) {
     .colours label {
       width: 2.75rem;
