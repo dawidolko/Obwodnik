@@ -160,7 +160,11 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
   .crumbs a:hover {
     color: var(--on-band);
   }
-  .crumbs li + li::before {
+  .crumbs li {
+    display: flex;
+    align-items: baseline;
+  }
+  .crumbs li:not(:last-child)::after {
     content: '/';
     margin-inline: 0.55rem;
     color: var(--on-band-soft);

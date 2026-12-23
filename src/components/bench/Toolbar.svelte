@@ -141,6 +141,7 @@
     color: var(--on-main);
   }
   select {
+    --chevron: url('/icons/chevron-light.svg');
     border-color: var(--band-edge);
     background-color: var(--band-high);
     color: var(--on-band);

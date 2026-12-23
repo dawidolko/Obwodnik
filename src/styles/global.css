@@ -48,6 +48,7 @@
 
 :root {
   color-scheme: light;
+  --chevron: url('/icons/chevron-ink.svg');
   --text: 'Onest', 'Onest Fallback', Arial, sans-serif;
   --display: 'Unbounded', 'Unbounded Fallback', 'Arial Black', sans-serif;
   --wall: #eceeed;
@@ -110,6 +111,7 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
+  --chevron: url('/icons/chevron-light.svg');
   --wall: #121517;
   --plate: #1f2529;
   --plate-low: #181c1f;
@@ -224,6 +226,14 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+}
+:root select:not([multiple]) {
+  appearance: none;
+  padding-inline-end: 2.4rem;
+  background-image: var(--chevron);
+  background-position: right 0.85rem center;
+  background-size: 1rem;
+  background-repeat: no-repeat;
 }
 svg {
   max-width: 100%;
@@ -384,6 +394,9 @@ abbr {
     align-items: center;
     min-height: var(--control);
     min-width: var(--control);
+  }
+  .crumbs li:not(:last-child) a {
+    min-width: 0;
   }
 }
 /* Next to a bench, and on every screen without free margins, the two floating buttons wait at the end of the page, so they cover nothing. */
