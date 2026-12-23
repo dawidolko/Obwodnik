@@ -1,8 +1,8 @@
 /*
  * Crawl of the built site in dist/, without a server: every internal link and
  * anchor leads to something, the sitemap and the pages agree, the languages
- * point at each other, titles and descriptions are unique and of a sensible
- * length, each page has one h1, structured data parses, no page carries an
+ * point at each other, titles and descriptions are unique and short enough for
+ * a result page, every page is linked from the body of another one, each page has one h1, structured data parses, no page carries an
  * inline style or a comment, and no visible text contains an em dash.
  *
  *   npm run build && npm run test:crawl
@@ -65,14 +65,22 @@ const idsOf = (path) => {
 };
 
 let links = 0;
+/* Pages that the body of another page leads to, menus and the footer aside. */
+const reached = new Set();
 const seen = { title: new Map(), description: new Map() };
 for (const [path, html] of [...pages, ['/404', readFileSync('dist/404.html', 'utf8')]]) {
+  const body = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  for (const match of body.matchAll(/<a [^>]*href="([^"]+)"/g)) {
+    const url = new URL(decode(match[1]), `${ORIGIN}${path}`);
+    if (url.origin === ORIGIN && url.pathname !== path) reached.add(url.pathname);
+  }
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = new URL(decode(match[1]), `${ORIGIN}${path === '/404' ? `${BASE}/` : path}`);
     if (url.origin !== ORIGIN || url.protocol === 'data:') continue;
     links += 1;
     if (!url.pathname.startsWith(`${BASE}/`)) fail(`${path} links outside the base: ${match[1]}`);
     else if (!existsSync(fileOf(url.pathname))) fail(`${path} links to missing ${match[1]}`);
+    else if (/^#[cz]=/.test(url.hash)) continue;
     else if (url.hash && pages.has(url.pathname) && !idsOf(url.pathname).has(url.hash.slice(1)))
       fail(`${path} links to a missing anchor ${match[1]}`);
   }
@@ -88,8 +96,8 @@ for (const [path, html] of [...pages, ['/404', readFileSync('dist/404.html', 'ut
 
   const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
   const description = meta(html, 'description');
-  if (title.length < 25 || title.length > 70) fail(`${path} title has ${title.length} characters`);
-  if (description.length < 100 || description.length > 180)
+  if (title.length < 25 || title.length > 60) fail(`${path} title has ${title.length} characters`);
+  if (description.length < 100 || description.length > 155)
     fail(`${path} description has ${description.length} characters`);
   for (const [key, value] of Object.entries({ title, description })) {
     if (seen[key].has(value)) fail(`${path} shares its ${key} with ${seen[key].get(value)}`);
@@ -117,6 +125,11 @@ for (const [path, html] of [...pages, ['/404', readFileSync('dist/404.html', 'ut
     }
   }
 }
+
+/* Support and accessibility belong to the footer of every page. */
+for (const path of pages.keys())
+  if (!reached.has(path) && !/\/(support|accessibility)\/$/.test(path))
+    fail(`${path} is linked from no page, only from the menus or not at all`);
 
 if (failures > 0) {
   console.log(`${failures} crawl failure(s)`);

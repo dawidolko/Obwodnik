@@ -4,6 +4,7 @@
  * to do and a way to clear everything.
  */
 import PageHead from '../../../components/PageHead.astro';
+import Practice from '../../../components/Practice.astro';
 import Safety from '../../../components/Safety.astro';
 import Schedule from '../../../components/Schedule.astro';
 import Layout from '../../../layouts/Layout.astro';
@@ -53,10 +54,7 @@ const order = TASKS.map((task) => [task.id, link(lang, taskPath(task)), task.tit
           {fill(t.tasks.starsAll, { n: 0, all: TASKS.length * 3 })}
         </p>
       </div>
-      <p class="soft">
-        {t.tasks.rule}
-        {t.tasks.local}
-      </p>
+      <p class="soft">{`${t.tasks.rule} ${t.tasks.local}`}</p>
       <p class="go">
         <a class="btn btn-main" data-next href={order[0]![1]}>
           {t.tasks.begin}
@@ -66,6 +64,7 @@ const order = TASKS.map((task) => [task.id, link(lang, taskPath(task)), task.tit
         </button>
       </p>
     </section>
+    <Practice lang={lang} />
     <Schedule lang={lang} />
     <Safety lang={lang} short />
   </div>
@@ -101,7 +100,7 @@ const order = TASKS.map((task) => [task.id, link(lang, taskPath(task)), task.tit
 <style>
   .body {
     display: grid;
-    gap: 1.6rem;
+    gap: 1.1rem;
   }
   .mine {
     display: grid;

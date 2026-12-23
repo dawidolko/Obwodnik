@@ -1170,7 +1170,7 @@
       "board3": "Podział na fazy i zerwane N",
       "control": "Stycznik, podtrzymanie, nawrót",
       "home": "Schody, zmierzch, rolety, dzwonek",
-      "safety": "Przepięcia, selektywność, TN-C-S",
+      "safety": "Przepięcia, TN-C-S, selektywność",
       "faults": "Obwód wygląda dobrze, a nie działa",
       "measure": "Pięć pomiarów i ocena wyniku",
       "exam": "Przygotowanie do ELE.02"
@@ -1206,9 +1206,10 @@
     "reset": "Wyczyść postępy",
     "resetAsk": "Usunąć wszystkie gwiazdki z tej przeglądarki?",
     "local": "Postępy są zapisane tylko w tej przeglądarce.",
-    "tasks": "{n} zadań",
+    "tasks": "Zadań: {n}",
     "show": "Schemat do odczytania",
-    "pathStars": "Gwiazdki"
+    "pathStars": "Gwiazdki",
+    "measured": "{scene} Mierzysz wirtualnym miernikiem, wybierasz odpowiedź i od razu widzisz, dlaczego tak jest."
   },
   "meterUi": {
     "name": "Miernik",

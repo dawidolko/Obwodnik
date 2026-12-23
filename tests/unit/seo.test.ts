@@ -1,7 +1,9 @@
 /*
- * The lengths of titles and descriptions and the shape of llms.txt.
+ * The lengths of titles and descriptions, the shape of llms.txt, and the list
+ * of search phrases that has to name every page as it is.
  */
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { clip, DESCRIPTION_MAX, llmsText, searchTitle, TITLE_MAX } from '../../src/lib/seo.ts';
 
@@ -32,4 +34,20 @@ test('llms.txt lists links under headings', () => {
     text,
     '# Obwodnik\n\n> Nauka.\n\n## Strony\n- [Stół](https://x/bench/): układanie\n',
   );
+});
+
+test('every page fits a result page and stands in docs/seo.md as it is', () => {
+  const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+  const plan = read('docs/seo.md');
+  for (const lang of ['pl', 'en']) {
+    const { pages } = JSON.parse(read(`lang/${lang}.json`)) as {
+      pages: Record<string, { title: string; description: string }>;
+    };
+    for (const [id, page] of Object.entries(pages)) {
+      assert.ok(page.title.length <= TITLE_MAX, `${lang} ${id} title`);
+      assert.ok(page.description.length <= DESCRIPTION_MAX, `${lang} ${id} description`);
+      assert.ok(plan.includes(page.title.replace('|', '·')), `${lang} ${id} title in the plan`);
+      assert.ok(plan.includes(page.description), `${lang} ${id} description in the plan`);
+    }
+  }
 });

@@ -1206,9 +1206,10 @@
     "reset": "Clear progress",
     "resetAsk": "Remove all stars from this browser?",
     "local": "Progress is kept in this browser only.",
-    "tasks": "{n} tasks",
+    "tasks": "Tasks: {n}",
     "show": "The diagram to read",
-    "pathStars": "Stars"
+    "pathStars": "Stars",
+    "measured": "{scene} You measure with a virtual meter, choose the answer and see at once why it is so."
   },
   "meterUi": {
     "name": "Meter",

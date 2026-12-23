@@ -10,6 +10,7 @@ import Hero from '../../components/bench/Hero.svelte';
 import Showcase from '../../components/model/Showcase.svelte';
 import FlatHero from '../../components/project/FlatHero.svelte';
 import PartCard from '../../components/PartCard.astro';
+import Practice from '../../components/Practice.astro';
 import RealBoard from '../../components/RealBoard.astro';
 import Reviewer from '../../components/Reviewer.astro';
 import Safety from '../../components/Safety.astro';
@@ -126,25 +127,10 @@ const reference = ['calculators', 'symbols', 'glossary'] as const;
       <p>{t.home.lessonsText}</p>
     </div>
     <Schedule lang={lang} brief />
+    <Practice lang={lang} />
   </section>
 
   <Reviewer lang={lang} home />
-
-  <section class="band turn">
-    <div class="shell">
-      <div class="words">
-        <h2>{t.home.turnTitle}</h2>
-        <p class="lead">{t.home.turnText}</p>
-      </div>
-      <Showcase
-        client:visible
-        exhibits={exhibits}
-        t={t.model}
-        words={{ devices: t.home.devices, devicePage: t.home.devicePage }}
-        authors={`${link(lang, 'sources')}#photos`}
-      />
-    </div>
-  </section>
 
   <section class="shell part">
     <div class="intro">
@@ -161,6 +147,22 @@ const reference = ['calculators', 'symbols', 'glossary'] as const;
         {fill(t.home.partsAll, { n: PART_TYPES.length })}
       </a>
     </p>
+  </section>
+
+  <section class="band turn">
+    <div class="shell">
+      <div class="words">
+        <h2>{t.home.turnTitle}</h2>
+        <p class="lead">{t.home.turnText}</p>
+      </div>
+      <Showcase
+        client:visible
+        exhibits={exhibits}
+        t={t.model}
+        words={{ devices: t.home.devices, devicePage: t.home.devicePage }}
+        authors={`${link(lang, 'sources')}#photos`}
+      />
+    </div>
   </section>
 
   <section class="shell part">

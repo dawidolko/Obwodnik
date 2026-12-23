@@ -51,7 +51,9 @@ const parts = lesson
   ? [...new Set(lesson.parts.map((part) => part.type))].filter((type) => type !== 'rail')
   : [];
 const own = entry.kind === 'wire' || entry.kind === 'choose' || entry.kind === 'order';
-const description = own ? fill(t.knowledge.lessonDescription, { goal }) : `${drill!.scene[side()]}`;
+const description = own
+  ? fill(t.knowledge.lessonDescription, { goal })
+  : fill(t.tasks.measured, { scene: drill!.scene[side()] });
 function side() {
   return lang === 'pl' ? 0 : 1;
 }

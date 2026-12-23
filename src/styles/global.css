@@ -260,6 +260,9 @@ abbr {
 .small {
   font-size: var(--step-small);
 }
+[hidden] {
+  display: none !important;
+}
 .hidden-text {
   position: absolute;
   width: 1px;
