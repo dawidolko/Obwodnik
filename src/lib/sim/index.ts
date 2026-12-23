@@ -23,6 +23,7 @@ export {
   isProtective,
   isWaiting,
   MODEL,
+  network,
   overloads,
   simulate,
   soundCircuit,

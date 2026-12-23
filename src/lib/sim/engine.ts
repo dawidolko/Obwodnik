@@ -341,6 +341,18 @@ interface Run {
   current: (ref: string) => Phasor;
 }
 
+/* The whole circuit as resistors and sources, each with a name of its own. */
+export function network(circuit: Circuit, state: SimState): Map<string, Branch> {
+  const tagged = new Map<string, Branch>();
+  for (const part of circuit.parts)
+    branchesOf(part, state.parts[part.id] ?? {}, state.now).forEach((branch) =>
+      tagged.set(`${part.id}:${branch.tag}`, branch),
+    );
+  for (const wire of circuit.wires)
+    tagged.set(`wire:${wire.id}`, { a: wire.a, b: wire.b, ohms: wireOhms(wire.mm2) });
+  return tagged;
+}
+
 function run(circuit: Circuit, state: SimState): Run {
   const branches: Branch[] = [];
   const tagged = new Map<string, Branch>();
