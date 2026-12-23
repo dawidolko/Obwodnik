@@ -20,6 +20,16 @@ export const roomAt = (project: Project, x: number, y: number): Room | undefined
     (room) => x >= room.x && x <= room.x + room.w && y >= room.y && y <= room.y + room.h,
   );
 
+/* The way into the room from the wall a point stands on. */
+export const inward = (turn: number): [x: number, y: number] =>
+  turn === 90 ? [-1, 0] : turn === 180 ? [0, -1] : turn === 270 ? [1, 0] : [0, 1];
+
+/* The room a point belongs to. On a shared wall that is the room it faces. */
+export function roomOf(project: Project, point: Pick<Point, 'type' | 'x' | 'y' | 'turn'>) {
+  const [dx, dy] = SPECS[point.type].wall ? inward(point.turn) : [0, 0];
+  return roomAt(project, point.x + dx * 3, point.y + dy * 3) ?? roomAt(project, point.x, point.y);
+}
+
 /* The nearest wall of the room, with the point moved onto it and turned into the room. */
 export function toWall(project: Project, type: PointType, x: number, y: number) {
   const room = roomAt(project, x, y);
@@ -41,6 +51,14 @@ export function toWall(project: Project, type: PointType, x: number, y: number) 
     : { x: near.x, y: snap(clamp(near.y, room.y, room.h)), turn: near.turn };
 }
 
+/* The middle of the drawn symbol: small points stand on the wall and reach into the room. */
+export function centreOf(point: Pick<Point, 'type' | 'x' | 'y' | 'turn'>) {
+  const spec = SPECS[point.type];
+  if (!spec.wall || Math.max(...spec.size) > 30) return { x: point.x, y: point.y };
+  const [dx, dy] = inward(point.turn);
+  return { x: point.x + dx * 20, y: point.y + dy * 20 };
+}
+
 /* The outline of a bath or a shower on the plan. */
 export function outline(point: Point) {
   const [w, h] = SPECS[point.type].size;
@@ -48,15 +66,46 @@ export function outline(point: Point) {
   return { x: point.x - a / 2, y: point.y - b / 2, w: a, h: b };
 }
 
+/*
+ * Where the name of each room is read best: the place nearest to the middle
+ * that covers no symbol, no lamp and no appliance. `size` is how much larger
+ * than usual the letters are.
+ */
+export function nameSpots(project: Project, size = 1): Map<string, { x: number; y: number }> {
+  const taken = project.points.map((point) => {
+    const { x, y } = centreOf(point);
+    const [w, h] = SPECS[point.type].size;
+    const [a, b] = point.turn % 180 === 0 ? [w, h] : [h, w];
+    return { x, y, w: Math.max(a / 2, 13) + 6, h: Math.max(b / 2, 13) + 6 };
+  });
+  const spots = new Map<string, { x: number; y: number }>();
+  for (const room of project.rooms) {
+    const w = (Math.max(room.name.length * 11, 96) * size) / 2;
+    const h = 20 * size;
+    const middle = { x: room.x + room.w / 2, y: room.y + room.h / 2 };
+    let best = { ...middle, cost: Infinity };
+    for (let x = room.x + w + 12; x <= room.x + room.w - w - 12; x += 10)
+      for (let y = room.y + h + 10; y <= room.y + room.h - h - 10; y += 10) {
+        const hits = taken.filter(
+          (item) => Math.abs(item.x - x) < item.w + w && Math.abs(item.y - y) < item.h + h,
+        ).length;
+        const cost = hits * 5000 + Math.hypot(x - middle.x, y - middle.y);
+        if (cost < best.cost) best = { x, y, cost };
+      }
+    spots.set(room.id, { x: best.x, y: best.y });
+  }
+  return spots;
+}
+
 /* 0 or 1 inside the bath or shower, 2 up to 60 cm from it, nothing beyond. */
 export function zoneOf(project: Project, point: Point): 1 | 2 | undefined {
   if (point.z > 225) return undefined;
-  const room = roomAt(project, point.x, point.y);
+  const room = roomOf(project, point);
   let zone: 1 | 2 | undefined;
   for (const tub of project.points.filter(
     (item) => item.type === 'bath' || item.type === 'shower',
   )) {
-    if (roomAt(project, tub.x, tub.y) !== room) continue;
+    if (roomOf(project, tub) !== room) continue;
     const box = outline(tub);
     const dx = Math.max(box.x - point.x, 0, point.x - box.x - box.w);
     const dy = Math.max(box.y - point.y, 0, point.y - box.y - box.h);
@@ -107,7 +156,7 @@ interface Preset {
 const PRESETS: Preset[] = [
   {
     id: 'studio',
-    name: ['Kawalerka 30 m²', 'Studio 30 m²'],
+    name: ['Kawalerka 37 m²', 'Studio 37 m²'],
     phases: 1,
     main: 25,
     rooms: [
@@ -126,71 +175,71 @@ const PRESETS: Preset[] = [
     ],
     points: [
       ['board', 805, 100],
-      ['push', 795, 455],
+      ['push', 805, 440],
       ['lamp', 210, 230],
       ['lamp', 550, 110],
       ['lamp', 550, 300],
       ['lamp', 745, 230],
       ['switch1', 415, 180],
       ['switch1', 425, 180],
-      ['switch1', 685, 270],
-      ['switch1', 805, 400],
+      ['switch1', 675, 400],
+      ['switch1', 805, 385],
       ['socket', 40, 455],
       ['socket', 200, 455],
       ['socket', 5, 120],
       ['socket', 415, 330],
       ['socket', 460, 5],
       ['socket', 630, 5],
-      ['hob', 460, 190],
+      ['hob', 520, 190],
       ['bath', 510, 420],
       ['washer', 640, 260],
-      ['socket', 600, 225],
+      ['socket', 480, 225],
     ],
   },
   {
     id: 'flat2',
-    name: ['Dwa pokoje 48 m²', 'Two rooms 48 m²'],
+    name: ['Dwa pokoje 51 m²', 'Two rooms 51 m²'],
     phases: 3,
     main: 20,
     rooms: [
-      ['living', 'Salon', 'Living room', 0, 0, 480, 400],
+      ['living', 'Salon', 'Living room', 0, 0, 480, 460],
       ['kitchen', 'Kuchnia', 'Kitchen', 480, 0, 320, 260],
-      ['bedroom', 'Sypialnia', 'Bedroom', 0, 400, 360, 300],
+      ['bedroom', 'Sypialnia', 'Bedroom', 0, 460, 360, 240],
       ['bathroom', 'Łazienka', 'Bathroom', 360, 460, 240, 240],
       ['hall', 'Przedpokój', 'Hall', 480, 260, 320, 200],
     ],
     openings: [
       ['window', 240, 0, 200, 0],
       ['window', 640, 0, 120, 0],
-      ['window', 0, 550, 150, 1],
+      ['window', 0, 580, 150, 1],
       ['door', 480, 340, 90, 1],
-      ['door', 540, 260, 80, 0],
+      ['door', 720, 260, 80, 0],
       ['door', 540, 460, 80, 0],
-      ['door', 80, 400, 80, 0],
+      ['door', 80, 460, 80, 0],
       ['door', 800, 350, 90, 1],
     ],
     points: [
-      ['board', 700, 265],
+      ['board', 600, 265],
       ['push', 795, 420],
-      ['lamp', 240, 200],
+      ['lamp', 240, 230],
       ['lamp', 640, 130],
-      ['lamp', 180, 550],
-      ['lamp', 480, 560],
+      ['lamp', 180, 580],
+      ['lamp', 520, 580],
       ['lamp', 640, 360],
       ['switch2', 475, 270],
-      ['switch1', 610, 255],
-      ['switch1', 150, 405],
-      ['switch1', 590, 465],
-      ['switchTwoWay', 795, 290],
+      ['switch1', 660, 255],
+      ['switch1', 150, 465],
+      ['switch1', 595, 490],
+      ['switchTwoWay', 795, 285],
       ['switchTwoWay', 485, 440],
       ['socket', 5, 60],
-      ['socket', 5, 340],
-      ['socket', 200, 395],
-      ['socket', 340, 395],
+      ['socket', 5, 400],
+      ['socket', 220, 455],
+      ['socket', 400, 455],
       ['socket', 475, 60],
       ['socket', 40, 695],
       ['socket', 200, 695],
-      ['socket', 355, 440],
+      ['socket', 355, 520],
       ['socket', 795, 80],
       ['socket', 795, 200],
       ['socket', 500, 5],
@@ -205,14 +254,14 @@ const PRESETS: Preset[] = [
   },
   {
     id: 'flat3',
-    name: ['Trzy pokoje 66 m²', 'Three rooms 66 m²'],
+    name: ['Trzy pokoje 69 m²', 'Three rooms 69 m²'],
     phases: 3,
     main: 25,
     rooms: [
-      ['living', 'Salon', 'Living room', 0, 0, 500, 420],
+      ['living', 'Salon', 'Living room', 0, 0, 500, 480],
       ['kitchen', 'Kuchnia', 'Kitchen', 500, 0, 300, 300],
       ['bedroom', 'Sypialnia', 'Bedroom', 800, 0, 300, 380],
-      ['bedroom', 'Pokój dziecka', 'Child’s room', 0, 420, 340, 300],
+      ['bedroom', 'Pokój dziecka', 'Child’s room', 0, 480, 340, 240],
       ['bathroom', 'Łazienka', 'Bathroom', 340, 480, 260, 240],
       ['hall', 'Przedpokój', 'Hall', 500, 300, 300, 180],
       ['hall', 'Korytarz', 'Corridor', 600, 480, 200, 240],
@@ -221,11 +270,11 @@ const PRESETS: Preset[] = [
       ['window', 250, 0, 220, 0],
       ['window', 650, 0, 120, 0],
       ['window', 950, 0, 160, 0],
-      ['window', 0, 570, 150, 1],
+      ['window', 0, 600, 150, 1],
       ['door', 500, 370, 90, 1],
       ['door', 560, 300, 80, 0],
       ['door', 800, 340, 80, 1],
-      ['door', 280, 420, 80, 0],
+      ['door', 270, 480, 80, 0],
       ['door', 600, 540, 80, 1],
       ['door', 700, 720, 90, 0],
     ],
@@ -235,20 +284,20 @@ const PRESETS: Preset[] = [
       ['lamp', 250, 210],
       ['lamp', 650, 150],
       ['lamp', 950, 190],
-      ['lamp', 170, 570],
+      ['lamp', 170, 600],
       ['lamp', 470, 590],
       ['lamp', 650, 390],
       ['lamp', 700, 600],
       ['switch2', 495, 300],
       ['switch1', 620, 295],
       ['switch1', 805, 280],
-      ['switch1', 335, 440],
+      ['switch1', 335, 510],
       ['switch1', 605, 480],
       ['switchTwoWay', 505, 440],
       ['switchTwoWay', 640, 715],
       ['socket', 5, 60],
-      ['socket', 5, 360],
-      ['socket', 120, 415],
+      ['socket', 5, 420],
+      ['socket', 120, 475],
       ['socket', 495, 60],
       ['socket', 495, 200],
       ['socket', 1095, 60],
@@ -256,7 +305,7 @@ const PRESETS: Preset[] = [
       ['socket', 900, 375],
       ['socket', 60, 715],
       ['socket', 280, 715],
-      ['socket', 5, 460],
+      ['socket', 5, 500],
       ['socket', 505, 130],
       ['socket', 795, 60],
       ['socket', 795, 240],
@@ -267,12 +316,12 @@ const PRESETS: Preset[] = [
       ['bath', 380, 620],
       ['washer', 560, 690],
       ['boiler', 480, 505],
-      ['socket', 595, 650],
+      ['socket', 595, 625],
     ],
   },
   {
     id: 'house',
-    name: ['Dom parterowy 92 m²', 'Bungalow 92 m²'],
+    name: ['Dom parterowy 77 m²', 'Bungalow 77 m²'],
     phases: 3,
     main: 32,
     rooms: [
@@ -313,7 +362,7 @@ const PRESETS: Preset[] = [
       ['switch1', 780, 335],
       ['switch1', 320, 485],
       ['switch1', 480, 485],
-      ['switch1', 730, 545],
+      ['switch1', 712, 545],
       ['switchTwoWay', 955, 370],
       ['switchTwoWay', 605, 500],
       ['socket', 5, 80],
@@ -388,4 +437,87 @@ export function heightFor(project: Project, type: PointType, x: number, y: numbe
   const kind = roomAt(project, x, y)?.kind;
   if (type === 'socket' && (kind === 'kitchen' || kind === 'bathroom')) return 115;
   return SPECS[type].z;
+}
+
+export type Side = 'top' | 'right' | 'bottom' | 'left';
+/*
+ * Moves a wall. Rooms that share it move with it, and so does everything that
+ * hangs on it; a room never gets narrower than 90 cm.
+ */
+export function moveWall(project: Project, id: string, side: Side, to: number): Project {
+  const room = project.rooms.find((item) => item.id === id);
+  if (!room) return project;
+  const across = side === 'left' || side === 'right';
+  const [at, size, along, long] = across
+    ? (['x', 'w', 'y', 'h'] as const)
+    : (['y', 'h', 'x', 'w'] as const);
+  const old = side === 'left' || side === 'top' ? room[at] : room[at] + room[size];
+  const meets = (item: Room) =>
+    item[along] < room[along] + room[long] && item[along] + item[long] > room[along];
+  let value = snap(to);
+  for (const item of project.rooms.filter(meets)) {
+    if (Math.abs(item[at] - old) < 1) value = Math.min(value, item[at] + item[size] - 90);
+    if (Math.abs(item[at] + item[size] - old) < 1) value = Math.max(value, item[at] + 90);
+  }
+  const by = value - old;
+  if (by === 0) return project;
+  const near = (item: { x: number; y: number }, reach: number) =>
+    Math.abs(item[at] - old) <= reach &&
+    item[along] >= room[along] - 1 &&
+    item[along] <= room[along] + room[long] + 1;
+  return {
+    ...project,
+    rooms: project.rooms.map((item) => {
+      if (!meets(item)) return item;
+      if (Math.abs(item[at] - old) < 1) return { ...item, [at]: value, [size]: item[size] - by };
+      if (Math.abs(item[at] + item[size] - old) < 1) return { ...item, [size]: item[size] + by };
+      return item;
+    }),
+    openings: project.openings.map((item) =>
+      item.upright === across && near(item, 12) ? { ...item, [at]: item[at] + by } : item,
+    ),
+    points: project.points.map((item) =>
+      near(item, SPECS[item.type].size[1] / 2 + 6) && SPECS[item.type].wall
+        ? { ...item, [at]: item[at] + by }
+        : item,
+    ),
+  };
+}
+
+const next = (list: { id: string }[], letter: string) =>
+  `${letter}${Math.max(0, ...list.map((item) => Number(item.id.replace(/\D/g, '')))) + 1}`;
+
+export function addPoint(project: Project, type: PointType, x: number, y: number) {
+  const id = next(project.points, 'p');
+  const rest =
+    type === 'board' ? project.points.filter((item) => item.type !== 'board') : project.points;
+  const point: Point = {
+    id,
+    type,
+    z: heightFor(project, type, x, y),
+    ...toWall(project, type, x, y),
+  };
+  return { id, project: { ...project, points: [...rest, point] } };
+}
+
+export function addRoom(project: Project, name: string) {
+  const id = next(project.rooms, 'r');
+  const x = Math.max(...project.rooms.map((item) => item.x + item.w));
+  const y = Math.min(...project.rooms.map((item) => item.y));
+  const room: Room = { id, kind: 'bedroom', name, x, y, w: 300, h: 300 };
+  return { id, project: { ...project, rooms: [...project.rooms, room] } };
+}
+
+export function addOpening(project: Project, kind: 'door' | 'window', x: number, y: number) {
+  const id = next(project.openings, 'o');
+  const place = toWall(project, 'socket', x, y);
+  const opening = {
+    id,
+    kind,
+    x: place.x,
+    y: place.y,
+    w: kind === 'door' ? 80 : 150,
+    upright: place.turn % 180 !== 0,
+  };
+  return { id, project: { ...project, openings: [...project.openings, opening] } };
 }

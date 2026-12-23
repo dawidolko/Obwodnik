@@ -400,11 +400,11 @@ abbr {
   }
 }
 /* Next to a bench, and on every screen without free margins, the two floating buttons wait at the end of the page, so they cover nothing. */
-body:has(.bench) {
+body:has(.bench, .project) {
   position: relative;
 }
-body:has(.bench) .a11yp,
-body:has(.bench) .supb {
+body:has(.bench, .project) .a11yp,
+body:has(.bench, .project) .supb {
   position: absolute;
 }
 @media (max-width: 87.99rem) {
@@ -415,8 +415,4 @@ body:has(.bench) .supb {
   body .supb {
     position: absolute;
   }
-}
-/* The support button sits on the corner of the open accessibility panel, so it steps aside. */
-body:has(.a11yp__panel:not([hidden])) .supb {
-  visibility: hidden;
 }

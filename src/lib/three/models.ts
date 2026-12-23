@@ -63,7 +63,7 @@ const SHOULDER = 4.3;
 const NOSE = 6.1;
 
 /* A device for the TH 35 rail: the stepped side view drawn out to its width. */
-function railBody(modules: number, material = MAT.body): Object3D {
+export function railBody(modules: number, material = MAT.body): Object3D {
   const side = new Shape();
   const outline: [number, number][] = [
     [0.9, -4.3],
@@ -102,7 +102,7 @@ function railBody(modules: number, material = MAT.body): Object3D {
   return group;
 }
 
-function railPiece(length: number): Object3D {
+export function railPiece(length: number): Object3D {
   const base = new Shape();
   base.moveTo(-length / 2, -1.35);
   base.lineTo(length / 2, -1.35);
@@ -124,12 +124,15 @@ function railPiece(length: number): Object3D {
 const columnOf = (terminal: Terminal, modules: number) =>
   ((terminal.x - 30) / 60 - (modules - 1) / 2) * MODULE;
 
+/* Set while a device is built for a whole board: no rail, no wire ends, its own rating. */
+let plain: { mark?: string } | null = null;
+
 /* Screws, printed marks, wire ends and anchors of a device on the rail. */
 function railDevice(type: PartType, face: (root: Group, modules: number) => void): Model {
   const { terminals, w } = CATALOG[type];
   const modules = w / 60;
   const root = new Group();
-  root.add(at(railPiece(modules * MODULE + 3.4), 0, 0, -0.06));
+  if (!plain) root.add(at(railPiece(modules * MODULE + 3.4), 0, 0, -0.06));
   root.add(railBody(modules));
   const anchors = terminals.map((terminal): Anchor => {
     const x = columnOf(terminal, modules);
@@ -148,18 +151,19 @@ function railDevice(type: PartType, face: (root: Group, modules: number) => void
     );
     root.add(at(box(0.8, 0.06, 0.9, MAT.black, 0.02), x, sign * 4.3, 3.1));
     const jacket = jacketOf(terminal.role, terminal.id);
-    root.add(
-      wire(
-        point(x, sign * 4.0, 3.1),
-        [
-          point(x, sign * 5.1, 3.1),
-          point(x + 0.04, sign * 5.8, 3.0),
-          point(x + 0.02, sign * 6.4, 2.75),
-        ],
-        jacket,
-        0.2,
-      ),
-    );
+    if (!plain)
+      root.add(
+        wire(
+          point(x, sign * 4.0, 3.1),
+          [
+            point(x, sign * 5.1, 3.1),
+            point(x + 0.04, sign * 5.8, 3.0),
+            point(x + 0.02, sign * 6.4, 2.75),
+          ],
+          jacket,
+          0.2,
+        ),
+      );
     return {
       id: terminal.id,
       mark: terminal.mark,
@@ -192,7 +196,9 @@ const breaker = (type: PartType, poles: number, mark: string) =>
     }
     if (poles > 1)
       root.add(at(box(poles * MODULE - 1, 0.26, 0.4, MAT.dark, 0.08), 0, 0.98, NOSE + 0.9));
-    root.add(at(print(1.6, 0.6, mark, { size: 0.55, weight: 800 }), 0, 1.72, NOSE + 0.012));
+    root.add(
+      at(print(1.6, 0.6, plain?.mark ?? mark, { size: 0.55, weight: 800 }), 0, 1.72, NOSE + 0.012),
+    );
     root.add(at(print(1.6, 0.6, '230/400 V~\n6000', { size: 0.2 }), 0, -1.65, NOSE + 0.012));
   });
 
@@ -996,3 +1002,13 @@ const BUILD: Record<PartType, () => Model> = {
 };
 
 export const buildModel = (type: PartType): Model => BUILD[type]();
+
+/* A device for a board drawn whole. */
+export function bareDevice(type: PartType, mark?: string): Model {
+  plain = { mark };
+  try {
+    return buildModel(type);
+  } finally {
+    plain = null;
+  }
+}

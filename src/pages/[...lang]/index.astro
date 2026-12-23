@@ -22,7 +22,7 @@ import { flat } from '../../lib/draw/figures';
 import { fill, texts } from '../../lib/i18n';
 import { TASKS } from '../../lib/tasks';
 import { PART_TYPES, type PartType } from '../../lib/sim';
-import { langPaths, link, NAV, partPath, photoUrl } from '../../lib/site';
+import { langPaths, link, partPath, photoUrl } from '../../lib/site';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
@@ -60,7 +60,7 @@ const exhibits = (
     licenceUrl: photo.licenceUrl,
   },
 }));
-const reference = [NAV[4], NAV[3], 'glossary'] as const;
+const reference = ['calculators', 'symbols', 'glossary'] as const;
 ---
 
 <Layout

@@ -1,0 +1,210 @@
+---
+/*
+ * The page of the flat project: the tool first, then what it does step by
+ * step, a worked table of circuits, questions with answers and ways on.
+ */
+import Project from '../../components/project/Project.svelte';
+import PageHead from '../../components/PageHead.astro';
+import Layout from '../../layouts/Layout.astro';
+import { fill, texts } from '../../lib/i18n';
+import { autoCircuits } from '../../lib/project/circuits';
+import { circuitTable, pointMark, singleLine } from '../../lib/project/papers';
+import { preset } from '../../lib/project/plan';
+import { RULES } from '../../lib/project/rules';
+import { POINT_TYPES, SPECS } from '../../lib/project/types';
+import { langPaths, link } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.project;
+const words = t.projectPage;
+const example = autoCircuits(preset('flat2', lang), t.project.names);
+const rows = circuitTable(example);
+const marks = POINT_TYPES.map((type) => {
+  const [w, h] = SPECS[type].size;
+  const scale = Math.min(1, 44 / Math.max(w, h));
+  const shift = SPECS[type].wall && Math.max(w, h) < 30 ? 14 : 0;
+  return `<symbol id="mark-${type}" viewBox="-24 -24 48 48" overflow="visible"><g transform="translate(0 ${-shift}) scale(${scale})">${pointMark({ id: 'p0', type, x: 0, y: 0, z: 0, turn: 0 })}</g></symbol>`;
+}).join('');
+---
+
+<Layout
+  lang={lang}
+  page="project"
+  title={page.title}
+  description={page.description}
+  crumbs={[{ name: page.name, page: 'project' }]}
+  schema={[
+    {
+      '@type': 'WebApplication',
+      name: page.name,
+      description: page.description,
+      applicationCategory: 'DesignApplication',
+      operatingSystem: 'Any',
+      inLanguage: lang,
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'PLN' },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: words.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ]}
+>
+  <PageHead title={page.h1} lead={page.lead} low />
+  <svg width="0" height="0" class="marks" aria-hidden="true" set:html={marks} />
+  <div class="wide">
+    <Project client:load lang={lang} t={t.project} />
+  </div>
+  <div class="shell about">
+    <section>
+      <h2>{words.howTitle}</h2>
+      <ol>
+        {words.how.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ol>
+    </section>
+    <section>
+      <h2>{words.rulesTitle}</h2>
+      <p>{fill(words.rulesText, { n: Object.keys(RULES).length })}</p>
+      <ul>
+        {Object.values(RULES).map((rule) => (
+          <li>{rule.title[lang === 'pl' ? 0 : 1]}</li>
+        ))}
+      </ul>
+    </section>
+    <section class="full">
+      <h2>{words.exampleTitle}</h2>
+      <p>{words.exampleText}</p>
+      <div class="scroll sheet" tabindex="0" role="region" aria-label={words.exampleTitle}>
+        <table>
+          <thead>
+            <tr>
+              {t.project.cols.slice(0, 7).map((col) => (
+                <th scope="col">{col}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <th scope="row">{row.mark}</th>
+                <td>{row.name}</td>
+                <td>{row.points}</td>
+                <td>{row.watts} W</td>
+                <td>{row.device}</td>
+                <td>{row.cable}</td>
+                <td>{row.phase}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div
+        class="scroll sheet drawing"
+        tabindex="0"
+        role="region"
+        aria-label={t.project.papers.line}
+      >
+        <Fragment set:html={singleLine(example, lang)} />
+      </div>
+    </section>
+    <section class="full">
+      <h2>{words.faqTitle}</h2>
+      {words.faq.map((item) => (
+        <details class="sheet">
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+      <p class="more">
+        {(['consumer-unit', 'conductors', 'rooms', 'calculators', 'lessons'] as const).map((id) => (
+          <a class="btn" href={link(lang, id)}>
+            {t.pages[id].name}
+          </a>
+        ))}
+      </p>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .marks {
+    position: absolute;
+  }
+  .wide {
+    width: min(100% - 1rem, 110rem);
+    margin-inline: auto;
+  }
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+  }
+  h2 {
+    margin-bottom: 0.7rem;
+  }
+  li + li {
+    margin-top: 0.3rem;
+  }
+  ol,
+  ul {
+    padding-left: 1.3rem;
+  }
+  .scroll {
+    margin-top: 1rem;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .drawing {
+    padding: 1.2rem;
+  }
+  .drawing :global(svg) {
+    min-width: 54rem;
+  }
+  details {
+    margin-top: 0.6rem;
+    padding: 0.2rem 1.1rem;
+  }
+  summary {
+    min-height: var(--control);
+    padding-block: 0.65rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  details p {
+    max-width: 70ch;
+    padding-bottom: 0.9rem;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+  }
+  @media (min-width: 64rem) {
+    .about {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .full {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

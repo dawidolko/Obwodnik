@@ -73,13 +73,18 @@ export class Viewer {
   }
 
   show(type: PartType) {
+    this.put(buildModel(type));
+  }
+  /* A model made elsewhere. With `keep` the visitor's turn of the last one stays. */
+  put(model: Model, keep = false) {
     if (this.model) {
       this.scene.remove(this.model.root);
       this.model.root.traverse((item) => {
         if (item instanceof Mesh) item.geometry.dispose();
       });
     }
-    this.model = buildModel(type);
+    keep &&= this.model !== null;
+    this.model = model;
     this.scene.add(this.model.root);
     const bounds = new Box3().setFromObject(this.model.root);
     const sphere = bounds.getBoundingSphere(new Sphere());
@@ -95,6 +100,10 @@ export class Viewer {
     camera.near = this.reach;
     camera.far = this.reach * 8;
     camera.updateProjectionMatrix();
+    if (keep) {
+      this.wake();
+      return;
+    }
     const [yaw, pitch] = this.model.front;
     this.aim = { yaw, pitch, zoom: 1 };
     this.pitch = pitch;

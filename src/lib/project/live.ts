@@ -3,7 +3,7 @@
  * current of each circuit, what trips and why, and a hidden fault to look for.
  */
 import { ampsOf } from './circuits.ts';
-import { roomAt } from './plan.ts';
+import { roomOf } from './plan.ts';
 import { isSwitch, type Point, type Project, SPECS } from './types.ts';
 
 export type FaultKind = 'short' | 'leak' | 'neutral' | 'earth';
@@ -31,9 +31,9 @@ export interface Trip {
 
 /* A lamp follows the switches of its room; without a switch there it follows its own tap. */
 export function lampOn(project: Project, trial: Trial, lamp: Point): boolean {
-  const room = roomAt(project, lamp.x, lamp.y);
+  const room = roomOf(project, lamp);
   const switches = project.points.filter(
-    (item) => isSwitch(item.type) && roomAt(project, item.x, item.y) === room,
+    (item) => isSwitch(item.type) && roomOf(project, item) === room,
   );
   if (switches.length === 0) return trial.on.includes(lamp.id);
   return switches.filter((item) => trial.on.includes(item.id)).length % 2 === 1;

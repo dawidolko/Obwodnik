@@ -4,8 +4,8 @@
  */
 import { SYMBOLS } from '../draw/standard.ts';
 import { escapeText as e } from '../draw/svg.ts';
-import { ampsOf, type BoardDevice, boardOf, dropFor, ROW, rowsOf, wattsOf } from './circuits.ts';
-import { outline, routeOf } from './plan.ts';
+import { ampsOf, type BoardDevice, boardOf, dropFor, ROW, wattsOf } from './circuits.ts';
+import { inward, nameSpots, outline, routeOf } from './plan.ts';
 import { type Point, type Project, SPECS } from './types.ts';
 
 /* The symbol of a point: from the printed ones, or a box with a letter for an appliance. */
@@ -17,7 +17,6 @@ const LETTER: Partial<Record<Point['type'], string>> = {
   boiler: 'B',
   board: 'R',
 };
-const SCALE: Partial<Record<Point['type'], number>> = { lamp: 34, socket: 40 };
 export function pointMark(point: Point): string {
   if (point.type === 'bath' || point.type === 'shower') {
     const { w, h } = outline(point);
@@ -34,13 +33,20 @@ export function pointMark(point: Point): string {
     const dy = point.type === 'board' ? 0 : 6;
     return `<rect x="${-a / 2}" y="${-b / 2}" width="${a}" height="${b}" rx="3" class="pp-box${point.type === 'board' ? ' pp-board' : ''}"/>${point.type === 'board' ? '' : `<text y="${dy}" class="pp-letter">${letter}</text>`}`;
   }
-  const printed = SYMBOLS[point.type as 'socket'].plan;
-  if (!printed) return '<circle r="9" class="pp-thin"/>';
-  const [x = 0, y = 0, w = 1, h = 1] = printed.viewBox.split(' ').map(Number);
-  const size = (SCALE[point.type] ?? 44) / Math.max(w, h);
-  const turn = point.type === 'lamp' ? 0 : point.turn + 180;
-  const lift = point.type === 'lamp' ? -(y + h / 2) : -(y + h);
-  return `<g transform="rotate(${turn}) scale(${size.toFixed(3)}) translate(${-(x + w / 2)} ${lift})">${printed.inner}</g>`;
+  const { inner } = SYMBOLS[point.type as 'socket'].plan!;
+  const [dx, dy] = inward(point.turn);
+  const drawn = (anchor: number, turn: number) =>
+    `<g transform="translate(${dx * 5} ${dy * 5}) rotate(${turn}) scale(0.42) translate(-70 ${-anchor})">${inner}</g>`;
+  if (point.type === 'lamp')
+    return `<g class="pp-mark"><g transform="scale(0.44) translate(-70 -70)">${inner}</g></g>`;
+  /* A socket hangs on its stem, a switch stands on its circle, signs with letters never turn. */
+  const mark =
+    point.type === 'socket'
+      ? drawn(22, point.turn)
+      : point.type === 'push' || point.type === 'motion'
+        ? `<g transform="translate(${dx * 21} ${dy * 21}) scale(0.42) translate(-70 -70)">${inner}</g>`
+        : drawn(point.type === 'switchTwoWay' ? 126 : 101, point.turn + 180);
+  return `<g class="pp-mark">${mark}</g>`;
 }
 
 export function planBox(project: Project, margin = 60) {
@@ -54,16 +60,27 @@ export function planBox(project: Project, margin = 60) {
   };
 }
 
-export function planPaper(project: Project): string {
+/* Sizes in metres the way the language writes them. */
+export const metresText = (value: number, lang: string, digits = 2) =>
+  value.toLocaleString(lang === 'pl' ? 'pl-PL' : 'en-GB', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+
+export function planPaper(project: Project, lang: string): string {
   const box = planBox(project);
   const rooms = project.rooms
-    .map((r) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" class="pp-room"/>`)
-    .join('');
-  const names = project.rooms
     .map(
       (r) =>
-        `<text x="${r.x + r.w / 2}" y="${r.y + r.h / 2 + 44}" class="pp-name">${e(r.name)}</text><text x="${r.x + r.w / 2}" y="${r.y + r.h / 2 + 62}" class="pp-small">${((r.w * r.h) / 10000).toFixed(1)} m²</text>`,
+        `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" class="pp-room ${r.kind === 'outside' ? 'outside' : ''}"/>`,
     )
+    .join('');
+  const spots = nameSpots(project);
+  const names = project.rooms
+    .map((r) => {
+      const { x, y } = spots.get(r.id)!;
+      return `<text x="${x}" y="${y - 2}" class="pp-name">${e(r.name)}</text><text x="${x}" y="${y + 17}" class="pp-small">${metresText((r.w * r.h) / 10000, lang, 1)} m²</text>`;
+    })
     .join('');
   const gaps = project.openings
     .map(
@@ -78,7 +95,7 @@ export function planPaper(project: Project): string {
 }
 
 /* The single-line diagram: one stroke per cable, small slashes for the number of cores. */
-export function singleLine(project: Project): string {
+export function singleLine(project: Project, lang: string): string {
   const devices = boardOf(project);
   const lines = devices.filter((item) => item.line);
   const step = 96;
@@ -106,7 +123,7 @@ export function singleLine(project: Project): string {
     for (const item of own) {
       const x = 70 + i * step;
       const line = project.lines.find((l) => l.id === item.line)!;
-      out += `<path d="M${x} 262V420" class="pp-line"/>${box(x, 286, item.id, item.label)}${cores(x, 356, line.phase === 'all' ? 5 : 3)}<text x="${x}" y="438" class="pp-small">${line.phase === 'all' ? '5' : '3'} × ${line.mm2} mm²</text><text x="${x}" y="456" class="pp-small">${line.phase === 'all' ? 'L1-L3' : line.phase}</text><text transform="translate(${x + 4} 472) rotate(90)" class="pp-mid start">${e(line.name)}</text>`;
+      out += `<path d="M${x} 262V420" class="pp-line"/>${box(x, 286, item.id, item.label)}${cores(x, 356, line.phase === 'all' ? 5 : 3)}<text x="${x}" y="438" class="pp-small">${line.phase === 'all' ? '5' : '3'} × ${line.mm2.toLocaleString(lang === 'pl' ? 'pl-PL' : 'en-GB')} mm²</text><text x="${x}" y="456" class="pp-small">${line.phase === 'all' ? 'L1-L3' : line.phase}</text><text transform="translate(${x + 4} 472) rotate(90)" class="pp-mid start">${e(line.name)}</text>`;
       i += 1;
     }
   }

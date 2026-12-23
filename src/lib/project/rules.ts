@@ -5,7 +5,7 @@
  */
 import type { SourceId } from '../content/sources.ts';
 import { dropFor, PER_LIGHT, PER_SOCKETS, phaseLoad, wattsOf } from './circuits.ts';
-import { roomAt, zoneOf } from './plan.ts';
+import { roomOf, zoneOf } from './plan.ts';
 import { APPLIANCES, type Line, type Point, type Project, SPECS } from './types.ts';
 
 type Both = readonly [pl: string, en: string];
@@ -16,7 +16,7 @@ export interface Rule {
   level: 'error' | 'warning';
 }
 
-export const RULES = {
+const BOOK = {
   unassigned: {
     level: 'error',
     source: 'building',
@@ -149,8 +149,9 @@ export const RULES = {
       'The regulation gives 0.8 to 1.2 m above the floor.',
     ],
   },
-} satisfies Record<string, Omit<Rule, 'source'> & { source: string }>;
-export type RuleId = keyof typeof RULES;
+} as const satisfies Record<string, Rule>;
+export type RuleId = keyof typeof BOOK;
+export const RULES: Record<RuleId, Rule> = BOOK;
 
 export interface Finding {
   rule: RuleId;
@@ -171,7 +172,7 @@ export function check(project: Project): Finding[] {
   const add = (rule: RuleId, points: Point[] = [], line?: Line) =>
     out.push({ rule, points: points.map((item) => item.id), line: line?.id });
   const wired = project.points.filter((item) => SPECS[item.type].wired);
-  const kind = (point: Point) => roomAt(project, point.x, point.y)?.kind;
+  const kind = (point: Point) => roomOf(project, point)?.kind;
 
   if (!project.points.some((item) => item.type === 'board')) add('noBoard');
   const loose = wired.filter((item) => !project.lines.some((line) => line.id === item.circuit));

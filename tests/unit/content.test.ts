@@ -15,6 +15,7 @@ import { SOURCES } from '../../src/lib/content/sources.ts';
 import type { Article } from '../../src/lib/content/types.ts';
 import { figure, FIGURE_IDS } from '../../src/lib/draw/figures.ts';
 import { lessonById, LESSONS } from '../../src/lib/lessons.ts';
+import { RULES } from '../../src/lib/project/rules.ts';
 import { PART_TYPES } from '../../src/lib/sim/index.ts';
 
 type Json = string | Json[] | { [key: string]: Json };
@@ -90,9 +91,10 @@ for (const [id, pl, en] of pairs)
 
 /* Sources behind the calculators and the drawings rather than a sentence. */
 const BY_TOOLS = new Set(['resistors', 'eurostat']);
-const byParts = new Set(
-  Object.values(PART_GUIDES.pl).flatMap((guide) => [...(guide.sources ?? [])] as string[]),
-);
+const byParts = new Set<string>([
+  ...Object.values(PART_GUIDES.pl).flatMap((guide) => [...(guide.sources ?? [])] as string[]),
+  ...Object.values(RULES).map((rule) => rule.source),
+]);
 
 test('every source is an https address with its facts, and is used somewhere', () => {
   const all = JSON.stringify([pairs.map(([, pl]) => pl)]);

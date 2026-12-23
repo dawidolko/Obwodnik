@@ -66,7 +66,7 @@ const links = (drill?.links ?? []).map((target) => {
       ? t.parts[type].name
       : other
         ? other.title[lang]
-        : t.pages[id as Exclude<PageId, 'home'>].name,
+        : t.pages[id as Exclude<PageId, 'home'>]?.name,
   };
 });
 const shown = drill?.show ?? null;

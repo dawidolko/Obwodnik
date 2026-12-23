@@ -43,16 +43,16 @@
   const right = $derived(
     model.circuit.wires.some((wire) => MISSING.includes(wire.a) && MISSING.includes(wire.b)),
   );
-  const state = $derived(lamp.works ? 'on' : right ? 'ready' : extra ? 'wrong' : 'waiting');
+  const mood = $derived(lamp.works ? 'on' : right ? 'ready' : extra ? 'wrong' : 'waiting');
   const message = $derived.by(() => {
-    if (state === 'on') return put(t.home.solved, { amps: ampsText(lamp.current, lang) });
-    if (state === 'ready') return t.home.connectedOff;
+    if (mood === 'on') return put(t.home.solved, { amps: ampsText(lamp.current, lang) });
+    if (mood === 'ready') return t.home.connectedOff;
     const finding = model.findings.find((item) => item.severity !== 'info') ?? model.findings[0];
-    if (state === 'wrong' && finding)
+    if (mood === 'wrong' && finding)
       return put(t.home.wrong, { title: diagText(finding, t, lang).title });
     return model.picked ? model.said : t.home.waiting;
   });
-  const hint = $derived(state === 'waiting' ? MISSING[0]! : null);
+  const hint = $derived(mood === 'waiting' ? MISSING[0]! : null);
 
   onMount(() => {
     if (!matchMedia('(max-width: 40rem)').matches) return;
@@ -66,12 +66,12 @@
   }
 </script>
 
-<div class="hero-board {state}">
+<div class="hero-board {mood}">
   <div class="stage"><Board {model} {t} margin={14} {hint} describedBy="hero-lead" /></div>
   <p class="status" aria-live="polite">
     <span class="lamp" aria-hidden="true"></span>
     <span class="words">{message}</span>
-    {#if state !== 'waiting'}
+    {#if mood !== 'waiting'}
       <button type="button" class="btn" onclick={again}>{t.home.again}</button>
     {/if}
   </p>

@@ -9,7 +9,7 @@ export const LANGS: Lang[] = ['pl', 'en'];
 export const REPO = 'https://github.com/dawidolko/Obwodnik';
 export const AUTHOR = 'https://dawidolko.pl';
 
-export const NAV = ['bench', 'lessons', 'knowledge', 'symbols', 'calculators'] as const;
+export const NAV = ['project', 'bench', 'lessons', 'knowledge', 'symbols', 'calculators'] as const;
 
 export const ARTICLES = [
   'basics',

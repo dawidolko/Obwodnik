@@ -1,0 +1,96 @@
+/*
+ * The papers of a flat project: walls, openings, symbols and texts, the same
+ * on the screen, in print and in a downloaded file.
+ */
+.pp-room {
+  fill: var(--plate);
+  stroke: var(--ink);
+  stroke-width: 9;
+  transition: fill 0.35s;
+}
+.pp-room.outside {
+  fill: none;
+  stroke-width: 3;
+  stroke-dasharray: 12 8;
+}
+.pp-room.lit {
+  fill: var(--live-tint);
+}
+.pp-room.chosen {
+  fill: var(--tint);
+}
+.pp-gap {
+  fill: var(--plate);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.pp-gap.window {
+  fill: #a9c8dc;
+}
+.pp-gap.chosen {
+  fill: var(--main);
+}
+.pp-name,
+.pp-small,
+.pp-mid,
+.pp-letter {
+  fill: var(--ink);
+  font-family: var(--text);
+  font-size: 19px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.pp-small {
+  fill: var(--ink-soft);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.pp-mid {
+  font-size: 14px;
+}
+.pp-letter {
+  font-size: 17px;
+}
+.start {
+  text-anchor: start;
+}
+.pp-line,
+.pp-thin,
+.pp-bus {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.pp-thin {
+  stroke-width: 1.6;
+}
+.pp-bus {
+  stroke-width: 6;
+}
+.pp-box {
+  fill: var(--plate);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+.pp-board {
+  fill: var(--ink);
+}
+.pp-mark .p-line {
+  stroke-width: 5.5;
+}
+.pp-mark .p-blank {
+  fill: var(--plate);
+}
+.pp-mark .p-text {
+  font-size: 27px;
+}
+.pp-tub {
+  fill: var(--plate-low);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.paper-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

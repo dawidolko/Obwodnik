@@ -4,7 +4,7 @@
  * follow from them.
  */
 import { dropOf } from '../calc.ts';
-import { metres, roomAt, routeOf } from './plan.ts';
+import { metres, roomOf, routeOf } from './plan.ts';
 import {
   APPLIANCES,
   type CircuitKind,
@@ -28,7 +28,7 @@ const kindOf = (project: Project, point: Point): CircuitKind => {
   if (point.type === 'hob') return 'hob';
   if (APPLIANCES.includes(point.type)) return 'appliance';
   if (point.type !== 'socket') return 'light';
-  const room = roomAt(project, point.x, point.y)?.kind;
+  const room = roomOf(project, point)?.kind;
   return room === 'kitchen' ? 'kitchen' : room === 'bathroom' ? 'bathroom' : 'sockets';
 };
 
@@ -121,7 +121,7 @@ function shareRcds(project: Project): Project {
         point.circuit === line.id &&
         point.type !== 'lamp' &&
         line.kind === 'appliance' &&
-        roomAt(project, point.x, point.y)?.kind === 'bathroom',
+        roomOf(project, point)?.kind === 'bathroom',
     );
   return {
     ...project,

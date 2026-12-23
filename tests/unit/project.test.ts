@@ -16,7 +16,17 @@ import {
 } from '../../src/lib/project/circuits.ts';
 import { hide, probe, REST, runs, settle } from '../../src/lib/project/live.ts';
 import { circuitTable, materials, planPaper, singleLine } from '../../src/lib/project/papers.ts';
-import { preset, PRESET_IDS, toWall, zoneOf } from '../../src/lib/project/plan.ts';
+import {
+  centreOf,
+  nameSpots,
+  outline,
+  preset,
+  PRESET_IDS,
+  presetName,
+  roomOf,
+  toWall,
+  zoneOf,
+} from '../../src/lib/project/plan.ts';
 import { check } from '../../src/lib/project/rules.ts';
 import { fromLink, readProject, toLink } from '../../src/lib/project/store.ts';
 import type { Project } from '../../src/lib/project/types.ts';
@@ -42,10 +52,53 @@ for (const id of PRESET_IDS) {
     assert.equal(circuitTable(project).length, project.lines.length);
     assert.ok(boardWires(project).length > project.lines.length * 2);
     assert.ok(materials(project).size > 5);
-    for (const svg of [planPaper(project), singleLine(project)])
+    for (const svg of [planPaper(project, 'pl'), singleLine(project, 'pl')])
       assert.doesNotMatch(svg, /NaN|undefined/);
   });
 }
+
+for (const id of PRESET_IDS)
+  test(`${id}: the name tells the true area, nothing stands in a doorway or on another thing`, () => {
+    const project = preset(id, 'pl');
+    const area = project.rooms
+      .filter((room) => room.kind !== 'outside')
+      .reduce((sum, room) => sum + (room.w * room.h) / 10000, 0);
+    assert.ok(presetName(id, 'pl').includes(`${Math.round(area)} m²`), String(area));
+    const things = project.points
+      .filter((item) => item.type !== 'lamp')
+      .map((item) => ({
+        id: `${item.type} ${item.id}`,
+        room: roomOf(project, item),
+        ...outline(item),
+      }));
+    const meets = (a: (typeof things)[0], b: Omit<(typeof things)[0], 'room' | 'id'>) =>
+      Math.max(a.x - b.x - b.w, b.x - a.x - a.w, a.y - b.y - b.h, b.y - a.y - a.h) < 0;
+    for (const a of things) {
+      for (const b of things)
+        if (a !== b && a.room === b.room) assert.ok(!meets(a, b), `${a.id} on ${b.id}`);
+      for (const door of project.openings.filter((item) => item.kind === 'door')) {
+        const [w, h] = door.upright ? [20, door.w] : [door.w, 20];
+        assert.ok(
+          !meets(a, { x: door.x - w / 2, y: door.y - h / 2, w, h }),
+          `${a.id} in ${door.id}`,
+        );
+      }
+    }
+  });
+
+test('the name of a room covers no lamp and no symbol', () => {
+  const project = preset('flat3', 'pl');
+  for (const [id, spot] of nameSpots(project)) {
+    const room = project.rooms.find((item) => item.id === id)!;
+    for (const point of project.points.filter((item) => roomOf(project, item) === room)) {
+      const { x, y } = centreOf(point);
+      assert.ok(
+        Math.abs(x - spot.x) > room.name.length * 5 || Math.abs(y - spot.y) > 28,
+        `${room.name} on ${point.type}`,
+      );
+    }
+  }
+});
 
 test('phases are shared so that none carries more than half of the load', () => {
   const load = Object.values(phaseLoad(ready('flat3')));
