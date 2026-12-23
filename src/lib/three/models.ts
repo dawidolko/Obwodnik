@@ -408,28 +408,39 @@ function bar(type: PartType): Model {
   return { root, anchors, front: [-0.4, 0.42], ends: [-0.08, 0.5] };
 }
 
-function connector(type: PartType): Model {
-  const { terminals } = CATALOG[type];
-  const n = terminals.length;
+/* A lever connector of n ways, the last lever open; the three-way one carries
+   the wires, with a two-way and a five-way one beside it to show the sizes. */
+function connectorBody(n: number, openLast: boolean): Group {
   const root = new Group();
   const w = n * 0.62 + 0.2;
   root.add(at(box(w, 0.86, 1.9, MAT.clear, 0.12), 0, 0, 0));
   root.add(at(box(w - 0.24, 0.1, 1.0, MAT.copper, 0.03), 0, -0.18, 0.1));
-  const anchors = terminals.map((terminal, i): Anchor => {
+  for (let i = 0; i < n; i++) {
     const x = (i - (n - 1) / 2) * 0.62;
-    const open = i === n - 1;
     const arm = box(0.5, 0.13, 1.25, MAT.yellow, 0.05);
-    if (open) {
+    if (openLast && i === n - 1) {
       arm.rotation.x = 1.25;
       root.add(at(arm, x, 1.0, -0.62));
     } else root.add(at(arm, x, 0.47, -0.1));
     root.add(at(box(0.36, 0.42, 0.34, MAT.steel, 0.04), x, 0.02, 0.25));
     root.add(at(disc(0.19, 0.03, MAT.black), x, -0.05, 0.945));
+  }
+  return root;
+}
+
+function connector(type: PartType): Model {
+  const { terminals } = CATALOG[type];
+  const n = terminals.length;
+  const root = connectorBody(n, true);
+  root.add(at(connectorBody(2, false), -2.35, 0, -0.5));
+  root.add(at(connectorBody(5, false), 3.2, 0, -0.5));
+  const anchors = terminals.map((terminal, i): Anchor => {
+    const x = (i - (n - 1) / 2) * 0.62;
     root.add(
       wire(
         point(x, -0.05, 0.4),
         [point(x, -0.05, 1.5), point(x * 1.25, -0.2, 2.5), point(x * 1.7, -0.75, 3.6)],
-        (['brown', 'black', 'grey', 'brown', 'black'] as const)[i]!,
+        (['brown', 'black', 'grey'] as const)[i]!,
         0.13,
       ),
     );
@@ -533,8 +544,7 @@ const BUILD: Record<PartType, () => Model> = {
     root.add(railPiece(17));
     return { root, anchors: [], front: [-0.55, 0.42], ends: [-0.1, 0.2] };
   },
-  joint3: () => connector('joint3'),
-  joint5: () => connector('joint5'),
+  joint: () => connector('joint'),
   switch1: () => wallDevice('switch1', (root) => root.add(rocker(0, 5.4, true))),
   switch2: () =>
     wallDevice('switch2', (root) => root.add(rocker(-1.37, 2.66, true), rocker(1.37, 2.66, false))),
@@ -766,6 +776,40 @@ const BUILD: Record<PartType, () => Model> = {
           NOSE + 0.012,
         ),
       );
+    }),
+  meter: () =>
+    railDevice('meter', (root) => {
+      root.add(at(box(4.4, 1.5, 0.3, MAT.dark, 0.1), 0, 0.85, NOSE + 0.08));
+      root.add(
+        at(
+          print(4, 1.1, '01482,6 kWh', { size: 0.62, color: '#d7f3dc', background: '#20352a' }),
+          0,
+          0.85,
+          NOSE + 0.24,
+        ),
+      );
+      root.add(at(disc(0.12, 0.06, MAT.red), -2.1, -0.55, NOSE + 0.02));
+      root.add(at(print(3.2, 0.5, '1000 imp/kWh', { size: 0.32 }), 0.1, -0.55, NOSE + 0.012));
+      root.add(
+        at(print(4.4, 0.5, '230 V  50 Hz  5(40) A', { size: 0.32 }), 0, -1.35, NOSE + 0.012),
+      );
+    }),
+  spd: () =>
+    railDevice('spd', (root) => {
+      for (const x of [-MODULE / 2, MODULE / 2]) {
+        root.add(at(box(1.55, 3.7, 0.7, MAT.white, 0.1), x, 0, NOSE + 0.28));
+        root.add(at(box(0.62, 0.42, 0.04, MAT.lit, 0.02), x, 1.2, NOSE + 0.64));
+        root.add(at(print(1.3, 1.5, 'T2\n275 V~\n20 kA', { size: 0.34 }), x, -0.45, NOSE + 0.642));
+      }
+    }),
+  phaseLamps: () =>
+    railDevice('phaseLamps', (root) => {
+      [MAT.red, MAT.yellow, MAT.lit].forEach((material, i) => {
+        const x = (i - 1) * MODULE;
+        root.add(at(disc(0.62, 0.16, MAT.dark), x, 0.35, NOSE + 0.04));
+        root.add(at(disc(0.46, 0.4, material, 0.34), x, 0.35, NOSE + 0.2));
+        root.add(at(print(1.2, 0.5, `L${i + 1}`, { size: 0.4 }), x, -0.95, NOSE + 0.012));
+      });
     }),
   bell: () => {
     const root = new Group();

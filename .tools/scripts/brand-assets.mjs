@@ -71,8 +71,8 @@ p{margin-top:${height * 0.045}px;font-size:${height * 0.045}px;line-height:1.4;c
 .stage img{position:absolute;height:${height * 0.98}px}
 .stage .rcd2{left:${-height * 0.22}px;top:${height * 0.01}px}
 .stage .socket{left:${height * 0.3}px;top:${height * 0.36}px;height:${height * 0.62}px}
-.stage .joint3{left:${height * 0.34}px;top:${-height * 0.02}px;height:${height * 0.44}px}
-</style>${wires(width, height)}<div class="words"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><h1>${title}</h1><p>${text}</p></div><div class="stage">${still('joint3')}${still('socket')}${still('rcd2')}</div>`;
+.stage .joint{left:${height * 0.34}px;top:${-height * 0.02}px;height:${height * 0.44}px}
+</style>${wires(width, height)}<div class="words"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><h1>${title}</h1><p>${text}</p></div><div class="stage">${still('joint')}${still('socket')}${still('rcd2')}</div>`;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
 async function shot(html, width, height, options = {}) {
@@ -105,7 +105,7 @@ writeFileSync(
       1200,
       630,
       'Obróć, rozpoznaj, podłącz.',
-      '35 części w 3D z nazwami zacisków i 18 obwodów do połączenia na ekranie.',
+      '37 części w 3D, ich symbole, zaciski i 18 obwodów do połączenia na ekranie.',
     ),
     1200,
     630,
@@ -113,7 +113,7 @@ writeFileSync(
 );
 const english = [
   'Turn it, name it, wire it.',
-  '35 parts in 3D with every terminal named, and 18 circuits to wire on the screen.',
+  '37 parts in 3D with their symbols and terminals, and 18 circuits to wire on the screen.',
 ];
 writeFileSync('public/og-en.png', await shot(card(1200, 630, ...english), 1200, 630));
 writeFileSync('docs/readme/banner.png', await shot(card(1600, 640, ...english), 1600, 640));

@@ -5,11 +5,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { TERMINALS } from '../../src/lib/content/terminals.ts';
-import { CATALOG, PART_TYPES } from '../../src/lib/sim/index.ts';
+import { PART_TYPES, specOf } from '../../src/lib/sim/index.ts';
+import type { Params } from '../../src/lib/sim/types.ts';
 
 test('terminals have words in both languages', () => {
   for (const type of PART_TYPES) {
-    const ids = CATALOG[type].terminals.map((terminal) => terminal.id).sort();
+    /* The connector is described in its largest size. */
+    const params: Params = type === 'joint' ? { ways: 8 } : {};
+    const ids = specOf({ type, params })
+      .terminals.map((terminal) => terminal.id)
+      .sort();
     assert.deepEqual(Object.keys(TERMINALS[type]).sort(), ids, type);
     for (const id of ids)
       for (const lang of ['pl', 'en'] as const)

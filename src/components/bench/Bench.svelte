@@ -23,13 +23,13 @@
   import Board from './Board.svelte';
   import CheckPanel from './CheckPanel.svelte';
   import FilePanel from './FilePanel.svelte';
-  import Icon from './Icon.svelte';
   import Inspector from './Inspector.svelte';
   import ListPanel from './ListPanel.svelte';
   import { BenchModel } from './model.svelte.ts';
   import Palette from './Palette.svelte';
   import Quick from './Quick.svelte';
   import TaskPanel, { type TaskTexts } from './TaskPanel.svelte';
+  import Dock from './Dock.svelte';
   import Toolbar from './Toolbar.svelte';
 
   interface Props {
@@ -191,8 +191,12 @@
           <h2>{t.bench.startTitle}</h2>
           <p>{t.bench.startText}</p>
           <div class="starters">
-            {#each starters as item (item.id)}
-              <button type="button" class="btn" onclick={() => example(item.id)}>
+            {#each starters as item, i (item.id)}
+              <button
+                type="button"
+                class={['btn', i === 0 && 'btn-main']}
+                onclick={() => example(item.id)}
+              >
                 {item.title}
               </button>
             {/each}
@@ -201,7 +205,7 @@
       {/if}
     </div>
     <div class="line">
-      <Icon name="info" />
+      <span class="pilot" aria-hidden="true"></span>
       <p class="said" aria-live="polite">{model.said}</p>
       {#if !model.said}<p>{tip}</p>{/if}
       <Quick {model} {t} {atlasUrl} />
@@ -253,6 +257,7 @@
       {/if}
     </div>
   </div>
+  <Dock {model} {t} zoom={(factor) => board?.zoom(factor)} fit={() => board?.fit()} />
 </div>
 
 <style>
@@ -260,7 +265,7 @@
     display: grid;
     border: 1px solid var(--edge);
     border-radius: var(--radius);
-    overflow: hidden;
+    overflow: clip;
     background: var(--plate);
     box-shadow: var(--shade);
   }
@@ -296,10 +301,37 @@
     justify-content: start;
     text-align: left;
   }
-  .starters .btn:first-child {
-    border-color: var(--ink);
+  /* Power on: once current flows, the enclosure lights up and so does the pilot lamp. */
+  .stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow:
+      inset 0 0 0 3px var(--main),
+      inset 0 0 3.5rem rgb(255 194 26 / 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+  }
+  .stage:has(:global(.w-flow))::after {
+    opacity: 1;
+  }
+  .pilot {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 3px solid var(--edge);
+    border-radius: 50%;
+    background: var(--plate-low);
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.35);
+    transition:
+      background-color 0.35s,
+      box-shadow 0.35s;
+  }
+  .desk:has(:global(.w-flow)) .pilot {
+    border-color: #8a6100;
     background: var(--main);
-    color: var(--on-main);
+    box-shadow: 0 0 0.9rem 0.25rem rgb(255 194 26 / 0.7);
   }
   .line {
     display: flex;
@@ -327,7 +359,9 @@
   }
   .tabs {
     display: flex;
-    background: var(--plate-low);
+    gap: 4px;
+    padding: 6px;
+    background: var(--tint);
     border-bottom: 1px solid var(--line);
   }
   .tabs button {
@@ -336,26 +370,34 @@
     align-items: center;
     justify-content: center;
     gap: 0.35rem;
-    min-height: 3.1rem;
-    padding: 0.3rem 0.4rem;
-    border: 0;
-    background: none;
+    min-height: var(--control);
+    padding: 0.3rem 0.35rem;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-low);
+    background: var(--plate-low);
+    box-shadow: 0 2px 0 var(--key);
     color: var(--ink-soft);
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     font-weight: 640;
     cursor: pointer;
   }
-  .tabs button:hover {
-    background: var(--tint);
-    color: var(--ink);
+  @media (min-width: 24rem) {
+    .tabs button {
+      padding-inline: 0.2rem;
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
   }
-  .tabs button:focus-visible {
-    outline-offset: -4px;
+  .tabs button:hover {
+    border-color: var(--edge);
+    color: var(--ink);
   }
   .tabs button[aria-selected='true'] {
+    translate: 0 1px;
+    border-color: var(--edge);
     background: var(--plate);
     color: var(--ink);
-    box-shadow: inset 0 -4px 0 var(--accent);
+    box-shadow: inset 0 -3px 0 var(--main);
   }
   .flag {
     display: grid;
@@ -392,6 +434,8 @@
   @media (max-width: 63.99rem) {
     .palette {
       order: 3;
+      max-height: min(26rem, 55svh);
+      overflow-y: auto;
     }
     .side {
       order: 2;

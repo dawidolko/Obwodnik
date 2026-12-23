@@ -38,10 +38,11 @@
   }
 </script>
 
-<div class="bar" role="group" aria-label={t.bench.toolbar}>
-  <div class="set">
+<div class="bar band" role="group" aria-label={t.bench.toolbar}>
+  <div class="set history">
     <button
       type="button"
+      class="btn btn-icon"
       title={t.bench.undo}
       onclick={() => model.undo()}
       disabled={model.past.length === 0}
@@ -50,6 +51,7 @@
     </button>
     <button
       type="button"
+      class="btn btn-icon"
       title={t.bench.redo}
       onclick={() => model.redo()}
       disabled={model.future.length === 0}
@@ -57,9 +59,10 @@
       <Icon name="redo" /><span class="hidden-text">{t.bench.redo}</span>
     </button>
   </div>
-  <div class="set pair" role="group" aria-label={t.bench.view}>
+  <div class="seg" role="group" aria-label={t.bench.view}>
     <button
       type="button"
+      class="btn"
       aria-pressed={model.view === 'picture'}
       onclick={() => (model.view = 'picture')}
     >
@@ -67,20 +70,26 @@
     </button>
     <button
       type="button"
+      class="btn"
       aria-pressed={model.view === 'schematic'}
       onclick={() => (model.view = 'schematic')}
     >
       {t.bench.schematic}
     </button>
   </div>
-  <div class="set">
-    <button type="button" title={t.bench.zoomOut} onclick={() => zoom(1 / 1.25)}>
+  <div class="set zooms">
+    <button
+      type="button"
+      class="btn btn-icon"
+      title={t.bench.zoomOut}
+      onclick={() => zoom(1 / 1.25)}
+    >
       <Icon name="minus" /><span class="hidden-text">{t.bench.zoomOut}</span>
     </button>
-    <button type="button" title={t.bench.zoomIn} onclick={() => zoom(1.25)}>
+    <button type="button" class="btn btn-icon" title={t.bench.zoomIn} onclick={() => zoom(1.25)}>
       <Icon name="plus" /><span class="hidden-text">{t.bench.zoomIn}</span>
     </button>
-    <button type="button" title={t.bench.fit} onclick={fit}>
+    <button type="button" class="btn btn-icon" title={t.bench.fit} onclick={fit}>
       <Icon name="fit" /><span class="hidden-text">{t.bench.fit}</span>
     </button>
   </div>
@@ -118,9 +127,24 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1.1rem;
-    padding: 0.55rem 0.7rem;
-    background: var(--plate);
-    border-bottom: 1px solid var(--line);
+    padding: 0.6rem 0.7rem 0.7rem;
+    border-bottom: 2px solid var(--main);
+  }
+  .seg {
+    border-color: var(--band-edge);
+    background: #050607;
+  }
+  .seg > .btn[aria-pressed='true'] {
+    --key-face: var(--main);
+    border-color: var(--main);
+    box-shadow: none;
+    color: var(--on-main);
+  }
+  select {
+    --chevron: url('/icons/chevron-light.svg');
+    border-color: var(--band-edge);
+    background-color: var(--band-high);
+    color: var(--on-band);
   }
   .set {
     display: flex;
@@ -129,48 +153,6 @@
     margin: 0;
     padding: 0;
     border: 0;
-  }
-  button,
-  select {
-    min-height: 2.75rem;
-    min-width: 2.75rem;
-    padding: 0.25rem 0.5rem;
-    border: 1.5px solid var(--edge);
-    border-radius: var(--radius-low);
-    background: var(--plate);
-    color: var(--ink);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  button:hover:not(:disabled) {
-    background: var(--tint);
-    border-color: var(--ink);
-  }
-  button:disabled {
-    border-color: var(--line);
-    color: var(--edge);
-    cursor: default;
-  }
-  .pair {
-    gap: 0;
-  }
-  .pair button {
-    padding-inline: 0.8rem;
-    font-weight: 600;
-  }
-  .pair button:first-child {
-    border-radius: var(--radius-low) 0 0 4px;
-  }
-  .pair button:last-child {
-    border-radius: 0 var(--radius-low) var(--radius-low) 0;
-    margin-left: -1.5px;
-  }
-  .pair button[aria-pressed='true'] {
-    background: var(--band);
-    border-color: var(--ink);
-    color: var(--on-band);
   }
   .colours {
     gap: 0;
@@ -184,7 +166,7 @@
     display: grid;
     place-items: center;
     width: 2.25rem;
-    height: 2.75rem;
+    height: var(--control);
     cursor: pointer;
   }
   .colours input {
@@ -201,20 +183,20 @@
     place-items: center;
     width: 1.5rem;
     height: 1.5rem;
-    border: 1.5px solid var(--wire-edge);
+    border: 1.5px solid var(--on-band-soft);
     border-radius: 50%;
     font-size: 0.8rem;
     font-weight: 700;
   }
   input:checked + .swatch {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--on-band);
     outline-offset: 2px;
     width: 1.25rem;
     height: 1.25rem;
   }
   input:focus-visible + .swatch {
-    outline: 3px solid var(--neutral);
-    outline-offset: 3px;
+    outline: 3px solid var(--focus);
+    outline-offset: 5px;
   }
   input:disabled + .swatch {
     opacity: 0.35;
@@ -237,40 +219,38 @@
   .gy {
     background: repeating-linear-gradient(135deg, #2f8a3a 0 5px, #ffd92e 5px 10px);
   }
+  /* Below the two-column bench, history and zoom live in the dock at the thumb. */
   @media (max-width: 63.99rem) {
-    .word {
+    .word,
+    .history,
+    .zooms {
       display: none;
     }
     .bar {
-      gap: 0.35rem 0.5rem;
+      gap: 0.6rem;
+      justify-content: space-between;
     }
-    .size select {
-      padding-inline: 0.25rem;
-    }
-    .pair button {
-      padding-inline: 0.5rem;
+    .colours {
+      order: 2;
+      flex: 1 1 100%;
+      justify-content: space-between;
     }
   }
-  @media (max-width: 44.99rem) {
-    .bar {
-      gap: 0.35rem 0.45rem;
-      padding: 0.45rem;
-    }
-    button,
-    select {
-      min-width: 2.3rem;
-      padding-inline: 0.3rem;
-    }
-    .pair button {
-      padding-inline: 0.45rem;
-      font-size: 0.94rem;
-    }
-    .set {
-      gap: 0.2rem;
-    }
-    .pair,
+  @media (min-width: 34rem) and (max-width: 63.99rem) {
     .colours {
-      gap: 0;
+      order: 0;
+      flex: 0 1 auto;
+      gap: 0.25rem;
+    }
+  }
+  @media (pointer: coarse) {
+    .colours label {
+      width: 2.75rem;
+    }
+  }
+  @media (max-width: 24rem) {
+    .colours label {
+      width: 2.45rem;
     }
   }
 </style>

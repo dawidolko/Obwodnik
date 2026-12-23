@@ -5,6 +5,7 @@
  * circuit as a diagram.
  */
 import Bench from '../../../components/bench/Bench.svelte';
+import PartSymbols from '../../../components/PartSymbols.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Safety from '../../../components/Safety.astro';
 import Scene from '../../../components/Scene.astro';
@@ -27,6 +28,9 @@ const t = texts(lang);
 const words = lessonWords(lang, lesson.id);
 const path = lessonPath(lesson.id);
 const next = LESSONS[index + 1];
+const parts = [...new Set(solvedCircuit(lesson).parts.map((item) => item.type))].filter(
+  (type) => type !== 'rail',
+);
 const task = {
   goal: words.goal,
   intro: words.intro,
@@ -56,6 +60,8 @@ const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
       description,
       inLanguage: lang,
       learningResourceType: 'Exercise',
+      educationalLevel: [t.lessonUi.level1, t.lessonUi.level2, t.lessonUi.level3][lesson.level - 1],
+      teaches: words.goal,
       isAccessibleForFree: true,
       timeRequired: `PT${lesson.minutes}M`,
       author: { '@type': 'Person', name: 'Dawid Olko' },
@@ -63,6 +69,14 @@ const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
   ]}
 >
   <PageHead title={words.title} low />
+  <div class="shell progress">
+    <p>{fill(t.lessonUi.position, { n: index + 1, all: LESSONS.length })}</p>
+    <ol aria-hidden="true" data-rail>
+      {LESSONS.map((item, i) => (
+        <li class={i === index ? 'now' : undefined} data-module={item.id} />
+      ))}
+    </ol>
+  </div>
   <div class="wide">
     <Bench
       client:load
@@ -85,6 +99,11 @@ const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
       <p>{words.real}</p>
       <Safety lang={lang} short />
     </section>
+    <section class="used">
+      <h2>{t.lessonUi.parts}</h2>
+      <p class="soft">{t.lessonUi.partsNote}</p>
+      <PartSymbols lang={lang} types={parts} named />
+    </section>
     <details>
       <summary>{t.lessonUi.solution}</summary>
       <Scene
@@ -93,23 +112,33 @@ const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
         label={`${t.lessonUi.solution}: ${words.title}`}
       />
     </details>
-    <nav aria-label={t.lessonUi.all}>
+    <nav class="turn" aria-label={t.lessonUi.all}>
       {index > 0 && (
-        <a class="btn" href={link(lang, lessonPath(LESSONS[index - 1]!.id))}>
-          {t.lessonUi.previous}: {lessonWords(lang, LESSONS[index - 1]!.id).title}
+        <a class="btn back" href={link(lang, lessonPath(LESSONS[index - 1]!.id))}>
+          <small>{t.lessonUi.previous}</small>
+          {lessonWords(lang, LESSONS[index - 1]!.id).title}
         </a>
       )}
-      <a class="btn" href={link(lang, 'lessons')}>
+      {task.next && (
+        <a class="btn btn-main forth" href={task.next.href}>
+          <small>{t.lessonUi.next}</small>
+          {task.next.title}
+        </a>
+      )}
+      <a class="btn btn-quiet all" href={link(lang, 'lessons')}>
         {t.lessonUi.all}
       </a>
-      {task.next && (
-        <a class="btn" href={task.next.href}>
-          {t.lessonUi.next}: {task.next.title}
-        </a>
-      )}
     </nav>
   </div>
 </Layout>
+
+<script>
+  import { readDone } from '../../../lib/storage';
+  const done = new Set(readDone());
+  document.querySelectorAll<HTMLElement>('[data-rail] [data-module]').forEach((module) => {
+    module.classList.toggle('done', done.has(module.dataset.module!));
+  });
+</script>
 
 <style>
   .wide {
@@ -137,21 +166,72 @@ const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
     margin-top: 1.6rem;
   }
   summary {
-    min-height: 2.75rem;
+    display: list-item;
+    min-height: var(--control);
+    padding-block: 0.6rem;
     font-weight: 650;
-    cursor: pointer;
   }
-  nav {
+  /* The tasks as modules on a rail: lit when done, raised for this one. */
+  .progress {
+    display: grid;
+    gap: 0.35rem;
+    margin-bottom: 0.6rem;
+  }
+  .progress p {
+    font-size: var(--step-small);
+    font-weight: 650;
+  }
+  .progress ol {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 3px;
+    padding: 0;
+    list-style: none;
+  }
+  .progress li {
+    flex: 1;
+    height: 0.7rem;
+    border: 1.5px solid var(--edge);
+    border-radius: 3px;
+    background: var(--plate);
+  }
+  .progress li.done {
+    border-color: var(--good);
+    background: var(--good);
+  }
+  .progress li.now {
+    border-color: var(--ink);
+    background: var(--main);
+    translate: 0 -2px;
+  }
+  .turn {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-3);
+  }
+  .turn .btn {
+    flex-direction: column;
+    gap: 0.15rem;
+    min-height: 4rem;
+  }
+  .turn small {
+    font-size: 0.875rem;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+  .turn .all {
+    grid-column: 1 / -1;
+    min-height: var(--control);
+  }
+  .used {
+    grid-column: 1 / -1;
+    min-width: 0;
   }
   @media (min-width: 64rem) {
     .more {
       grid-template-columns: 1fr 1fr;
       align-items: start;
     }
-    nav {
+    .turn {
       grid-column: 1 / -1;
     }
   }

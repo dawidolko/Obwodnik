@@ -250,17 +250,30 @@
       aria-label={t.label.replace('{name}', device.name)}
       onkeydown={keys}
     >
-      <button type="button" aria-label={t.left} title={t.left} onclick={() => viewer?.turn(-0.6)}>
+      <button
+        type="button"
+        class="btn btn-icon btn-dark"
+        aria-label={t.left}
+        title={t.left}
+        onclick={() => viewer?.turn(-0.6)}
+      >
         <svg viewBox="0 0 24 24"><path d="M5 9h9a5 5 0 0 1 0 10h-3M9 5L5 9l4 4" /></svg>
       </button>
-      <button type="button" class="face" class:behind onclick={face}>
+      <button type="button" class="btn btn-dark face" class:behind onclick={face}>
         {side === 'front' ? t.ends : t.front}
       </button>
-      <button type="button" aria-label={t.right} title={t.right} onclick={() => viewer?.turn(0.6)}>
+      <button
+        type="button"
+        class="btn btn-icon btn-dark"
+        aria-label={t.right}
+        title={t.right}
+        onclick={() => viewer?.turn(0.6)}
+      >
         <svg viewBox="0 0 24 24"><path d="M19 9h-9a5 5 0 0 0 0 10h3M15 5l4 4-4 4" /></svg>
       </button>
       <button
         type="button"
+        class="btn btn-icon btn-dark"
         aria-label={t.further}
         title={t.further}
         onclick={() => viewer?.scale(1 / 1.3)}
@@ -269,6 +282,7 @@
       </button>
       <button
         type="button"
+        class="btn btn-icon btn-dark"
         aria-label={t.closer}
         title={t.closer}
         onclick={() => viewer?.scale(1.3)}
@@ -280,6 +294,9 @@
 </div>
 
 <style>
+  button {
+    pointer-events: auto;
+  }
   .device {
     position: relative;
     height: 100%;
@@ -424,27 +441,12 @@
     gap: 0.35rem;
     pointer-events: none;
   }
-  button {
-    display: grid;
-    place-items: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    border: 1px solid var(--band-edge);
-    border-radius: var(--radius-low);
-    background: var(--band-high);
-    color: var(--on-band);
-    font-weight: 640;
-    cursor: pointer;
-    pointer-events: auto;
-  }
-  button:hover {
-    border-color: var(--on-band);
-  }
   .face {
     min-width: 9.5rem;
     padding-inline: 0.9rem;
   }
   .face.behind {
+    transition: none;
     border-color: var(--main);
     background: var(--main);
     color: var(--on-main);
@@ -489,6 +491,15 @@
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  /* On a phone and tablet the controls are a bar of their own at the thumb. */
+  @media (max-width: 63.99rem) {
+    .controls {
+      bottom: 0;
+      padding: 0.45rem 0.5rem 0.6rem;
+      border-top: 2px solid var(--main);
+      background: rgb(12 14 16 / 0.92);
+    }
   }
   /* Four square buttons leave a small phone too little room for the words in one line. */
   @media (max-width: 23rem) {

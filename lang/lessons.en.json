@@ -43,8 +43,8 @@
         "From the button go to the resistor, and from the resistor to the plus of the LED.",
         "The minus of the LED goes back to the battery minus."
       ],
-      "why": "An LED takes as much current as it gets. The 470 Ω resistor leaves about 15 mA: 2 V stay on the LED and the rest of the voltage drops across the resistor.",
-      "real": "A 9 V battery is safe for practice on a table. It is a good first step before anybody thinks about the 230 V mains."
+      "why": "A diode does not limit the current itself. About 2 V stay on it and the 470 Ω resistor takes the other 7 V, so 7 / 470 = 15 mA flow.",
+      "real": "You can build this circuit on a table with a 9 V battery and a breadboard. The longer leg of the diode goes towards plus."
     },
     "parallel": {
       "title": "Two loads side by side",
@@ -55,8 +55,8 @@
         "The first goes through the resistor to the LED, the second straight to the buzzer plus.",
         "Both minuses go back to the battery minus."
       ],
-      "why": "In parallel every branch gets the full voltage of the source and its own current. If the buzzer stood in series with the LED, they would share the voltage.",
-      "real": "Lamps and sockets at home are joined the same way, side by side. That is why taking out one bulb does not switch off the rest."
+      "why": "Each branch gets the full voltage of the battery and draws its own current. In series the diode and the buzzer would share the voltage and neither would work properly.",
+      "real": "Lamps and sockets at home are joined the same way. That is why one blown bulb does not put out the others."
     },
     "lamp": {
       "title": "One lamp, one switch",
@@ -67,8 +67,8 @@
         "From the switch terminal with the arrow go to L of the lamp.",
         "N of the supply to N of the lamp, PE to PE. The switch does not break these two."
       ],
-      "why": "The switch breaks the line, so there is no voltage at the lamp when it is off. The breaker comes first because it has to protect everything behind it.",
-      "real": "A lighting circuit is separate from the sockets. Joints are made in boxes and fittings, never inside a wall without a box."
+      "why": "A switch in L cuts the line from the lamp, so there is no voltage in the holder once it is off. The breaker stands at the start to protect the whole cable after it.",
+      "real": "Lighting has a circuit of its own, usually B10 on 1.5 mm² cable. N and PE are joined with a connector in the box, and only two cores go down to the switch: the permanent line and the return to the lamp."
     },
     "neutral": {
       "title": "Find the fault: the lamp goes out, and yet",
@@ -79,8 +79,8 @@
         "The line reaches the lamp straight from the breaker, and the switch sits in N.",
         "Remove the three wires at the switch and the lamp. Take the line through the switch and N straight to the lamp."
       ],
-      "why": "A broken N puts the lamp out because the current has no way back. The lamp holder stays live, though, and waits for somebody's hand.",
-      "real": "Training material of the Polish association SEP says it plainly: single-pole switches go only into line conductors. This is checked when an installation is accepted."
+      "why": "A broken N puts the lamp out, as the current has no way back. But the line reaches the holder all the time and will shock whoever changes the bulb.",
+      "real": "In its paper on measurements SEP wants single-pole switches in the line conductor only. A tester shows it: with the light off there must be nothing at L of the lamp."
     },
     "twoGang": {
       "title": "A ceiling light with two rockers",
@@ -91,20 +91,20 @@
         "Join output 1 to L1 and output 2 to L2.",
         "N and PE are shared by the whole light."
       ],
-      "why": "Each group has its own line conductor after the switch and comes back through the shared N. That is why such a light needs one more conductor.",
-      "real": "It helps when the two wires after the switch have different colours, for example black and grey. They are easier to tell apart in the box later."
+      "why": "Each group has its own line after the switch and a shared N. So two line cores are needed between the switch and the ceiling, and the cable to the lamp has four.",
+      "real": "Use the black and the grey core after the switch and the brown one for the permanent line. When the lamp is replaced it is clear at once which is which."
     },
     "twoLamps": {
       "title": "Two lamps and connectors",
       "goal": "Light two lamps with one switch, splitting the wires with connectors.",
-      "intro": "You have three connectors for three wires each: one for the line after the switch, one for N and one for PE.",
+      "intro": "You have three three-way connectors: one for the line after the switch, one for N and one for PE.",
       "hints": [
         "Decide which connector is for what and stick to it.",
         "The wire from the switch enters a connector and two leave it: one to L of each lamp.",
         "Do the same with N and with PE."
       ],
-      "why": "Lamps in parallel get 230 V each. In series they would share the voltage and both would be dim.",
-      "real": "Three connectors like these are what a typical junction box holds. The box has to stay accessible so somebody can look inside."
+      "why": "Lamps in parallel get 230 V each. In series they would have about 115 V each and shine weakly.",
+      "real": "This is what the inside of a junction box looks like. Pull every core after pushing it in, and leave the box accessible."
     },
     "twoWay": {
       "title": "Two-way switching",
@@ -116,7 +116,7 @@
         "From P of the second switch go to the lamp."
       ],
       "why": "In every position the line is on one of the two wires between the switches. The lamp shines when both switches point at the same wire, so moving either one always changes the lamp.",
-      "real": "Swapping 1 and 2 does no harm. Mixing up P with 1 does: the lamp then works only in some positions. It is a common mistake after a switch is replaced."
+      "real": "Swapping 1 and 2 changes nothing. Mixing up P and 1 does: the lamp works only in some positions. When replacing a switch, mark the wire from the old P first."
     },
     "intermediate": {
       "title": "Intermediate switch, three places",
@@ -127,8 +127,8 @@
         "Both wires from the first switch go to 1 and 2 of the intermediate one.",
         "From 3 and 4 of the intermediate switch go to 1 and 2 of the last."
       ],
-      "why": "The intermediate switch changes which wire carries the line, so it acts as one more flip. Each further intermediate switch adds another place.",
-      "real": "Terminal marks of intermediate switches differ between makers, so the diagram on the package is read before fitting one."
+      "why": "The intermediate switch moves the line from one wire to the other, so it changes the state of the lamp. Every further one put into the same pair of wires adds a place.",
+      "real": "Makers number the terminals of an intermediate switch in different ways. Before fitting, find the pairs with a continuity tester or on the diagram on the box."
     },
     "dimmer": {
       "title": "A lamp with a dimmer",
@@ -139,20 +139,20 @@
         "The terminal with the arrow is the output to the lamp.",
         "Take N and PE straight to the lamp."
       ],
-      "why": "In the simulation the dimmer lowers the voltage at the lamp. At half the voltage a filament lamp takes a quarter of the power.",
-      "real": "Real dimmers cut away parts of the voltage wave, and an LED source has to be marked as dimmable and match the dimmer."
+      "why": "In the simulation the dimmer lowers the voltage. The power of a filament lamp follows the square of the voltage, so half the voltage leaves a quarter of the power.",
+      "real": "A real dimmer cuts out a part of every half-wave. An LED lamp has to be marked “dimmable” on its box, and its power has to fit the range of the dimmer."
     },
     "socket": {
       "title": "One socket with earth",
       "goal": "Supply a kettle from a socket protected by a B16 breaker.",
-      "intro": "The socket has three terminals. Set the size to 2.5 mm² and take L through the breaker, N and PE straight.",
+      "intro": "The socket has three terminals. Set the size to 2.5 mm² and take L through the breaker, N and PE straight. In a real socket the line goes to the left contact, seen from the front with the pin up.",
       "hints": [
         "L of the supply to the breaker, from the breaker to L of the socket.",
         "N to N, PE to PE.",
         "If the checklist complains about the size, select the wire and change it to 2.5 mm²."
       ],
       "why": "A 2200 W kettle draws almost 10 A. A 2.5 mm² cable in a conduit on a wall carries about 23 A for long, so a 16 A breaker trips before the cable overheats.",
-      "real": "In a flat a 30 mA residual-current device stands before such a circuit. You will add it in the consumer unit section."
+      "real": "In a flat a 30 mA residual-current device stands before this circuit; you will add it in the tasks about the consumer unit. A bridge between PE and N is made only in an old installation with a PEN conductor."
     },
     "socketRow": {
       "title": "Three sockets in one circuit",
@@ -164,7 +164,7 @@
         "All the wires are 2.5 mm²."
       ],
       "why": "The sockets are in parallel although the cable goes from one to the next. Each sees the same 230 V, and the currents add up in the first section.",
-      "real": "A broken PE in one socket removes the protection from all the next ones. That is why PE continuity is measured at every point."
+      "real": "If PE comes loose in the first socket, all the next ones lose protection. That is why PE cores are joined with a connector that has a branch to the socket, and continuity is measured at every point."
     },
     "overload": {
       "title": "Two kettles and one breaker",
@@ -175,8 +175,8 @@
         "Feed the second breaker with a link from terminal 1 of the first, and take L from it to the second socket.",
         "Change the size of all the socket wires to 2.5 mm²."
       ],
-      "why": "Together they draw about 18 A. A 16 A breaker may put up with such a small excess for more than an hour, while a 1.5 mm² cable is already overloaded.",
-      "real": "Polish rules ask for a separate circuit for kitchen sockets and for appliances that need their own protection."
+      "why": "Together about 18 A flow. A B16 breaker may stand that for more than an hour, while 1.5 mm² cable in conduit carries only 16.5 A for long.",
+      "real": "In a Polish flat sockets for kitchen appliances have a separate circuit. A kettle, a dishwasher and an oven on one B16 are the most common reason for trips."
     },
     "residual": {
       "title": "Residual-current device",
@@ -187,8 +187,8 @@
         "From its lower terminal 2 go to the breaker and from there to L of the heater.",
         "Join N of the heater to the lower N of the device. PE goes around both devices."
       ],
-      "why": "The device compares the outgoing current with the returning one. If N of the load goes around it, there is always a difference and it trips at once. Select the heater and set a leak to see a genuine trip.",
-      "real": "A residual-current device does not protect against a short circuit or against touching L and N at once. It adds to PE and circuit breakers and does not replace them."
+      "why": "The device compares the current in L with that in N. When the N of the heater goes past it, there is always a difference and it trips at once. Give the heater a leak to see it act as it should.",
+      "real": "Press TEST every six months. The device does not see a short between L and N or a person touching both at once, so it replaces neither a breaker nor PE."
     },
     "smallBoard": {
       "title": "A small consumer unit",
@@ -199,8 +199,8 @@
         "N from the bottom of the residual-current device goes to the N bar, and from there to the lamp and the socket.",
         "Split the line after the device between both breakers with a link. B10 is the light through the switch, 1.5 mm². B16 is the socket, 2.5 mm²."
       ],
-      "why": "The order makes sense: the switch-disconnector cuts everything, the residual-current device watches both circuits for leaks, and each breaker protects its own cable. A short in the lamp does not switch off the socket.",
-      "real": "A real consumer unit also has surge protection, usually several residual-current devices and a label for every circuit. Its layout comes from a design."
+      "why": "The main switch cuts everything, the residual-current device watches both circuits for a leak, and each breaker protects its own cable. A short in the lamp does not switch off the socket.",
+      "real": "In a real consumer unit a surge device follows the main switch, and there are usually several residual-current devices. Every circuit has a label."
     },
     "bell": {
       "title": "A doorbell with a transformer",
@@ -211,7 +211,7 @@
         "From one 8 V terminal go through the push to the bell.",
         "The other bell terminal returns to the other 8 V terminal."
       ],
-      "why": "The windings of the transformer are not joined by a wire, so the bell circuit is separated from the mains. There are only a few volts in the push.",
+      "why": "The windings of the transformer are not joined, so the bell circuit is separated from the mains. The button at the door has 8 V on it.",
       "real": "In Poland a flat in a multi-family building must have a doorbell, with the push placed 0.8 to 1.2 m above the floor."
     },
     "motion": {
@@ -223,8 +223,8 @@
         "Join the L' output to L of the lamp.",
         "N of the supply goes to two places: the sensor and the lamp. Then click the sensor to let somebody walk past."
       ],
-      "why": "The sensor is a switch that needs current itself. That is why it gets N, although an ordinary switch does not need it.",
-      "real": "Older switch boxes often have no N, and then such a sensor will not work without adding a conductor."
+      "why": "The electronics of the sensor need a supply all the time, so it gets a permanent L and N. The line appears at L′ only after movement is noticed.",
+      "real": "Old switch boxes usually have no N. It has to be brought there, or a two-wire sensor chosen, if its maker allows it with your lamp."
     },
     "stairs": {
       "title": "Stairwell timer",
@@ -236,7 +236,7 @@
         "The output of the timer goes to L of the lamp."
       ],
       "why": "A button only gives a signal while the lamp current flows through the timer. That is why there can be many buttons, one on every floor.",
-      "real": "Makers mark the terminals differently and offer three-wire and four-wire connections. The diagram in the manual of the given timer applies."
+      "real": "A staircase timer comes in three-wire and four-wire versions, and every maker marks the terminals differently. It is connected after the diagram in its manual."
     },
     "contactor": {
       "title": "A motor with a contactor",
@@ -247,8 +247,8 @@
         "Feed the control breaker from L1. From it go through the switch to A1.",
         "Join A2 of the coil to N. The motor has no N, but it does have PE."
       ],
-      "why": "The switch carries only the small coil current, while the large motor current flows through the contacts. The control circuit has its own, smaller breaker.",
-      "real": "A motor also needs overload protection matched to its current, usually a motor protection switch. This simulation does not have one."
+      "why": "Only the coil current flows through the switch, and the motor current through the contacts of the contactor. The control has a B6 of its own, as it runs in a thinner cable.",
+      "real": "A motor also needs protection set to the current on its plate: a motor protection switch or a thermal relay. This simulation does not have it."
     }
   }
 }

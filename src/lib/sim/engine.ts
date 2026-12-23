@@ -8,7 +8,7 @@
  * metres of copper, a breaker trips at the upper limit of its instantaneous
  * band, a residual-current device trips at its rated residual current.
  */
-import { CATALOG, DEVICE_WATTS, numberParam, param, splitRef } from './catalog.ts';
+import { specOf, DEVICE_WATTS, numberParam, param, splitRef } from './catalog.ts';
 import { add, type Branch, branchCurrent, GROUND, scale, size, solve, subtract } from './solver.ts';
 import type {
   Circuit,
@@ -43,6 +43,7 @@ export const MODEL = {
   tripFactor: 1.45,
   overloadSeconds: 6,
   bellVolts: 8,
+  lampOhms: 135_000,
   ledVolts: 2,
   ledMaxAmps: 0.03,
   overvoltage: 1.2,
@@ -129,6 +130,11 @@ export function contactPairs(type: PartType): [string, string][] {
     case 'motion':
     case 'stairTimer':
       return [['L', 'O']];
+    case 'meter':
+      return [
+        ['li', 'lo'],
+        ['ni', 'no'],
+      ];
     case 'relay':
       return [
         ['11', '12'],
@@ -188,6 +194,8 @@ function contactsOf(part: Part, state: PartState, now: number): [string, string]
       return state.energised && (state.motionUntil ?? 0) > now ? [['L', 'O']] : [];
     case 'stairTimer':
       return state.energised && (state.runUntil ?? 0) > now ? [['L', 'O']] : [];
+    case 'meter':
+      return contactPairs('meter');
     case 'relay':
       return [['11', state.energised ? '14' : '12']];
     case 'contactor':
@@ -222,7 +230,7 @@ function branchesOf(part: Part, state: PartState, now: number): Branch[] {
   switch (part.type) {
     case 'supply1':
     case 'supply3':
-      for (const terminal of CATALOG[part.type].terminals) {
+      for (const terminal of specOf(part).terminals) {
         const emf = PHASES[terminal.id];
         if (emf && state.tripped) continue;
         list.push({
@@ -241,9 +249,8 @@ function branchesOf(part: Part, state: PartState, now: number): Branch[] {
       break;
     case 'busN':
     case 'busPE':
-    case 'joint3':
-    case 'joint5': {
-      const [first, ...rest] = CATALOG[part.type].terminals;
+    case 'joint': {
+      const [first, ...rest] = specOf(part).terminals;
       for (const other of rest) list.push(load(first!.id, other.id, MODEL.contactOhms, 'joint'));
       break;
     }
@@ -272,6 +279,9 @@ function branchesOf(part: Part, state: PartState, now: number): Branch[] {
         list.push({ a: node(phase), b: node('#star'), ohms, tag: phase });
       break;
     }
+    case 'phaseLamps':
+      for (const line of ['L1', 'L2', 'L3']) list.push(load(line, 'N', MODEL.lampOhms, line));
+      break;
     case 'motion':
       list.push(load('L', 'N', 100000, 'coil'));
       break;
@@ -335,7 +345,7 @@ function run(circuit: Circuit, state: SimState): Run {
   const branches: Branch[] = [];
   const tagged = new Map<string, Branch>();
   for (const part of circuit.parts) {
-    for (const terminal of CATALOG[part.type].terminals)
+    for (const terminal of specOf(part).terminals)
       branches.push({ a: `${part.id}.${terminal.id}`, b: GROUND, ohms: 1e9 });
     for (const branch of branchesOf(part, state.parts[part.id] ?? {}, state.now)) {
       branches.push(branch);
@@ -546,6 +556,24 @@ function readingOf(part: Part, state: PartState, r: Run): Reading {
         level: (one.works ? 1 : 0) + (two.works ? 2 : 0),
       };
     }
+    case 'meter': {
+      const voltage = between('li', 'ni');
+      const current = amps('li-lo');
+      const works = current > FLOW_AMPS && voltage > MODEL.volts * 0.5;
+      return { voltage, current, power: voltage * current, works, level: works ? 1 : 0 };
+    }
+    /* Which of the three lamps glow, as one bit each. */
+    case 'phaseLamps': {
+      const lit = ['L1', 'L2', 'L3'].map((line) => between(line, 'N') > MODEL.volts * 0.5);
+      const level = lit.reduce((sum, on, i) => sum + (on ? 2 ** i : 0), 0);
+      return {
+        voltage: Math.max(...['L1', 'L2', 'L3'].map((line) => between(line, 'N'))),
+        current: Math.max(...['L1', 'L2', 'L3'].map(amps)),
+        power: 0,
+        works: level > 0,
+        level,
+      };
+    }
     case 'socket':
     case 'heater':
       return make(between('L', 'N'), amps('load'), MODEL.volts);
@@ -609,7 +637,7 @@ function solutionOf(circuit: Circuit, state: SimState, r: Run): Solution {
       circuit.parts
         .filter((part) => isSupply(part.type))
         .flatMap((part) =>
-          CATALOG[part.type].terminals.map((terminal) => [
+          specOf(part).terminals.map((terminal) => [
             `${part.id}.${terminal.id}`,
             size(r.current(`${part.id}:${terminal.id}`)),
           ]),
@@ -629,7 +657,7 @@ const cloneState = (circuit: Circuit, state: SimState): SimState => ({
 export function soundCircuit(circuit: Circuit): Circuit {
   const refs = new Set(
     circuit.parts.flatMap((part) =>
-      CATALOG[part.type].terminals.map((terminal) => `${part.id}.${terminal.id}`),
+      specOf(part).terminals.map((terminal) => `${part.id}.${terminal.id}`),
     ),
   );
   const wires = circuit.wires.filter(

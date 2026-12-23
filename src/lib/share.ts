@@ -4,10 +4,24 @@
  * link can only ever give a valid circuit or nothing.
  */
 import { LIMITS } from './edit.ts';
-import { CATALOG, PART_TYPES, WIRE_SIZES } from './sim/catalog.ts';
+import { CATALOG, specOf, WIRE_SIZES } from './sim/catalog.ts';
 import type { Circuit, Params, Part, PartType, Wire, WireColor } from './sim/types.ts';
 
 const COLOURS: WireColor[] = ['brown', 'black', 'grey', 'blue', 'gy', 'red'];
+/*
+ * A part travels as its place in this list, so the order never changes: new
+ * parts go to the end. Links made before the connectors became one part name
+ * the three-way and the five-way one apart, and still open.
+ */
+const ORDER = [
+  'supply1 supply3 isolator mcb mcb3 fuse rcd2 rcd4 busN busPE rail joint3 joint5 switch1 switch2',
+  'switchTwoWay switchInter push dimmer motion socket lamp chandelier heater motor relay stairTimer',
+  'contactor bellTransformer bell battery resistor led button buzzer joint meter spd phaseLamps',
+]
+  .join(' ')
+  .split(' ');
+const FORMER: Record<string, Params> = { joint3: { ways: 3 }, joint5: { ways: 5 } };
+export const isShareable = (type: PartType) => ORDER.includes(type);
 const ID = /^[A-Z]{1,3}\d{1,3}$/;
 const MAX_TEXT = 20_000;
 const MAX_JSON = 120_000;
@@ -27,7 +41,7 @@ export function pack(circuit: Circuit): Packed {
           ([key, value]) => CATALOG[part.type].params[key]?.default !== value,
         ),
       );
-      const row: Packed['p'][number] = [part.id, PART_TYPES.indexOf(part.type), part.x, part.y];
+      const row: Packed['p'][number] = [part.id, ORDER.indexOf(part.type), part.x, part.y];
       if (Object.keys(changed).length > 0) row.push(changed);
       return row;
     }),
@@ -48,20 +62,25 @@ export function unpack(data: unknown): Circuit | null {
   const ids = new Set<string>();
   for (const row of p) {
     if (!Array.isArray(row)) return null;
-    const [id, typeIndex, x, y, given] = row;
-    const type = PART_TYPES[typeIndex as number] as PartType | undefined;
+    const [id, typeIndex, x, y, sent] = row;
+    const name = ORDER[typeIndex as number];
+    const former = name && FORMER[name];
+    const type = (former ? 'joint' : name) as PartType | undefined;
+    const given: unknown = former ?? sent;
     if (typeof id !== 'string' || !ID.test(id) || ids.has(id) || !type) return null;
     if (!isWhole(x) || !isWhole(y)) return null;
     const params: Params = {};
     for (const [key, spec] of Object.entries(CATALOG[type].params)) {
       const value =
-        given && typeof given === 'object' && Object.hasOwn(given, key) ? given[key] : spec.default;
+        given && typeof given === 'object' && Object.hasOwn(given, key)
+          ? (given as Params)[key]
+          : spec.default;
       if (value === undefined || !spec.options.includes(value)) return null;
       params[key] = value;
     }
     ids.add(id);
     parts.push({ id, type, x, y, params });
-    for (const terminal of CATALOG[type].terminals) refs.add(`${id}.${terminal.id}`);
+    for (const terminal of specOf({ type, params }).terminals) refs.add(`${id}.${terminal.id}`);
   }
   const wires: Wire[] = [];
   for (const row of w) {

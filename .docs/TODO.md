@@ -2,13 +2,15 @@
 
 ## For the owner
 
-- [ ] **A read by a practising electrician** of the chapters on protection, rooms and measurements.
+- [ ] A second read by Łukasz Karpiński or another electrician of the new chapters: meter, surge protection, accessories, cables in the ground, phase lamps.
+- [ ] The current edition of N SEP-E-004, to check the table of distances.
+- [ ] Free photographs of a cable trench and of a rail-mounted energy meter.
 
 ## Simulation
 
 - [ ] Impulse (latching) relay with several bell pushes.
 - [ ] Motor protection switch and the pair of contactors that turns a motor both ways.
-- [ ] Surge protective device and a PEN split drawn as its own part.
+- [ ] A PEN split drawn as its own part, and surges that make a surge device act.
 - [ ] Types AC, A and B of residual-current devices with a direct-current leak.
 - [ ] A cable length for each wire, so voltage drop shows on the board.
 

@@ -5,11 +5,13 @@
  * of each part.
  */
 import PageHead from '../../../components/PageHead.astro';
+import PartSymbols from '../../../components/PartSymbols.astro';
 import PartCard from '../../../components/PartCard.astro';
 import Layout from '../../../layouts/Layout.astro';
+import { SOURCES } from '../../../lib/content/sources';
 import { texts } from '../../../lib/i18n';
 import { CATALOG, GROUPS, PART_TYPES } from '../../../lib/sim';
-import { langPaths } from '../../../lib/site';
+import { at, langPaths, partPath, pathOf } from '../../../lib/site';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
@@ -23,16 +25,33 @@ const page = t.pages.symbols;
   title={page.title}
   description={page.description}
   crumbs={[{ name: page.name, page: 'symbols' }]}
+  schema={[
+    {
+      '@type': 'ItemList',
+      name: page.name,
+      itemListElement: PART_TYPES.map((type, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: t.parts[type].name,
+        url: new URL(at(pathOf(lang, partPath(type))), Astro.site).href,
+      })),
+    },
+  ]}
 >
   <PageHead title={page.name} lead={t.symbols.intro}>
-    <ul class="jump">
+    <ul class="chips jump">
       {GROUPS.map((group) => (
         <li>
-          <a class="btn" href={`#${group}`}>
+          <a class="btn chip" href={`#${group}`}>
             {t.groups[group]}
           </a>
         </li>
       ))}
+      <li>
+        <a class="btn chip" href="#table">
+          {t.symbols.table}
+        </a>
+      </li>
     </ul>
   </PageHead>
   <div class="shell">
@@ -56,6 +75,14 @@ const page = t.pages.symbols;
         </ul>
       </section>
     ))}
+    <section class="table">
+      <h2 id="table">{t.symbols.table}</h2>
+      <p>{t.symbols.tableText}</p>
+      <PartSymbols lang={lang} types={PART_TYPES.filter((type) => type !== 'rail')} named />
+      <p class="soft small">
+        {t.symbols.stateNote} <a href={SOURCES.symbols.url}>{SOURCES.symbols.title[lang]}</a>.
+      </p>
+    </section>
   </div>
 </Layout>
 
@@ -91,12 +118,7 @@ const page = t.pages.symbols;
 
 <style>
   .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.3rem;
-    padding: 0;
-    list-style: none;
+    margin-top: 1rem;
   }
   .find {
     display: block;
@@ -112,11 +134,6 @@ const page = t.pages.symbols;
   }
   input {
     width: 100%;
-    min-height: 3rem;
-    padding: 0.4rem 0.9rem;
-    border: 1.5px solid var(--edge);
-    border-radius: var(--radius-low);
-    background: var(--plate);
   }
   .count {
     min-height: 1.7rem;

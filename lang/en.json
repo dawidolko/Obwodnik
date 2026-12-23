@@ -9,7 +9,10 @@
     "here": "you are here",
     "crumbs": "Breadcrumbs",
     "home": "Start",
-    "languages": "Language"
+    "languages": "Language",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "more": "More"
   },
   "nav": {
     "bench": "Bench",
@@ -22,32 +25,32 @@
     "home": {
       "name": "Start",
       "title": "Obwodnik: wire a circuit and see if it works",
-      "description": "Turn devices from the consumer unit in 3D, learn their terminals, then wire a circuit: a simulation shows what lights up, what tripped and why. No ads."
+      "description": "Turn the devices of a consumer unit in 3D, learn terminals and symbols, then wire a circuit: the simulation shows what works, what tripped and why."
     },
     "bench": {
       "name": "Circuit bench",
       "title": "Circuit bench: build your own circuit | Obwodnik",
-      "description": "Place devices on a board, join terminals with wires in the Polish colours and test the circuit: short circuits, earth leakage, missing PE and overload explained."
+      "description": "Place devices on a board, join terminals with wires in the Polish colours and test the circuit: shorts, leakage, missing PE and overload explained."
     },
     "lessons": {
       "name": "Tasks",
       "title": "Tasks: from an LED to a consumer unit | Obwodnik",
-      "description": "Eighteen wiring tasks: a lamp, two-way and intermediate switching, sockets, a residual-current device, a doorbell and a contactor. Each one tests your wiring."
+      "description": "Eighteen wiring tasks: a lamp, two-way switching, sockets, a residual-current device, a doorbell and a contactor. Each one tests your wiring."
     },
     "knowledge": {
       "name": "Learn",
       "title": "How electrical installations work | Obwodnik",
-      "description": "The basics of current, conductors and colours, protection, the consumer unit, rules for each room, measurements, faults and tools. Every number has a source."
+      "description": "Cables, protection, the meter, surge devices, the consumer unit, accessories, cables in the ground, measurements and faults in thirteen chapters."
     },
     "symbols": {
       "name": "Parts and symbols",
-      "title": "Parts of an electrical installation, symbols | Obwodnik",
-      "description": "An atlas of parts: the device, its symbol, terminals, wiring, a typical mistake and real photographs. From a fuse to a contactor and a bell transformer."
+      "title": "Electrical installation symbols and parts | Obwodnik",
+      "description": "Installation and circuit symbols of switches, sockets and devices after IEC 60617. For each part its terminals, wiring, checking and photographs."
     },
     "calculators": {
       "name": "Calculators",
       "title": "Electrical calculators with the working | Obwodnik",
-      "description": "Power and current, voltage drop, conductor size, energy cost, Ohm's law and the resistor colour code. Every result shows the formula and your numbers in it."
+      "description": "Power and current, voltage drop, conductor size, energy cost, Ohm’s law and the resistor colour code. Every result shows its formula and numbers."
     },
     "glossary": {
       "name": "Glossary",
@@ -57,17 +60,17 @@
     "about": {
       "name": "How the simulation works",
       "title": "How the simulation works, and its limits | Obwodnik",
-      "description": "How Obwodnik works out voltages and currents, when it trips breakers and what it simplifies. A list of things it cannot show that matter in a real installation."
+      "description": "How Obwodnik works out voltages and currents, when it trips breakers, what it leaves out, and who sent the technical review notes."
     },
     "sources": {
       "name": "Sources",
       "title": "Sources of the numbers and rules | Obwodnik",
-      "description": "Where the numbers and requirements on Obwodnik come from: Polish regulations, SEP publications, manufacturers' catalogues and Eurostat, with the date checked."
+      "description": "Where the numbers and rules on Obwodnik come from: Polish regulations, SEP papers, technical guides of makers and Eurostat, with the date checked."
     },
     "support": {
       "name": "Support",
       "title": "Support Obwodnik and its author",
-      "description": "Obwodnik is free, without ads and without tracking. If it helped you, you can support further work through GitHub Sponsors or buycoffee.to, or just share it."
+      "description": "Obwodnik is free, with no ads and no tracking. If it helped you, support further work through GitHub Sponsors or buycoffee.to, or share it."
     },
     "accessibility": {
       "name": "Accessibility",
@@ -87,17 +90,42 @@
     "protection": {
       "name": "Protection",
       "title": "Protection: breakers B and C, RCD, earth | Obwodnik",
-      "description": "What a circuit breaker protects, what a residual-current device does and why PE matters. Characteristics B, C, D, types A and AC, and TN-C, TN-S, TN-C-S, TT."
+      "description": "What a circuit breaker, a residual-current device and PE protect. Characteristics B, C, D, types A and AC, systems TN-C, TN-S, TN-C-S and TT."
+    },
+    "surge-protection": {
+      "name": "Surge protection",
+      "title": "Surge protective device: types and wiring | Obwodnik",
+      "description": "Which type of surge protective device to choose, where it goes, why its leads should stay within 0.5 m and when it needs back-up protection."
+    },
+    "energy-meter": {
+      "name": "Energy meter",
+      "title": "Energy meter and pre-meter protection | Obwodnik",
+      "description": "From the service connection through the pre-meter protection and the meter to the consumer unit: what the operator owns and how to test a meter."
     },
     "consumer-unit": {
       "name": "Consumer unit",
       "title": "The consumer unit: what each device does | Obwodnik",
       "description": "The order of devices in a consumer unit, separate circuits, selectivity, modules on a TH 35 rail, and a calm list of steps for when something has tripped."
     },
+    "phase-lamps": {
+      "name": "Phase presence lamps",
+      "title": "Phase presence lamps: wiring | Obwodnik",
+      "description": "How to connect the lamps for L1, L2 and L3 on a rail, which protection goes before them and why a dark lamp does not prove that there is no voltage."
+    },
     "rooms": {
       "name": "Rooms",
       "title": "Wiring in the kitchen, bathroom and rooms | Obwodnik",
-      "description": "What an installation needs in the kitchen, bathroom, living room, child’s room and hall: separate circuits, bath zones, IPX4, a doorbell and 30 mA protection."
+      "description": "What an installation needs in the kitchen, bathroom, living room, child’s room and hall: separate circuits, bath zones, IPX4 and 30 mA protection."
+    },
+    "accessories": {
+      "name": "Flush and surface accessories",
+      "title": "Flush and surface-mounted accessories | Obwodnik",
+      "description": "How flush sockets and switches differ from surface-mounted ones, which box to choose, how to fit a socket step by step and what IP44 means. With symbols."
+    },
+    "underground-cables": {
+      "name": "Cables in the ground",
+      "title": "Cable in the ground: depth, sand, tape | Obwodnik",
+      "description": "How deep a cable up to 1 kV lies after the Polish N SEP-E-004: 70 cm, 10 cm of sand, blue tape, distances from pipes and buildings. A trench to scale."
     },
     "measurements": {
       "name": "Measurements",
@@ -112,7 +140,7 @@
     "tools": {
       "name": "Tools",
       "title": "Electrician’s tools: what is really needed | Obwodnik",
-      "description": "What confirms that there is no voltage and why a neon screwdriver does not, and what a multimeter, installation tester, stripper, ferrules and connectors do."
+      "description": "What confirms that there is no voltage and why a neon screwdriver does not; what a multimeter, an installation tester and ferrules are for."
     }
   },
   "footer": {
@@ -144,55 +172,63 @@
   "parts": {
     "supply1": {
       "name": "Single-phase supply",
-      "does": "The point where three conductors start: line L, neutral N and protective earth PE. There are 230 V between L and N."
+      "does": "Three conductors from the meter: line L, neutral N and protective PE. There is 230 V between L and N."
     },
     "supply3": {
       "name": "Three-phase supply",
-      "does": "Three line conductors, N and PE. There are 230 V between a line and N, and 400 V between two lines."
+      "does": "Three lines, N and PE. 230 V between a line and N, 400 V between two lines."
+    },
+    "meter": {
+      "name": "Energy meter",
+      "does": "Counts energy in kilowatt-hours. The line and N pass through it, PE goes past."
     },
     "isolator": {
       "name": "Switch-disconnector",
-      "does": "Cuts L and N of the whole consumer unit by hand. It does not react to a short circuit or an overload."
+      "does": "The main switch. Cuts L and N by hand and does not react to a short or an overload by itself."
     },
     "mcb": {
       "name": "Circuit breaker",
-      "does": "Switches the circuit off on a short circuit and on a long overload. The letter says how quickly it reacts to a short, the number is the rated current."
+      "does": "Switches a circuit off on a short and a long overload. In B16 the letter is the characteristic, the number the rated current."
     },
     "mcb3": {
       "name": "Three-pole circuit breaker",
-      "does": "Protects three lines at once: trouble on one switches off all three."
+      "does": "Three poles on one lever. A short on one line switches off all three."
     },
     "fuse": {
       "name": "Fuse gG",
-      "does": "The wire inside melts on a short circuit or an overload. After that the fuse link is replaced with a new one."
+      "does": "The element in the link melts on a short or an overload. The link is replaced with a new one of the same kind."
     },
     "rcd2": {
       "name": "Two-pole residual-current device",
-      "does": "Compares the current in L and N. When the difference reaches 30 mA, some current is escaping another way and the device switches off."
+      "does": "Compares the current in L with that in N. It trips when the difference reaches 30 mA, as that much escapes to earth."
     },
     "rcd4": {
       "name": "Four-pole residual-current device",
-      "does": "The same for three lines and N: the currents in all conductors should add up to zero."
+      "does": "Watches that the currents in L1, L2, L3 and N add up to zero. It trips at a difference of 30 mA."
+    },
+    "spd": {
+      "name": "Surge protective device",
+      "does": "Joins L and N to PE for microseconds when the voltage jumps. Normally it does not conduct."
+    },
+    "phaseLamps": {
+      "name": "Phase presence lamps",
+      "does": "Three lamps on the rail, one each for L1, L2 and L3. A dark one points at the missing line."
     },
     "busN": {
       "name": "N bar",
-      "does": "Collects the neutral conductors. All its terminals are joined."
+      "does": "Gathers the blue N conductors of one group of circuits. Its terminals are joined."
     },
     "busPE": {
       "name": "PE bar",
-      "does": "Collects the protective conductors. All its terminals are joined."
+      "does": "Gathers the green and yellow PE conductors of all circuits. Its terminals are joined."
     },
     "rail": {
       "name": "TH 35 rail",
       "does": "The metal strip in a consumer unit that modular devices clip onto."
     },
-    "joint3": {
-      "name": "Connector for 3 wires",
-      "does": "Joins three wires in a junction box. All its terminals are joined."
-    },
-    "joint5": {
-      "name": "Connector for 5 wires",
-      "does": "Joins five wires in a junction box. All its terminals are joined."
+    "joint": {
+      "name": "Installation connector",
+      "does": "Joins 2 to 8 cores of the same role in a box. All its ways are connected together."
     },
     "switch1": {
       "name": "One-way switch",
@@ -200,7 +236,7 @@
     },
     "switch2": {
       "name": "Two-gang switch",
-      "does": "Two rockers with a common L terminal. Each rocker switches its own part of the lamp."
+      "does": "Two rockers with a common terminal L. Each switches its own group of bulbs."
     },
     "switchTwoWay": {
       "name": "Two-way switch",
@@ -208,15 +244,15 @@
     },
     "switchInter": {
       "name": "Intermediate switch",
-      "does": "Swaps the two wires that run between two-way switches. It adds one more place to switch from."
+      "does": "Swaps two wires between two-way switches. Adds a third and further place of control."
     },
     "push": {
       "name": "Bell push",
-      "does": "Joins its terminals only while somebody holds it."
+      "does": "Joins terminals 1 and 2 only while it is pressed."
     },
     "dimmer": {
       "name": "Dimmer",
-      "does": "Lowers the voltage at the lamp, so it shines less. The lamp in the simulation is a filament one."
+      "does": "Takes the place of a switch and sets the brightness. In the simulation it controls a filament lamp."
     },
     "motion": {
       "name": "Motion sensor",
@@ -224,11 +260,11 @@
     },
     "socket": {
       "name": "Socket with earth",
-      "does": "Has terminals L, N and PE. In the simulation you choose which appliance is plugged in."
+      "does": "Terminals L, N and PE. From the front with the pin up, the line is on the left."
     },
     "lamp": {
       "name": "Lamp",
-      "does": "A fitting with a metal case, so it has a PE terminal too. It shines when there is voltage between L and N."
+      "does": "A fitting in a metal case, so it has a PE terminal. It shines when there is voltage between L and N."
     },
     "chandelier": {
       "name": "Ceiling light with two groups",
@@ -236,19 +272,19 @@
     },
     "heater": {
       "name": "Heater",
-      "does": "A powerful load in a metal case. You can set an insulation fault in it."
+      "does": "A large load in a metal case. You can give it a leak or a short to the case."
     },
     "motor": {
       "name": "Three-phase motor",
-      "does": "Runs only when it has all three lines. The case is joined to PE."
+      "does": "Starts when U, V and W get three different lines. Its case is joined to PE."
     },
     "relay": {
       "name": "Relay",
-      "does": "The coil A1, A2 moves the contact: 11 joins 14 instead of 12."
+      "does": "The coil A1–A2 moves the contact: 11 leaves 12 and joins 14."
     },
     "stairTimer": {
       "name": "Stairwell timer",
-      "does": "A short pulse on S switches the light on for the set time. Terminal marks differ between makers."
+      "does": "A pulse on S turns the light on for the set time. The marks of the terminals depend on the maker."
     },
     "contactor": {
       "name": "Contactor",
@@ -264,7 +300,7 @@
     },
     "battery": {
       "name": "Battery",
-      "does": "A source of direct current. The long line in its symbol is the plus."
+      "does": "A source of direct current, 9 V or 4.5 V. The longer line of the symbol is plus."
     },
     "resistor": {
       "name": "Resistor",
@@ -272,7 +308,7 @@
     },
     "led": {
       "name": "LED",
-      "does": "Shines when current flows from plus to minus. Without a resistor the current grows too much and the LED fails."
+      "does": "Shines when current flows from plus to minus. Always with a resistor, as it does not limit the current itself."
     },
     "button": {
       "name": "Push button",
@@ -286,7 +322,7 @@
   "params": {
     "curve": "Characteristic",
     "rating": "Rated current",
-    "level": "Level",
+    "level": "Brightness",
     "hold": "Light stays on for",
     "device": "Appliance plugged in",
     "fault": "Fault",
@@ -294,7 +330,8 @@
     "time": "Time",
     "volts": "Voltage",
     "ohms": "Resistance",
-    "colour": "Colour"
+    "colour": "Colour",
+    "ways": "Number of ways"
   },
   "values": {
     "device": {
@@ -327,9 +364,10 @@
   "bench": {
     "title": "Circuit bench",
     "intro": "Pick a part, then tap one terminal and another: a wire appears. Switch devices by clicking their lever or rocker.",
-    "loading": "The bench starts once its script has loaded. With scripts turned off the circuits will not run, but the rest of the site will.",
+    "loading": "The bench starts once its script has loaded. Without scripts you cannot wire a circuit, but all texts and drawings work.",
     "board": "Circuit board. Up and down arrows choose a part, left and right its terminal, Enter connects or switches, Delete removes.",
     "boardRole": "circuit board",
+    "dock": "Undo, remove and view",
     "toolbar": "Board tools",
     "palette": "Parts",
     "paletteHint": "Click to put it on the board, or drag it.",
@@ -352,8 +390,8 @@
     "tabTask": "Task",
     "examples": "Examples",
     "example": "Load: {name}",
-    "nothing": "I see no mistakes in this circuit. That only means the simulation found none.",
-    "waitingForWires": "Join the first terminals and a description of what happens in the circuit will appear here.",
+    "nothing": "The simulation found no mistakes. That is about the drawing, not about a real installation.",
+    "waitingForWires": "Join the first two terminals. You will see here what works, what tripped and why.",
     "works": "works",
     "off": "does not work",
     "worksList": "Loads",
@@ -363,7 +401,7 @@
     "current": "carries {amps} A",
     "noCurrent": "carries no current",
     "connections": "List of connections",
-    "connectionsNote": "The list says the same as the drawing.",
+    "connectionsNote": "The same circuit as in the drawing, written in words.",
     "noConnections": "There are no wires yet.",
     "newConnection": "New connection",
     "from": "From terminal",
@@ -403,7 +441,7 @@
     "saveName": "Name of the circuit",
     "saveNow": "Save",
     "saved": "Saved circuits",
-    "savedNone": "Nothing here yet. The current circuit is remembered by itself.",
+    "savedNone": "There are no saved circuits yet. The current one saves itself.",
     "load": "Load",
     "share": "Share",
     "copyLink": "Copy a link to the circuit",
@@ -442,10 +480,10 @@
     "find": "Find a part",
     "noPart": "There is no such part.",
     "startTitle": "Where to start?",
-    "startText": "Open a finished circuit and see what happens when you change something. Or take a supply from the list of parts and build from nothing.",
+    "startText": "Open a ready circuit and change one thing in it. Or choose a supply from the list of parts and build from scratch.",
     "tipParts": "Choose a part from the list and it appears on the board.",
     "tipWires": "Tap a terminal on one part, then one on another. That makes a wire.",
-    "tipUse": "Click the levers and rockers on the devices. Wires move when current flows.",
+    "tipUse": "Click the levers and rockers of the devices. Where current flows, the dashes on the wires move.",
     "wireLabel": "Wire",
     "aboutPart": "Description and photos",
     "quick": "Quick actions",
@@ -480,7 +518,7 @@
     },
     "shortLPE": {
       "title": "{parts} tripped: L and PE shorted",
-      "why": "The line touched the protective conductor or an earthed case and {amps} A flowed. Thanks to PE the breaker noticed at once.",
+      "why": "The line touched the protective conductor or an earthed case and {amps} A flowed. Thanks to PE the breaker acted at once.",
       "fix": "Check that L and PE are not swapped and that the load has no fault."
     },
     "shortLL": {
@@ -520,8 +558,8 @@
     },
     "tripOverload": {
       "title": "{parts} tripped: overload",
-      "why": "The loads drew {amps} A together, longer than allowed and more than the circuit can carry. In a real breaker this takes from seconds to an hour; here we shortened it.",
-      "fix": "Give the large loads separate circuits. A bigger breaker on the same cable is not a solution."
+      "why": "The loads drew {amps} A together, more than the rating of the breaker. A real breaker needs from a few seconds to an hour for that; the time is shortened here.",
+      "fix": "Put the large loads on separate circuits. Do not fit a larger breaker to the same cable."
     },
     "neutralEarthJoined": {
       "title": "N and PE are joined",
@@ -540,7 +578,7 @@
     },
     "earthOnNeutral": {
       "title": "The case of {parts} is joined to N",
-      "why": "If the N conductor breaks, the full voltage appears on the case.",
+      "why": "In a three-wire installation the working current runs through the case, and when N breaks the case gets 230 V.",
       "fix": "Join the PE terminal only to the green and yellow protective conductor."
     },
     "earthOnLine": {
@@ -555,7 +593,7 @@
     },
     "swapped": {
       "title": "L and N swapped at {parts}",
-      "why": "The load works, but the line is on the terminal that should be safe after switching off.",
+      "why": "The device works, but once switched off the line may stay on terminal N and on the thread of the lamp holder.",
       "fix": "Swap the two wires at this part."
     },
     "noLine": {
@@ -565,7 +603,7 @@
     },
     "noNeutral": {
       "title": "No N reaches {parts}",
-      "why": "Current needs a way back, and terminal {terminal} is free.",
+      "why": "The current has no way back, as terminal {terminal} is free.",
       "fix": "Join it to N of the supply with a blue wire."
     },
     "noBreaker": {
@@ -620,7 +658,7 @@
     },
     "batteryShort": {
       "title": "Battery {parts} is shorted",
-      "why": "Plus and minus are joined without a load. The battery heats up and drains quickly.",
+      "why": "Plus and minus are joined with no load. The battery heats up and drains in a few minutes.",
       "fix": "Remove the wire that joins the poles directly."
     },
     "overload": {
@@ -635,7 +673,7 @@
     },
     "colourGreenLive": {
       "title": "A green and yellow wire carries current",
-      "why": "This colour is reserved for the protective conductor. One day somebody will trust it and touch the line. Concerns: {parts}.",
+      "why": "Green and yellow may be used for PE and PEN only. The next person will take this wire for safe and touch the line. It concerns: {parts}.",
       "fix": "Use brown, black or grey for the line and blue for N."
     },
     "colourLine": {
@@ -655,7 +693,7 @@
     },
     "cableTooThin": {
       "title": "The cable after {parts} is too thin",
-      "why": "A {mm2} mm² cable in a conduit on a wall carries about {capacity} A for long, and {rating} lets more through. The cable overheats before anything trips.",
+      "why": "A {mm2} mm² cable in conduit on a wall carries about {capacity} A for long, and {rating} lets more through. The insulation overheats before the device acts.",
       "fix": "Use a thicker cable or a smaller breaker."
     },
     "belowMinimum": {
@@ -665,8 +703,10 @@
     }
   },
   "lessonUi": {
+    "parts": "Parts in this task",
+    "position": "Task {n} of {all}",
     "heading": "Tasks",
-    "intro": "The parts are already on the board, the wires are missing. A task tests how the circuit works, not whether it looks like a model answer, so every correct wiring counts.",
+    "intro": "The parts lie on the board, the wires are missing. What is checked is how the circuit works in every position of the switches, so every correct wiring passes.",
     "progress": "{done} of {all} done",
     "done": "done",
     "open": "Open",
@@ -706,7 +746,8 @@
       "level": "Level",
       "time": "Time",
       "state": "State"
-    }
+    },
+    "partsNote": "On the left the symbol from the plan of a flat, on the right the one from a diagram. The name leads to the description, the terminals and photographs."
   },
   "home": {
     "waiting": "The lamp is waiting for the line.",
@@ -720,17 +761,17 @@
     "lessonsText": "Listed as in a consumer unit: number, name, level. Your progress is kept in your browser.",
     "lessonsAll": "See all tasks",
     "planTitle": "What is in the walls of a flat",
-    "planText": "Pick a room on the plan and see what it requires: separate circuits, bathroom zones, the height of the bell push.",
+    "planText": "Choose a room. You will see which circuits it needs, where the zones of a bathroom are and how high the bell push is.",
     "planLabel": "Plan of a flat with the installation marked",
     "knowledgeTitle": "Before you reach for a wire",
-    "knowledgeText": "Eight short chapters. Every number has a source and the date it was checked.",
+    "knowledgeText": "Thirteen chapters, from voltage to cables in the ground. Numbers and rules come with their source.",
     "toolsTitle": "Work it out and look it up",
-    "toolsText": "The calculators show the formula and your numbers in it, the atlas puts a device beside its symbol.",
+    "toolsText": "The calculators show the formula with the numbers put in. The atlas has the installation and the circuit symbol of every part.",
     "aboutTitle": "Who makes this, and what it costs",
-    "aboutText": "Obwodnik is made by Dawid Olko, who trained as an electrician at a technical school and now writes software. The site is free, with no ads, accounts or tracking, and its code is open.",
+    "aboutText": "Obwodnik is made by Dawid Olko, who finished an electrical technical school and is a programmer today. Technical review notes came from Łukasz Karpiński, BEng. The site is free, with no ads, accounts or tracking, and its code is open.",
     "aboutLink": "How the simulation works and what it leaves out",
     "partsTitle": "Meet the parts before you wire them",
-    "partsText": "Each one has a page of its own: where you meet it, which conductor goes where, the mistake people make most often and what it looks like in real photographs.",
+    "partsText": "For every part: where it is mounted, which wire goes to which terminal, how to check it, the usual mistake, both symbols and photographs.",
     "partsAll": "See all parts ({n})",
     "toLessonsShort": "Start the first task",
     "puzzleTitle": "One wire is missing.",
@@ -744,7 +785,7 @@
     "boardAlt": "An open domestic consumer unit: three rows of devices on rails, bars with blue and with green and yellow wires."
   },
   "knowledge": {
-    "intro": "Eight chapters, from voltage to measurements. Read them in order or go straight to what you need.",
+    "intro": "Thirteen chapters, from voltage to measurements and faults. Each has drawings, symbols and sources.",
     "more": "Close at hand",
     "checked": "Sources checked {date}",
     "sources": "Sources of this chapter",
@@ -757,20 +798,20 @@
     "photos": "What it really looks like"
   },
   "symbols": {
-    "intro": "Thirty-five parts that make up a home installation and the first battery circuits. Open a card to turn the model, read the names of the terminals and see the real device.",
-    "looks": "appearance",
-    "symbol": "symbol",
+    "intro": "Thirty-seven parts of a home installation and of battery circuits. On the page of a part: a model to turn, both symbols, terminals, wiring, checking and photographs.",
+    "looks": "on the bench",
+    "symbol": "in the diagram of the bench",
     "terminals": "Terminals",
     "none": "no terminals",
-    "stateNote": "A symbol is drawn at rest: without voltage and with switches off. The drawings are the site's own, in the manner known from the EN 60617 series, but not a copy of it.",
+    "stateNote": "The symbols are drawn at rest: no voltage, contacts open. Their shapes follow this table:",
     "find": "Find a part",
     "found": "Matching parts: {n}",
     "noneFound": "No part matches this word.",
     "open": "Description and photos",
-    "uses": "Where it is used",
-    "wiring": "How it is wired",
+    "uses": "What it is for",
+    "wiring": "How to connect it",
     "mistake": "The most common mistake",
-    "look": "How to recognise the real one",
+    "look": "How to recognise it",
     "photos": "Real photographs",
     "photosNote": "The photographs come from Wikimedia Commons and were scaled down. The caption leads to the original and the licence.",
     "photoBy": "Author: {author}, licence {licence}",
@@ -780,12 +821,26 @@
     "source": "Source",
     "previous": "Previous part",
     "next": "Next part",
-    "title": "{name}: what it does, wiring | Obwodnik",
-    "description": "Turn the 3D model, check the terminals and see photographs.",
+    "title": "{name}: symbol and wiring | Obwodnik",
+    "description": "Symbols, terminals, checking, the usual mistake and photographs.",
     "tryIt": "Try it on the bench",
     "group": "Kind",
     "original": "original",
-    "drawn": "On a diagram and on the bench"
+    "drawn": "How it looks on the bench",
+    "printed": "Symbol on a plan and in a diagram",
+    "onPlan": "Installation symbol",
+    "onCircuit": "Circuit symbol",
+    "code": "IEC 60617, no. {code}",
+    "inBoard": "A plan shows the whole consumer unit, no. 11-12-07",
+    "agreed": "An agreed mark, explained in the key of the plan",
+    "noPlan": "This part is not drawn on the plan of a building.",
+    "noCircuit": "A mechanical part, with no symbol in a circuit.",
+    "sizes": "Sizes",
+    "ways": "{n}-way",
+    "check": "How to check it",
+    "chapter": "More in the chapter",
+    "table": "Table of symbols",
+    "tableText": "The installation symbol stands on the plan of a flat and says where an accessory is. The circuit symbol stands in a diagram and says what it joins."
   },
   "calculators": {
     "intro": "Type your numbers and the result changes at once. Below each one is the formula with your numbers in it, so you can check it on paper.",
@@ -875,12 +930,12 @@
     }
   },
   "glossary": {
-    "intro": "Terms that come back in the tasks and chapters. The Polish name stands beside the English one, because Polish drawings and labels use it.",
+    "intro": "Terms from the tasks and chapters, in English and Polish, as Polish drawings and catalogues use the Polish ones.",
     "find": "Find a term",
     "none": "There is no such term."
   },
   "support": {
-    "intro": "Obwodnik has no ads, no paid parts and collects no data. It runs on its author's time.",
+    "intro": "Obwodnik is free and has no ads. It lives on the time of its author.",
     "github": "GitHub Sponsors",
     "githubText": "Once or every month, in any currency.",
     "coffee": "buycoffee.to",
@@ -902,8 +957,13 @@
     "basics": "Basics",
     "conductors": "Conductors and colours",
     "protection": "Protection",
+    "surge-protection": "Surge protection",
+    "energy-meter": "Energy meter",
     "consumer-unit": "Consumer unit",
+    "phase-lamps": "Phase presence lamps",
     "rooms": "Rooms",
+    "accessories": "Flush and surface accessories",
+    "underground-cables": "Cables in the ground",
     "measurements": "Measurements",
     "faults": "Faults",
     "tools": "Tools"
@@ -912,8 +972,13 @@
     "basics": "Voltage, current, resistance, power",
     "conductors": "Colours, sizes and routes",
     "protection": "Breakers, PE and earthing systems",
+    "surge-protection": "Types 1, 2, 3 and short leads",
+    "energy-meter": "Pre-meter protection and seals",
     "consumer-unit": "Order of devices and circuits",
+    "phase-lamps": "What they show and how to wire them",
     "rooms": "Kitchen, bathroom, living rooms",
+    "accessories": "Boxes, fitting and IP degrees",
+    "underground-cables": "Depth, sand, tape and distances",
     "measurements": "Who measures what, and when",
     "faults": "Symptoms, causes, limits",
     "tools": "Testers, meters, connectors"
@@ -937,5 +1002,20 @@
   "photoCredits": {
     "title": "Authors of the photographs",
     "text": "All photographs of devices come from Wikimedia Commons. They were scaled down and saved as WebP, and are otherwise unchanged. The MIT licence of the site’s code does not cover them: each has its own."
+  },
+  "credit": {
+    "line": "Technical review notes: Łukasz Karpiński, BEng",
+    "title": "Technical review notes",
+    "name": "Łukasz Karpiński, BEng",
+    "alt": "Portrait of Łukasz Karpiński, BEng",
+    "text": "In December 2026 the electrical engineer Łukasz Karpiński looked through the site and sent a list of remarks. We worked them into the site:",
+    "list": [
+      "installation symbols of switches drawn anew, with circuit symbols beside them,",
+      "the side of the line in a socket, the PE to N bridge in a TN-C system and a socket controlled by a switch,",
+      "one installation connector in five sizes,",
+      "the earth right at the point where PEN is split in the TN-C-S drawing,",
+      "new chapters: the meter, surge protection, flush and surface accessories, cables in the ground, phase lamps."
+    ],
+    "limit": "The remarks concerned the places named here. They are not an acceptance or approval of the whole site, and the author answers for its content."
   }
 }

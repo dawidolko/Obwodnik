@@ -16,7 +16,7 @@
     stateText,
   } from '../../lib/describe.ts';
   import type { Lang } from '../../lib/site.ts';
-  import { CATALOG, param } from '../../lib/sim/index.ts';
+  import { CATALOG, specOf, param } from '../../lib/sim/index.ts';
   import type { BenchModel } from './model.svelte.ts';
 
   let { model, t, lang }: { model: BenchModel; t: BenchTexts; lang: Lang } = $props();
@@ -101,11 +101,11 @@
         </button>
       {/if}
     </div>
-    {#if CATALOG[part.type].terminals.length > 0}
+    {#if specOf(part).terminals.length > 0}
       <details class="ends">
         <summary>{t.bench.endsOf}</summary>
         <dl>
-          {#each CATALOG[part.type].terminals as terminal (terminal.id)}
+          {#each specOf(part).terminals as terminal (terminal.id)}
             {@const [name, connects] = t.ends[part.type][terminal.id]!}
             <div>
               <dt><b>{terminal.mark}</b> {name}</dt>
@@ -141,6 +141,9 @@
 {/if}
 
 <style>
+  select {
+    max-width: 100%;
+  }
   .box {
     padding: 0.7rem 0.9rem 0.9rem;
     background: var(--plate);
@@ -188,7 +191,8 @@
   }
   summary {
     width: fit-content;
-    min-height: 1.9rem;
+    min-height: var(--control);
+    padding-block: 0.6rem;
     font-weight: 640;
     cursor: pointer;
   }
@@ -219,13 +223,5 @@
     display: block;
     font-size: 0.92rem;
     color: var(--ink-soft);
-  }
-  select {
-    min-height: 2.75rem;
-    max-width: 100%;
-    padding: 0.3rem 0.5rem;
-    border: 1.5px solid var(--edge);
-    border-radius: var(--radius-low);
-    background: var(--plate);
   }
 </style>

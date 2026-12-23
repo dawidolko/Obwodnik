@@ -140,11 +140,54 @@ export const TERMINALS: Record<PartType, Record<string, Both>> = {
   fuse: { i1: LINE_IN, o1: LINE_OUT },
   rcd2: TWO_POLE,
   rcd4: { ...THREE_POLE, ni: N_IN, no: N_OUT },
+  meter: {
+    li: both(
+      ['Wejście fazy', 'Przewód fazowy za zabezpieczeniem przedlicznikowym'],
+      ['Line in', 'The line conductor after the pre-meter protection'],
+    ),
+    ni: both(
+      ['Wejście neutralnego', 'Niebieski N od strony zasilania'],
+      ['Neutral in', 'Blue N from the supply side'],
+    ),
+    lo: both(
+      ['Wyjście fazy', 'Przewód fazowy do rozłącznika głównego w rozdzielnicy'],
+      ['Line out', 'The line conductor to the main switch of the consumer unit'],
+    ),
+    no: both(
+      ['Wyjście neutralnego', 'Niebieski N do rozdzielnicy'],
+      ['Neutral out', 'Blue N to the consumer unit'],
+    ),
+  },
+  spd: {
+    L: both(
+      ['Faza', 'Krótki przewód od wyjścia rozłącznika głównego'],
+      ['Line', 'A short wire from the outgoing side of the main switch'],
+    ),
+    N: both(
+      ['Neutralny', 'Krótki niebieski przewód od wyjścia rozłącznika głównego'],
+      ['Neutral', 'A short blue wire from the outgoing side of the main switch'],
+    ),
+    PE: both(
+      ['Uziemienie', 'Najkrótszą prostą drogą do szyny PE połączonej z główną szyną uziemiającą'],
+      ['Earth', 'The shortest straight way to the PE bar joined to the main earthing bar'],
+    ),
+  },
+  phaseLamps: {
+    ...Object.fromEntries(
+      ['1', '2', '3'].map((n) => [
+        `L${n}`,
+        both(
+          [`Faza L${n}`, `Przewód L${n} przez własne zabezpieczenie do 6 A`],
+          [`Line L${n}`, `Conductor L${n} through its own protection of up to 6 A`],
+        ),
+      ]),
+    ),
+    N: NEUTRAL,
+  },
   busN: ways(6, BAR('N')),
   busPE: ways(6, BAR('PE')),
   rail: {},
-  joint3: ways(3, CLAMP),
-  joint5: ways(5, CLAMP),
+  joint: ways(8, CLAMP),
   switch1: { L: LINE, '1': TO_LAMP },
   switch2: {
     L: LINE,

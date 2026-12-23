@@ -11,6 +11,27 @@ export interface Source {
   gives: Record<Lang, string>;
 }
 
+/* Opened or read again for the chapters added after the review. */
+const LATER = '2026-12-23';
+const READ_LATER = new Set([
+  'building',
+  'grid',
+  'measuring',
+  'networks',
+  'symbols',
+  'rst',
+  'dehn',
+  'phoenix',
+  'stoen',
+  'fif',
+  'cables',
+  'enea',
+  'boxes',
+  'elbud',
+  'legrand',
+]);
+export const checkedOn = (id: string): string => (READ_LATER.has(id) ? LATER : CHECKED);
+
 export const CHECKED = '2026-12-21';
 
 const source = (
@@ -31,11 +52,11 @@ export const SOURCES = {
     'https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf',
     [
       'Rozporządzenie w sprawie warunków technicznych, jakim powinny odpowiadać budynki',
-      'Osobne N i PE, wyłączniki różnicowoprądowe i nadprądowe, osobne obwody, trasy i tynk nad przewodami, dzwonek, pomiary przed użytkowaniem (§ 187, 191 do 194, 382).',
+      'Osobne N i PE, wyłączniki, ochrona przeciwprzepięciowa, miejsce licznika, osobne obwody, trasy i tynk nad przewodami, dzwonek, pomiary przed użytkowaniem (§ 187, 189, 191 do 194, 382).',
     ],
     [
       'Regulation on the technical conditions for buildings (Poland)',
-      'Separate N and PE, residual-current devices and circuit breakers, separate circuits, cable routes and plaster cover, doorbell, measurements before use (§ 187, 191 to 194, 382).',
+      'Separate N and PE, protective devices, surge protection, the place of the meter, separate circuits, cable routes and plaster cover, doorbell, measurements before use (§ 187, 189, 191 to 194, 382).',
     ],
   ),
   qualifications: source(
@@ -85,11 +106,11 @@ export const SOURCES = {
     'https://eli.gov.pl/api/acts/DU/2023/819/text.html',
     [
       'Rozporządzenie w sprawie funkcjonowania systemu elektroenergetycznego',
-      'Napięcie 230/400 V, częstotliwość 50 Hz i dopuszczalne odchylenia.',
+      'Napięcie 230/400 V, częstotliwość 50 Hz, dopuszczalne odchylenia, zabezpieczenie główne w warunkach przyłączenia.',
     ],
     [
       'Regulation on the operation of the power system (Poland)',
-      'Voltage 230/400 V, frequency 50 Hz and the permitted deviations.',
+      'Voltage 230/400 V, frequency 50 Hz, the permitted deviations, the main protection in the connection terms.',
     ],
   ),
   eti: source(
@@ -133,11 +154,11 @@ export const SOURCES = {
     'https://sep.com.pl/opracowania/opracowania_wykonywanie_pomiarow2009.pdf',
     [
       'SEP, wykonywanie pomiarów w instalacjach',
-      'Zakres i warunki pomiarów, rezystancja izolacji, pętla zwarcia, łączniki w przewodach fazowych.',
+      'Zakres i warunki pomiarów, izolacja, pętla zwarcia, łączniki w przewodach fazowych, faza na lewym styku gniazda, kolejność PEN i mostka w układzie TN-C.',
     ],
     [
       'SEP (Association of Polish Electrical Engineers), carrying out measurements',
-      'Scope and conditions of measurements, insulation resistance, fault loop, switches in line conductors.',
+      'Scope and conditions of measurements, insulation, fault loop, switches in line conductors, the line on the left contact of a socket, the order of PEN and the bridge in TN-C.',
     ],
   ),
   rcdUse: source(
@@ -204,6 +225,138 @@ export const SOURCES = {
     [
       'ABB, frequently asked questions about RCCBs',
       'How often to press the TEST button where no local rule says so.',
+    ],
+  ),
+  symbols: source(
+    'INPE nr 144, na stronie Viessmann',
+    'https://www.viessmann.edu.pl/wp-content/uploads/RT4_Zalacznik_ELEKTRYKA_Symbole_graficzne-_wg_PN-EN-60617.pdf',
+    [
+      'Symbole graficzne według PN-EN 60617, tablica INPE',
+      'Kształt i numery symboli instalacyjnych (część 11) i obwodowych.',
+    ],
+    [
+      'Graphical symbols after PN-EN 60617, a table of INPE',
+      'The shape and numbers of installation symbols (part 11) and circuit symbols.',
+    ],
+  ),
+  rst: source(
+    'RST, dr inż. Tomasz Maksimowicz',
+    'https://rst.pl/jak-przylaczyc-ogranicznik-przepiec/',
+    [
+      'Jak przyłączyć ogranicznik przepięć',
+      'Typy 1 i 2, kolejność aparatów, przekroje 16 i 6 mm², kiedy nie dobezpieczać.',
+    ],
+    [
+      'How to connect a surge protective device',
+      'Types 1 and 2, the order of devices, 16 and 6 mm² conductors, when back-up protection is not needed.',
+    ],
+  ),
+  dehn: source(
+    'DEHN',
+    'https://strefaklienta.dehn.pl/pliki/publikacje/ds327_producenci_rozdzielnic_pl.pdf',
+    [
+      'DEHN, materiały dla producentów rozdzielnic',
+      'Długość przewodów przyłączeniowych: do 0,5 m, nigdy ponad 1 m.',
+    ],
+    [
+      'DEHN, material for makers of switchboards',
+      'Length of the connecting leads: up to 0.5 m, never over 1 m.',
+    ],
+  ),
+  phoenix: source(
+    'Phoenix Contact, elektro.info',
+    'https://kursy.elektro.info.pl/wp-content/uploads/2020/06/Ograniczniki_przepiec_w_praktyce.pdf',
+    [
+      'Ograniczniki przepięć w praktyce',
+      'Napięcie na długich przewodach, największe zabezpieczenie wstępne, układ V.',
+    ],
+    [
+      'Surge protective devices in practice',
+      'Voltage on long leads, the largest upstream protection, the V connection.',
+    ],
+  ),
+  stoen: source(
+    'Stoen Operator, 2022',
+    'https://eon.pl/-/media/Przetargi/PZ-10472/Zalacznik-nr-3-do-SIWZ---wytyczne-dla-ukladow-pomiarowych.ashx',
+    [
+      'Stoen Operator, wytyczne przyłączy i układów pomiarowych',
+      'Plombowanie, selektywność zabezpieczeń przedlicznikowych, ograniczniki przed licznikiem. Dotyczy sieci w Warszawie.',
+    ],
+    [
+      'Stoen Operator, guidelines for connections and metering',
+      'Seals, selectivity of pre-meter protection, surge devices before the meter. It covers the network in Warsaw.',
+    ],
+  ),
+  fif: source(
+    'F&F Filipowski',
+    'https://fif.com.pl/pliki/0/878/lk-713k-instrukcja-obslugi.pdf',
+    [
+      'F&F, instrukcja lampki sygnalizacyjnej LK-713K',
+      'Zabezpieczenie do 6 A, pobór prądu, przekrój przewodów, montaż.',
+    ],
+    [
+      'F&F, manual of the LK-713K phase lamp',
+      'Protection of up to 6 A, current drawn, conductor size, mounting.',
+    ],
+  ),
+  cables: source(
+    'Zakłady Kablowe BITNER',
+    'https://bitner.com.pl/baza-wiedzy/ukladanie-kabli-w-ziemi-na-podstawie-normy-n-sep-e-004-wybrane-aspekty/',
+    [
+      'Bitner, układanie kabli w ziemi według N SEP-E-004',
+      'Głębokości, warstwy piasku, kolor i położenie folii, oznaczniki.',
+    ],
+    [
+      'Bitner, laying cables in the ground after N SEP-E-004',
+      'Depths, layers of sand, colour and position of the tape, markers.',
+    ],
+  ),
+  enea: source(
+    'Enea Operator, 2025',
+    'https://www.operator.enea.pl/media/2710/elektroenergetyczne-linie-kablowe-niskiego-napiecia-obowiazuje-od-01102025pdf.pdf',
+    [
+      'Enea Operator, linie kablowe niskiego napięcia',
+      'Głębokość w terenie rolnym i leśnym, odległości od kabli i rurociągów za N SEP-E-004:2004.',
+    ],
+    [
+      'Enea Operator, low-voltage cable lines',
+      'Depth in farmland and forest, distances from cables and pipes after N SEP-E-004:2004.',
+    ],
+  ),
+  boxes: source(
+    'Napięcie, Piotr Bibik',
+    'https://www.napiecie.salama.pl/puszka-instalacja-elektryczna/',
+    [
+      'Puszka, element oprzewodowania budynku',
+      'Co znaczy standard 60 mm, głębokości puszek, osadzanie i pierścienie dystansowe.',
+    ],
+    [
+      'The box as part of the wiring of a building',
+      'What the 60 mm standard means, depths of boxes, setting them and spacer rings.',
+    ],
+  ),
+  elbud: source(
+    'Elbud Impex',
+    'https://www.elbud-impex.com.pl/puszki-elektryczne-rodzaje-dobor-montaz/',
+    [
+      'Puszki elektryczne: rodzaje, dobór i montaż',
+      'Rodzaje puszek, stopnie IP44 i IP55, dławnice, złączki do drutu i linki.',
+    ],
+    [
+      'Electrical boxes: kinds, choice and mounting',
+      'Kinds of boxes, IP44 and IP55, glands, connectors for solid and stranded cores.',
+    ],
+  ),
+  legrand: source(
+    'Legrand',
+    'https://assets.legrand.com/pim/NP-FT-GT/LE10060_PL.pdf',
+    [
+      'Legrand, instrukcja zestawu Céliane with Netatmo',
+      'Gniazdo sterowane łącznikiem jako zwykły przypadek instalacji.',
+    ],
+    [
+      'Legrand, manual of the Céliane with Netatmo set',
+      'A socket controlled by a switch as an ordinary case of an installation.',
     ],
   ),
   resistors: source(

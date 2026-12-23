@@ -1,0 +1,71 @@
+---
+/*
+ * One explanatory drawing with its caption. A drawing made of panels puts them
+ * side by side where there is room and one under another on a phone, so the
+ * words in it are never scaled below reading size.
+ */
+import type { FigureId } from '../lib/content/types';
+import { figure } from '../lib/draw/figures';
+import type { Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  id: FigureId;
+  caption: string;
+}
+const { lang, id, caption } = Astro.props;
+const drawing = figure(id, lang);
+const width = Number(drawing.viewBox.split(' ')[2] ?? 0);
+---
+
+<figure class={`drawing drawing-${id}`}>
+  {drawing.panels ? (
+    <div class="panels" role="img" aria-label={drawing.label} data-count={drawing.panels.length}>
+      {drawing.panels.map((panel) => (
+        <svg viewBox={panel.viewBox} aria-hidden="true" set:html={panel.inner} />
+      ))}
+    </div>
+  ) : (
+    <svg
+      viewBox={drawing.viewBox}
+      role="img"
+      aria-label={drawing.label}
+      class:list={{ narrow: width < 500 }}
+      set:html={drawing.inner}
+    />
+  )}
+  <figcaption set:html={caption} />
+</figure>
+
+<style>
+  figure {
+    margin: 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .narrow {
+    max-width: 34rem;
+  }
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+    gap: 0.8rem;
+  }
+  .panels[data-count='3'] {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  @media (max-width: 34rem) {
+    .panels[data-count='3'] svg {
+      max-width: 19rem;
+      margin-inline: auto;
+    }
+  }
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+  }
+</style>

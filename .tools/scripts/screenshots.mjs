@@ -24,6 +24,13 @@ for (const colorScheme of ['light', 'dark']) {
   await part.screenshot(file(`part-${colorScheme}`));
   await part.context().close();
 
+  const symbols = await open(browser, '/en/symbols/switch-inter/', { colorScheme });
+  await symbols
+    .locator('.pairs')
+    .first()
+    .screenshot(file(`symbols-${colorScheme}`));
+  await symbols.context().close();
+
   const small = await open(browser, '/en/', { colorScheme, ...phone });
   await small.waitForTimeout(1800);
   await small.screenshot(file(`home-phone-${colorScheme}`));
@@ -49,5 +56,13 @@ for (const colorScheme of ['light', 'dark']) {
     await bench.getByRole('button', { name: 'Diagram', exact: true }).click();
   await bench.locator('.bench').screenshot(file(`bench-${colorScheme}`));
   await bench.context().close();
+}
+for (const [page, name] of [
+  ['protection', 'earthing'],
+  ['underground-cables', 'trench'],
+]) {
+  const chapter = await open(browser, `/en/${page}/`, { viewport: { width: 1100, height: 900 } });
+  await chapter.locator(`.drawing-${name}`).screenshot(file(name));
+  await chapter.context().close();
 }
 await browser.close();

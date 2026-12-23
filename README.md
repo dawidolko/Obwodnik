@@ -6,7 +6,7 @@
 
 > Electrical devices to turn in 3D, and circuits you wire on the screen
 
-Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Around the bench there are eighteen guided tasks, eight chapters, an atlas of 35 parts with a 3D model, named terminals and real photographs of each, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
+Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Around the bench there are eighteen guided tasks, thirteen chapters, an atlas of 37 parts with a 3D model, both symbols, named terminals and real photographs, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
 
 [![Deploy](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml)
 ![Astro 7](https://img.shields.io/badge/Astro-7-2f3b52) ![Svelte 5](https://img.shields.io/badge/Svelte-5-2f3b52) ![TypeScript](https://img.shields.io/badge/TypeScript-5-2f3b52) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA_target-16A34A) ![Version](https://img.shields.io/badge/version-1.0.0-blue) ![License](https://img.shields.io/badge/License-MIT-green)
@@ -17,16 +17,19 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 
 ## Features
 
-- **The bench**: 35 parts, from a supply, B and C breakers, fuses and residual-current devices to two-way and intermediate switches, a motion sensor, relay, stairwell timer, contactor, bell with transformer and a low-voltage set. Drag them, or tap one terminal and then another.
+- **The bench**: 37 parts, from a supply, an energy meter, B and C breakers, fuses, residual-current and surge protective devices and phase lamps to two-way and intermediate switches, a motion sensor, relay, stairwell timer, contactor, bell with transformer and a low-voltage set. Drag them, or tap one terminal and then another.
 - **A simulation, not an answer key**: nodal analysis of the whole circuit, devices that react to current, leakage and coil voltage, and a separate check for faults that work, such as a switch in the neutral or a missing earth.
-- **Two drawings of one circuit**: the devices as they look and a diagram with standard-style symbols.
+- **Two drawings of one circuit**: the devices as they look and a diagram.
+- **Both symbols of every part**: the installation symbol from a building plan and the circuit symbol from a diagram, drawn to PN-EN 60617 on one scale, with their numbers. They stand on the page of the part, in a table in the atlas, in the chapters and under every task.
+- **Drawings that explain**: earthing systems with the earth right at the PEN split, a cable trench to scale, the way from the service connection to the consumer unit, short leads of a surge device, a socket from the front and its terminals in TN-C and TN-S. On a phone their panels stand one under another.
 - **Eighteen tasks** from a battery and a diode to a two-way circuit, a small consumer unit and a motor with a contactor. Each one tests your own wiring, whatever order you did it in, and gives hints.
 - **Wires as in Poland**: line brown, black or grey, neutral blue, protective green and yellow, in five sizes, routed at right angles.
 - **Mouse, touch, keyboard, text**: the same circuit can be built with any of them, and a list of connections says the same as the drawing.
 - **Keep and share**: undo, saving in the browser, a link that carries the whole circuit, SVG, PNG and print.
 - **Every part in 3D**: a model to turn by hand, with the buttons or the arrow keys. Each terminal has its name and the wire that belongs in it, on the model and in a list beside it.
 - **Real photographs**: 81 pictures of real devices with author and licence, and a real consumer unit on the home page with every device named.
-- **A page for every part**: where it is used, how it is wired, how to recognise the real device, the most common mistake and its symbol.
+- **A page for every part**: what it is for, how it is wired, how to check it, the usual mistake, how to recognise the real device and its symbols.
+- **Reviewed by an engineer**: remarks of Łukasz Karpiński, BEng, from December 2026 are worked into the site and listed on the page about it. They are not an approval of the whole site.
 - **Knowledge with sources**: every number names a source that was opened and the day it was checked.
 - **Works offline** as an installable app, with a light and a dark theme.
 
@@ -39,6 +42,14 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 | A part in 3D, light                                       | A part in 3D, dark                                      |
 | --------------------------------------------------------- | ------------------------------------------------------- |
 | ![The contactor, light theme](docs/readme/part-light.png) | ![The contactor, dark theme](docs/readme/part-dark.png) |
+
+| Symbols on the page of a part, light                                           | Symbols on the page of a part, dark                                          |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| ![Installation and circuit symbol, light theme](docs/readme/symbols-light.png) | ![Installation and circuit symbol, dark theme](docs/readme/symbols-dark.png) |
+
+| Earthing systems                                   | A cable trench to scale                        |
+| -------------------------------------------------- | ---------------------------------------------- |
+| ![Four earthing systems](docs/readme/earthing.png) | ![A trench in section](docs/readme/trench.png) |
 
 | Two-way switching, light                                  | Two-way switching, dark                                 |
 | --------------------------------------------------------- | ------------------------------------------------------- |
@@ -114,6 +125,10 @@ Obwodnik/
 ## Support
 
 Obwodnik is free, without ads and without tracking. You can support it through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko). Corrections from electricians are worth just as much: open an [issue](https://github.com/dawidolko/Obwodnik/issues).
+
+## Credits
+
+Technical review notes: Łukasz Karpiński, BEng.
 
 ## License
 

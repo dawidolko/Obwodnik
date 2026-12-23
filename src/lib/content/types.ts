@@ -3,8 +3,24 @@
  * inline marks are few: **bold**, [words](page) for a link inside the site or
  * an https address, and [^id] for a source from sources.ts.
  */
+import type { PartType } from '../sim/types.ts';
+
 export type FigureId =
-  'waves' | 'cable' | 'earthing' | 'curves' | 'bathroom' | 'protection' | 'plan';
+  | 'waves'
+  | 'cable'
+  | 'earthing'
+  | 'curves'
+  | 'bathroom'
+  | 'protection'
+  | 'plan'
+  | 'socketFront'
+  | 'socketTnc'
+  | 'meterChain'
+  | 'spdPlaces'
+  | 'spdLeads'
+  | 'mounting'
+  | 'trench'
+  | 'phaseLamps';
 
 export type Block =
   | { p: string }
@@ -16,6 +32,7 @@ export type Block =
   | { figure: FigureId; caption: string }
   | { scene: string; caption: string }
   | { formula: string; where: string }
+  | { symbols: PartType[] }
   | { lesson: string };
 
 export interface Article {

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+Technical review, December 2026. Remarks by Łukasz Karpiński, BEng, worked into the site:
+
+- Installation and circuit symbols of every part drawn anew after PN-EN 60617, large, on one scale and with their numbers. They stand side by side on the page of the part, in a table in the atlas, in the chapters and under every task. The symbols on the bench and on the plan of a flat follow them.
+- Socket: the line on the left as recommended practice, the order PEN, protective contact, bridge to N in an old TN-C installation, why the bridge is a fault in TN-S, and a socket controlled by a switch, which the site had wrongly ruled out.
+- One installation connector with 2, 3, 4, 5 or 8 ways in place of two parts. Old links, saved circuits and page addresses still open.
+- In the drawing of TN-C-S the earth hangs from the very point where PEN is split.
+- New chapters: energy meter and pre-meter protection, surge protection, flush and surface-mounted accessories, cables in the ground, phase presence lamps. New parts on the bench, each with a 3D model: energy meter, surge protective device, phase lamps.
+- Texts of all parts written anew with a new section on how to check each one; chapters, tasks, messages and glossary corrected in both languages.
+- Drawings of the chapters fit a phone without scrolling sideways.
+- A section about the reviewer on the page about the site and a line in the footer.
+
+Also since 1.0.0:
+
 - New type: Unbounded for headings and Onest for text, together about 56 kB, in place of Encode Sans.
 - Behind the heroes there is a mounting plate with wires. Light runs along the live and the neutral wire, lamps light up when it passes and the plate glows round the pointer. It stands still for visitors who ask for less motion and rests when it is out of sight.
 - The update notice fits a phone: the words and the close button on one row, "Refresh" over the full width below.

@@ -48,6 +48,7 @@
 
 :root {
   color-scheme: light;
+  --chevron: url('/icons/chevron-ink.svg');
   --text: 'Onest', 'Onest Fallback', Arial, sans-serif;
   --display: 'Unbounded', 'Unbounded Fallback', 'Arial Black', sans-serif;
   --wall: #eceeed;
@@ -88,13 +89,29 @@
   --on-band-soft: #c9d0d4;
   --focus: #0b4fa6;
   --shade: 0 1px 2px rgb(21 25 28 / 0.08), 0 12px 28px -18px rgb(21 25 28 / 0.35);
-  --radius: 12px;
-  --radius-low: 8px;
+  --radius: 14px;
+  --radius-low: 10px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --control: 2.75rem;
+  --control-large: 3.25rem;
+  --key: #aab2b0;
+  --step-small: 0.9375rem;
+  --step-lead: clamp(1.06rem, 1rem + 0.35vw, 1.28rem);
+  --step-h3: clamp(1.08rem, 1.04rem + 0.2vw, 1.18rem);
+  --step-h2: clamp(1.18rem, 1rem + 0.85vw, 1.65rem);
+  --step-h1: clamp(1.45rem, 0.8rem + 3.1vw, 2.75rem);
   --shell: 78rem;
   --band-edge: #87939a;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
+  --chevron: url('/icons/chevron-light.svg');
   --wall: #121517;
   --plate: #1f2529;
   --plate-low: #181c1f;
@@ -129,6 +146,7 @@
   --band: #0c0e10;
   --band-high: #262c31;
   --focus: #ffc933;
+  --key: #06080a;
   --shade: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 30px -18px rgb(0 0 0 / 0.8);
 }
 
@@ -171,15 +189,15 @@ h2 {
   overflow-wrap: break-word;
 }
 h1 {
-  font-size: clamp(1.35rem, 0.72rem + 3.2vw, 2.75rem);
+  font-size: var(--step-h1);
 }
 h2 {
-  font-size: clamp(1.16rem, 1rem + 0.8vw, 1.6rem);
+  font-size: var(--step-h2);
   font-weight: 650;
   line-height: 1.25;
 }
 h3 {
-  font-size: 1.16rem;
+  font-size: var(--step-h3);
   line-height: 1.3;
 }
 p,
@@ -209,6 +227,14 @@ textarea {
   font: inherit;
   color: inherit;
 }
+:root select:not([multiple]) {
+  appearance: none;
+  padding-inline-end: 2.4rem;
+  background-image: var(--chevron);
+  background-position: right 0.85rem center;
+  background-size: 1rem;
+  background-repeat: no-repeat;
+}
 svg {
   max-width: 100%;
 }
@@ -224,7 +250,7 @@ abbr {
   margin-top: 1rem;
 }
 .lead {
-  font-size: clamp(1.08rem, 1rem + 0.35vw, 1.28rem);
+  font-size: var(--step-lead);
   color: var(--ink-soft);
   max-width: 60ch;
 }
@@ -232,7 +258,7 @@ abbr {
   color: var(--ink-soft);
 }
 .small {
-  font-size: 0.94rem;
+  font-size: var(--step-small);
 }
 .hidden-text {
   position: absolute;
@@ -258,52 +284,6 @@ abbr {
   top: 0.75rem;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.1rem;
-  border: 1.5px solid var(--edge);
-  border-radius: var(--radius-low);
-  background: var(--plate);
-  color: var(--ink);
-  font-weight: 620;
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s,
-    translate 0.15s;
-}
-.btn:hover {
-  border-color: var(--ink);
-  background: var(--tint);
-}
-.btn-main {
-  background: var(--main);
-  border-color: var(--ink);
-  color: var(--on-main);
-}
-.btn-main:hover {
-  background: var(--main-high);
-}
-.btn:active {
-  translate: 0 1px;
-}
-.btn:disabled {
-  border-color: var(--line);
-  color: var(--ink-soft);
-  cursor: default;
-}
-.btn-large {
-  min-height: 3.25rem;
-  padding-inline: 1.5rem;
-  font-size: 1.08rem;
-}
-
 /* The graphite ground of the header, the head of a page and the footer. */
 .band {
   --focus: #ffc933;
@@ -312,24 +292,6 @@ abbr {
 }
 .band .soft {
   color: var(--on-band-soft);
-}
-.band .btn {
-  border-color: var(--on-band-soft);
-  background: transparent;
-  color: var(--on-band);
-}
-.band .btn:hover {
-  border-color: var(--on-band);
-  background: var(--band-high);
-}
-.band .btn-main,
-.band .btn-main:hover {
-  border-color: var(--main);
-  background: var(--main);
-  color: var(--on-main);
-}
-.band .btn-main:hover {
-  background: var(--main-high);
 }
 .sheet {
   border: 1px solid var(--line);
@@ -359,17 +321,18 @@ abbr {
 }
 .pwa-toast button {
   flex: none;
-  min-height: 2.75rem;
-  min-width: 2.75rem;
+  min-height: var(--control);
+  min-width: var(--control);
   border: 1.5px solid var(--edge);
   border-radius: var(--radius-low);
   background: var(--plate-low);
+  box-shadow: 0 3px 0 var(--key);
   cursor: pointer;
 }
 .pwa-toast .pwa-toast-action {
   padding-inline: 0.9rem;
   background: var(--main);
-  border-color: var(--main);
+  border-color: var(--on-main);
   color: var(--on-main);
   font-weight: 650;
 }
@@ -420,6 +383,22 @@ abbr {
   }
 }
 
+/* A finger needs 44 px: lists of links, contents and breadcrumbs grow on touch screens. */
+@media (pointer: coarse) {
+  .site-foot li a,
+  .site-foot .base a,
+  .crumbs a,
+  main li > a:only-child,
+  .credit a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control);
+    min-width: var(--control);
+  }
+  .crumbs li:not(:last-child) a {
+    min-width: 0;
+  }
+}
 /* Next to a bench, and on every screen without free margins, the two floating buttons wait at the end of the page, so they cover nothing. */
 body:has(.bench) {
   position: relative;

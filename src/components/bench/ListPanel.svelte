@@ -146,7 +146,7 @@
     padding: 0.3rem 0.5rem;
     border: 1.5px solid var(--edge);
     border-radius: var(--radius-low);
-    background: var(--plate);
+    background-color: var(--plate);
   }
   ul {
     list-style: none;

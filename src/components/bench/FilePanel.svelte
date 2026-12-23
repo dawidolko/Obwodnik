@@ -110,7 +110,7 @@
         <button type="button" class="btn" onclick={() => open(item.circuit)}>
           {t.bench.load}<span class="hidden-text">, {item.name}</span>
         </button>
-        <button type="button" class="cut" onclick={() => forget(item)}>
+        <button type="button" class="btn btn-icon btn-quiet" onclick={() => forget(item)}>
           <Icon name="close" />
           <span class="hidden-text">{put(t.bench.removePart, { name: item.name })}</span>
         </button>
@@ -128,6 +128,10 @@
 {/if}
 
 <style>
+  input,
+  select {
+    width: 100%;
+  }
   h3 {
     margin: 1.3rem 0 0.5rem;
     font-size: 1.05rem;
@@ -150,15 +154,6 @@
     font-size: 0.86rem;
     color: var(--ink-soft);
   }
-  input,
-  select {
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0.3rem 0.6rem;
-    border: 1.5px solid var(--edge);
-    border-radius: var(--radius-low);
-    background: var(--plate);
-  }
   ul {
     list-style: none;
     padding: 0;
@@ -174,15 +169,6 @@
   li > span {
     flex: 1;
     overflow-wrap: anywhere;
-  }
-  .cut {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 0;
-    background: none;
-    cursor: pointer;
   }
   .clear {
     margin-top: 1.4rem;

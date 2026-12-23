@@ -200,3 +200,162 @@
 .f-inst {
   pointer-events: none;
 }
+
+/* Drawings of installation work: materials, seals, and the printed symbols. */
+.f-black-line {
+  stroke: var(--ink);
+}
+.f-grey-line {
+  stroke: #8a9398;
+}
+.f-dashed {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-dasharray: 7 5;
+}
+.f-border {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 12 5 2 5;
+}
+.f-cover {
+  fill: #f7f7f4;
+  stroke: #18242b;
+  stroke-width: 2;
+}
+.f-cover ~ .f-strong {
+  fill: var(--ink);
+}
+.f-well {
+  fill: #dfe3e1;
+  stroke: #18242b;
+  stroke-width: 2;
+}
+.f-well ~ .f-strong:nth-of-type(-n + 2) {
+  fill: #18242b;
+}
+.f-pin {
+  fill: #d8b25a;
+  stroke: #18242b;
+  stroke-width: 1.5;
+}
+.f-hole {
+  fill: #18242b;
+}
+.f-clamp {
+  fill: #cfd5d3;
+  stroke: #18242b;
+  stroke-width: 1.8;
+}
+.f-stop {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.f-seal {
+  fill: var(--main);
+  stroke: #18242b;
+  stroke-width: 1.8;
+}
+.f-seal-mark {
+  fill: none;
+  stroke: #18242b;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.f-lamp {
+  fill: var(--main);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.f-brick {
+  fill: #c98863;
+  stroke: #7d4a2f;
+  stroke-width: 1.5;
+}
+.f-plaster {
+  fill: #e6e2d8;
+  stroke: #8d887b;
+  stroke-width: 1.5;
+}
+.f-box {
+  fill: #e8741e;
+  stroke: #18242b;
+  stroke-width: 2;
+}
+.f-cord {
+  fill: none;
+  stroke: #18242b;
+  stroke-width: 7;
+}
+.f-soil {
+  fill: #8b6b4c;
+  fill-opacity: 0.34;
+}
+.f-fill {
+  fill: #8b6b4c;
+  fill-opacity: 0.2;
+}
+.f-sand {
+  fill: #e4c987;
+}
+.f-tape {
+  fill: none;
+  stroke: #1766b8;
+  stroke-width: 6;
+}
+.f-room-name {
+  font-size: 27px;
+}
+.f-inst .p-line,
+.f-inst .p-thick {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7.5;
+}
+.f-inst .p-dot {
+  fill: var(--accent);
+}
+
+/* The printed symbols: one weight of line, one size of lettering. */
+.p-line,
+.p-link,
+.p-dash,
+.p-thick {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.p-blank {
+  fill: var(--plate);
+}
+.p-link {
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+.p-dash {
+  stroke-width: 1.8;
+  stroke-dasharray: 12 5 2 5;
+}
+.p-thick {
+  stroke-width: 7;
+  stroke-linecap: butt;
+}
+.p-dot {
+  fill: var(--ink);
+}
+.p-text {
+  font-family: var(--text);
+  font-size: 15px;
+  font-weight: 650;
+  fill: var(--ink);
+}
+.p-large {
+  font-size: 20px;
+}

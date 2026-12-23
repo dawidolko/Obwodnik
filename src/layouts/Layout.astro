@@ -6,6 +6,7 @@
  * files from public/, so the content security policy can stay strict.
  */
 import '../styles/global.css';
+import '../styles/controls.css';
 import '../styles/drawing.css';
 import '../styles/figures.css';
 import display from '../assets/fonts/unbounded-latin.woff2?url';
@@ -13,7 +14,8 @@ import text from '../assets/fonts/onest-latin.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { texts } from '../lib/i18n';
-import { at, type Lang, link, pathOf } from '../lib/site';
+import { clip, searchTitle } from '../lib/seo';
+import { at, cardOf, type Lang, link, pathOf } from '../lib/site';
 
 interface Props {
   lang: Lang;
@@ -26,9 +28,12 @@ interface Props {
 }
 const { lang, page, title, description, crumbs = [], schema = [], noindex = false } = Astro.props;
 const t = texts(lang);
+const headline = searchTitle(title);
+const summary = clip(description);
 const absolute = (path: string) => new URL(at(path), Astro.site).href;
 const canonical = absolute(pathOf(lang, page));
-const image = absolute(lang === 'pl' ? '/og-pl.png' : '/og-en.png');
+const card = cardOf(lang, page);
+const image = absolute(card);
 const trail = page === 'home' || noindex ? [] : [{ name: t.site.home, page: 'home' }, ...crumbs];
 const structured = [
   ...schema,
@@ -58,8 +63,8 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline src={at('/theme.js')}></script>
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{headline}</title>
+    <meta name="description" content={summary} />
     <meta name="author" content="Dawid Olko" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     {noindex && <meta name="robots" content="noindex" />}
@@ -82,16 +87,22 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={t.site.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={headline} />
+    <meta property="og:description" content={summary} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_GB'} />
     <meta property="og:locale:alternate" content={lang === 'pl' ? 'en_GB' : 'pl_PL'} />
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t.site.ogAlt} />
+    <meta
+      property="og:image:alt"
+      content={card.startsWith('/og/') ? `${headline}. ${summary}` : t.site.ogAlt}
+    />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={headline} />
+    <meta name="twitter:description" content={summary} />
+    <meta name="twitter:image" content={image} />
     {structured.length > 0 && !noindex && (
       <script is:inline type="application/ld+json" set:html={ld} />
     )}
@@ -149,7 +160,11 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
   .crumbs a:hover {
     color: var(--on-band);
   }
-  .crumbs li + li::before {
+  .crumbs li {
+    display: flex;
+    align-items: baseline;
+  }
+  .crumbs li:not(:last-child)::after {
     content: '/';
     margin-inline: 0.55rem;
     color: var(--on-band-soft);

@@ -10,9 +10,10 @@ import { ARTICLES_EN } from '../../src/lib/content/articles.en.ts';
 import { ARTICLES_PL } from '../../src/lib/content/articles.pl.ts';
 import { TERMS } from '../../src/lib/content/glossary.ts';
 import { ABOUT, ACCESSIBILITY } from '../../src/lib/content/pages.ts';
+import { PART_GUIDES } from '../../src/lib/content/parts.ts';
 import { SOURCES } from '../../src/lib/content/sources.ts';
 import type { Article } from '../../src/lib/content/types.ts';
-import { figure } from '../../src/lib/draw/figures.ts';
+import { figure, FIGURE_IDS } from '../../src/lib/draw/figures.ts';
 import { lessonById, LESSONS } from '../../src/lib/lessons.ts';
 import { PART_TYPES } from '../../src/lib/sim/index.ts';
 
@@ -89,13 +90,16 @@ for (const [id, pl, en] of pairs)
 
 /* Sources behind the calculators and the drawings rather than a sentence. */
 const BY_TOOLS = new Set(['resistors', 'eurostat']);
+const byParts = new Set(
+  Object.values(PART_GUIDES.pl).flatMap((guide) => [...(guide.sources ?? [])] as string[]),
+);
 
 test('every source is an https address with its facts, and is used somewhere', () => {
   const all = JSON.stringify([pairs.map(([, pl]) => pl)]);
   for (const [id, source] of Object.entries(SOURCES)) {
     assert.match(source.url, /^https:\/\//, id);
     assert.ok(source.gives.pl && source.gives.en, id);
-    assert.ok(all.includes(`[^${id}]`) || BY_TOOLS.has(id), `${id} is not used`);
+    assert.ok(all.includes(`[^${id}]`) || BY_TOOLS.has(id) || byParts.has(id), `${id} is not used`);
   }
 });
 
@@ -114,20 +118,32 @@ test('the glossary has unique ids and both languages', () => {
     assert.ok(term.term.pl && term.term.en && term.text.pl && term.text.en, term.id);
 });
 
-test('the drawings have a description and no broken values', () => {
-  for (const id of [
-    'waves',
-    'cable',
-    'protection',
-    'curves',
-    'earthing',
-    'bathroom',
-    'plan',
-  ] as const)
+test('every part is described in step in both languages, with a name for each block', () => {
+  for (const type of PART_TYPES) {
+    const [pl, en] = [PART_GUIDES.pl[type], PART_GUIDES.en[type]];
+    assert.deepEqual(Object.keys(pl), Object.keys(en), type);
+    assert.deepEqual(pl.sources, en.sources, type);
+    assert.equal(pl.more?.length, en.more?.length, type);
+    assert.deepEqual(
+      pl.figures?.map(({ id }) => id),
+      en.figures?.map(({ id }) => id),
+      type,
+    );
+    for (const guide of [pl, en])
+      for (const text of [guide.uses, guide.wiring, guide.check, guide.mistake, guide.look])
+        assert.ok(text.length > 20 && !text.includes('—'), type);
+  }
+});
+
+test('the drawings have a description, no broken values and fit a phone', () => {
+  for (const id of FIGURE_IDS)
     for (const lang of ['pl', 'en'] as const) {
-      const { viewBox, label, inner } = figure(id, lang);
-      assert.match(viewBox, /^-?\d+ -?\d+ \d+ \d+$/);
-      assert.ok(label.length > 20);
-      assert.ok(!/undefined|NaN/.test(inner), id);
+      const drawing = figure(id, lang);
+      assert.ok(drawing.label.length > 20, id);
+      for (const { viewBox, inner } of drawing.panels ?? [drawing]) {
+        assert.match(viewBox, /^-?\d+ -?\d+ \d+ \d+$/, id);
+        assert.ok(!/undefined|NaN/.test(inner), id);
+        if (id !== 'plan') assert.ok(Number(viewBox.split(' ')[2]) <= 440, `${id} is too wide`);
+      }
     }
 });

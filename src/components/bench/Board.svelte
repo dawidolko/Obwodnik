@@ -25,7 +25,7 @@
     terminalMarkup,
     wireMarkup,
   } from '../../lib/draw/scene.ts';
-  import { CATALOG, splitRef } from '../../lib/sim/index.ts';
+  import { specOf, splitRef } from '../../lib/sim/index.ts';
   import type { BenchModel } from './model.svelte.ts';
 
   interface Props {
@@ -158,7 +158,7 @@
     let best: string | null = null;
     let least = reach / camera.scale;
     for (const part of model.circuit.parts)
-      for (const terminal of CATALOG[part.type].terminals) {
+      for (const terminal of specOf(part).terminals) {
         const away = Math.hypot(part.x + terminal.x - x, part.y + terminal.y - y);
         if (away < least) {
           least = away;
@@ -359,7 +359,7 @@
   function reveal() {
     const part = model.circuit.parts.find((item) => item.id === cursor?.part);
     if (!part) return;
-    const spec = CATALOG[part.type];
+    const spec = specOf(part);
     const w = size.w / camera.scale;
     const h = size.h / camera.scale;
     const x = part.x + spec.w / 2;
@@ -458,13 +458,13 @@
 
   {#each parts as part (part.id)}
     <g transform="translate({part.x} {part.y})" data-part={part.id} class="part">
-      <rect width={CATALOG[part.type].w} height={CATALOG[part.type].h} class="a-hit" />
+      <rect width={specOf(part).w} height={specOf(part).h} class="a-hit" />
       {#if chosen?.id === part.id}
         <rect
           x="-7"
           y="-7"
-          width={CATALOG[part.type].w + 14}
-          height={CATALOG[part.type].h + 14}
+          width={specOf(part).w + 14}
+          height={specOf(part).h + 14}
           rx="8"
           class="chosen"
         />
@@ -498,8 +498,8 @@
       data-ends={part.id}
     >
       <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-      {@html CATALOG[part.type].terminals
-        .map((terminal) => terminalMarkup(part, terminal, model.view))
+      {@html specOf(part)
+        .terminals.map((terminal) => terminalMarkup(part, terminal, model.view))
         .join('') + nameMarkup(part, model.view)}
     </g>
   {/each}
@@ -521,8 +521,8 @@
       <rect
         x={cursorPart.x - 11}
         y={cursorPart.y - 11}
-        width={CATALOG[cursorPart.type].w + 22}
-        height={CATALOG[cursorPart.type].h + 22}
+        width={specOf(cursorPart).w + 22}
+        height={specOf(cursorPart).h + 22}
         rx="9"
         class="cursor"
       />

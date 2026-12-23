@@ -44,7 +44,15 @@ const built = readdirSync('dist', { recursive: true }).filter((file) => file.end
 const extra = built.filter(
   (file) => !pages.has(`${BASE}/${file.replace(/index\.html$/, '')}`) && file !== '404.html',
 );
-for (const file of extra.filter((name) => !name.startsWith('google')))
+/* A page that only leads on to a new address stays out of the sitemap, but has to lead somewhere. */
+const leadsOn = (file) => {
+  const to = readFileSync(join('dist', file), 'utf8').match(
+    /http-equiv="refresh" content="0;url=([^"]+)"/,
+  );
+  if (to && !pages.has(to[1])) fail(`${file} leads to ${to[1]}, which is missing`);
+  return Boolean(to);
+};
+for (const file of extra.filter((name) => !name.startsWith('google') && !leadsOn(name)))
   fail(`${file} is missing from the sitemap`);
 
 const anchors = new Map();
@@ -89,7 +97,9 @@ for (const [path, html] of [...pages, ['/404', readFileSync('dist/404.html', 'ut
   }
   if (!html.includes(`<link rel="canonical" href="${ORIGIN}${path}"`))
     fail(`${path} canonical is not its own address`);
-  if (!meta(html, 'og:image').startsWith(`${ORIGIN}${BASE}/`)) fail(`${path} has no og:image`);
+  const card = meta(html, 'og:image');
+  if (!card.startsWith(`${ORIGIN}${BASE}/`)) fail(`${path} has no og:image`);
+  else if (!existsSync(fileOf(new URL(card).pathname))) fail(`${path} has no file for ${card}`);
   const pair = path.startsWith(`${BASE}/en/`)
     ? path.replace(`${BASE}/en/`, `${BASE}/`)
     : path.replace(`${BASE}/`, `${BASE}/en/`);
