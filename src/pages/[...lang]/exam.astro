@@ -1,0 +1,93 @@
+---
+/*
+ * The page of the exam training: the three sheets first, then the shape of
+ * the real exam with its sources, a plan of work and questions with answers.
+ */
+import ExamRoom from '../../components/exam/ExamRoom.svelte';
+import PageHead from '../../components/PageHead.astro';
+import Prose from '../../components/Prose.astro';
+import Layout from '../../layouts/Layout.astro';
+import { faqOf, guide } from '../../lib/content/guides';
+import { sourcesIn } from '../../lib/content/render';
+import { checkedOn } from '../../lib/content/sources';
+import { benchTexts } from '../../lib/describe';
+import { sceneMarkup } from '../../lib/draw/scene';
+import { sheetLesson, SHEETS } from '../../lib/exam';
+import { fill, texts } from '../../lib/i18n';
+import { checkWords, lessonPath, lessonWords } from '../../lib/lesson-texts';
+import { solvedCircuit } from '../../lib/lessons';
+import { simulate } from '../../lib/sim';
+import { langPaths, link } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.exam;
+const article = guide(lang, 'exam');
+const words = SHEETS.map((sheet) => {
+  const lesson = sheetLesson(sheet);
+  const { title, goal, intro, real } = lessonWords(lang, lesson.id);
+  const circuit = solvedCircuit(lesson);
+  const { box, inner } = sceneMarkup(circuit, simulate(circuit), { view: 'schematic', margin: 20 });
+  const checks = checkWords(lang, lesson);
+  return {
+    title,
+    goal,
+    intro,
+    real,
+    href: link(lang, lessonPath(lesson.id)),
+    drawing: `<svg viewBox="${box.x} ${box.y} ${box.w} ${box.h}" role="img" aria-label="${t.examPage.documents}">${inner}</svg>`,
+    checks: Object.fromEntries(lesson.checks.map((item, i) => [item.id, checks[i]!])),
+  };
+});
+const read = sourcesIn(article.blocks).map(checkedOn).sort().at(-1)!;
+const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
+  dateStyle: 'long',
+}).format(new Date(read));
+---
+
+<Layout
+  lang={lang}
+  page="exam"
+  title={page.title}
+  description={page.description}
+  crumbs={[
+    { name: t.pages.lessons.name, page: 'lessons' },
+    { name: page.name, page: 'exam' },
+  ]}
+  schema={[
+    {
+      '@type': 'LearningResource',
+      name: page.h1,
+      description: page.description,
+      inLanguage: lang,
+      learningResourceType: 'Practice exam',
+      isAccessibleForFree: true,
+      author: { '@type': 'Person', name: 'Dawid Olko' },
+    },
+    ...faqOf(article),
+  ]}
+>
+  <PageHead title={page.h1} lead={article.lead} low />
+  <div class="shell body">
+    <ExamRoom
+      client:load
+      lang={lang}
+      t={t.examPage}
+      bench={benchTexts(t, lang)}
+      words={words}
+      atlasUrl={link(lang, 'symbols')}
+    />
+    <Prose lang={lang} article={article}>
+      <Fragment slot="checked">{fill(t.knowledge.checked, { date: checked })}.</Fragment>
+    </Prose>
+  </div>
+</Layout>
+
+<style>
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+</style>
