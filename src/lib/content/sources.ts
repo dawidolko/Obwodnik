@@ -29,6 +29,10 @@ const READ_LATER = new Set([
   'boxes',
   'elbud',
   'legrand',
+  'rcdTimes',
+  'boardGuide',
+  'examSheet',
+  'examGuide',
 ]);
 export const checkedOn = (id: string): string => (READ_LATER.has(id) ? LATER : CHECKED);
 
@@ -47,6 +51,54 @@ const source = (
 });
 
 export const SOURCES = {
+  rcdTimes: source(
+    'protoSmart',
+    'https://protosmart.pl/blog/protokoly-i-pomiary/badanie-rcd',
+    [
+      'Badanie wyłączników różnicowoprądowych: czasy, pomiar i protokół',
+      'Czas do 300 ms przy IΔn i 40 ms przy 5 IΔn oraz prąd zadziałania od 0,5 do 1 IΔn, z numerami punktów PN-EN 61008-1.',
+    ],
+    [
+      'Testing residual-current devices: times, measurement and report',
+      'Time up to 300 ms at IΔn and 40 ms at 5 IΔn, tripping current from 0.5 to 1 IΔn, with the clauses of PN-EN 61008-1.',
+    ],
+  ),
+  boardGuide: source(
+    'Amperio',
+    'https://amperio.com.pl/poradnik/schemat-rozdzielnicy-domowej',
+    [
+      'Schemat rozdzielnicy domowej',
+      'Do 10 gniazd i do 20 punktów świetlnych na obwód według N SEP-E-002, typowe pary wyłącznika i przewodu. Samej normy nie czytaliśmy.',
+    ],
+    [
+      'Diagram of a home consumer unit',
+      'Up to 10 sockets and up to 20 lighting points per circuit after N SEP-E-002, usual pairs of breaker and cable. We have not read the standard itself.',
+    ],
+  ),
+  examSheet: source(
+    'Okręgowa Komisja Egzaminacyjna',
+    'https://okemagazyn.blob.core.windows.net/ek212arkusze/ele_02_2021_06_01_SG.pdf',
+    [
+      'Arkusz egzaminu zawodowego ELE.02, część praktyczna, czerwiec 2021',
+      'Czas 180 minut, cztery oceniane rezultaty i przebieg pracy, karta oceny instalacji.',
+    ],
+    [
+      'Sheet of the ELE.02 vocational exam, practical part, June 2021',
+      'Time of 180 minutes, four assessed results and the course of work, the assessment card.',
+    ],
+  ),
+  examGuide: source(
+    'Centralna Komisja Egzaminacyjna',
+    'https://teb.pl/wp-content/uploads/2023/02/Technik_elektryk-1.pdf',
+    [
+      'Informator o egzaminie zawodowym, technik elektryk 311303',
+      'Budowa egzaminu, przykładowe zadanie praktyczne ELE.02 i lista ocenianych rezultatów.',
+    ],
+    [
+      'Guide to the vocational exam, electrical technician 311303',
+      'The shape of the exam, a sample practical ELE.02 task and the list of assessed results.',
+    ],
+  ),
   building: source(
     'Dziennik Ustaw 2026 poz. 1579',
     'https://api.sejm.gov.pl/eli/acts/DU/2026/1579/text.pdf',

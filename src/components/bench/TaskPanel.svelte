@@ -24,10 +24,19 @@
     passed: boolean[];
     /* Set once the solution was shown, so that it does not count as solved. */
     helped: boolean;
+    /* How many hints are open. */
+    open: number;
   }
-  let { model, t, lesson, task, passed, helped = $bindable() }: Props = $props();
+  let {
+    model,
+    t,
+    lesson,
+    task,
+    passed,
+    helped = $bindable(),
+    open = $bindable(),
+  }: Props = $props();
 
-  let open = $state(0);
   const solved = $derived(passed.every(Boolean));
 
   function show() {

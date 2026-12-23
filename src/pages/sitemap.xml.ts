@@ -3,8 +3,7 @@
  */
 import type { APIRoute } from 'astro';
 import { CHECKED } from '../lib/content/sources';
-import { lessonPath } from '../lib/lesson-texts';
-import { LESSONS } from '../lib/lessons';
+import { taskPath, TASKS } from '../lib/tasks';
 import { PART_TYPES } from '../lib/sim';
 import { at, LANGS, type Lang, PAGES, partPath, pathOf } from '../lib/site';
 
@@ -13,11 +12,7 @@ const BUILT = new Date().toISOString().slice(0, 10);
 
 export const GET: APIRoute = ({ site }) => {
   const url = (lang: Lang, page: string) => new URL(at(pathOf(lang, page)), site).href;
-  const pages = [
-    ...PAGES,
-    ...LESSONS.map((lesson) => lessonPath(lesson.id)),
-    ...PART_TYPES.map(partPath),
-  ];
+  const pages = [...PAGES, ...TASKS.map(taskPath), ...PART_TYPES.map(partPath)];
   const rows = pages.flatMap((page) =>
     LANGS.map(
       (lang) =>

@@ -1,20 +1,21 @@
 ---
 /*
- * The list of all guided tasks.
+ * All tasks by path, with the visitor's progress on top: stars, the next task
+ * to do and a way to clear everything.
  */
-import { lessonPath, lessonWords } from '../../../lib/lesson-texts';
 import PageHead from '../../../components/PageHead.astro';
 import Safety from '../../../components/Safety.astro';
 import Schedule from '../../../components/Schedule.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { fill, texts } from '../../../lib/i18n';
-import { LESSONS } from '../../../lib/lessons';
-import { at, langPaths, pathOf } from '../../../lib/site';
+import { at, langPaths, link, pathOf } from '../../../lib/site';
+import { taskPath, TASKS } from '../../../lib/tasks';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = texts(lang);
 const page = t.pages.lessons;
+const order = TASKS.map((task) => [task.id, link(lang, taskPath(task)), task.title[lang]]);
 ---
 
 <Layout
@@ -27,36 +28,112 @@ const page = t.pages.lessons;
     {
       '@type': 'ItemList',
       name: page.name,
-      itemListElement: LESSONS.map((lesson, i) => ({
+      itemListElement: TASKS.map((task, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: lessonWords(lang, lesson.id).title,
-        url: new URL(at(pathOf(lang, lessonPath(lesson.id))), Astro.site).href,
+        name: task.title[lang],
+        url: new URL(at(pathOf(lang, taskPath(task))), Astro.site).href,
       })),
     },
   ]}
 >
-  <PageHead title={t.lessonUi.heading} lead={t.lessonUi.intro}>
-    <p
-      class="progress"
-      data-progress={fill(t.lessonUi.progress, { all: LESSONS.length })}
-      hidden
-    ></p>
-  </PageHead>
+  <PageHead title={page.h1} lead={t.lessonUi.intro} />
   <div class="shell body">
-    <Schedule lang={lang} goals />
+    <section
+      class="sheet mine"
+      id="progress"
+      data-mine
+      data-order={JSON.stringify(order)}
+      data-continue={t.tasks.continue}
+      data-ask={t.tasks.resetAsk}
+    >
+      <div>
+        <h2>{t.tasks.progress}</h2>
+        <p data-total={fill(t.tasks.starsAll, { all: TASKS.length * 3 })}>
+          {fill(t.tasks.starsAll, { n: 0, all: TASKS.length * 3 })}
+        </p>
+      </div>
+      <p class="soft">
+        {t.tasks.rule}
+        {t.tasks.local}
+      </p>
+      <p class="go">
+        <a class="btn btn-main" data-next href={order[0]![1]}>
+          {t.tasks.begin}
+        </a>
+        <button type="button" class="btn" data-reset hidden>
+          {t.tasks.reset}
+        </button>
+      </p>
+    </section>
+    <Schedule lang={lang} />
     <Safety lang={lang} short />
   </div>
 </Layout>
 
-<style>
-  .progress {
-    margin-top: 0.8rem;
-    font-weight: 650;
-    color: var(--main);
+<script>
+  import { clearStars, readStars } from '../../../lib/storage';
+  const box = document.querySelector<HTMLElement>('[data-mine]');
+  if (box) {
+    const stars = readStars();
+    const order = JSON.parse(box.dataset.order!) as [string, string, string][];
+    const total = Object.values(stars).reduce((sum, n) => sum + n, 0);
+    const line = box.querySelector<HTMLElement>('[data-total]')!;
+    line.textContent = line.dataset.total!.replace('{n}', String(total));
+    const next = order.find(([id]) => !stars[id]);
+    const button = box.querySelector<HTMLAnchorElement>('[data-next]')!;
+    const reset = box.querySelector<HTMLButtonElement>('[data-reset]')!;
+    if (total > 0) {
+      reset.hidden = false;
+      if (next) {
+        button.href = next[1];
+        button.textContent = box.dataset.continue!.replace('{name}', next[2]);
+      } else button.hidden = true;
+    }
+    reset.addEventListener('click', () => {
+      if (!confirm(box.dataset.ask)) return;
+      clearStars();
+      location.reload();
+    });
   }
+</script>
+
+<style>
   .body {
     display: grid;
-    gap: 2.5rem;
+    gap: 1.6rem;
+  }
+  .mine {
+    display: grid;
+    gap: 0.8rem 2.5rem;
+    margin-top: -3.6rem;
+    padding: 1.4rem;
+    position: relative;
+  }
+  h2 {
+    font-size: 1.2rem;
+  }
+  .mine > div p {
+    font-size: 1.1rem;
+    font-weight: 650;
+  }
+  .soft {
+    max-width: 62ch;
+    line-height: 1.5;
+  }
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  @media (min-width: 64rem) {
+    .mine {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+    }
+    .go {
+      max-width: 22rem;
+      justify-content: end;
+    }
   }
 </style>

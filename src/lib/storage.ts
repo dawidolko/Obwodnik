@@ -63,3 +63,23 @@ export function readDone(): string[] {
 }
 
 export const writeDone = (ids: string[]) => write(DONE, [...new Set(ids)]);
+
+/* The best number of stars of each task. A task done before stars existed counts as one. */
+const STARS = 'obwodnik:stars';
+export function readStars(): Record<string, number> {
+  const kept = read(STARS);
+  const stars: Record<string, number> = Object.fromEntries(readDone().map((id) => [id, 1]));
+  if (kept && typeof kept === 'object')
+    for (const [id, value] of Object.entries(kept))
+      if (typeof value === 'number' && value >= 1 && value <= 3) stars[id] = Math.floor(value);
+  return stars;
+}
+export function writeStars(id: string, stars: number) {
+  const all = readStars();
+  write(STARS, { ...all, [id]: Math.max(stars, all[id] ?? 0) });
+  writeDone([...readDone(), id]);
+}
+export function clearStars() {
+  write(STARS, {});
+  write(DONE, []);
+}

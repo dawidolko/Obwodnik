@@ -20,7 +20,7 @@ import { benchTexts } from '../../lib/describe';
 import { deviceOf } from '../../lib/device';
 import { flat } from '../../lib/draw/figures';
 import { fill, texts } from '../../lib/i18n';
-import { LESSONS } from '../../lib/lessons';
+import { TASKS } from '../../lib/tasks';
 import { PART_TYPES, type PartType } from '../../lib/sim';
 import { langPaths, link, NAV, partPath, photoUrl } from '../../lib/site';
 
@@ -129,15 +129,10 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
 
   <section class="shell part">
     <div class="intro">
-      <h2>{t.home.lessonsTitle}</h2>
+      <h2>{fill(t.home.lessonsTitle, { n: TASKS.length })}</h2>
       <p>{t.home.lessonsText}</p>
-      <p
-        class="progress"
-        data-progress={fill(t.lessonUi.progress, { all: LESSONS.length })}
-        hidden
-      ></p>
     </div>
-    <Schedule lang={lang} heading="h3" />
+    <Schedule lang={lang} brief />
   </section>
 
   <Reviewer lang={lang} home />
@@ -271,10 +266,6 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
     margin-top: 0.5rem;
     color: var(--ink-soft);
   }
-  .intro .progress {
-    font-weight: 650;
-    color: var(--good);
-  }
   .cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
@@ -310,9 +301,6 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
     .part:not(.plan) > .intro h2 {
       font-size: 2rem;
       line-height: 1.15;
-    }
-    .part:not(.plan) > .intro .progress {
-      grid-column: 2;
     }
     .hero > .shell {
       grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);

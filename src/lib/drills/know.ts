@@ -508,8 +508,8 @@ const ROWS: Row[] = [
       ),
       q(
         [
-          'Dwa łączniki, dwa napędy na jednych drzwiach. Co wolno połączyć równolegle?',
-          'Several drives, one switch. May you simply join them in parallel?',
+          'Kilka napędów i jeden łącznik. Czy wolno je po prostu połączyć równolegle?',
+          'Several drives and one switch. May you simply join them in parallel?',
         ],
         [
           'Nie, chyba że producent na to pozwala',

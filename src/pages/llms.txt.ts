@@ -4,8 +4,7 @@
  */
 import type { APIRoute } from 'astro';
 import { texts } from '../lib/i18n';
-import { lessonPath, lessonWords } from '../lib/lesson-texts';
-import { LESSONS } from '../lib/lessons';
+import { taskPath, TASKS } from '../lib/tasks';
 import { llmsText } from '../lib/seo';
 import { PART_TYPES } from '../lib/sim';
 import { at, LANGS, PAGES, partPath, pathOf } from '../lib/site';
@@ -26,10 +25,10 @@ export const GET: APIRoute = ({ site }) => {
       },
       {
         heading: `${t.lessonUi.heading} (${mark})`,
-        links: LESSONS.map((lesson) => ({
-          name: lessonWords(lang, lesson.id).title,
-          url: url(lessonPath(lesson.id)),
-          note: lessonWords(lang, lesson.id).goal,
+        links: TASKS.map((task) => ({
+          name: task.title[lang],
+          url: url(taskPath(task)),
+          note: task.goal[lang],
         })),
       },
       {

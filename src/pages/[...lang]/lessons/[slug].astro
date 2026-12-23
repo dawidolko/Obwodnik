@@ -1,128 +1,193 @@
 ---
 /*
- * One guided task: the bench with the parts laid out, and below it the reason
- * behind the wiring, what is different in a real installation and the same
- * circuit as a diagram.
+ * One task. A wired one has the bench with the parts laid out, and below it
+ * the reason behind the wiring, what is different in a real installation and
+ * the circuit as a diagram. Any other shows its situation and its questions.
  */
 import Bench from '../../../components/bench/Bench.svelte';
 import PartSymbols from '../../../components/PartSymbols.astro';
+import Drill from '../../../components/task/Drill.svelte';
 import PageHead from '../../../components/PageHead.astro';
 import Safety from '../../../components/Safety.astro';
 import Scene from '../../../components/Scene.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { benchTexts } from '../../../lib/describe';
 import { fill, texts } from '../../../lib/i18n';
-import { checkWords, lessonPath, lessonWords } from '../../../lib/lesson-texts';
-import { LESSONS, solvedCircuit } from '../../../lib/lessons';
-import { langPaths, link } from '../../../lib/site';
+import { checkWords, lessonWords } from '../../../lib/lesson-texts';
+import { lessonById, solvedCircuit } from '../../../lib/lessons';
+import { langPaths, link, type PageId, partPath } from '../../../lib/site';
+import { PART_TYPES } from '../../../lib/sim';
+import { taskPath, TASKS } from '../../../lib/tasks';
 
 export const getStaticPaths = () =>
   langPaths().flatMap(({ params, props }) =>
-    LESSONS.map((lesson, index) => ({
-      params: { ...params, slug: lesson.slug },
-      props: { ...props, lesson, index },
+    TASKS.map((item, index) => ({
+      params: { ...params, slug: item.slug },
+      props: { ...props, item, index },
     })),
   );
-const { lang, lesson, index } = Astro.props;
+const { lang, item: entry, index } = Astro.props;
+const { lesson, drill } = entry;
 const t = texts(lang);
-const words = lessonWords(lang, lesson.id);
-const path = lessonPath(lesson.id);
-const next = LESSONS[index + 1];
-const parts = [...new Set(solvedCircuit(lesson).parts.map((item) => item.type))].filter(
-  (type) => type !== 'rail',
-);
-const task = {
-  goal: words.goal,
-  intro: words.intro,
-  hints: words.hints,
-  checks: checkWords(lang, lesson),
-  next: next
-    ? { href: link(lang, lessonPath(next.id)), title: lessonWords(lang, next.id).title }
-    : null,
-  all: link(lang, 'lessons'),
-};
-const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
+const title = entry.title[lang];
+const goal = entry.goal[lang];
+const path = taskPath(entry);
+const following = TASKS[index + 1];
+const before = TASKS[index - 1];
+const next = following
+  ? { href: link(lang, taskPath(following)), title: following.title[lang] }
+  : null;
+const words = lesson && lessonWords(lang, lesson.id);
+const task = lesson &&
+  words && {
+    goal,
+    intro: words.intro,
+    hints: words.hints,
+    checks: checkWords(lang, lesson),
+    next,
+    all: link(lang, 'lessons'),
+  };
+const parts = lesson
+  ? [...new Set(lesson.parts.map((part) => part.type))].filter((type) => type !== 'rail')
+  : [];
+const own = entry.kind === 'wire' || entry.kind === 'choose' || entry.kind === 'order';
+const description = own ? fill(t.knowledge.lessonDescription, { goal }) : `${drill!.scene[side()]}`;
+function side() {
+  return lang === 'pl' ? 0 : 1;
+}
+/* The name of a page a task points to: a part, a task, a chapter with a section. */
+const links = (drill?.links ?? []).map((target) => {
+  const [id = '', hash] = target.split('#');
+  const type = PART_TYPES.find((item) => partPath(item) === id);
+  const other = TASKS.find((item) => taskPath(item) === id);
+  return {
+    href: link(lang, id) + (hash ? `#${hash}` : ''),
+    name: type
+      ? t.parts[type].name
+      : other
+        ? other.title[lang]
+        : t.pages[id as Exclude<PageId, 'home'>].name,
+  };
+});
+const shown = drill?.show ?? null;
+const bench = drill?.bench && solvedCircuit(lessonById(drill.bench.lesson)!);
 ---
 
 <Layout
   lang={lang}
   page={path}
-  title={`${words.title} | ${t.lessonUi.heading} | Obwodnik`}
+  title={`${title} | ${t.tasks.paths[entry.path]} | Obwodnik`}
   description={description}
   crumbs={[
     { name: t.pages.lessons.name, page: 'lessons' },
-    { name: words.title, page: path },
+    { name: title, page: path },
   ]}
   schema={[
     {
       '@type': 'LearningResource',
-      name: words.title,
+      name: title,
       description,
       inLanguage: lang,
       learningResourceType: 'Exercise',
-      educationalLevel: [t.lessonUi.level1, t.lessonUi.level2, t.lessonUi.level3][lesson.level - 1],
-      teaches: words.goal,
+      educationalLevel: [t.lessonUi.level1, t.lessonUi.level2, t.lessonUi.level3][entry.level - 1],
+      teaches: goal,
       isAccessibleForFree: true,
-      timeRequired: `PT${lesson.minutes}M`,
+      timeRequired: `PT${entry.minutes}M`,
       author: { '@type': 'Person', name: 'Dawid Olko' },
     },
   ]}
 >
-  <PageHead title={words.title} low />
+  <PageHead title={title} lead={drill ? goal : undefined} low={Boolean(lesson)} />
   <div class="shell progress">
-    <p>{fill(t.lessonUi.position, { n: index + 1, all: LESSONS.length })}</p>
+    <p>
+      <a href={`${link(lang, 'lessons')}#${entry.path}`}>{t.tasks.paths[entry.path]}</a>,
+      {t.tasks.kinds[entry.kind]}, {fill(t.lessonUi.minutes, { n: entry.minutes })}
+    </p>
     <ol aria-hidden="true" data-rail>
-      {LESSONS.map((item, i) => (
-        <li class={i === index ? 'now' : undefined} data-module={item.id} />
+      {TASKS.filter((item) => item.path === entry.path).map((item) => (
+        <li class={item.id === entry.id ? 'now' : undefined} data-module={item.id} />
       ))}
     </ol>
   </div>
-  <div class="wide">
-    <Bench
-      client:load
-      lang={lang}
-      t={benchTexts(t, lang)}
-      benchUrl={link(lang, 'bench')}
-      atlasUrl={link(lang, 'symbols')}
-      lessonId={lesson.id}
-      task={task}
-    />
-    <noscript>
-      <p>{t.bench.loading}</p>
-    </noscript>
-  </div>
-  <div class="shell more">
-    <section>
-      <h2>{t.lessonUi.why}</h2>
-      <p>{words.why}</p>
-      <h2>{t.lessonUi.real}</h2>
-      <p>{words.real}</p>
-      <Safety lang={lang} short />
-    </section>
-    <section class="used">
-      <h2>{t.lessonUi.parts}</h2>
-      <p class="soft">{t.lessonUi.partsNote}</p>
-      <PartSymbols lang={lang} types={parts} named />
-    </section>
-    <details>
-      <summary>{t.lessonUi.solution}</summary>
-      <Scene
-        circuit={solvedCircuit(lesson)}
-        view="schematic"
-        label={`${t.lessonUi.solution}: ${words.title}`}
+  {lesson && task && (
+    <div class="wide">
+      <Bench
+        client:load
+        lang={lang}
+        t={benchTexts(t, lang)}
+        benchUrl={link(lang, 'bench')}
+        atlasUrl={link(lang, 'symbols')}
+        lessonId={lesson.id}
+        task={task}
       />
-    </details>
+      <noscript>
+        <p>{t.bench.loading}</p>
+      </noscript>
+    </div>
+  )}
+  {drill && (
+    <div class="shell question">
+      <p class="situation">
+        <strong>{t.tasks.situation}.</strong> {drill.scene[side()]}
+      </p>
+      {shown && (
+        <figure class="sheet">
+          <Scene
+            circuit={solvedCircuit(lessonById(shown.lesson)!)}
+            view={shown.view}
+            label={t.tasks.show}
+          />
+        </figure>
+      )}
+      <Drill
+        client:load
+        drill={drill}
+        circuit={bench}
+        lang={lang}
+        t={t.tasks}
+        meterTexts={t.meterUi}
+        links={links}
+        next={next}
+        all={{ href: link(lang, 'lessons'), name: t.lessonUi.all }}
+      />
+    </div>
+  )}
+  <div class="shell more">
+    {lesson && (
+      <>
+        <section>
+          <h2>{t.lessonUi.why}</h2>
+          <p>{words!.why}</p>
+          <h2>{t.lessonUi.real}</h2>
+          <p>{words!.real}</p>
+          <Safety lang={lang} short />
+        </section>
+        <section class="used">
+          <h2>{t.lessonUi.parts}</h2>
+          <p class="soft">{t.lessonUi.partsNote}</p>
+          <PartSymbols lang={lang} types={parts} named />
+        </section>
+        <details>
+          <summary>{t.lessonUi.solution}</summary>
+          <Scene
+            circuit={solvedCircuit(lesson)}
+            view="schematic"
+            label={`${t.lessonUi.solution}: ${title}`}
+          />
+        </details>
+      </>
+    )}
     <nav class="turn" aria-label={t.lessonUi.all}>
-      {index > 0 && (
-        <a class="btn back" href={link(lang, lessonPath(LESSONS[index - 1]!.id))}>
+      {before && (
+        <a class="btn back" href={link(lang, taskPath(before))}>
           <small>{t.lessonUi.previous}</small>
-          {lessonWords(lang, LESSONS[index - 1]!.id).title}
+          {before.title[lang]}
         </a>
       )}
-      {task.next && (
-        <a class="btn btn-main forth" href={task.next.href}>
+      {next && (
+        <a class="btn btn-main forth" href={next.href}>
           <small>{t.lessonUi.next}</small>
-          {task.next.title}
+          {next.title}
         </a>
       )}
       <a class="btn btn-quiet all" href={link(lang, 'lessons')}>
@@ -141,6 +206,18 @@ const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
 </script>
 
 <style>
+  .question {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .situation {
+    max-width: 70ch;
+    font-size: 1.1rem;
+  }
+  .question figure {
+    padding: 1rem;
+    overflow-x: auto;
+  }
   .wide {
     width: min(100% - 1rem, 90rem);
     margin-inline: auto;

@@ -34,8 +34,9 @@
     },
     "lessons": {
       "name": "Tasks",
-      "title": "Tasks: from an LED to a consumer unit | Obwodnik",
-      "description": "Eighteen wiring tasks: a lamp, two-way switching, sockets, a residual-current device, a doorbell and a contactor. Each one tests your wiring."
+      "title": "Electrical tasks: diagrams, faults, measurements | Obwodnik",
+      "description": "64 tasks on electrical installations: wiring, choosing protection, finding faults with a meter, measurements and the exam. With hints.",
+      "h1": "Tasks on electrical installations"
     },
     "knowledge": {
       "name": "Learn",
@@ -706,7 +707,7 @@
     "parts": "Parts in this task",
     "position": "Task {n} of {all}",
     "heading": "Tasks",
-    "intro": "The parts lie on the board, the wires are missing. What is checked is how the circuit works in every position of the switches, so every correct wiring passes.",
+    "intro": "Wire a circuit, choose the protection, find a fault with a meter or judge a report. What counts is how the circuit works, so any correct wiring passes.",
     "progress": "{done} of {all} done",
     "done": "done",
     "open": "Open",
@@ -734,11 +735,17 @@
     "real": "In a real installation",
     "solution": "An example solution as a diagram",
     "groups": {
-      "first": "Warm-up with a battery",
+      "start": "Start",
       "light": "Lighting",
-      "sockets": "Sockets",
-      "board": "Consumer unit",
-      "automation": "Bell, sensor and motor"
+      "sockets": "Sockets and circuits",
+      "board1": "Single-phase board",
+      "board3": "Three-phase board",
+      "control": "Control and motors",
+      "home": "Home automation",
+      "safety": "Protection",
+      "faults": "Finding faults",
+      "measure": "Measurements",
+      "exam": "Exam"
     },
     "schedule": {
       "number": "No.",
@@ -757,8 +764,8 @@
     "again": "Start over",
     "toBench": "Open an empty bench",
     "toLessons": "Go to the tasks",
-    "lessonsTitle": "Eighteen circuits to wire",
-    "lessonsText": "Listed as in a consumer unit: number, name, level. Your progress is kept in your browser.",
+    "lessonsTitle": "{n} tasks on eleven paths",
+    "lessonsText": "From a battery and an LED to reversing a motor and judging a report. Stars are kept in your browser.",
     "lessonsAll": "See all tasks",
     "planTitle": "What is in the walls of a flat",
     "planText": "Choose a room. You will see which circuits it needs, where the zones of a bathroom are and how high the bell push is.",
@@ -1045,5 +1052,92 @@
     ],
     "limit": "The remarks concerned the places named here. They are not an acceptance or approval of the whole site, and the author answers for its content.",
     "more": "Read about these changes"
+  },
+  "tasks": {
+    "paths": {
+      "start": "Start",
+      "light": "Lighting",
+      "sockets": "Sockets and circuits",
+      "board1": "Single-phase board",
+      "board3": "Three-phase board",
+      "control": "Control and motors",
+      "home": "Home automation",
+      "safety": "Protection",
+      "faults": "Finding faults",
+      "measure": "Measurements",
+      "exam": "Exam"
+    },
+    "blurbs": {
+      "start": "Battery, LED and the first diagram",
+      "light": "From one lamp to intermediate switches",
+      "sockets": "Cable size, number of sockets, own circuits",
+      "board1": "Residual-current device, bars and order",
+      "board3": "Sharing phases and a broken neutral",
+      "control": "Contactor, holding, reversing",
+      "home": "Stairs, dusk, blinds, bell",
+      "safety": "Surges, selectivity, TN-C-S",
+      "faults": "It looks right and does not work",
+      "measure": "Five measurements and a verdict",
+      "exam": "Preparing for ELE.02"
+    },
+    "kinds": {
+      "wire": "wire",
+      "choose": "choose",
+      "order": "put in order",
+      "read": "read",
+      "find": "find the fault",
+      "measure": "measure and judge"
+    },
+    "situation": "Situation",
+    "hint": "Show hint {n} of 3",
+    "check": "Check the order",
+    "up": "Up",
+    "down": "Down",
+    "firstWrong": "The order is wrong from position {n}. {why}",
+    "orderDone": "The order is right.",
+    "why": "Why it works",
+    "site": "How it looks on site",
+    "more": "Read more",
+    "solved": "Task done",
+    "stars": "{n} of 3 stars",
+    "rule": "Stars: for solving, for using no hints and for no mistake. On the board the third is for time and number of wires.",
+    "again": "Do it again",
+    "next": "Next: {name}",
+    "count": "{done} of {all}",
+    "progress": "Your progress",
+    "starsAll": "{n} of {all} stars",
+    "continue": "Go on: {name}",
+    "begin": "Begin with the first task",
+    "reset": "Clear progress",
+    "resetAsk": "Remove all stars from this browser?",
+    "local": "Progress is kept in this browser only.",
+    "tasks": "{n} tasks",
+    "show": "The diagram to read",
+    "pathStars": "Stars"
+  },
+  "meterUi": {
+    "name": "Meter",
+    "dials": {
+      "volts": "Voltage",
+      "continuity": "Continuity",
+      "insulation": "Insulation",
+      "loop": "Loop",
+      "rcd": "RCD"
+    },
+    "need": {
+      "volts": "L to N and L to PE about 230 V, N to PE near zero",
+      "continuity": "PE: a fraction of an ohm. OL is a break",
+      "insulation": "at least 1 MΩ at 500 V, loads disconnected",
+      "loop": "1.9 Ω at most for B16",
+      "rcd": "15 to 30 mA and up to 300 ms at 30 mA"
+    },
+    "red": "Red lead",
+    "black": "Black lead",
+    "place": "Touch a terminal in the drawing or choose it from the list.",
+    "reading": "Reading",
+    "controls": "Switches and devices",
+    "on": "on",
+    "off": "off",
+    "leads": "Leads of the meter on the terminals"
   }
 }

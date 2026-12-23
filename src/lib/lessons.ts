@@ -23,6 +23,7 @@ import {
   type Wire,
   type WireColor,
 } from './sim/index.ts';
+import { type PathId, PATHS } from './drills/types.ts';
 import { buildNets, everyContact, supplyTerminals } from './sim/nets.ts';
 
 export interface Check {
@@ -31,7 +32,7 @@ export interface Check {
   run: (circuit: Circuit) => boolean;
 }
 
-export type LessonGroup = 'first' | 'light' | 'sockets' | 'board' | 'automation';
+export type LessonGroup = PathId;
 
 export interface Lesson {
   id: string;
@@ -260,7 +261,7 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
   {
     id: 'led',
     slug: 'first-led',
-    group: 'first',
+    group: 'start',
     level: 1,
     minutes: 3,
     parts: place([
@@ -288,7 +289,7 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
   {
     id: 'parallel',
     slug: 'parallel-led-and-buzzer',
-    group: 'first',
+    group: 'start',
     level: 1,
     minutes: 4,
     parts: place([
@@ -345,7 +346,7 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
   {
     id: 'neutral',
     slug: 'find-the-fault-switched-neutral',
-    group: 'light',
+    group: 'faults',
     level: 1,
     minutes: 4,
     parts: place([
@@ -626,7 +627,7 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
   {
     id: 'residual',
     slug: 'residual-current-device',
-    group: 'board',
+    group: 'board1',
     level: 2,
     minutes: 8,
     mm2: 2.5,
@@ -652,7 +653,7 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
   {
     id: 'smallBoard',
     slug: 'small-consumer-unit',
-    group: 'board',
+    group: 'board1',
     level: 3,
     minutes: 15,
     parts: place([
@@ -690,7 +691,7 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
   {
     id: 'bell',
     slug: 'doorbell',
-    group: 'automation',
+    group: 'home',
     level: 2,
     minutes: 6,
     parts: place([
@@ -728,7 +729,7 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
   {
     id: 'motion',
     slug: 'motion-light',
-    group: 'automation',
+    group: 'home',
     level: 2,
     minutes: 6,
     parts: place([
@@ -765,7 +766,7 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
   {
     id: 'stairs',
     slug: 'stairwell-timer',
-    group: 'automation',
+    group: 'home',
     level: 2,
     minutes: 8,
     parts: place([
@@ -805,7 +806,7 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
   {
     id: 'contactor',
     slug: 'motor-with-contactor',
-    group: 'automation',
+    group: 'control',
     level: 3,
     minutes: 12,
     mm2: 2.5,
@@ -833,6 +834,302 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
       clean([[], [toggle('S1')]]),
     ],
   },
+  {
+    id: 'twoHands',
+    slug: 'two-buttons-at-once',
+    group: 'start',
+    level: 1,
+    minutes: 4,
+    parts: place([
+      ['G1', 'battery', 40, 270],
+      ['S1', 'button', 40, 60],
+      ['S2', 'button', 200, 60],
+      ['R1', 'resistor', 220, 190, { ohms: 470 }],
+      ['D1', 'led', 400, 60],
+    ]),
+    start: [],
+    solution: wires('G1.+ S1.1 red; S1.2 S2.1 red; S2.2 R1.1 red; R1.2 D1.+ red; D1.- G1.- black'),
+    checks: [
+      check(
+        'onlyBoth',
+        (c) =>
+          lit(c, [press('S1'), press('S2')], 'D1') &&
+          !lit(c, [], 'D1') &&
+          !lit(c, [press('S1')], 'D1') &&
+          !lit(c, [press('S2')], 'D1'),
+        ['S1', 'S2', 'D1'],
+      ),
+      check(
+        'resistorInLine',
+        (c) =>
+          lit(c, [press('S1'), press('S2')], 'D1') &&
+          !play(c, [press('S1'), press('S2')]).state.parts.D1?.damaged,
+        ['R1', 'D1'],
+      ),
+    ],
+  },
+  {
+    id: 'switchedSocket',
+    slug: 'socket-controlled-by-a-switch',
+    group: 'sockets',
+    level: 2,
+    minutes: 9,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply1', 40, 20],
+      ['F1', 'rcd2', 40, 170],
+      ['F2', 'mcb', 220, 170, { curve: 'B', rating: 16 }],
+      ['S1', 'switch1', 330, 330],
+      ['XS1', 'socket', 480, 170, { device: 'lamp' }],
+      ['XS2', 'socket', 40, 400, { device: 'kettle' }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.li brown; X1.N F1.ni blue; F1.lo F2.i1 brown; F2.o1 S1.L brown; S1.1 XS1.L black; F2.o1 XS2.L brown; F1.no XS1.N blue; F1.no XS2.N blue; X1.PE XS1.PE gy; X1.PE XS2.PE gy',
+      2.5,
+    ),
+    checks: [
+      follows('switchWorks', 'S1', 'XS1'),
+      alwaysOn('deviceWorks', ['XS2']),
+      leakTrips('leakTrips', 'F1', 'XS2'),
+      earthed(['XS1', 'XS2']),
+      thickEnough('size25', ['XS2'], 2.5),
+      clean([[], [toggle('S1')]]),
+    ],
+  },
+  {
+    id: 'threePhases',
+    slug: 'three-circuits-on-three-phases',
+    group: 'board3',
+    level: 3,
+    minutes: 14,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply3', 40, 20],
+      ['F1', 'rcd4', 40, 180],
+      ['F2', 'mcb', 340, 180, { curve: 'B', rating: 16 }],
+      ['F3', 'mcb', 430, 180, { curve: 'B', rating: 16 }],
+      ['F4', 'mcb', 520, 180, { curve: 'B', rating: 16 }],
+      ['XS1', 'socket', 40, 430, { device: 'kettle' }],
+      ['XS2', 'socket', 240, 430, { device: 'kettle' }],
+      ['XS3', 'socket', 440, 430, { device: 'kettle' }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L1 F1.i1 brown 4; X1.L2 F1.i2 black 4; X1.L3 F1.i3 grey 4; X1.N F1.ni blue 4; F1.o1 F2.i1 brown 4; F1.o2 F3.i1 black 4; F1.o3 F4.i1 grey 4; F2.o1 XS1.L brown; F3.o1 XS2.L brown; F4.o1 XS3.L brown; F1.no XS1.N blue; XS1.N XS2.N blue; XS2.N XS3.N blue; X1.PE XS1.PE gy; XS1.PE XS2.PE gy; XS2.PE XS3.PE gy',
+      2.5,
+    ),
+    checks: [
+      alwaysOn('allWork', ['XS1', 'XS2', 'XS3']),
+      check(
+        'ownPhase',
+        (c) => {
+          const { volts } = play(c).solution;
+          const between = (a: string, b: string) => {
+            const [p, r] = [volts[`${a}.L`], volts[`${b}.L`]];
+            return p && r ? Math.hypot(p[0] - r[0], p[1] - r[1]) : 0;
+          };
+          return (
+            between('XS1', 'XS2') > 300 &&
+            between('XS2', 'XS3') > 300 &&
+            between('XS1', 'XS3') > 300
+          );
+        },
+        ['XS1', 'XS2', 'XS3'],
+      ),
+      separateCircuits('ownBreakers', [
+        ['F2', 'XS1', []],
+        ['F3', 'XS2', []],
+        ['F4', 'XS3', []],
+      ]),
+      leakTrips('leakTrips', 'F1', 'XS2'),
+      earthed(['XS1', 'XS2', 'XS3']),
+      clean(),
+    ],
+  },
+  {
+    id: 'phaseCheck',
+    slug: 'phase-lamps-in-the-board',
+    group: 'board3',
+    level: 1,
+    minutes: 5,
+    parts: place([
+      ['X1', 'supply3', 40, 20],
+      ['F1', 'mcb3', 40, 180, { curve: 'B', rating: 6 }],
+      ['H1', 'phaseLamps', 340, 180],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L1 F1.i1 brown; X1.L2 F1.i2 black; X1.L3 F1.i3 grey; F1.o1 H1.L1 brown; F1.o2 H1.L2 black; F1.o3 H1.L3 grey; X1.N H1.N blue',
+    ),
+    checks: [
+      check(
+        'threeLamps',
+        (c) => {
+          const { volts } = play(c).solution;
+          const n = volts['H1.N'];
+          return ['L1', 'L2', 'L3'].every((id) => {
+            const v = volts[`H1.${id}`];
+            return v && n ? Math.hypot(v[0] - n[0], v[1] - n[1]) > 200 : false;
+          });
+        },
+        ['H1'],
+      ),
+      check(
+        'breakerCuts',
+        (c) => {
+          const at = (actions: Action[]) =>
+            Math.hypot(...(play(c, actions).solution.volts['H1.L1'] ?? [0, 0, 0]));
+          return at([]) > 200 && at([toggle('F1')]) < 25;
+        },
+        ['F1', 'H1'],
+      ),
+      clean(),
+    ],
+  },
+  {
+    id: 'relaySwap',
+    slug: 'relay-swaps-two-lamps',
+    group: 'control',
+    level: 2,
+    minutes: 8,
+    parts: place([
+      ['X1', 'supply1', 40, 20],
+      ['F1', 'mcb', 40, 180, { curve: 'B', rating: 10 }],
+      ['S1', 'switch1', 40, 390],
+      ['K1', 'relay', 200, 180],
+      ['E1', 'lamp', 440, 60],
+      ['E2', 'lamp', 440, 320],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 S1.L brown; S1.1 K1.A1 black; X1.N K1.A2 blue; F1.o1 K1.11 brown; K1.12 E1.L black; K1.14 E2.L grey; X1.N E1.N blue; X1.N E2.N blue; X1.PE E1.PE gy; X1.PE E2.PE gy',
+    ),
+    checks: [
+      check(
+        'swaps',
+        (c) =>
+          lit(c, [], 'E1') &&
+          !lit(c, [], 'E2') &&
+          !lit(c, [toggle('S1')], 'E1') &&
+          lit(c, [toggle('S1')], 'E2'),
+        ['K1', 'E1', 'E2'],
+      ),
+      earthed(['E1', 'E2']),
+      clean([[], [toggle('S1')]]),
+    ],
+  },
+  {
+    id: 'selfHold',
+    slug: 'start-and-stop-with-holding-contact',
+    group: 'control',
+    level: 3,
+    minutes: 15,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply3', 40, 20],
+      ['F1', 'mcb3', 40, 170, { curve: 'C', rating: 10 }],
+      ['F2', 'mcb', 280, 170, { curve: 'B', rating: 6 }],
+      ['S0', 'switch1', 420, 60],
+      ['S1', 'push', 420, 260],
+      ['K1', 'contactor', 40, 400],
+      ['M1', 'motor', 90, 610, { watts: 1500 }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L1 F1.i1 brown; X1.L2 F1.i2 black; X1.L3 F1.i3 grey; F1.o1 K1.1 brown; F1.o2 K1.3 black; F1.o3 K1.5 grey; K1.2 M1.U brown; K1.4 M1.V black; K1.6 M1.W grey; X1.PE M1.PE gy; F1.i1 F2.i1 brown; F2.o1 S0.L brown 1.5; S0.1 S1.1 brown 1.5; S1.2 K1.A1 black 1.5; S0.1 K1.13 brown 1.5; K1.14 K1.A1 black 1.5; X1.N K1.A2 blue 1.5',
+      2.5,
+    ),
+    checks: [
+      check(
+        'holds',
+        (c) =>
+          !lit(c, [toggle('S0')], 'M1') && lit(c, [toggle('S0'), press('S1'), release('S1')], 'M1'),
+        ['S1', 'K1', 'M1'],
+      ),
+      check(
+        'stops',
+        (c) => {
+          const on = [toggle('S0'), press('S1'), release('S1')];
+          return (
+            lit(c, on, 'M1') &&
+            !lit(c, [...on, toggle('S0')], 'M1') &&
+            !lit(c, [...on, toggle('S0'), toggle('S0')], 'M1')
+          );
+        },
+        ['S0', 'K1'],
+      ),
+      earthed(['M1']),
+      clean([[], [toggle('S0'), press('S1'), release('S1')]]),
+    ],
+  },
+  {
+    id: 'twoWayFault',
+    slug: 'repair-the-stair-light',
+    group: 'faults',
+    level: 2,
+    minutes: 6,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'mcb', 40, 210, { curve: 'B', rating: 10 }],
+      ['S1', 'switchTwoWay', 40, 410],
+      ['S2', 'switchTwoWay', 260, 410],
+      ['E1', 'lamp', 360, 180],
+    ]),
+    start: wires(
+      'X1.L F1.i1 brown; F1.o1 S1.1 brown; S1.P S2.1 black; S1.2 S2.2 grey; S2.P E1.L black; X1.N E1.N blue; X1.PE E1.PE gy',
+    ),
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 S1.P brown; S1.1 S2.1 black; S1.2 S2.2 grey; S2.P E1.L black; X1.N E1.N blue; X1.PE E1.PE gy',
+    ),
+    checks: [everyFlipCounts('everyFlip', ['S1', 'S2'], 'E1'), earthed(['E1']), clean()],
+  },
+  {
+    id: 'falseEarth',
+    slug: 'repair-the-false-earth',
+    group: 'faults',
+    level: 2,
+    minutes: 5,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'rcd2', 40, 200],
+      ['F2', 'mcb', 220, 200, { curve: 'B', rating: 16 }],
+      ['XS1', 'socket', 380, 180, { device: 'kettle' }],
+    ]),
+    start: wires(
+      'X1.L F1.li brown; X1.N F1.ni blue; F1.lo F2.i1 brown; F2.o1 XS1.L brown; F1.no XS1.N blue; XS1.N XS1.PE gy',
+      2.5,
+    ),
+    solution: wires(
+      'X1.L F1.li brown; X1.N F1.ni blue; F1.lo F2.i1 brown; F2.o1 XS1.L brown; F1.no XS1.N blue; X1.PE XS1.PE gy',
+      2.5,
+    ),
+    checks: [earthed(['XS1']), leakTrips('leakTrips', 'F1', 'XS1'), clean()],
+  },
+  {
+    id: 'strayNeutral',
+    slug: 'repair-the-stray-neutral',
+    group: 'faults',
+    level: 3,
+    minutes: 6,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply1', 40, 40],
+      ['F1', 'rcd2', 40, 200],
+      ['F2', 'mcb', 220, 200, { curve: 'B', rating: 16 }],
+      ['E1', 'heater', 380, 220, { watts: 2000 }],
+    ]),
+    start: wires(
+      'X1.L F1.li brown; X1.N F1.ni blue; F1.lo F2.i1 brown; F2.o1 E1.L brown; X1.N E1.N blue; X1.PE E1.PE gy',
+      2.5,
+    ),
+    solution: wires(
+      'X1.L F1.li brown; X1.N F1.ni blue; F1.lo F2.i1 brown; F2.o1 E1.L brown; F1.no E1.N blue; X1.PE E1.PE gy',
+      2.5,
+    ),
+    checks: [alwaysOn('heats', ['E1']), leakTrips('leakTrips', 'F1', 'E1'), clean()],
+  },
 ];
 
 export const LESSONS: Lesson[] = LESSON_ROWS.map((row) => ({
@@ -841,7 +1138,7 @@ export const LESSONS: Lesson[] = LESSON_ROWS.map((row) => ({
   ...row,
 }));
 
-export const LESSON_GROUPS: LessonGroup[] = ['first', 'light', 'sockets', 'board', 'automation'];
+export const LESSON_GROUPS: readonly LessonGroup[] = PATHS;
 
 export const lessonById = (id: string): Lesson | undefined =>
   LESSONS.find((lesson) => lesson.id === id);

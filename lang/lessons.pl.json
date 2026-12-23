@@ -31,7 +31,13 @@
     "goesOutLater": "Po nastawionym czasie lampa gaśnie sama",
     "eitherButton": "Każdy przycisk zapala światło",
     "motorRuns": "Łącznik uruchamia i zatrzymuje silnik",
-    "ownControl": "Sterowanie ma własny wyłącznik"
+    "ownControl": "Sterowanie ma własny wyłącznik",
+    "onlyBoth": "Dioda świeci tylko przy obu wciśniętych przyciskach",
+    "ownPhase": "Każde gniazdo jest na innej fazie",
+    "threeLamps": "Każda lampka ma 230 V względem N",
+    "swaps": "Łącznik gasi jedną lampę i zapala drugą",
+    "holds": "Po puszczeniu przycisku silnik pracuje dalej",
+    "stops": "Stop zatrzymuje silnik i sam nie rusza ponownie"
   },
   "lessons": {
     "led": {
@@ -249,6 +255,114 @@
       ],
       "why": "Przez łącznik płynie tylko prąd cewki, a prąd silnika przez styki stycznika. Sterowanie ma własny B6, bo idzie cieńszym przewodem.",
       "real": "Silnik potrzebuje jeszcze zabezpieczenia nastawionego na prąd z tabliczki: wyłącznika silnikowego lub przekaźnika termicznego. Ta symulacja go nie ma."
+    },
+    "twoHands": {
+      "title": "Dwa przyciski naraz",
+      "goal": "Zapal diodę tylko wtedy, gdy wciśnięte są oba przyciski.",
+      "intro": "Tak steruje się prasą: operator ma zająć obie ręce, zanim maszyna ruszy.",
+      "hints": [
+        "Prąd ma przejść przez oba przyciski, jeden za drugim.",
+        "Z zacisku 2 pierwszego przycisku idź do zacisku 1 drugiego.",
+        "Dalej rezystor, dioda i powrót do minusa."
+      ],
+      "why": "Styki w szeregu działają jak „i”: przerwany którykolwiek przerywa cały obwód. Styki równolegle działają jak „lub”.",
+      "real": "W maszynach robi to przekaźnik bezpieczeństwa, który sprawdza też, czy oba przyciski wciśnięto prawie jednocześnie."
+    },
+    "switchedSocket": {
+      "title": "Gniazdo załączane łącznikiem",
+      "goal": "Lampę w gnieździe XS1 włączaj łącznikiem, a XS2 zostaw stale zasilone.",
+      "intro": "W salonie lampa stojąca ma się zapalać przy drzwiach. Drugie gniazdo zasila czajnik i nie może gasnąć.",
+      "hints": [
+        "Oba gniazda chroni ten sam B16 za różnicówką.",
+        "Do XS2 faza idzie wprost z B16, do XS1 przez łącznik.",
+        "N bierz z wyjścia różnicówki, PE prosto z zasilania."
+      ],
+      "why": "Łącznik przerywa tylko fazę gniazda XS1. N i PE gniazda pozostają podłączone na stałe.",
+      "real": "Takie gniazdo dobrze jest oznaczyć, bo ktoś podłączy do niego router i będzie szukał usterki."
+    },
+    "threePhases": {
+      "title": "Trzy obwody na trzech fazach",
+      "goal": "Rozdziel trzy obwody gniazd między fazy L1, L2 i L3.",
+      "intro": "Trzy czajniki po 2200 W na jednej fazie to 29 A. Rozłożone na trzy fazy dają po niespełna 10 A.",
+      "hints": [
+        "Wszystkie fazy i N przechodzą przez różnicówkę 4-biegunową.",
+        "Z wyjścia każdej fazy idź do osobnego B16.",
+        "N wszystkich gniazd wraca do zacisku N na wyjściu różnicówki."
+      ],
+      "why": "Równo obciążone fazy znoszą się w N, a zabezpieczenie przedlicznikowe widzi jedną trzecią mocy na fazę.",
+      "real": "Jedna różnicówka na trzy obwody jest tańsza, ale upływ w jednym gasi wszystkie. Dlatego częściej stosuje się dwie lub trzy grupy."
+    },
+    "phaseCheck": {
+      "title": "Lampki kontroli faz",
+      "goal": "Podłącz lampki tak, żeby pokazywały obecność L1, L2 i L3.",
+      "intro": "Klient pyta, czemu nie działa pół mieszkania. Trzy lampki na szynie odpowiedzą, zanim przyjedzie elektryk.",
+      "hints": [
+        "Lampki mają własne małe zabezpieczenie B6.",
+        "Każda faza idzie do lampki o tym samym numerze.",
+        "N lampek bierz z zasilania."
+      ],
+      "why": "Każda lampka świeci między swoją fazą a N. Brak fazy widać od razu.",
+      "real": "Zgaszona lampka nie dowodzi braku napięcia, bo mogła się zepsuć. Do pracy zawsze sprawdź wskaźnikiem."
+    },
+    "relaySwap": {
+      "title": "Przekaźnik zamienia lampy",
+      "goal": "Jednym łącznikiem gaś lampę E1 i jednocześnie zapalaj E2.",
+      "intro": "Nad drzwiami studia świeci „wolne” albo „nagranie”. Przekaźnik ma styk przełączny 11-12-14.",
+      "hints": [
+        "Łącznik zasila tylko cewkę, zaciski A1 i A2.",
+        "Zacisk 11 dostaje fazę wprost z wyłącznika.",
+        "12 jest zwarty w spoczynku, 14 po zadziałaniu cewki."
+      ],
+      "why": "Cewka i styk to dwa osobne obwody. Mały prąd łącznika steruje większym prądem lamp.",
+      "real": "Tak samo działa sygnalizacja pracy i awarii maszyny: jeden styk, dwa światła, nigdy oba."
+    },
+    "selfHold": {
+      "title": "Start, stop i podtrzymanie",
+      "goal": "Uruchom silnik krótkim naciśnięciem S1 i zatrzymaj łącznikiem S0.",
+      "intro": "S0 udaje tu przycisk stop: włączony przewodzi, wyłączony zatrzymuje. Po powrocie S0 silnik nie może ruszyć sam.",
+      "hints": [
+        "Najpierw tor silnika: F1, styki 1-6 stycznika, silnik.",
+        "Sterowanie: F2, S0, S1, cewka A1, a A2 do N.",
+        "Styk 13-14 połącz równolegle do S1. On trzyma cewkę po puszczeniu przycisku."
+      ],
+      "why": "Styk 13-14 zastępuje palec na przycisku. Przerwa w obwodzie cewki, także zanik napięcia, zwalnia go i silnik czeka na nowy start.",
+      "real": "Dlatego piła po powrocie prądu nie rusza sama. Zwykły łącznik tej ochrony nie daje."
+    },
+    "twoWayFault": {
+      "title": "Napraw światło na schodach",
+      "goal": "Popraw połączenia, żeby każdy łącznik zawsze zmieniał stan lampy.",
+      "intro": "Ktoś wymienił łącznik S1 i od tej pory światło działa tylko czasem. Wszystkie żyły są podłączone.",
+      "hints": [
+        "Zacisk wspólny ma literę P.",
+        "Do P łącznika S1 powinna dochodzić faza z F1.",
+        "Zamień miejscami dwa przewody na S1."
+      ],
+      "why": "Gdy faza wchodzi na zacisk 1, a nie na P, jedno położenie S1 zawsze odcina lampę.",
+      "real": "Zanim odkręcisz stary łącznik, oznacz żyłę z zacisku P taśmą. Kolory w starej puszce niczego nie obiecują."
+    },
+    "falseEarth": {
+      "title": "Napraw fałszywe uziemienie",
+      "goal": "Usuń mostek w gnieździe i podłącz prawdziwy przewód ochronny.",
+      "intro": "Prosty tester pokazuje, że gniazdo jest dobre. W środku bolec łączy się z N krótkim drucikiem.",
+      "hints": [
+        "Instalacja ma osobne N i PE, to TN-S.",
+        "Usuń przewód między N a PE gniazda.",
+        "PE gniazda połącz z PE zasilania."
+      ],
+      "why": "Po przerwaniu N obudowa czajnika dostałaby przez mostek 230 V. Do tego prąd upływu wraca przez różnicówkę i ta nic nie widzi.",
+      "real": "Mostek znajdziesz dopiero po odkręceniu gniazda albo mierząc ciągłość PE do szyny. Prosty tester go nie wykryje."
+    },
+    "strayNeutral": {
+      "title": "Napraw N za plecami różnicówki",
+      "goal": "Popraw obwód, w którym różnicówka wyłącza od razu.",
+      "intro": "Grzejnik jest zdrowy, izolacja dobra, a F1 opada przy każdym załączeniu.",
+      "hints": [
+        "Porównaj, którędy prąd wypływa, a którędy wraca.",
+        "N grzejnika nie przechodzi przez F1.",
+        "Przełóż N grzejnika na wyjście N różnicówki."
+      ],
+      "why": "Różnicówka porównuje prąd w L i N. Gdy N ją omija, cały prąd grzejnika wygląda jak upływ.",
+      "real": "Tak bywa po dołożeniu obwodu do starej rozdzielnicy: L poszło za różnicówkę, a N na starą szynę."
     }
   }
 }

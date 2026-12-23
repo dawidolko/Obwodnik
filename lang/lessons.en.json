@@ -31,7 +31,13 @@
     "goesOutLater": "The lamp goes out by itself after the set time",
     "eitherButton": "Each button turns the light on",
     "motorRuns": "The switch starts and stops the motor",
-    "ownControl": "The control circuit has its own breaker"
+    "ownControl": "The control circuit has its own breaker",
+    "onlyBoth": "The LED lights only with both buttons pressed",
+    "ownPhase": "Each socket is on a phase of its own",
+    "threeLamps": "Each lamp has 230 V to N",
+    "swaps": "The switch turns one lamp off and the other on",
+    "holds": "The motor goes on after the button is released",
+    "stops": "Stop halts the motor and it does not restart by itself"
   },
   "lessons": {
     "led": {
@@ -249,6 +255,114 @@
       ],
       "why": "Only the coil current flows through the switch, and the motor current through the contacts of the contactor. The control has a B6 of its own, as it runs in a thinner cable.",
       "real": "A motor also needs protection set to the current on its plate: a motor protection switch or a thermal relay. This simulation does not have it."
+    },
+    "twoHands": {
+      "title": "Two buttons at once",
+      "goal": "Light the LED only while both buttons are pressed.",
+      "intro": "A press is controlled like this: the operator’s hands must both be busy before it moves.",
+      "hints": [
+        "The current has to pass both buttons, one after the other.",
+        "Go from terminal 2 of the first button to terminal 1 of the second.",
+        "Then the resistor, the LED and back to minus."
+      ],
+      "why": "Contacts in series act as “and”: any one of them breaks the circuit. Contacts in parallel act as “or”.",
+      "real": "In machines a safety relay does this, and it checks that both were pressed almost together."
+    },
+    "switchedSocket": {
+      "title": "A socket controlled by a switch",
+      "goal": "Switch the lamp in socket XS1 and leave XS2 always on.",
+      "intro": "The floor lamp should be switched at the door. The other socket feeds the kettle and must stay on.",
+      "hints": [
+        "One B16 behind the residual-current device protects both.",
+        "XS2 gets its line straight from B16, XS1 through the switch.",
+        "Take N from the output of the device and PE straight from the supply."
+      ],
+      "why": "The switch breaks only the line of XS1. Its N and PE stay connected.",
+      "real": "Mark such a socket, or somebody will plug a router into it and look for a fault."
+    },
+    "threePhases": {
+      "title": "Three circuits on three phases",
+      "goal": "Divide three socket circuits between L1, L2 and L3.",
+      "intro": "Three 2200 W kettles on one phase take 29 A. Spread over three phases they take under 10 A each.",
+      "hints": [
+        "All phases and N go through the four-pole residual-current device.",
+        "From each output phase go to a B16 of its own.",
+        "N of all sockets returns to the N output of the device."
+      ],
+      "why": "Equally loaded phases cancel out in N, and the main protection sees a third of the power on each phase.",
+      "real": "One device for three circuits costs less, but a leak in one puts out all three. Two or three groups are more common."
+    },
+    "phaseCheck": {
+      "title": "Phase presence lamps",
+      "goal": "Connect the lamps so that they show L1, L2 and L3.",
+      "intro": "A customer asks why half the flat is dead. Three lamps on the rail answer before the electrician arrives.",
+      "hints": [
+        "The lamps have a small protection of their own, B6.",
+        "Each phase goes to the lamp of the same number.",
+        "Take N of the lamps from the supply."
+      ],
+      "why": "Each lamp burns between its phase and N. A lost phase shows at once.",
+      "real": "A dark lamp does not prove there is no voltage, for it may be broken. Always use a tester before work."
+    },
+    "relaySwap": {
+      "title": "A relay swaps two lamps",
+      "goal": "With one switch turn lamp E1 off and E2 on at the same time.",
+      "intro": "Above a studio door shines “free” or “recording”. The relay has a changeover contact 11-12-14.",
+      "hints": [
+        "The switch feeds only the coil, terminals A1 and A2.",
+        "Terminal 11 gets the line straight from the breaker.",
+        "12 is closed at rest, 14 when the coil works."
+      ],
+      "why": "Coil and contact are two circuits. The small current of the switch controls the larger one of the lamps.",
+      "real": "Machines show running and fault the same way: one contact, two lights, never both."
+    },
+    "selfHold": {
+      "title": "Start, stop and holding contact",
+      "goal": "Start the motor with a short press of S1 and stop it with S0.",
+      "intro": "S0 plays the stop button here: on it conducts, off it stops. When S0 returns the motor must not start by itself.",
+      "hints": [
+        "First the motor path: F1, contacts 1 to 6, the motor.",
+        "Control: F2, S0, S1, coil A1, and A2 to N.",
+        "Put contact 13-14 across S1. It holds the coil after the button is released."
+      ],
+      "why": "Contact 13-14 takes the place of the finger. Any break in the coil circuit, a power cut included, releases it, and the motor waits for a new start.",
+      "real": "This is why a saw does not start by itself when the power returns. An ordinary switch gives no such protection."
+    },
+    "twoWayFault": {
+      "title": "Repair the stair light",
+      "goal": "Put the wiring right so that either switch always changes the lamp.",
+      "intro": "Somebody replaced switch S1 and the light has worked only sometimes since. All cores are connected.",
+      "hints": [
+        "The common terminal is marked P.",
+        "The line from F1 should come to P of S1.",
+        "Swap two wires on S1."
+      ],
+      "why": "With the line on terminal 1 instead of P, one position of S1 always cuts the lamp off.",
+      "real": "Before you undo the old switch, mark the core from P with tape. Colours in an old box promise nothing."
+    },
+    "falseEarth": {
+      "title": "Repair the false earth",
+      "goal": "Remove the link in the socket and connect a real protective conductor.",
+      "intro": "A simple tester calls the socket good. Inside, a short wire joins the earth pin to N.",
+      "hints": [
+        "The installation has N and PE apart, it is TN-S.",
+        "Remove the wire between N and PE of the socket.",
+        "Join PE of the socket to PE of the supply."
+      ],
+      "why": "If N broke, the link would put 230 V on the case of the kettle. Leakage also returns through the device, which then sees nothing.",
+      "real": "You find the link only by opening the socket or by measuring PE to the bar. A simple tester misses it."
+    },
+    "strayNeutral": {
+      "title": "Repair the stray neutral",
+      "goal": "Put right a circuit whose residual-current device trips at once.",
+      "intro": "The heater is sound, the insulation is good, and F1 trips each time.",
+      "hints": [
+        "Compare the way the current leaves with the way it returns.",
+        "N of the heater does not pass through F1.",
+        "Move N of the heater to the N output of the device."
+      ],
+      "why": "The device compares L with N. When N goes round it, the whole current of the heater looks like leakage.",
+      "real": "It happens when a circuit is added to an old board: L went behind the device and N to the old bar."
     }
   }
 }

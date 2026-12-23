@@ -32,6 +32,11 @@ Every source below was opened and read on the date given with it. The same list 
 - **SIU, resistor colour code chart** (`resistors`), Southern Illinois University. Read on 2026-12-21. Digits, multipliers and tolerances of the bands. <https://engr.siu.edu/staff/spezia/Web150/website/references/Widerstandscode.pdf>
 - **Eurostat nrg_pc_204, electricity prices for households** (`eurostat`), Eurostat. Read on 2026-12-21. The price in Poland in the first half of 2026: 1.2724 PLN/kWh with taxes, provisional, published 2026-10-19. <https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table>
 
+- **Testing residual-current devices** (`rcdTimes`), protoSmart. Read on 2026-12-23. 300 ms at the rated residual current, 40 ms at five times, tripping between 0.5 and 1 IΔn. <https://protosmart.pl/blog/protokoly-i-pomiary/badanie-rcd>
+- **Diagram of a home consumer unit** (`boardGuide`), Amperio. Read on 2026-12-23. Up to 10 sockets and 20 lighting points per circuit, quoted from N SEP-E-002, which was not read itself. <https://amperio.com.pl/poradnik/schemat-rozdzielnicy-domowej>
+- **ELE.02 practical sheet, June 2021** (`examSheet`), OKE. Read on 2026-12-23. 180 minutes, four results and the course of work. <https://okemagazyn.blob.core.windows.net/ek212arkusze/ele_02_2021_06_01_SG.pdf>
+- **Guide to the vocational exam 311303** (`examGuide`), CKE, copy at teb.pl. Read on 2026-12-23. The shape of the exam and a sample task. <https://teb.pl/wp-content/uploads/2023/02/Technik_elektryk-1.pdf>
+
 ## What came with the technical review of December 2026
 
 Łukasz Karpiński, BEng, an electrical engineer, sent remarks on the site. What each one rests on:
@@ -55,7 +60,6 @@ Every source below was opened and read on the date given with it. The same list 
 
 ## Left out because no open source confirmed it
 
-- The lower limit of the tripping current of a residual-current device and its maximum time.
 - Thresholds of the effects of alternating current on the human body.
 - The side of the line conductor in a socket as a requirement. SEP calls it the recommended way; one website names a clause of PN-HD 60364-5-52, which could not be confirmed.
 - N SEP-E-004 itself, which is sold. Its figures come from a cable maker and an operator; the table of distances refers to the 2004 edition, and the distance to cables of another user was left out because the two copies could not be compared.

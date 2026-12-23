@@ -57,11 +57,7 @@ function branchesOf(
 }
 
 function voltsBetween(branches: Branch[], a: string, b: string): number {
-  const volts = solve([
-    ...branches,
-    { a, b: GROUND, ohms: 1e9 },
-    { a: b, b: GROUND, ohms: 1e9 },
-  ]);
+  const volts = solve([...branches, { a, b: GROUND, ohms: 1e9 }, { a: b, b: GROUND, ohms: 1e9 }]);
   const [p, q] = [volts.get(a) ?? [0, 0, 0], volts.get(b) ?? [0, 0, 0]];
   return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 }

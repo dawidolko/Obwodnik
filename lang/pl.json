@@ -34,8 +34,9 @@
     },
     "lessons": {
       "name": "Zadania",
-      "title": "Zadania: od diody do rozdzielnicy | Obwodnik",
-      "description": "Osiemnaście zadań z elektryki: lampa, układ schodowy i krzyżowy, gniazda, wyłącznik różnicowoprądowy, dzwonek i stycznik. Każde sprawdza Twoje połączenia."
+      "title": "Zadania z elektryki: schematy, usterki, pomiary | Obwodnik",
+      "description": "64 zadań z instalacji elektrycznych: łączenie obwodów, dobór zabezpieczeń, szukanie usterek miernikiem, pomiary i ELE.02. Ze wskazówkami.",
+      "h1": "Zadania z instalacji elektrycznych"
     },
     "knowledge": {
       "name": "Wiedza",
@@ -706,7 +707,7 @@
     "parts": "Części w tym zadaniu",
     "position": "Zadanie {n} z {all}",
     "heading": "Zadania",
-    "intro": "Części leżą na planszy, brakuje przewodów. Sprawdzane jest działanie obwodu w każdym położeniu łączników, więc każde poprawne połączenie przechodzi.",
+    "intro": "Połącz obwód, dobierz zabezpieczenie, znajdź usterkę miernikiem albo oceń protokół. Liczy się działanie układu, więc każde poprawne połączenie przechodzi.",
     "progress": "Zrobione {done} z {all}",
     "done": "zrobione",
     "open": "Otwórz",
@@ -734,11 +735,17 @@
     "real": "W prawdziwej instalacji",
     "solution": "Przykładowe rozwiązanie na schemacie",
     "groups": {
-      "first": "Na próbę, z baterią",
+      "start": "Start",
       "light": "Oświetlenie",
-      "sockets": "Gniazda",
-      "board": "Rozdzielnica",
-      "automation": "Dzwonek, czujnik i silnik"
+      "sockets": "Gniazda i obwody",
+      "board1": "Rozdzielnica jednofazowa",
+      "board3": "Rozdzielnica trójfazowa",
+      "control": "Sterowanie i silniki",
+      "home": "Automatyka domowa",
+      "safety": "Ochrona",
+      "faults": "Szukanie usterek",
+      "measure": "Pomiary",
+      "exam": "Egzamin"
     },
     "schedule": {
       "number": "Nr",
@@ -757,8 +764,8 @@
     "again": "Od początku",
     "toBench": "Otwórz pusty stół",
     "toLessons": "Przejdź do zadań",
-    "lessonsTitle": "Osiemnaście obwodów do połączenia",
-    "lessonsText": "Spisane jak w rozdzielnicy: numer, nazwa, poziom. Postęp zapisuje się w Twojej przeglądarce.",
+    "lessonsTitle": "{n} zadań w jedenastu ścieżkach",
+    "lessonsText": "Od baterii i diody do nawrotu silnika i oceny protokołu. Gwiazdki zapisują się w Twojej przeglądarce.",
     "lessonsAll": "Zobacz wszystkie zadania",
     "planTitle": "Co jest w ścianach mieszkania",
     "planText": "Wybierz pomieszczenie. Zobaczysz, jakich obwodów wymaga, gdzie są strefy w łazience i na jakiej wysokości jest przycisk dzwonka.",
@@ -1045,5 +1052,92 @@
     ],
     "limit": "Uwagi dotyczyły wskazanych miejsc. Nie są odbiorem ani zatwierdzeniem całej strony, a za treść odpowiada autor.",
     "more": "Przeczytaj o tych zmianach"
+  },
+  "tasks": {
+    "paths": {
+      "start": "Start",
+      "light": "Oświetlenie",
+      "sockets": "Gniazda i obwody",
+      "board1": "Rozdzielnica jednofazowa",
+      "board3": "Rozdzielnica trójfazowa",
+      "control": "Sterowanie i silniki",
+      "home": "Automatyka domowa",
+      "safety": "Ochrona",
+      "faults": "Szukanie usterek",
+      "measure": "Pomiary",
+      "exam": "Egzamin"
+    },
+    "blurbs": {
+      "start": "Bateria, dioda i pierwszy schemat",
+      "light": "Od jednej lampy do układu krzyżowego",
+      "sockets": "Przekrój, liczba gniazd, osobne obwody",
+      "board1": "Różnicówka, szyny i kolejność aparatów",
+      "board3": "Podział na fazy i zerwane N",
+      "control": "Stycznik, podtrzymanie, nawrót",
+      "home": "Schody, zmierzch, rolety, dzwonek",
+      "safety": "Przepięcia, selektywność, TN-C-S",
+      "faults": "Obwód wygląda dobrze, a nie działa",
+      "measure": "Pięć pomiarów i ocena wyniku",
+      "exam": "Przygotowanie do ELE.02"
+    },
+    "kinds": {
+      "wire": "połącz",
+      "choose": "dobierz",
+      "order": "ułóż kolejność",
+      "read": "odczytaj",
+      "find": "znajdź usterkę",
+      "measure": "zmierz i oceń"
+    },
+    "situation": "Sytuacja",
+    "hint": "Pokaż wskazówkę {n} z 3",
+    "check": "Sprawdź kolejność",
+    "up": "Wyżej",
+    "down": "Niżej",
+    "firstWrong": "Kolejność nie zgadza się od pozycji {n}. {why}",
+    "orderDone": "Dobra kolejność.",
+    "why": "Dlaczego tak",
+    "site": "Jak to wygląda na budowie",
+    "more": "Przeczytaj też",
+    "solved": "Zadanie zrobione",
+    "stars": "{n} z 3 gwiazdek",
+    "rule": "Gwiazdki: za rozwiązanie, za brak wskazówek i za pracę bez błędu. Na planszy trzecia jest za czas i liczbę przewodów.",
+    "again": "Zrób jeszcze raz",
+    "next": "Następne: {name}",
+    "count": "{done} z {all}",
+    "progress": "Twoje postępy",
+    "starsAll": "{n} z {all} gwiazdek",
+    "continue": "Dalej: {name}",
+    "begin": "Zacznij od pierwszego zadania",
+    "reset": "Wyczyść postępy",
+    "resetAsk": "Usunąć wszystkie gwiazdki z tej przeglądarki?",
+    "local": "Postępy są zapisane tylko w tej przeglądarce.",
+    "tasks": "{n} zadań",
+    "show": "Schemat do odczytania",
+    "pathStars": "Gwiazdki"
+  },
+  "meterUi": {
+    "name": "Miernik",
+    "dials": {
+      "volts": "Napięcie",
+      "continuity": "Ciągłość",
+      "insulation": "Izolacja",
+      "loop": "Pętla",
+      "rcd": "RCD"
+    },
+    "need": {
+      "volts": "L-N i L-PE około 230 V, N-PE bliskie zera",
+      "continuity": "PE: ułamek oma. OL to przerwa",
+      "insulation": "co najmniej 1 MΩ przy 500 V, odbiorniki odłączone",
+      "loop": "dla B16 najwyżej 1,9 Ω",
+      "rcd": "15 do 30 mA i do 300 ms przy 30 mA"
+    },
+    "red": "Czerwony przewód",
+    "black": "Czarny przewód",
+    "place": "Dotknij zacisku na rysunku albo wybierz go z listy.",
+    "reading": "Wynik",
+    "controls": "Łączniki i aparaty",
+    "on": "wł.",
+    "off": "wył.",
+    "leads": "Przewody miernika na zaciskach"
   }
 }

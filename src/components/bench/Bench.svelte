@@ -12,14 +12,8 @@
   import { decodeCircuit } from '../../lib/share.ts';
   import type { Lang } from '../../lib/site.ts';
   import type { Circuit, PartType } from '../../lib/sim/index.ts';
-  import {
-    readBench,
-    readDone,
-    readWork,
-    writeBench,
-    writeDone,
-    writeWork,
-  } from '../../lib/storage.ts';
+  import { readBench, readWork, writeBench, writeStars, writeWork } from '../../lib/storage.ts';
+  import { starsFor } from '../../lib/stars.ts';
   import Board from './Board.svelte';
   import CheckPanel from './CheckPanel.svelte';
   import FilePanel from './FilePanel.svelte';
@@ -68,6 +62,8 @@
   let tab = $state<Tab>(lesson ? 'task' : 'palette');
   let ready = $state(false);
   let helped = $state(false);
+  let hints = $state(0);
+  const began = Date.now();
   /* On a wide screen the parts have a column of their own, so their tab is not shown. */
   let wide = $state(true);
   let board = $state<Board>();
@@ -96,8 +92,13 @@
 
   $effect(() => {
     if (!ready || !lesson || helped || !passed.every(Boolean)) return;
-    const done = readDone();
-    if (!done.includes(lesson.id)) writeDone([...done, lesson.id]);
+    writeStars(
+      lesson.id,
+      starsFor(
+        { minutes: lesson.minutes, lesson },
+        { hints, seconds: (Date.now() - began) / 1000, wires: model.circuit.wires.length },
+      ),
+    );
   });
 
   $effect(() => {
@@ -247,7 +248,7 @@
       tabindex="0"
     >
       {#if tab === 'task' && lesson && task}
-        <TaskPanel {model} {t} {lesson} {task} {passed} bind:helped />
+        <TaskPanel {model} {t} {lesson} {task} {passed} bind:helped bind:open={hints} />
       {:else if tab === 'list'}
         <ListPanel {model} {t} {lang} />
       {:else if tab === 'file'}
