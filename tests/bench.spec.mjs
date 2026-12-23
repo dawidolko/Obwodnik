@@ -55,11 +55,12 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
 /* The models: names, choice, turning, the list of terminals, no WebGL. */
 {
   const page = await open(browser, '/');
+  await page.locator('.turn').scrollIntoViewIfNeeded();
   await page.waitForSelector('.device.live .tag.seen');
   check((await page.locator('.tag.seen').count()) === 4, 'model: four terminals carry names');
   await page.getByRole('button', { name: 'Gniazdo z uziemieniem' }).click();
   check(
-    (await page.locator('.now strong').innerText()) === 'Gniazdo z uziemieniem',
+    /^Gniazdo z\suziemieniem$/.test(await page.locator('.now strong').innerText()),
     'model: a photograph changes the device',
   );
   await page.waitForTimeout(900);
@@ -128,7 +129,7 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   check((await wires(page)) === lesson.solution.length, 'task: the wiring is kept after a reload');
   await page.goto(`${HOME}/lessons/`, { waitUntil: 'networkidle' });
   check(
-    await page.locator('[data-lesson="lamp"] .done').isVisible(),
+    await page.locator('[data-lesson="lamp"] .stars').isVisible(),
     'task: the list marks it as done',
   );
   check(page.errors.length === 0, 'mouse: no errors in the console', page.errors.join('; '));
