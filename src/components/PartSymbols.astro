@@ -17,6 +17,8 @@ interface Props {
 }
 const { lang, types, named = false } = Astro.props;
 const t = texts(lang);
+/* A number of the standard never breaks at its hyphens. */
+const whole = (code: string) => code.replaceAll('-', '\u2011');
 const rows = types.map((type) => {
   const { plan, circuit } = SYMBOLS[type];
   const name = t.parts[type].name;
@@ -30,11 +32,11 @@ const rows = types.map((type) => {
         label: `${name}, ${t.symbols.onPlan}`,
         printed: plan,
         note: board
-          ? t.symbols.inBoard
+          ? t.symbols.inBoard.replace('11-12-07', whole('11-12-07'))
           : plan?.kind === 'agreed'
             ? t.symbols.agreed
             : plan?.code
-              ? fill(t.symbols.code, { code: plan.code })
+              ? fill(t.symbols.code, { code: whole(plan.code) })
               : plan
                 ? ''
                 : t.symbols.noPlan,
@@ -44,7 +46,7 @@ const rows = types.map((type) => {
         label: `${name}, ${t.symbols.onCircuit}`,
         printed: circuit,
         note: circuit?.code
-          ? fill(t.symbols.code, { code: circuit.code })
+          ? fill(t.symbols.code, { code: whole(circuit.code) })
           : circuit
             ? ''
             : t.symbols.noCircuit,
@@ -114,7 +116,7 @@ const rows = types.map((type) => {
   }
   .pair {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     flex: 1;
   }
   .pair:has(.broad) {
@@ -147,7 +149,7 @@ const rows = types.map((type) => {
   }
   svg {
     display: block;
-    flex: 1;
+    flex: none;
     width: auto;
     max-width: 100%;
     height: 15rem;
@@ -164,5 +166,14 @@ const rows = types.map((type) => {
   }
   .named .pair figure:first-child svg {
     height: 7.5rem;
+  }
+  @media (min-width: 44rem) {
+    .pairs:not(.named) .pair:has(.broad) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+    .pairs:not(.named) .pair:has(.broad) figure + figure {
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
   }
 </style>

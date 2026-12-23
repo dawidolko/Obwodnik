@@ -64,7 +64,7 @@ function waves(pl: boolean): Figure {
       t(x + (w * 11) / 24, 26, 'L3', 'f-strong') +
       path(`M${x} 222H${x + w / 2}M${x} 216v12M${x + w / 2} 216v12`, 'f-axis') +
       t(x + w / 4, 243, pl ? 'jeden okres: 20 ms' : 'one cycle: 20 ms') +
-      t(x + w + 18, 134, pl ? 'czas' : 'time', 'f-text', 'end') +
+      t(x + w + 18, 206, pl ? 'czas' : 'time', 'f-text', 'end') +
       t(26, 28, 'U', 'f-strong', 'end'),
   };
 }

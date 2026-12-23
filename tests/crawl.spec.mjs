@@ -44,7 +44,15 @@ const built = readdirSync('dist', { recursive: true }).filter((file) => file.end
 const extra = built.filter(
   (file) => !pages.has(`${BASE}/${file.replace(/index\.html$/, '')}`) && file !== '404.html',
 );
-for (const file of extra.filter((name) => !name.startsWith('google')))
+/* A page that only leads on to a new address stays out of the sitemap, but has to lead somewhere. */
+const leadsOn = (file) => {
+  const to = readFileSync(join('dist', file), 'utf8').match(
+    /http-equiv="refresh" content="0;url=([^"]+)"/,
+  );
+  if (to && !pages.has(to[1])) fail(`${file} leads to ${to[1]}, which is missing`);
+  return Boolean(to);
+};
+for (const file of extra.filter((name) => !name.startsWith('google') && !leadsOn(name)))
   fail(`${file} is missing from the sitemap`);
 
 const anchors = new Map();

@@ -23,7 +23,6 @@
   import Board from './Board.svelte';
   import CheckPanel from './CheckPanel.svelte';
   import FilePanel from './FilePanel.svelte';
-  import Icon from './Icon.svelte';
   import Inspector from './Inspector.svelte';
   import ListPanel from './ListPanel.svelte';
   import { BenchModel } from './model.svelte.ts';
