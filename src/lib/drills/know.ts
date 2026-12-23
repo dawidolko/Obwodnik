@@ -398,7 +398,7 @@ const ROWS: Row[] = [
       'Jeśli przyciski mają podświetlenie, sprawdź w karcie przekaźnika, ile lampek dopuszcza. Za dużo prądu uniemożliwi mu powrót.',
       'If the buttons are lit, check in the data sheet how many lamps the relay allows. Too much current and it will not release.',
     ],
-    links: ['symbols/relay', 'symbols/switch-inter'],
+    links: ['symbols/step-relay', 'lessons/light-from-three-places-with-an-impulse-relay'],
   },
   {
     id: 'twilight-switch',

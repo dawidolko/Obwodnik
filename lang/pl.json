@@ -20,7 +20,25 @@
     "lessons": "Zadania",
     "knowledge": "Wiedza",
     "symbols": "Części",
-    "calculators": "Kalkulatory"
+    "calculators": "Kalkulatory",
+    "learn": "Ćwiczenia",
+    "know": "Wiedza",
+    "tools": "Narzędzia",
+    "blurbs": {
+      "lessons": "{n} zadań na 11 ścieżkach",
+      "meter": "Pięć pomiarów i ukryte usterki",
+      "exam": "Trzy arkusze z czasem i punktami",
+      "knowledge": "Trzynaście rozdziałów z rysunkami",
+      "guides": "Gotowe schematy połączeń",
+      "glossary": "Pojęcia wyjaśnione jednym zdaniem",
+      "sources": "Skąd są liczby",
+      "symbols": "Modele, symbole i zdjęcia części",
+      "calculators": "Przekrój, spadek, moc i koszt",
+      "project": "Plan, obwody i rozdzielnica w 3D",
+      "bench": "Wolna plansza i {n} części"
+    },
+    "chapters": "Rozdziały",
+    "openBench": "Otwórz stół"
   },
   "pages": {
     "home": {
@@ -43,7 +61,7 @@
     "lessons": {
       "name": "Zadania",
       "title": "Zadania z elektryki: schematy, usterki, pomiary | Obwodnik",
-      "description": "64 zadań z instalacji elektrycznych: łączenie obwodów, dobór zabezpieczeń, szukanie usterek miernikiem, pomiary i ELE.02. Ze wskazówkami.",
+      "description": "69 zadań z instalacji elektrycznych: łączenie obwodów, dobór zabezpieczeń, szukanie usterek miernikiem, pomiary i ELE.02. Ze wskazówkami.",
       "h1": "Zadania z instalacji elektrycznych"
     },
     "knowledge": {
@@ -150,6 +168,54 @@
       "name": "Narzędzia",
       "title": "Narzędzia elektryka: co naprawdę potrzebne | Obwodnik",
       "description": "Czym sprawdza się brak napięcia i dlaczego nie próbnikiem neonowym, do czego służą multimetr, miernik instalacji, ściągacz izolacji, tulejki i złączki."
+    },
+    "meter": {
+      "name": "Miernik",
+      "title": "Miernik instalacji: ćwiczenia z pomiarów | Obwodnik",
+      "description": "Zmierz ciągłość PE, izolację, pętlę zwarcia i różnicówkę na obwodzie z ukrytą usterką. Protokół do druku i dwanaście przypadków do rozwiązania.",
+      "h1": "Pomiary instalacji wirtualnym miernikiem"
+    },
+    "exam": {
+      "name": "Egzamin ELE.02",
+      "title": "Egzamin ELE.02: zadania praktyczne online | Obwodnik",
+      "description": "Trzy arkusze na wzór części praktycznej ELE.02: dokumentacja, montaż na planszy, karta oceny, czas i punkty za kryteria z omówieniem błędów.",
+      "h1": "Egzamin ELE.02: ćwiczenia praktyczne"
+    },
+    "socket-wiring": {
+      "name": "Podłączenie gniazdka",
+      "title": "Schemat podłączenia gniazdka: L, N, PE | Obwodnik",
+      "description": "Który przewód na który zacisk gniazdka, jak podłączyć starą instalację z dwiema żyłami i kilka gniazd w szeregu. Schemat do otwarcia i przećwiczenia.",
+      "h1": "Schemat podłączenia gniazdka"
+    },
+    "two-way-switch-diagram": {
+      "name": "Włącznik schodowy",
+      "title": "Włącznik schodowy: schemat podłączenia | Obwodnik",
+      "description": "Schemat podłączenia dwóch włączników schodowych krok po kroku, tabela położeń, typowe pomyłki i światło z trzech miejsc. Do przećwiczenia na planszy.",
+      "h1": "Włącznik schodowy: schemat podłączenia"
+    },
+    "rcd-wiring": {
+      "name": "Podłączenie różnicówki",
+      "title": "Podłączenie różnicówki: schemat i błędy | Obwodnik",
+      "description": "Jak podłączyć wyłącznik różnicowoprądowy, dlaczego wyłącza od razu po włączeniu i jak go sprawdzić. Schemat, tabela przyczyn i pomiary na próbę.",
+      "h1": "Podłączenie różnicówki krok po kroku"
+    },
+    "consumer-unit-diagram": {
+      "name": "Schemat rozdzielnicy",
+      "title": "Rozdzielnica domowa: schemat 1F i 3F | Obwodnik",
+      "description": "Schemat rozdzielnicy domowej jedno- i trójfazowej: kolejność aparatów, miejsce ogranicznika przepięć, podział na obwody i liczba modułów.",
+      "h1": "Rozdzielnica domowa: schemat"
+    },
+    "sockets-per-circuit": {
+      "name": "Ile gniazdek na obwód",
+      "title": "Ile gniazdek na obwód: 10 i rachunek mocy | Obwodnik",
+      "description": "Norma SEP zaleca do 10 gniazd na obwód, ale o wyłączniku decyduje moc. Tabela prądów, rachunek dla B16 i lista urządzeń z osobnym obwodem.",
+      "h1": "Ile gniazdek na jeden obwód"
+    },
+    "cable-size-calculator": {
+      "name": "Dobór przekroju",
+      "title": "Przekrój przewodu: kalkulator i tabela | Obwodnik",
+      "description": "Kalkulator przekroju przewodu: podaj moc, długość i sposób ułożenia, a dostaniesz przekrój i wyłącznik. Tabela obciążalności i przykład z rachunkiem.",
+      "h1": "Przekrój przewodu: kalkulator"
     }
   },
   "footer": {
@@ -295,9 +361,13 @@
       "name": "Automat schodowy",
       "does": "Impuls na S zapala światło na nastawiony czas. Oznaczenia zacisków zależą od producenta."
     },
+    "stepRelay": {
+      "name": "Przekaźnik bistabilny",
+      "does": "Każdy impuls na A1 przestawia styk 1-2 i zostawia go w nowym położeniu."
+    },
     "contactor": {
       "name": "Stycznik",
-      "does": "Mały prąd w cewce A1, A2 zamyka duże styki 1-2, 3-4, 5-6 i pomocniczy 13-14."
+      "does": "Mały prąd w cewce A1, A2 zamyka duże styki 1-2, 3-4, 5-6 i pomocniczy 13-14, a otwiera 21-22."
     },
     "bellTransformer": {
       "name": "Transformator dzwonkowy",
@@ -1349,5 +1419,86 @@
         "a": "Tylko w tej przeglądarce. Możesz je pobrać jako plik albo skopiować link, w którym mieści się cały projekt. Nic nie trafia na serwer."
       }
     ]
+  },
+  "guide": {
+    "open": "Otwórz na stole",
+    "openNote": "Obwód jest już połączony. Możesz go załączyć, przerobić i zepsuć.",
+    "picture": "Połączenia",
+    "diagram": "Schemat",
+    "faq": "Częste pytania",
+    "related": "Zobacz też",
+    "heading": "Schematy i szybkie odpowiedzi",
+    "intro": "Jedno pytanie na stronę, ze schematem, który otwiera się na stole."
+  },
+  "meterPage": {
+    "station": "Obwód do zmierzenia",
+    "fresh": "Nowy przypadek",
+    "freshNote": "Usterka jest losowana i niewidoczna. Bywa też, że wszystko jest dobre.",
+    "save": "Wpisz wynik do protokołu",
+    "report": "Protokół pomiarów",
+    "what": "Pomiar",
+    "points": "Punkty",
+    "limit": "Wymaganie",
+    "value": "Wynik",
+    "verdict": "Ocena",
+    "good": "dobry",
+    "bad": "zły",
+    "choose": "wybierz",
+    "noRow": "Tego pomiaru nie ma w protokole. Potrzebne punkty są w tabeli.",
+    "saved": "Wpisano: {what}, {value}.",
+    "hint": "Ustaw pokrętło i przewody dla tego wiersza",
+    "check": "Sprawdź protokół",
+    "left": "Wpisz jeszcze wyniki i oceny: {n}.",
+    "allRight": "Wszystkie oceny są trafne.",
+    "someWrong": "Oceny do poprawy: {n}. Porównaj wynik z wymaganiem w zaznaczonych wierszach.",
+    "truth": "Co było w obwodzie: {name}",
+    "ok": "Ocena trafna",
+    "wrong": "Zła ocena",
+    "print": "Drukuj protokół",
+    "place": "Obiekt",
+    "date": "Data",
+    "by": "Wykonał",
+    "training": "Protokół z ćwiczenia w symulacji. Nie jest dokumentem odbioru instalacji.",
+    "cases": "Dwanaście przypadków po kolei",
+    "casesText": "Każdy ma opis sytuacji, trzy wskazówki i pytanie o ocenę. Od najprostszych.",
+    "result": "Instalacja {state}",
+    "fit": "nadaje się do użytku",
+    "unfit": "nie nadaje się do użytku"
+  },
+  "examPage": {
+    "choose": "Wybierz arkusz",
+    "start": "Zacznij pracę",
+    "minutes": "{n} minut",
+    "noClock": "Bez zegara",
+    "clock": "Zostało {time}",
+    "over": "Czas minął, możesz dokończyć",
+    "sheet": "Arkusz",
+    "documents": "Dokumentacja",
+    "documentsNote": "Schemat i zestaw aparatów. Połączenia robisz sam.",
+    "materials": "Elementy na planszy",
+    "work": "Montaż",
+    "card": "Karta oceny instalacji",
+    "cardNote": "Odpowiedz po sprawdzeniu na planszy. Karta ma mówić prawdę o Twojej pracy, także gdy coś nie działa.",
+    "yes": "tak",
+    "no": "nie",
+    "hand": "Oddaj pracę",
+    "handAsk": "Karta nie jest pełna: brakuje {n}.",
+    "result": "Wynik: {n} na 100",
+    "wires": "Połączenia elektryczne",
+    "safe": "Bezpieczeństwo",
+    "paper": "Karta oceny",
+    "course": "Przebieg pracy",
+    "inTime": "w czasie",
+    "late": "po czasie",
+    "shorts": "zwarcia po drodze: {n}",
+    "review": "Co poprawić",
+    "clean": "Nic. Każde sprawdzenie przeszło.",
+    "again": "Jeszcze raz",
+    "other": "Inny arkusz",
+    "fix": "Wróć do montażu",
+    "cardWrong": "{q} Zaznaczono: {given}, a układ mówi: {truth}.",
+    "real": "Jak to jest naprawdę",
+    "quit": "Przerwij",
+    "wiresCount": "Przewody: {n}"
   }
 }

@@ -799,6 +799,7 @@ export const PHOTOS: Record<PartType, Photo[]> = {
   motor: [SHOTS.motor, SHOTS.motorSaw],
   relay: [SHOTS.relaysFinder, SHOTS.relaysSmall],
   stairTimer: [SHOTS.stairTimer, SHOTS.stairTimerAbb],
+  stepRelay: [],
   contactor: [SHOTS.contactorDin, SHOTS.contactorPl],
   bellTransformer: [SHOTS.transformerDin, SHOTS.transformerBell],
   bell: [SHOTS.bellPl, SHOTS.bellGrothe],

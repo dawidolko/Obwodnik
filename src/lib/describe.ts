@@ -104,6 +104,7 @@ export const LOADS = new Set([
 ]);
 const COILS = new Set(['relay', 'contactor', 'motion', 'stairTimer']);
 const HANDLED = new Set([
+  'stepRelay',
   'switch1',
   'switch2',
   'switchTwoWay',

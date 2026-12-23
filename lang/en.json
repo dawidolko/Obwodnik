@@ -20,7 +20,25 @@
     "lessons": "Tasks",
     "knowledge": "Learn",
     "symbols": "Parts",
-    "calculators": "Calculators"
+    "calculators": "Calculators",
+    "learn": "Practice",
+    "know": "Knowledge",
+    "tools": "Tools",
+    "blurbs": {
+      "lessons": "{n} tasks on 11 paths",
+      "meter": "Five measurements and hidden faults",
+      "exam": "Three sheets with time and points",
+      "knowledge": "Thirteen chapters with drawings",
+      "guides": "Ready wiring diagrams",
+      "glossary": "Terms explained in one sentence",
+      "sources": "Where the numbers come from",
+      "symbols": "Models, symbols and photographs of parts",
+      "calculators": "Cable size, drop, power and cost",
+      "project": "A plan, circuits and a consumer unit in 3D",
+      "bench": "A free board and {n} parts"
+    },
+    "chapters": "Chapters",
+    "openBench": "Open the bench"
   },
   "pages": {
     "home": {
@@ -43,7 +61,7 @@
     "lessons": {
       "name": "Tasks",
       "title": "Electrical tasks: diagrams, faults, measurements | Obwodnik",
-      "description": "64 tasks on electrical installations: wiring, choosing protection, finding faults with a meter, measurements and the exam. With hints.",
+      "description": "69 tasks on electrical installations: wiring, choosing protection, finding faults with a meter, measurements and the exam. With hints.",
       "h1": "Tasks on electrical installations"
     },
     "knowledge": {
@@ -150,6 +168,54 @@
       "name": "Tools",
       "title": "Electrician’s tools: what is really needed | Obwodnik",
       "description": "What confirms that there is no voltage and why a neon screwdriver does not; what a multimeter, an installation tester and ferrules are for."
+    },
+    "meter": {
+      "name": "Tester",
+      "title": "Installation tester: practise measurements | Obwodnik",
+      "description": "Measure PE continuity, insulation, the fault loop and a residual-current device on a circuit with a hidden fault. A report to print and twelve cases.",
+      "h1": "Measuring an installation with a virtual tester"
+    },
+    "exam": {
+      "name": "ELE.02 exam",
+      "title": "ELE.02 exam: practical tasks online | Obwodnik",
+      "description": "Three sheets after the practical part of the Polish ELE.02 exam: documentation, wiring, assessment card, time and points with a review of mistakes.",
+      "h1": "ELE.02 exam: practical training"
+    },
+    "socket-wiring": {
+      "name": "Wiring a socket",
+      "title": "Socket wiring diagram: L, N and PE | Obwodnik",
+      "description": "Which core goes on which terminal of a Polish socket, how an old two-core installation is wired, and sockets in a row. A diagram to open and practise.",
+      "h1": "Socket wiring diagram"
+    },
+    "two-way-switch-diagram": {
+      "name": "Two-way switch",
+      "title": "Two-way switch: wiring diagram | Obwodnik",
+      "description": "A wiring diagram of two two-way switches step by step, a table of positions, usual mistakes and light from three places. Practise it on the board.",
+      "h1": "Two-way switch: wiring diagram"
+    },
+    "rcd-wiring": {
+      "name": "Wiring an RCD",
+      "title": "RCD wiring: diagram and usual mistakes | Obwodnik",
+      "description": "How to wire a residual-current device, why it trips as soon as it is switched on, and how to check it. A diagram, a table of causes and trial readings.",
+      "h1": "RCD wiring step by step"
+    },
+    "consumer-unit-diagram": {
+      "name": "Consumer unit diagram",
+      "title": "Consumer unit wiring diagram, 1 and 3 phase | Obwodnik",
+      "description": "Diagrams of a home consumer unit, single and three-phase: the order of devices, the place of the surge device, the circuits and the number of modules.",
+      "h1": "Consumer unit: wiring diagram"
+    },
+    "sockets-per-circuit": {
+      "name": "Sockets per circuit",
+      "title": "How many sockets per circuit: 10 and why | Obwodnik",
+      "description": "The Polish SEP standard recommends up to 10 sockets, but power decides about the breaker. A table of currents, the sum for B16 and separate circuits.",
+      "h1": "How many sockets on one circuit"
+    },
+    "cable-size-calculator": {
+      "name": "Cable size",
+      "title": "Cable size calculator and capacity table | Obwodnik",
+      "description": "A cable size calculator: give the power, the length and the way of laying to get the size and the breaker. With a capacity table and a worked example.",
+      "h1": "Cable size calculator"
     }
   },
   "footer": {
@@ -295,9 +361,13 @@
       "name": "Stairwell timer",
       "does": "A pulse on S turns the light on for the set time. The marks of the terminals depend on the maker."
     },
+    "stepRelay": {
+      "name": "Impulse relay",
+      "does": "Each pulse on A1 turns contact 1-2 over and leaves it there."
+    },
     "contactor": {
       "name": "Contactor",
-      "does": "A small current in the coil A1, A2 closes the large contacts 1-2, 3-4, 5-6 and the auxiliary 13-14."
+      "does": "A small current in coil A1, A2 closes the main contacts 1-2, 3-4, 5-6 and auxiliary 13-14, and opens 21-22."
     },
     "bellTransformer": {
       "name": "Bell transformer",
@@ -1349,5 +1419,86 @@
         "a": "Only in this browser. You can download it as a file or copy a link that holds the whole project. Nothing goes to a server."
       }
     ]
+  },
+  "guide": {
+    "open": "Open on the bench",
+    "openNote": "The circuit is already wired. Switch it on, change it, break it.",
+    "picture": "Wiring",
+    "diagram": "Diagram",
+    "faq": "Common questions",
+    "related": "See also",
+    "heading": "Diagrams and quick answers",
+    "intro": "One question on each page, with a diagram that opens on the bench."
+  },
+  "meterPage": {
+    "station": "Circuit to measure",
+    "fresh": "New case",
+    "freshNote": "The fault is drawn at random and cannot be seen. Sometimes everything is sound.",
+    "save": "Write the result into the report",
+    "report": "Measurement report",
+    "what": "Measurement",
+    "points": "Points",
+    "limit": "Requirement",
+    "value": "Result",
+    "verdict": "Verdict",
+    "good": "good",
+    "bad": "bad",
+    "choose": "choose",
+    "noRow": "The report has no such measurement. The points it needs are in the table.",
+    "saved": "Written: {what}, {value}.",
+    "hint": "Set the dial and the leads for this row",
+    "check": "Check the report",
+    "left": "Results and verdicts still missing: {n}.",
+    "allRight": "Every verdict is right.",
+    "someWrong": "Verdicts to correct: {n}. Compare the result with the requirement in the marked rows.",
+    "truth": "What was in the circuit: {name}",
+    "ok": "Right verdict",
+    "wrong": "Wrong verdict",
+    "print": "Print the report",
+    "place": "Object",
+    "date": "Date",
+    "by": "Made by",
+    "training": "A report from an exercise in a simulation. It is not a handover document.",
+    "cases": "Twelve cases in order",
+    "casesText": "Each has a situation, three hints and a question about the verdict. The easiest come first.",
+    "result": "The installation {state}",
+    "fit": "is fit for use",
+    "unfit": "is not fit for use"
+  },
+  "examPage": {
+    "choose": "Choose a sheet",
+    "start": "Start work",
+    "minutes": "{n} minutes",
+    "noClock": "Without a clock",
+    "clock": "{time} left",
+    "over": "Time is up, you may finish",
+    "sheet": "Sheet",
+    "documents": "Documentation",
+    "documentsNote": "The diagram and the set of devices. The wiring is up to you.",
+    "materials": "Parts on the board",
+    "work": "Wiring",
+    "card": "Assessment card",
+    "cardNote": "Answer after checking on the board. The card should tell the truth about your work, also when something fails.",
+    "yes": "yes",
+    "no": "no",
+    "hand": "Hand the work in",
+    "handAsk": "The card is not complete: {n} missing.",
+    "result": "Result: {n} out of 100",
+    "wires": "Electrical connections",
+    "safe": "Safety",
+    "paper": "Assessment card",
+    "course": "Course of work",
+    "inTime": "in time",
+    "late": "late",
+    "shorts": "shorts on the way: {n}",
+    "review": "What to correct",
+    "clean": "Nothing. Every check passed.",
+    "again": "Once more",
+    "other": "Another sheet",
+    "fix": "Back to the wiring",
+    "cardWrong": "{q} Marked: {given}; the circuit says: {truth}.",
+    "real": "What it is like in reality",
+    "quit": "Stop",
+    "wiresCount": "Wires: {n}"
   }
 }

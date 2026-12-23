@@ -24,7 +24,7 @@ import {
   type WireColor,
 } from './sim/index.ts';
 import { type PathId, PATHS } from './drills/types.ts';
-import { buildNets, everyContact, supplyTerminals } from './sim/nets.ts';
+import { buildNets, everyContact, supplyTerminals, withoutResidual } from './sim/nets.ts';
 
 export interface Check {
   id: string;
@@ -238,7 +238,8 @@ const separateCircuits = (
     (circuit) =>
       pairs.every(([breaker, load, actions]) =>
         pairs.every(([, other, otherActions]) => {
-          const works = lit(circuit, [...otherActions, ...actions, toggle(breaker)], other);
+          const set = other === load ? actions : [...otherActions, ...actions];
+          const works = lit(circuit, [...set, toggle(breaker)], other);
           return other === load ? !works : works;
         }),
       ),
@@ -256,6 +257,16 @@ const passesResidual = (id: string, rcd: string, loads: string[], actions: Actio
 
 const later = (circuit: Circuit, state: SimState, seconds: number) =>
   advance(circuit, state, seconds);
+
+const tap = (part: string): Action[] => [press(part), release(part)];
+
+/* Which way the field of a motor turns: the order of the phases on U and V. */
+function direction(circuit: Circuit, actions: Action[], motor: string): number {
+  const { solution } = play(circuit, actions);
+  const [u, v] = ['U', 'V'].map((id) => solution.volts[`${motor}.${id}`] ?? [0, 0, 0]);
+  if (!solution.readings[motor]?.works) return 0;
+  return Math.sign(u![0] * v![1] - u![1] * v![0]);
+}
 
 const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
   {
@@ -1129,6 +1140,398 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
       2.5,
     ),
     checks: [alwaysOn('heats', ['E1']), leakTrips('leakTrips', 'F1', 'E1'), clean()],
+  },
+  {
+    id: 'spdBoard',
+    slug: 'surge-protection-in-a-board',
+    group: 'board1',
+    level: 3,
+    minutes: 10,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply1', 40, 20],
+      ['Q1', 'isolator', 40, 170],
+      ['F9', 'spd', 200, 170],
+      ['F1', 'rcd2', 360, 170],
+      ['F2', 'mcb', 520, 170, { curve: 'B', rating: 16 }],
+      ['PE1', 'busPE', 40, 400],
+      ['XS1', 'socket', 420, 380, { device: 'laptop' }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L Q1.li brown 6; X1.N Q1.ni blue 6; X1.PE PE1.1 gy 6; Q1.lo F9.L brown 6; Q1.no F9.N blue 6; F9.PE PE1.2 gy 6; Q1.lo F1.li brown 6; Q1.no F1.ni blue 6; F1.lo F2.i1 brown; F2.o1 XS1.L brown; F1.no XS1.N blue; PE1.3 XS1.PE gy',
+      2.5,
+    ),
+    checks: [
+      check(
+        'spdBeforeRcd',
+        (c) => {
+          const { lines, neutrals } = supplyTerminals(c);
+          const nets = buildNets(c, withoutResidual);
+          return nets.has('F9.L', lines) && nets.has('F9.N', neutrals);
+        },
+        ['F9', 'F1'],
+      ),
+      check(
+        'spdBehindSwitch',
+        (c) => {
+          const { lines, neutrals } = supplyTerminals(c);
+          const wired = buildNets(c);
+          const joined = buildNets(c, everyContact);
+          return (
+            joined.has('F9.L', lines) &&
+            joined.has('F9.N', neutrals) &&
+            !wired.has('F9.L', lines) &&
+            !wired.has('F9.N', neutrals)
+          );
+        },
+        ['Q1', 'F9'],
+      ),
+      check(
+        'spdEarth',
+        (c) => {
+          const own = c.wires.filter((wire) => [wire.a, wire.b].includes('F9.PE'));
+          return (
+            buildNets(c).has('F9.PE', supplyTerminals(c).earths) &&
+            own.every((wire) => wire.mm2 >= 6)
+          );
+        },
+        ['F9', 'PE1'],
+      ),
+      alwaysOn('deviceWorks', ['XS1']),
+      leakTrips('leakTrips', 'F1', 'XS1'),
+      earthed(['XS1']),
+      clean(),
+    ],
+  },
+  {
+    id: 'impulse',
+    slug: 'light-from-three-places-with-an-impulse-relay',
+    group: 'home',
+    level: 2,
+    minutes: 9,
+    parts: place([
+      ['X1', 'supply1', 40, 20],
+      ['F1', 'mcb', 40, 180, { curve: 'B', rating: 10 }],
+      ['K1', 'stepRelay', 200, 180],
+      ['S1', 'push', 40, 420],
+      ['S2', 'push', 180, 420],
+      ['S3', 'push', 320, 420],
+      ['E1', 'lamp', 440, 180],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.i1 brown; F1.o1 K1.1 brown; F1.o1 S1.1 brown; S1.1 S2.1 brown; S2.1 S3.1 brown; S3.2 S2.2 black; S2.2 S1.2 black; S1.2 K1.A1 black; X1.N K1.A2 blue; K1.2 E1.L black; X1.N E1.N blue; X1.PE E1.PE gy',
+    ),
+    checks: [
+      check(
+        'eachPress',
+        (c) =>
+          ['S1', 'S2', 'S3'].every(
+            (id) =>
+              !lit(c, [], 'E1') && lit(c, tap(id), 'E1') && !lit(c, [...tap(id), ...tap(id)], 'E1'),
+          ),
+        ['S1', 'S2', 'S3', 'E1'],
+      ),
+      check(
+        'mixedPress',
+        (c) =>
+          !lit(c, [...tap('S1'), ...tap('S3')], 'E1') &&
+          lit(c, [...tap('S1'), ...tap('S2'), ...tap('S3')], 'E1'),
+        ['S1', 'S2', 'S3', 'K1'],
+      ),
+      check(
+        'breakerCuts',
+        (c) => lit(c, tap('S1'), 'E1') && !lit(c, [...tap('S1'), toggle('F1')], 'E1'),
+        ['F1', 'E1'],
+      ),
+      earthed(['E1']),
+      clean([[], tap('S1')]),
+    ],
+  },
+  {
+    id: 'twoPlaces',
+    slug: 'start-and-stop-from-two-places',
+    group: 'control',
+    level: 3,
+    minutes: 18,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply3', 40, 20],
+      ['F1', 'mcb3', 40, 170, { curve: 'C', rating: 10 }],
+      ['F2', 'mcb', 280, 170, { curve: 'B', rating: 6 }],
+      ['S3', 'switch1', 420, 20],
+      ['S4', 'switch1', 560, 20],
+      ['S1', 'push', 420, 220],
+      ['S2', 'push', 560, 220],
+      ['K1', 'contactor', 40, 400],
+      ['M1', 'motor', 90, 610, { watts: 1500 }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L1 F1.i1 brown; X1.L2 F1.i2 black; X1.L3 F1.i3 grey; F1.o1 K1.1 brown; F1.o2 K1.3 black; F1.o3 K1.5 grey; K1.2 M1.U brown; K1.4 M1.V black; K1.6 M1.W grey; X1.PE M1.PE gy; F1.i1 F2.i1 brown; F2.o1 S3.L brown 1.5; S3.1 S4.L brown 1.5; S4.1 S1.1 brown 1.5; S1.1 S2.1 brown 1.5; S2.2 S1.2 black 1.5; S1.2 K1.A1 black 1.5; S4.1 K1.13 brown 1.5; K1.14 K1.A1 black 1.5; X1.N K1.A2 blue 1.5',
+      2.5,
+    ),
+    checks: [
+      check(
+        'eitherStarts',
+        (c) => {
+          const ready = [toggle('S3'), toggle('S4')];
+          return (
+            !lit(c, ready, 'M1') && ['S1', 'S2'].every((id) => lit(c, [...ready, ...tap(id)], 'M1'))
+          );
+        },
+        ['S1', 'S2', 'M1'],
+      ),
+      check(
+        'eitherStops',
+        (c) => {
+          const runs = [toggle('S3'), toggle('S4'), ...tap('S1')];
+          return ['S3', 'S4'].every(
+            (id) =>
+              lit(c, runs, 'M1') &&
+              !lit(c, [...runs, toggle(id)], 'M1') &&
+              !lit(c, [...runs, toggle(id), toggle(id)], 'M1'),
+          );
+        },
+        ['S3', 'S4', 'K1'],
+      ),
+      earthed(['M1']),
+      clean([[], [toggle('S3'), toggle('S4'), ...tap('S2')]]),
+    ],
+  },
+  {
+    id: 'reverse',
+    slug: 'forward-and-reverse-with-interlock',
+    group: 'control',
+    level: 3,
+    minutes: 25,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply3', 40, 20],
+      ['F1', 'mcb3', 40, 170, { curve: 'C', rating: 10 }],
+      ['F2', 'mcb', 280, 170, { curve: 'B', rating: 6 }],
+      ['S0', 'switch1', 420, 20],
+      ['S1', 'push', 560, 20],
+      ['S2', 'push', 700, 20],
+      ['K1', 'contactor', 40, 400],
+      ['K2', 'contactor', 460, 400],
+      ['M1', 'motor', 270, 640, { watts: 1500 }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L1 F1.i1 brown; X1.L2 F1.i2 black; X1.L3 F1.i3 grey; F1.o1 K1.1 brown; F1.o2 K1.3 black; F1.o3 K1.5 grey; K1.1 K2.5 brown; K1.3 K2.3 black; K1.5 K2.1 grey; K1.2 M1.U brown; K1.4 M1.V black; K1.6 M1.W grey; K2.2 K1.2 brown; K2.4 K1.4 black; K2.6 K1.6 grey; X1.PE M1.PE gy; F1.i1 F2.i1 brown; F2.o1 S0.L brown 1.5; S0.1 S1.1 brown 1.5; S1.1 S2.1 brown 1.5; S0.1 K1.13 brown 1.5; K1.13 K2.13 brown 1.5; S1.2 K2.21 black 1.5; K1.14 K2.21 black 1.5; K2.22 K1.A1 black 1.5; S2.2 K1.21 black 1.5; K2.14 K1.21 black 1.5; K1.22 K2.A1 black 1.5; X1.N K1.A2 blue 1.5; K1.A2 K2.A2 blue 1.5',
+      2.5,
+    ),
+    checks: [
+      check(
+        'bothWays',
+        (c) => {
+          const one = direction(c, [toggle('S0'), ...tap('S1')], 'M1');
+          const other = direction(c, [toggle('S0'), ...tap('S2')], 'M1');
+          return one !== 0 && one === -other;
+        },
+        ['K1', 'K2', 'M1'],
+      ),
+      check(
+        'interlock',
+        (c) =>
+          [
+            ['S1', 'S2'],
+            ['S2', 'S1'],
+          ].every(([first, second]) => {
+            const run = play(c, [toggle('S0'), ...tap(first!), press(second!)]);
+            const pulled = ['K1', 'K2'].filter((id) => run.state.parts[id]?.energised);
+            return (
+              run.solution.readings.M1?.works === true &&
+              pulled.length === 1 &&
+              !c.parts.some((part) => run.state.parts[part.id]?.tripped)
+            );
+          }),
+        ['K1', 'K2'],
+      ),
+      check(
+        'stops',
+        (c) =>
+          ['S1', 'S2'].every((id) => {
+            const runs = [toggle('S0'), ...tap(id)];
+            return (
+              lit(c, runs, 'M1') &&
+              !lit(c, [...runs, toggle('S0')], 'M1') &&
+              !lit(c, [...runs, toggle('S0'), toggle('S0')], 'M1')
+            );
+          }),
+        ['S0', 'M1'],
+      ),
+      earthed(['M1']),
+      clean([[], [toggle('S0'), ...tap('S1')], [toggle('S0'), ...tap('S2')]]),
+    ],
+  },
+  {
+    id: 'examStairs',
+    slug: 'exam-sheet-stair-light-and-socket',
+    group: 'exam',
+    level: 2,
+    minutes: 40,
+    parts: place([
+      ['X1', 'supply1', 40, 20],
+      ['F1', 'rcd2', 40, 170],
+      ['F2', 'mcb', 220, 170, { curve: 'B', rating: 10 }],
+      ['F3', 'mcb', 310, 170, { curve: 'B', rating: 16 }],
+      ['N1', 'busN', 40, 380],
+      ['PE1', 'busPE', 40, 480],
+      ['S1', 'switchTwoWay', 330, 360],
+      ['S2', 'switchTwoWay', 330, 520],
+      ['E1', 'lamp', 500, 170],
+      ['XS1', 'socket', 500, 420, { device: 'kettle' }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.li brown 4; X1.N F1.ni blue 4; X1.PE PE1.1 gy 4; F1.lo F2.i1 brown 4; F2.i1 F3.i1 brown 4; F1.no N1.1 blue 4; F2.o1 S1.P brown; S1.1 S2.1 black; S1.2 S2.2 grey; S2.P E1.L black; N1.2 E1.N blue; PE1.2 E1.PE gy; F3.o1 XS1.L brown 2.5; N1.3 XS1.N blue 2.5; PE1.3 XS1.PE gy 2.5',
+    ),
+    checks: [
+      everyFlipCounts('everyFlip', ['S1', 'S2'], 'E1'),
+      alwaysOn('deviceWorks', ['XS1']),
+      check(
+        'ownBreakers',
+        (c) => {
+          const up = [[], [toggle('S1')]].find((actions) => lit(c, actions, 'E1'));
+          return (
+            up !== undefined &&
+            !lit(c, [...up, toggle('F2')], 'E1') &&
+            lit(c, [...up, toggle('F2')], 'XS1') &&
+            !lit(c, [...up, toggle('F3')], 'XS1') &&
+            lit(c, [...up, toggle('F3')], 'E1')
+          );
+        },
+        ['F2', 'F3', 'E1', 'XS1'],
+      ),
+      leakTrips('leakTrips', 'F1', 'XS1'),
+      earthed(['E1', 'XS1']),
+      thickEnough('size25', ['XS1'], 2.5),
+      clean([[], [toggle('S1')]]),
+    ],
+  },
+  {
+    id: 'examTimer',
+    slug: 'exam-sheet-staircase-timer',
+    group: 'exam',
+    level: 3,
+    minutes: 50,
+    parts: place([
+      ['X1', 'supply1', 40, 20],
+      ['F1', 'rcd2', 40, 170],
+      ['F2', 'mcb', 220, 170, { curve: 'B', rating: 10 }],
+      ['F3', 'mcb', 310, 170, { curve: 'B', rating: 16 }],
+      ['K1', 'stairTimer', 400, 170, { time: 20 }],
+      ['N1', 'busN', 40, 380],
+      ['PE1', 'busPE', 40, 480],
+      ['S1', 'push', 330, 380],
+      ['S2', 'push', 330, 520],
+      ['E1', 'lamp', 580, 170],
+      ['XS1', 'socket', 500, 420, { device: 'kettle' }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L F1.li brown 4; X1.N F1.ni blue 4; X1.PE PE1.1 gy 4; F1.lo F2.i1 brown 4; F2.i1 F3.i1 brown 4; F1.no N1.1 blue 4; F2.o1 K1.L brown; N1.2 K1.N blue; F2.o1 S1.1 brown; S1.1 S2.1 brown; S2.2 S1.2 black; S1.2 K1.S black; K1.O E1.L black; N1.3 E1.N blue; PE1.2 E1.PE gy; F3.o1 XS1.L brown 2.5; N1.4 XS1.N blue 2.5; PE1.3 XS1.PE gy 2.5',
+    ),
+    checks: [
+      check(
+        'eitherButton',
+        (c) => !lit(c, [], 'E1') && ['S1', 'S2'].every((id) => lit(c, tap(id), 'E1')),
+        ['S1', 'S2', 'E1'],
+      ),
+      check(
+        'goesOutLater',
+        (c) => {
+          const now = play(c, tap('S1'));
+          return (
+            now.solution.readings.E1?.works === true &&
+            later(c, now.state, 21).solution.readings.E1?.works === false
+          );
+        },
+        ['K1', 'E1'],
+      ),
+      alwaysOn('deviceWorks', ['XS1']),
+      separateCircuits('ownBreakers', [
+        ['F2', 'E1', tap('S1')],
+        ['F3', 'XS1', []],
+      ]),
+      leakTrips('leakTrips', 'F1', 'XS1'),
+      earthed(['E1', 'XS1']),
+      thickEnough('size25', ['XS1'], 2.5),
+      clean([[], tap('S1')]),
+    ],
+  },
+  {
+    id: 'examMotor',
+    slug: 'exam-sheet-motor-with-contactor',
+    group: 'exam',
+    level: 3,
+    minutes: 60,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply3', 40, 20],
+      ['F1', 'mcb3', 40, 170, { curve: 'C', rating: 10 }],
+      ['F2', 'mcb', 280, 170, { curve: 'B', rating: 6 }],
+      ['F3', 'mcb', 370, 170, { curve: 'B', rating: 6 }],
+      ['S0', 'switch1', 480, 20],
+      ['S1', 'push', 480, 180],
+      ['K1', 'contactor', 40, 400],
+      ['K2', 'relay', 440, 400],
+      ['H1', 'lamp', 640, 330],
+      ['M1', 'motor', 90, 630, { watts: 1500 }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L1 F1.i1 brown; X1.L2 F1.i2 black; X1.L3 F1.i3 grey; F1.o1 K1.1 brown; F1.o2 K1.3 black; F1.o3 K1.5 grey; K1.2 M1.U brown; K1.4 M1.V black; K1.6 M1.W grey; X1.PE M1.PE gy; F1.i1 F2.i1 brown; F2.i1 F3.i1 brown; F2.o1 S0.L brown 1.5; S0.1 S1.1 brown 1.5; S1.2 K1.A1 black 1.5; S0.1 K1.13 brown 1.5; K1.14 K1.A1 black 1.5; X1.N K1.A2 blue 1.5; K1.A1 K2.A1 black 1.5; K1.A2 K2.A2 blue 1.5; F3.o1 K2.11 brown 1.5; K2.14 H1.L black 1.5; K2.A2 H1.N blue 1.5; M1.PE H1.PE gy 1.5',
+      2.5,
+    ),
+    checks: [
+      check(
+        'holds',
+        (c) => !lit(c, [toggle('S0')], 'M1') && lit(c, [toggle('S0'), ...tap('S1')], 'M1'),
+        ['S1', 'K1', 'M1'],
+      ),
+      check(
+        'stops',
+        (c) => {
+          const on = [toggle('S0'), ...tap('S1')];
+          return (
+            lit(c, on, 'M1') &&
+            !lit(c, [...on, toggle('S0')], 'M1') &&
+            !lit(c, [...on, toggle('S0'), toggle('S0')], 'M1')
+          );
+        },
+        ['S0', 'K1'],
+      ),
+      check(
+        'signalRuns',
+        (c) => {
+          const on = [toggle('S0'), ...tap('S1')];
+          return (
+            !lit(c, [toggle('S0')], 'H1') &&
+            lit(c, on, 'H1') &&
+            !lit(c, [...on, toggle('S0')], 'H1')
+          );
+        },
+        ['K2', 'H1'],
+      ),
+      check(
+        'signalOwn',
+        (c) => {
+          const on = [toggle('S0'), ...tap('S1')];
+          return (
+            lit(c, on, 'H1') &&
+            !lit(c, [...on, toggle('F3')], 'H1') &&
+            lit(c, [...on, toggle('F3')], 'M1')
+          );
+        },
+        ['F3', 'H1'],
+      ),
+      earthed(['M1', 'H1']),
+      clean([[], [toggle('S0'), ...tap('S1')]]),
+    ],
   },
 ];
 

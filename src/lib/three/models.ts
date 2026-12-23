@@ -762,6 +762,15 @@ const BUILD: Record<PartType, () => Model> = {
       root.add(at(disc(0.14, 0.06, MAT.lit), 1.35, 1.75, NOSE + 0.02));
       root.add(at(print(3, 0.5, '0,5 – 10 min', { size: 0.34 }), 0, -1.65, NOSE + 0.012));
     }),
+  stepRelay: () =>
+    railDevice('stepRelay', (root) => {
+      root.add(at(box(1.9, 2.3, 0.4, MAT.bodyLow, 0.1), 0, 0.15, NOSE + 0.14));
+      root.add(lever(0, 1.1, true, MAT.dark));
+      root.add(at(disc(0.14, 0.06, MAT.lit), -1.35, 1.75, NOSE + 0.02));
+      root.add(at(print(0.5, 0.5, 'I', { size: 0.4 }), 1.35, 0.9, NOSE + 0.012));
+      root.add(at(print(0.5, 0.5, 'O', { size: 0.4 }), 1.35, -0.6, NOSE + 0.012));
+      root.add(at(print(3, 0.5, '230 V~  16 A', { size: 0.32 }), 0, -1.65, NOSE + 0.012));
+    }),
   contactor: () =>
     railDevice('contactor', (root) => {
       root.add(at(box(5.2, 3.1, 0.5, MAT.bodyLow, 0.12), 0, 0, NOSE + 0.2));

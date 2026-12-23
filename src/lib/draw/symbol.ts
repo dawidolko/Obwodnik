@@ -32,6 +32,12 @@ const blade = (x: number, isClosed: boolean) =>
   line(isClosed ? `M${x} 80V40` : `M${x} 80L${x - 18} 44`) +
   line(`M${x} 80V130`);
 
+/* A break contact: closed at rest against a stop on the right, open while the coil pulls. */
+const restBlade = (x: number, isClosed: boolean) =>
+  line(`M${x} 0V40H${x + 15}`) +
+  line(isClosed ? `M${x} 80L${x + 16} 35` : `M${x} 80L${x - 6} 48`) +
+  line(`M${x} 80V130`);
+
 const breakerCross = (x: number) => line(`M${x - 5} 35l10 10M${x + 5} 35l-10 10`);
 
 /* A contact between two terminals that both sit on the lower edge. */
@@ -269,12 +275,18 @@ const SYMBOLS: Record<Part['type'], Symbol> = {
     line('M62 74h8M86 74h10M70 74') +
     line((state.runUntil ?? 0) > 0 && state.energised ? 'M68 74H88' : 'M68 74L85 60') +
     label(60, 90, `${numberParam(part, 'time')} s`),
+  stepRelay: (_, { state }) =>
+    coil(30, Boolean(state.energised)) +
+    line('M24 72V60H30V54H38') +
+    dashed('M50 65H82') +
+    blade(90, state.on === true),
   contactor: (_, { state }) => {
     const on = Boolean(state.energised);
     return (
       coil(30, on) +
-      dashed('M50 65H262') +
+      dashed('M50 65H332') +
       [90, 150, 210, 270].map((x) => blade(x, on)).join('') +
+      restBlade(330, !on) +
       [90, 150, 210].map((x) => path(`M${x - 5} 40a5 5 0 0 1 10 0`, 's-line')).join('')
     );
   },

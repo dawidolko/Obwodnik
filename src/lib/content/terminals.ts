@@ -300,6 +300,18 @@ export const TERMINALS: Record<PartType, Record<string, Both>> = {
       ['Normally open', 'Joined to 11 while the coil has voltage'],
     ),
   },
+  stepRelay: {
+    A1: both(
+      ['Cewka, impuls', 'Przewód od przycisków, wszystkie połączone równolegle'],
+      ['Coil, pulse', 'The wire from the buttons, all of them in parallel'],
+    ),
+    A2: COIL(2),
+    '1': both(
+      ['Styk, zasilanie', 'Przewód fazowy z wyłącznika nadprądowego'],
+      ['Contact, supply', 'The line conductor from the circuit breaker'],
+    ),
+    '2': TO_LAMP,
+  },
   stairTimer: {
     L: LINE,
     N: NEUTRAL,
@@ -325,6 +337,14 @@ export const TERMINALS: Record<PartType, Record<string, Both>> = {
     '14': both(
       ['Styk pomocniczy', 'Przewód do cewki A1, podtrzymuje załączenie'],
       ['Auxiliary contact', 'The wire to coil A1, it keeps the contactor in'],
+    ),
+    '21': both(
+      ['Styk rozwierny', 'Przewód z przycisku drugiego kierunku'],
+      ['Break contact', 'The wire from the button of the other direction'],
+    ),
+    '22': both(
+      ['Styk rozwierny', 'Przewód do cewki drugiego stycznika, blokuje go'],
+      ['Break contact', 'The wire to the coil of the other contactor, it locks it out'],
     ),
   },
   bellTransformer: {

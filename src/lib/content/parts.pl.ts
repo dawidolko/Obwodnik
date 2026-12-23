@@ -347,10 +347,20 @@ export const PARTS_PL: Record<PartType, PartGuide> = {
       'Zasilanie automatu przez przycisk. Światło gaśnie po puszczeniu, bo automat traci zasilanie.',
     look: 'Jeden moduł z pokrętłem czasu, czasem z przełącznikiem „światło stałe”. Zaciski każdy producent opisuje po swojemu.',
   },
+  stepRelay: {
+    uses: 'Światło z trzech i więcej miejsc: korytarz, schody, duży pokój. Każde naciśnięcie dowolnego przycisku zmienia stan lampy.',
+    wiring:
+      'Przyciski równolegle między fazą a A1, A2 do N. Faza z wyłącznika na 1, z zacisku 2 do lampy. Do przycisku wystarczą dwie żyły.',
+    check:
+      'Naciśnij każdy przycisk dwa razy: lampa ma się zapalić i zgasnąć. Po zaniku napięcia styk zostaje w ostatnim położeniu, więc światło może wrócić samo.',
+    mistake:
+      'Zwykły łącznik zamiast przycisku. Cewka zostaje pod napięciem, grzeje się, a z innych miejsc światła nie da się przełączyć.',
+    look: 'Jeden moduł na szynę, często z dźwigienką do ręcznego przełączenia i oknem I/O. Bywa też mały przekaźnik do puszki.',
+  },
   contactor: {
     uses: 'Załącza duże odbiorniki małym prądem: silnik, bojler, ogrzewanie, oświetlenie hali.',
     wiring:
-      'Fazy na 1, 3, 5, odbiornik na 2, 4, 6. Cewka A1–A2 z obwodu sterowania z własnym wyłącznikiem. Styk 13–14 równolegle do przycisku START podtrzymuje cewkę po jego puszczeniu.',
+      'Fazy na 1, 3, 5, odbiornik na 2, 4, 6. Cewka A1–A2 z obwodu sterowania z własnym wyłącznikiem. Styk 13–14 równolegle do przycisku START podtrzymuje cewkę po jego puszczeniu. Styk 21–22 jest zwarty w spoczynku i służy do blokady: gdy ten stycznik pracuje, drugi nie dostanie napięcia na cewkę.',
     check:
       'Napięcie cewki z obudowy porównaj z napięciem sterowania: 24 V i 230 V wyglądają z zewnątrz tak samo. Po załączeniu ma być wyraźny stuk, bez głośnego brzęczenia.',
     mistake:

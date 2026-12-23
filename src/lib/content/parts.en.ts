@@ -348,10 +348,20 @@ export const PARTS_EN: Record<PartType, PartGuide> = {
       'Feeding the timer through the button. The light goes out on release, as the timer loses its supply.',
     look: 'One module with a time knob, sometimes with a “permanent light” switch. Every maker marks the terminals in its own way.',
   },
+  stepRelay: {
+    uses: 'Light from three places or more: a corridor, stairs, a large room. Each press of any button turns the lamp over.',
+    wiring:
+      'The buttons in parallel between the line and A1, A2 to N. The line from the breaker to 1, terminal 2 to the lamp. A button needs only two cores.',
+    check:
+      'Press each button twice: the lamp should come on and go out. After a power cut the contact stays where it was, so the light may come back by itself.',
+    mistake:
+      'An ordinary switch in place of a button. The coil stays live and warms up, and the light cannot be changed from the other places.',
+    look: 'One module on the rail, often with a small lever for the hand and an I/O window. There are also small ones that fit in a box.',
+  },
   contactor: {
     uses: 'Switches large loads with a small current: a motor, a boiler, heating, the lights of a hall.',
     wiring:
-      'Lines to 1, 3, 5, the load to 2, 4, 6. The coil A1–A2 from a control circuit with its own breaker. Contact 13–14 in parallel with the START button holds the coil after the button is released.',
+      'Lines to 1, 3, 5, the load to 2, 4, 6. The coil A1–A2 from a control circuit with its own breaker. Contact 13–14 in parallel with the START button holds the coil after the button is released. Contact 21–22 is closed at rest and serves as an interlock: while this contactor works, the coil of the other one gets no voltage.',
     check:
       'Compare the coil voltage on the case with the control voltage: 24 V and 230 V look the same from outside. When it closes there should be a clear knock and no loud buzzing.',
     mistake:

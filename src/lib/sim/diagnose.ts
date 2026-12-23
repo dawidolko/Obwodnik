@@ -40,6 +40,7 @@ const LOAD_ENDS: Partial<Record<Part['type'], [string, string][]>> = {
   socket: [['L', 'N']],
   heater: [['L', 'N']],
   relay: [['A1', 'A2']],
+  stepRelay: [['A1', 'A2']],
   contactor: [['A1', 'A2']],
   motion: [['L', 'N']],
   stairTimer: [['L', 'N']],
@@ -156,7 +157,7 @@ export function diagnose(circuit: Circuit, result: SimResult): Diagnosis[] {
           any.has(ref(part, back), lines) &&
           !any.has(ref(part, back), neutrals),
       );
-      if (swapped && !['relay', 'contactor'].includes(part.type))
+      if (swapped && !['relay', 'stepRelay', 'contactor'].includes(part.type))
         say('swapped', 'warning', [part.id]);
       if (!swapped) {
         const [hot, back] = ends[0]!;

@@ -37,7 +37,18 @@
     "threeLamps": "Każda lampka ma 230 V względem N",
     "swaps": "Łącznik gasi jedną lampę i zapala drugą",
     "holds": "Po puszczeniu przycisku silnik pracuje dalej",
-    "stops": "Stop zatrzymuje silnik i sam nie rusza ponownie"
+    "stops": "Stop zatrzymuje silnik i sam nie rusza ponownie",
+    "spdBeforeRcd": "Ogranicznik jest podłączony przed wyłącznikiem różnicowoprądowym",
+    "spdBehindSwitch": "Rozłącznik odcina ogranicznik od sieci",
+    "spdEarth": "PE ogranicznika idzie do szyny przewodem co najmniej 6 mm²",
+    "eachPress": "Każdy przycisk zapala lampę i gasi ją przy następnym naciśnięciu",
+    "mixedPress": "Lampę zapaloną jednym przyciskiem gasi dowolny inny",
+    "eitherStarts": "Każdy przycisk START uruchamia silnik na stałe",
+    "eitherStops": "Każdy STOP zatrzymuje silnik i sam nie rusza ponownie",
+    "bothWays": "S1 i S2 uruchamiają silnik w przeciwnych kierunkach",
+    "interlock": "Podczas pracy drugi kierunek jest zablokowany i nic nie wyłącza",
+    "signalRuns": "Lampka H1 świeci tylko wtedy, gdy stycznik jest załączony",
+    "signalOwn": "Sygnalizacja ma własny wyłącznik F3 i nie zatrzymuje silnika"
   },
   "lessons": {
     "led": {
@@ -363,6 +374,90 @@
       ],
       "why": "Różnicówka porównuje prąd w L i N. Gdy N ją omija, cały prąd grzejnika wygląda jak upływ.",
       "real": "Tak bywa po dołożeniu obwodu do starej rozdzielnicy: L poszło za różnicówkę, a N na starą szynę."
+    },
+    "spdBoard": {
+      "title": "Ogranicznik przepięć w rozdzielnicy",
+      "goal": "Włącz ogranicznik przepięć F9 na początku małej rozdzielnicy i zasil gniazdo.",
+      "intro": "Kolejność jest taka jak w prawdziwej rozdzielnicy: rozłącznik Q1, ogranicznik F9, wyłącznik różnicowoprądowy F1, wyłącznik F2 i gniazdo. Uważaj na przekroje: nowe przewody mają 2,5 mm².",
+      "hints": [
+        "Ogranicznik stoi obok drogi prądu, nie w szeregu: L i N biorą się z wyjścia Q1.",
+        "Z tych samych zacisków Q1 idź dalej na F1. PE ogranicznika prowadź do szyny PE1.",
+        "Zmień przekrój przewodu F9 PE do PE1 na 6 mm²: dotknij przewodu i wybierz go w panelu."
+      ],
+      "why": "Udar ma spłynąć do ziemi, zanim dojdzie do czegokolwiek w domu. Za wyłącznikiem różnicowoprądowym prąd udaru przepływałby przez niego i mógłby go wyłączyć albo uszkodzić.",
+      "real": "Do ogranicznika typu 2 daje się co najmniej 6 mm², do typu 1 co najmniej 16 mm². Oba odcinki, od fazy i do PE, razem mają mieć do 0,5 m. Na stole długości nie liczymy, w skrzynce jest najważniejsza."
+    },
+    "impulse": {
+      "title": "Światło z trzech miejsc na przekaźniku",
+      "goal": "Steruj jedną lampą trzema przyciskami przez przekaźnik bistabilny.",
+      "intro": "K1 zmienia położenie styku 1-2 po każdym impulsie na A1. Przyciski podają tylko sygnał, prąd lampy płynie przez styk.",
+      "hints": [
+        "Najpierw lampa: F1 do zacisku 1, zacisk 2 do L lampy, N i PE wprost.",
+        "A2 idzie do N. Do A1 mają dochodzić wszystkie trzy przyciski.",
+        "Połącz zaciski 1 przycisków razem z fazą, a zaciski 2 razem z A1."
+      ],
+      "why": "Przyciski są równolegle, więc wystarczy jeden. Przekaźnik pamięta położenie mechanicznie, dlatego lampa świeci dalej, choć cewka jest już bez napięcia.",
+      "real": "Tak robi się długie korytarze: do każdego przycisku idą dwie żyły, a czwarty przycisk dokłada się bez zmian. W układzie krzyżowym między każdą parą puszek są potrzebne dwie żyły sterujące i kosztowne łączniki."
+    },
+    "twoPlaces": {
+      "title": "Start i stop z dwóch miejsc",
+      "goal": "Uruchamiaj silnik przyciskiem S1 albo S2 i zatrzymuj łącznikiem S3 albo S4.",
+      "intro": "S3 i S4 udają przyciski stop: włączone przewodzą. Każdy z nich ma zatrzymać silnik bez względu na drugi.",
+      "hints": [
+        "Tor silnika i cewka są takie same jak w zadaniu z jednym miejscem.",
+        "Styki stop łączy się jeden za drugim, styki start obok siebie.",
+        "Podtrzymanie K1 13-14 bierz zza ostatniego stopu i prowadź na A1."
+      ],
+      "why": "Stop musi przerywać, więc każdy kolejny stoi w szeregu: wystarczy jedna przerwa. Start ma zwierać, więc każdy kolejny stoi równolegle.",
+      "real": "Zasada jest stała dla dowolnej liczby stanowisk. Przyciski stop są rozwierne także dlatego, że urwany przewód zatrzyma maszynę, zamiast odebrać możliwość jej zatrzymania."
+    },
+    "reverse": {
+      "title": "Praca lewo-prawo z blokadą",
+      "goal": "Uruchom silnik w obu kierunkach tak, żeby dwa styczniki nigdy nie zadziałały razem.",
+      "intro": "K1 daje jeden kierunek, K2 drugi. Styk 21-22 jest zwarty w spoczynku i rozwiera się, gdy stycznik zadziała. S0 udaje przycisk stop.",
+      "hints": [
+        "K2 dostaje te same fazy co K1, ale pierwszą i trzecią zamienione. Wyjścia obu łącz razem: 2 z 2, 4 z 4, 6 z 6.",
+        "Każdy kierunek ma swój start i swoje podtrzymanie 13-14, zasilane zza S0.",
+        "Cewkę K1 prowadź przez styk 21-22 stycznika K2, a cewkę K2 przez styk 21-22 stycznika K1."
+      ],
+      "why": "Zamiana dwóch faz odwraca kierunek wirowania pola. Gdyby oba styczniki zadziałały naraz, zwarłyby te dwie fazy. Styk rozwierny drugiego stycznika nie wpuszcza napięcia na cewkę.",
+      "real": "W prawdziwym układzie blokada elektryczna to za mało: styki mogą się zespawać, więc styczniki łączy się dodatkowo blokadą mechaniczną. Silnik zatrzymuje się przed zmianą kierunku."
+    },
+    "examStairs": {
+      "title": "Arkusz: schody i gniazdo",
+      "goal": "Wykonaj oświetlenie sterowane z dwóch miejsc i osobny obwód gniazda za wspólnym wyłącznikiem różnicowoprądowym.",
+      "intro": "Dokumentacja: F1 25 A 30 mA, F2 B10 dla lampy (1,5 mm²), F3 B16 dla gniazda (2,5 mm²). N obu obwodów idzie z szyny N1, PE z szyny PE1.",
+      "hints": [
+        "Zacznij od torów wspólnych: X1, F1, szyny N1 i PE1.",
+        "Obwód lampy: F2, P łącznika S1, dwie żyły do S2, P łącznika S2, lampa.",
+        "Obwód gniazda: F3, L gniazda, N i PE z szyn. Zmień przekrój tych trzech przewodów na 2,5 mm²."
+      ],
+      "why": "Osobne wyłączniki sprawiają, że awaria czajnika nie gasi światła na schodach. Wspólny wyłącznik różnicowoprądowy wymaga wspólnej szyny N za nim.",
+      "real": "Na stanowisku egzaminacyjnym układ montuje się na płycie, a przed pomiarami trzeba zgłosić gotowość. Tryb z czasem i punktami jest na stronie egzaminu."
+    },
+    "examTimer": {
+      "title": "Arkusz: automat schodowy",
+      "goal": "Wykonaj oświetlenie klatki z automatem schodowym, dwoma przyciskami i osobnym obwodem gniazda.",
+      "intro": "Dokumentacja: F2 B10 zasila automat K1 i lampę, F3 B16 gniazdo dla sprzątania. Automat gasi światło po 20 s. N idzie z szyny N1, PE z szyny PE1.",
+      "hints": [
+        "Automat potrzebuje stałego zasilania: L zza F2, N z szyny.",
+        "Przyciski łączą fazę zza F2 z zaciskiem S automatu, oba równolegle.",
+        "Lampa bierze fazę z zacisku ze strzałką, a gniazdo ma własny obwód 2,5 mm² z F3."
+      ],
+      "why": "Automat liczy czas tylko wtedy, gdy ma stałe zasilanie. Przyciski podają impuls, a prąd lampy płynie przez styk automatu.",
+      "real": "Czas na klatce nastawia się tak, żeby wystarczył na przejście całej drogi. Oznaczenia zacisków różnią się u producentów, więc na egzaminie czyta się dołączoną kartę katalogową."
+    },
+    "examMotor": {
+      "title": "Arkusz: silnik ze sterowaniem i sygnalizacją",
+      "goal": "Wykonaj układ start-stop silnika z podtrzymaniem i lampką, która świeci podczas pracy.",
+      "intro": "Dokumentacja: F1 C10 chroni silnik, F2 B6 sterowanie, F3 B6 sygnalizację. Przekaźnik K2 pracuje razem ze stycznikiem K1 i włącza lampkę H1. S0 udaje przycisk stop.",
+      "hints": [
+        "Tor główny: F1, styki 1-6 stycznika, silnik i jego PE.",
+        "Sterowanie: F2, S0, S1, cewka K1. Styk 13-14 równolegle do S1. Cewkę K2 połącz równolegle z cewką K1.",
+        "Sygnalizacja: F3, styk 11-14 przekaźnika K2, lampka H1, N i PE."
+      ],
+      "why": "Przekaźnik powtarza stan cewki stycznika, więc lampka mówi, czy stycznik dostał napięcie. Osobny wyłącznik sprawia, że zwarcie w lampce nie zatrzymuje silnika.",
+      "real": "W szafie lampkę zasila się zwykle ze styku pomocniczego samego stycznika. Lampka na przekaźniku nie powie, że styki główne się nie zwarły: to sprawdza się pomiarem."
     }
   }
 }

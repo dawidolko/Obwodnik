@@ -126,6 +126,7 @@ export function contactPairs(type: PartType): [string, string][] {
       ];
     case 'push':
     case 'button':
+    case 'stepRelay':
       return [['1', '2']];
     case 'motion':
     case 'stairTimer':
@@ -146,6 +147,7 @@ export function contactPairs(type: PartType): [string, string][] {
         ['3', '4'],
         ['5', '6'],
         ['13', '14'],
+        ['21', '22'],
       ];
     default:
       return [];
@@ -199,7 +201,9 @@ function contactsOf(part: Part, state: PartState, now: number): [string, string]
     case 'relay':
       return [['11', state.energised ? '14' : '12']];
     case 'contactor':
-      return state.energised ? contactPairs('contactor') : [];
+      return contactPairs('contactor').filter(([a]) => (a === '21') !== (state.energised === true));
+    case 'stepRelay':
+      return state.on ? [['1', '2']] : [];
     default:
       return isProtective(part.type) && closedNow(state) ? polesOf(part.type) : [];
   }
@@ -289,6 +293,7 @@ function branchesOf(part: Part, state: PartState, now: number): Branch[] {
       list.push(load('L', 'N', 50000, 'coil'), load('S', 'N', 100000, 'sense'));
       break;
     case 'relay':
+    case 'stepRelay':
     case 'contactor':
       list.push(load('A1', 'A2', MODEL.coilOhms, 'coil'));
       break;
@@ -345,9 +350,11 @@ interface Run {
 export function network(circuit: Circuit, state: SimState): Map<string, Branch> {
   const tagged = new Map<string, Branch>();
   for (const part of circuit.parts)
-    branchesOf(part, state.parts[part.id] ?? {}, state.now).forEach((branch) =>
-      tagged.set(`${part.id}:${branch.tag}`, branch),
-    );
+    /* The drops of one bar share a tag, so each gets a number behind it. */
+    branchesOf(part, state.parts[part.id] ?? {}, state.now).forEach((branch, i) => {
+      const name = `${part.id}:${branch.tag}`;
+      tagged.set(tagged.has(name) ? `${name}:${i}` : name, branch);
+    });
   for (const wire of circuit.wires)
     tagged.set(`wire:${wire.id}`, { a: wire.a, b: wire.b, ohms: wireOhms(wire.mm2) });
   return tagged;
@@ -479,6 +486,12 @@ function reactDevices(circuit: Circuit, state: SimState, r: Run, events: SimEven
       case 'contactor':
         set({ energised: size(voltsBetween(r, part, 'A1', 'A2')) > nominal * MODEL.coilPullIn });
         break;
+      /* Every new pulse on the coil turns the contact over, and there it stays. */
+      case 'stepRelay': {
+        const energised = size(voltsBetween(r, part, 'A1', 'A2')) > nominal * MODEL.coilPullIn;
+        set(energised && !own.energised ? { energised, on: !own.on } : { energised });
+        break;
+      }
       case 'motion':
         set({ energised: size(voltsBetween(r, part, 'L', 'N')) > nominal * MODEL.coilPullIn });
         break;

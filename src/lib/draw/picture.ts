@@ -357,14 +357,24 @@ const PICTURES: Record<Part['type'], Drawing> = {
         path('M64 48v16l11 7M64 40v3M88 64h-3M43 64h-3', 'a-line') +
         text(60, 111, `${numberParam(part, 'time')} s`, 'a-print'),
     ),
+  stepRelay: (_, { state }) =>
+    module(
+      120,
+      indicator(22, 50, state.on === true) +
+        rect(44, 42, 44, 46, 'a-raised', 3) +
+        rect(52, state.on ? 46 : 66, 28, 18, 'a-lever', 2) +
+        text(102, 60, 'I', 'a-print') +
+        text(102, 84, 'O', 'a-print') +
+        text(60, 111, '230 V~', 'a-print'),
+    ),
   contactor: (_, { state }) =>
     module(
-      300,
-      rect(90, 40, 120, 50, 'a-raised', 3) +
-        rect(120, 50, 60, state.energised ? 14 : 24, 'a-lever', 2) +
+      360,
+      rect(120, 40, 120, 50, 'a-raised', 3) +
+        rect(150, 50, 60, state.energised ? 14 : 24, 'a-lever', 2) +
         indicator(40, 64, Boolean(state.energised)) +
-        text(248, 70, state.energised ? 'I' : 'O', 'a-print') +
-        text(150, 111, '230 V~', 'a-print'),
+        text(278, 70, state.energised ? 'I' : 'O', 'a-print') +
+        text(180, 111, '230 V~', 'a-print'),
     ),
   bellTransformer: (_, { state }) =>
     module(

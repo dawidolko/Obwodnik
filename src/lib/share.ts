@@ -17,6 +17,7 @@ const ORDER = [
   'supply1 supply3 isolator mcb mcb3 fuse rcd2 rcd4 busN busPE rail joint3 joint5 switch1 switch2',
   'switchTwoWay switchInter push dimmer motion socket lamp chandelier heater motor relay stairTimer',
   'contactor bellTransformer bell battery resistor led button buzzer joint meter spd phaseLamps',
+  'stepRelay',
 ]
   .join(' ')
   .split(' ');

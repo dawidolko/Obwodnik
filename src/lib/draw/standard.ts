@@ -143,6 +143,9 @@ function residual(names: string[], outs: string[]): Printed {
 const change = (x: number, top = 6) =>
   l(`M${x} 194V${PIVOT}L${x - 23} 58M${x - 32} ${top}V${TOP}H${x - 20}M${x + 24} ${top}V${TOP}`);
 
+/* A break contact: the blade leans on a stop to the right until the coil pulls it off. */
+const breakAt = (x: number) => l(`M${x} 6V${TOP}H${x + 17}M${x + 20} ${TOP - 7}L${x} ${PIVOT}V194`);
+
 const coil = (x: number) => l(`M${x} 6V84M${x} 110V194`) + box(x - 22, 84, 44, 26);
 const lampAt = (x: number, y: number, r = 24) => {
   const d = r * 0.707;
@@ -473,10 +476,22 @@ export const SYMBOLS: Record<PartType, SymbolPair> = {
     plan: board,
     circuit: automatic('t', l('M116 98V194') + mark(100, 192, 'S') + mark(64, 192, '↑')),
   },
+  stepRelay: {
+    plan: board,
+    circuit: wide(
+      150,
+      coil(40) +
+        l('M27 103H38V91H52') +
+        contact(112) +
+        link('M62 97H107') +
+        ends(40, 'A1', 'A2') +
+        ends(112, '1', '2'),
+    ),
+  },
   contactor: {
     plan: board,
     circuit: wide(
-      330,
+      394,
       coil(36) +
         [112, 168, 224, 290].map((x) => contact(x)).join('') +
         [112, 168, 224]
@@ -485,9 +500,11 @@ export const SYMBOLS: Record<PartType, SymbolPair> = {
               l(`M${x} ${TOP - 12}a6 6 0 0 0 0 12`) + ends(x, `${i * 2 + 1}`, `${i * 2 + 2}`),
           )
           .join('') +
-        link('M58 97H107M107 97H285') +
+        breakAt(346) +
+        link('M58 97H107M107 97H350') +
         ends(36, 'A1', 'A2') +
-        ends(290, '13', '14'),
+        ends(290, '13', '14') +
+        ends(346, '21', '22'),
       '07-13-02',
     ),
   },

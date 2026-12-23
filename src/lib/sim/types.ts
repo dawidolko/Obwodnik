@@ -35,6 +35,7 @@ export type PartType =
   | 'motor'
   | 'relay'
   | 'stairTimer'
+  | 'stepRelay'
   | 'contactor'
   | 'bellTransformer'
   | 'bell'

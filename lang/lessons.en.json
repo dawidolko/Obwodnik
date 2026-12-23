@@ -37,7 +37,18 @@
     "threeLamps": "Each lamp has 230 V to N",
     "swaps": "The switch turns one lamp off and the other on",
     "holds": "The motor goes on after the button is released",
-    "stops": "Stop halts the motor and it does not restart by itself"
+    "stops": "Stop halts the motor and it does not restart by itself",
+    "spdBeforeRcd": "The surge device is connected before the residual-current device",
+    "spdBehindSwitch": "The main switch cuts the surge device off",
+    "spdEarth": "PE of the surge device goes to the bar with at least 6 mm²",
+    "eachPress": "Every button lights the lamp and puts it out on the next press",
+    "mixedPress": "A lamp lit with one button goes out with any other",
+    "eitherStarts": "Each START button keeps the motor running",
+    "eitherStops": "Each STOP stops the motor and does not restart it",
+    "bothWays": "S1 and S2 run the motor in opposite directions",
+    "interlock": "While it runs the other direction is locked out and nothing trips",
+    "signalRuns": "Lamp H1 is lit only while the contactor is on",
+    "signalOwn": "The signal lamp has its own breaker F3 and does not stop the motor"
   },
   "lessons": {
     "led": {
@@ -363,6 +374,90 @@
       ],
       "why": "The device compares L with N. When N goes round it, the whole current of the heater looks like leakage.",
       "real": "It happens when a circuit is added to an old board: L went behind the device and N to the old bar."
+    },
+    "spdBoard": {
+      "title": "Surge protection in a consumer unit",
+      "goal": "Connect surge device F9 at the start of a small consumer unit and feed the socket.",
+      "intro": "The order is that of a real board: main switch Q1, surge device F9, residual-current device F1, breaker F2 and the socket. Mind the sizes: new wires have 2.5 mm².",
+      "hints": [
+        "The surge device stands beside the path of the current, not in it: L and N come from the output of Q1.",
+        "From the same terminals of Q1 go on to F1. Take PE of the surge device to bar PE1.",
+        "Change the wire from F9 PE to PE1 to 6 mm²: tap the wire and choose it in the panel."
+      ],
+      "why": "A surge should run to earth before it reaches anything in the house. Behind the residual-current device it would pass through it and could trip or damage it.",
+      "real": "A type 2 device needs at least 6 mm² to earth, type 1 at least 16 mm². Both leads, from the line and to PE, should have no more than 0.5 m together. The bench does not count length; in a real enclosure it matters most."
+    },
+    "impulse": {
+      "title": "Light from three places with an impulse relay",
+      "goal": "Control one lamp with three push buttons through an impulse relay.",
+      "intro": "K1 turns contact 1-2 over with every pulse on A1. The buttons carry only the signal; the lamp current passes the contact.",
+      "hints": [
+        "The lamp first: F1 to terminal 1, terminal 2 to L of the lamp, N and PE straight.",
+        "A2 goes to N. All three buttons must reach A1.",
+        "Join terminals 1 of the buttons with the line, and terminals 2 with A1."
+      ],
+      "why": "The buttons are in parallel, so any one is enough. The relay remembers its position mechanically, so the lamp stays lit although the coil is dead again.",
+      "real": "Long corridors are done this way: two cores to every button, and a fourth button is added without changes. An intermediate circuit needs two travellers between every pair of boxes and costly switches."
+    },
+    "twoPlaces": {
+      "title": "Start and stop from two places",
+      "goal": "Start the motor with S1 or S2 and stop it with switch S3 or S4.",
+      "intro": "S3 and S4 stand in for stop buttons: switched on they conduct. Each must stop the motor whatever the other does.",
+      "hints": [
+        "The motor path and the coil are the same as in the task with one place.",
+        "Stop contacts go one after another, start contacts side by side.",
+        "Take the holding contact K1 13-14 from behind the last stop and lead it to A1."
+      ],
+      "why": "A stop has to break, so each further one goes in series: one gap is enough. A start has to make, so each further one goes in parallel.",
+      "real": "The rule holds for any number of stations. Stop buttons are normally closed for one more reason: a broken wire stops the machine instead of taking away the means to stop it."
+    },
+    "reverse": {
+      "title": "Forward and reverse with an interlock",
+      "goal": "Run the motor both ways so that the two contactors can never close together.",
+      "intro": "K1 gives one direction, K2 the other. Contact 21-22 is closed at rest and opens when its contactor pulls in. S0 stands in for a stop button.",
+      "hints": [
+        "K2 gets the same lines as K1 with the first and the third swapped. Join the outputs: 2 to 2, 4 to 4, 6 to 6.",
+        "Each direction has its own start and its own holding contact 13-14, fed from behind S0.",
+        "Lead the coil of K1 through contact 21-22 of K2, and the coil of K2 through contact 21-22 of K1."
+      ],
+      "why": "Swapping two lines turns the field the other way. If both contactors closed at once they would short those two lines. The break contact of the other contactor keeps the voltage off the coil.",
+      "real": "In a real circuit the electrical interlock is not enough: contacts can weld, so the contactors get a mechanical interlock as well. The motor is stopped before the direction is changed."
+    },
+    "examStairs": {
+      "title": "Sheet: stairs and a socket",
+      "goal": "Build a light controlled from two places and a separate socket circuit behind one residual-current device.",
+      "intro": "Documentation: F1 25 A 30 mA, F2 B10 for the lamp (1.5 mm²), F3 B16 for the socket (2.5 mm²). N of both circuits comes from bar N1, PE from bar PE1.",
+      "hints": [
+        "Start with what is common: X1, F1, bars N1 and PE1.",
+        "Lamp circuit: F2, P of S1, two conductors to S2, P of S2, the lamp.",
+        "Socket circuit: F3, L of the socket, N and PE from the bars. Change these three wires to 2.5 mm²."
+      ],
+      "why": "With separate breakers a faulty kettle does not put out the stair light. One residual-current device needs one common N bar behind it.",
+      "real": "At the exam the circuit is mounted on a board and readiness is reported before measuring. The mode with time and points is on the exam page."
+    },
+    "examTimer": {
+      "title": "Sheet: staircase timer",
+      "goal": "Build staircase lighting with a timer, two buttons and a separate socket circuit.",
+      "intro": "Documentation: F2 B10 feeds timer K1 and the lamp, F3 B16 the cleaner's socket. The timer puts the light out after 20 s. N comes from bar N1, PE from bar PE1.",
+      "hints": [
+        "The timer needs a permanent supply: L from behind F2, N from the bar.",
+        "The buttons join the line from behind F2 with terminal S of the timer, both in parallel.",
+        "The lamp takes its line from the arrow terminal, and the socket has its own 2.5 mm² circuit from F3."
+      ],
+      "why": "The timer counts only while it has a permanent supply. The buttons give a pulse and the lamp current passes the contact of the timer.",
+      "real": "On a staircase the time is set long enough to walk the whole way. Terminal marks differ between makers, so at the exam one reads the data sheet that is provided."
+    },
+    "examMotor": {
+      "title": "Sheet: a motor with control and a signal lamp",
+      "goal": "Build a start-stop motor circuit with a holding contact and a lamp that is lit while it runs.",
+      "intro": "Documentation: F1 C10 protects the motor, F2 B6 the control circuit, F3 B6 the signal lamp. Relay K2 works together with contactor K1 and switches lamp H1. S0 stands in for a stop button.",
+      "hints": [
+        "Main path: F1, contacts 1-6 of the contactor, the motor and its PE.",
+        "Control: F2, S0, S1, coil K1. Contact 13-14 in parallel with S1. Coil K2 in parallel with coil K1.",
+        "Signal: F3, contact 11-14 of relay K2, lamp H1, N and PE."
+      ],
+      "why": "The relay repeats the state of the contactor coil, so the lamp tells whether the contactor has voltage. With its own breaker a short in the lamp does not stop the motor.",
+      "real": "In a cabinet the lamp is usually fed from an auxiliary contact of the contactor itself. A lamp on a relay cannot tell that the main contacts failed to close: that takes a measurement."
     }
   }
 }
