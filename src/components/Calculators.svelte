@@ -34,8 +34,10 @@
     lang: Lang;
     t: Texts['calculators'];
     price: number;
+    /* One calculator alone, for a page about its question. */
+    only?: 'section' | 'drop';
   }
-  let { lang, t, price }: Props = $props();
+  let { lang, t, price, only }: Props = $props();
 
   // svelte-ignore state_referenced_locally
   const locale = lang === 'pl' ? 'pl-PL' : 'en-GB';
@@ -221,167 +223,174 @@
   </label>
 {/snippet}
 
-<section id="power" class="calc">
-  <h2>{t.power.title}</h2>
-  <p class="soft">{t.power.text}</p>
-  <div class="fields">
-    <label>
-      <span>{t.power.watts} [W]</span><input inputmode="decimal" bind:value={power.watts} />
-    </label>
-    {@render system(power.phases, (phases) => (power.phases = phases))}
-    <label>
-      <span>{t.power.cos}</span>
-      <input inputmode="decimal" bind:value={power.cos} aria-describedby="cos-hint" />
-      <small id="cos-hint">{t.power.cosHint}</small>
-    </label>
-  </div>
-  {@render output(powerOut)}
-</section>
-
-<section id="drop" class="calc">
-  <h2>{t.drop.title}</h2>
-  <p class="soft">{t.drop.text}</p>
-  <div class="fields">
-    <label>
-      <span>{t.power.watts} [W]</span><input inputmode="decimal" bind:value={drop.watts} />
-    </label>
-    <label>
-      <span>{t.drop.length} [m]</span><input inputmode="decimal" bind:value={drop.metres} />
-    </label>
-    <label>
-      <span>{t.drop.size}</span>
-      <select bind:value={drop.mm2}>
-        {#each CAPACITY_TABLE.wall as [mm2] (mm2)}<option value={mm2}>
-            {show(mm2)} mm²
-          </option>{/each}
-      </select>
-    </label>
-    {@render system(drop.phases, (phases) => (drop.phases = phases))}
-  </div>
-  {@render output(dropOut)}
-  <p class="note">{t.drop.note}</p>
-</section>
-
-<section id="section" class="calc">
-  <h2>{t.section.title}</h2>
-  <p class="soft">{t.section.text}</p>
-  <div class="fields">
-    <label>
-      <span>{t.power.watts} [W]</span><input inputmode="decimal" bind:value={section.watts} />
-    </label>
-    <label>
-      <span>{t.drop.length} [m]</span><input inputmode="decimal" bind:value={section.metres} />
-    </label>
-    <label>
-      <span>{t.section.method}</span>
-      <select bind:value={section.method}>
-        <option value="conduit">{t.section.conduit}</option>
-        <option value="wall">{t.section.wall}</option>
-        <option value="insulated">{t.section.insulated}</option>
-      </select>
-    </label>
-    <label>
-      <span>{t.section.ambient}</span>
-      <select bind:value={section.ambient}>
-        {#each Object.keys(AMBIENT) as degrees (degrees)}
-          <option value={Number(degrees)}>{degrees} °C</option>
-        {/each}
-      </select>
-    </label>
-  </div>
-  {@render output(sectionOut)}
-  <p class="note">{t.section.note}</p>
-</section>
-
-<section id="cost" class="calc">
-  <h2>{t.cost.title}</h2>
-  <p class="soft">{t.cost.text}</p>
-  <div class="fields">
-    <label>
-      <span>{t.power.watts} [W]</span><input inputmode="decimal" bind:value={cost.watts} />
-    </label>
-    <label><span>{t.cost.hours}</span><input inputmode="decimal" bind:value={cost.hours} /></label>
-    <label><span>{t.cost.days}</span><input inputmode="numeric" bind:value={cost.days} /></label>
-    <label>
-      <span>{t.cost.price} [PLN]</span><input inputmode="decimal" bind:value={cost.price} />
-    </label>
-  </div>
-  {@render output(costOut)}
-  <p class="note">{t.cost.note}</p>
-</section>
-
-<section id="ohm" class="calc">
-  <h2>{t.ohm.title}</h2>
-  <p class="soft">{t.ohm.text}</p>
-  <div class="fields">
-    <label>
-      <span>{t.ohm.find}</span>
-      <select bind:value={ohm.find}>
-        <option value="volts">{t.ohm.volts}</option>
-        <option value="amps">{t.ohm.amps}</option>
-        <option value="ohms">{t.ohm.ohms}</option>
-      </select>
-    </label>
-    {#if ohm.find !== 'volts'}
+{#if !only}
+  <section id="power" class="calc">
+    <h2>{t.power.title}</h2>
+    <p class="soft">{t.power.text}</p>
+    <div class="fields">
       <label>
-        <span>{t.ohm.volts} [V]</span><input inputmode="decimal" bind:value={ohm.volts} />
+        <span>{t.power.watts} [W]</span><input inputmode="decimal" bind:value={power.watts} />
       </label>
-    {/if}
-    {#if ohm.find !== 'amps'}
+      {@render system(power.phases, (phases) => (power.phases = phases))}
       <label>
-        <span>{t.ohm.amps} [A]</span><input inputmode="decimal" bind:value={ohm.amps} />
+        <span>{t.power.cos}</span>
+        <input inputmode="decimal" bind:value={power.cos} aria-describedby="cos-hint" />
+        <small id="cos-hint">{t.power.cosHint}</small>
       </label>
-    {/if}
-    {#if ohm.find !== 'ohms'}
+    </div>
+    {@render output(powerOut)}
+  </section>
+{/if}
+{#if only !== 'section'}
+  <section id="drop" class="calc">
+    <h2>{t.drop.title}</h2>
+    <p class="soft">{t.drop.text}</p>
+    <div class="fields">
       <label>
-        <span>{t.ohm.ohms} [Ω]</span><input inputmode="decimal" bind:value={ohm.ohms} />
+        <span>{t.power.watts} [W]</span><input inputmode="decimal" bind:value={drop.watts} />
       </label>
-    {/if}
-  </div>
-  {@render output(ohmOut)}
-</section>
+      <label>
+        <span>{t.drop.length} [m]</span><input inputmode="decimal" bind:value={drop.metres} />
+      </label>
+      <label>
+        <span>{t.drop.size}</span>
+        <select bind:value={drop.mm2}>
+          {#each CAPACITY_TABLE.wall as [mm2] (mm2)}<option value={mm2}>
+              {show(mm2)} mm²
+            </option>{/each}
+        </select>
+      </label>
+      {@render system(drop.phases, (phases) => (drop.phases = phases))}
+    </div>
+    {@render output(dropOut)}
+    <p class="note">{t.drop.note}</p>
+  </section>
+{/if}
+{#if only !== 'drop'}
+  <section id="section" class="calc">
+    <h2>{t.section.title}</h2>
+    <p class="soft">{t.section.text}</p>
+    <div class="fields">
+      <label>
+        <span>{t.power.watts} [W]</span><input inputmode="decimal" bind:value={section.watts} />
+      </label>
+      <label>
+        <span>{t.drop.length} [m]</span><input inputmode="decimal" bind:value={section.metres} />
+      </label>
+      <label>
+        <span>{t.section.method}</span>
+        <select bind:value={section.method}>
+          <option value="conduit">{t.section.conduit}</option>
+          <option value="wall">{t.section.wall}</option>
+          <option value="insulated">{t.section.insulated}</option>
+        </select>
+      </label>
+      <label>
+        <span>{t.section.ambient}</span>
+        <select bind:value={section.ambient}>
+          {#each Object.keys(AMBIENT) as degrees (degrees)}
+            <option value={Number(degrees)}>{degrees} °C</option>
+          {/each}
+        </select>
+      </label>
+    </div>
+    {@render output(sectionOut)}
+    <p class="note">{t.section.note}</p>
+  </section>
+{/if}
+{#if !only}
+  <section id="cost" class="calc">
+    <h2>{t.cost.title}</h2>
+    <p class="soft">{t.cost.text}</p>
+    <div class="fields">
+      <label>
+        <span>{t.power.watts} [W]</span><input inputmode="decimal" bind:value={cost.watts} />
+      </label>
+      <label>
+        <span>{t.cost.hours}</span><input inputmode="decimal" bind:value={cost.hours} />
+      </label>
+      <label><span>{t.cost.days}</span><input inputmode="numeric" bind:value={cost.days} /></label>
+      <label>
+        <span>{t.cost.price} [PLN]</span><input inputmode="decimal" bind:value={cost.price} />
+      </label>
+    </div>
+    {@render output(costOut)}
+    <p class="note">{t.cost.note}</p>
+  </section>
 
-<section id="resistor" class="calc">
-  <h2>{t.resistor.title}</h2>
-  <p class="soft">{t.resistor.text}</p>
-  <svg viewBox="0 0 120 40" width="240" height="80" aria-hidden="true">
-    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-    {@html resistorArt}
-  </svg>
-  <div class="fields">
-    <label>
-      <span>{t.resistor.first}</span>
-      <select bind:value={bands.first}>
-        {#each DIGIT_COLOURS.slice(1) as band (band)}<option value={band}>
-            {word(band)}
-          </option>{/each}
-      </select>
-    </label>
-    <label>
-      <span>{t.resistor.second}</span>
-      <select bind:value={bands.second}>
-        {#each DIGIT_COLOURS as band (band)}<option value={band}>{word(band)}</option>{/each}
-      </select>
-    </label>
-    <label>
-      <span>{t.resistor.multiplier}</span>
-      <select bind:value={bands.by}>
-        {#each Object.keys(MULTIPLIERS) as band (band)}<option value={band}>
-            {word(band)}
-          </option>{/each}
-      </select>
-    </label>
-    <label>
-      <span>{t.resistor.tolerance}</span>
-      <select bind:value={bands.tolerance}>
-        {#each Object.keys(TOLERANCES) as band (band)}<option value={band}>
-            {word(band)}
-          </option>{/each}
-      </select>
-    </label>
-  </div>
-  {@render output(bandsOut)}
-</section>
+  <section id="ohm" class="calc">
+    <h2>{t.ohm.title}</h2>
+    <p class="soft">{t.ohm.text}</p>
+    <div class="fields">
+      <label>
+        <span>{t.ohm.find}</span>
+        <select bind:value={ohm.find}>
+          <option value="volts">{t.ohm.volts}</option>
+          <option value="amps">{t.ohm.amps}</option>
+          <option value="ohms">{t.ohm.ohms}</option>
+        </select>
+      </label>
+      {#if ohm.find !== 'volts'}
+        <label>
+          <span>{t.ohm.volts} [V]</span><input inputmode="decimal" bind:value={ohm.volts} />
+        </label>
+      {/if}
+      {#if ohm.find !== 'amps'}
+        <label>
+          <span>{t.ohm.amps} [A]</span><input inputmode="decimal" bind:value={ohm.amps} />
+        </label>
+      {/if}
+      {#if ohm.find !== 'ohms'}
+        <label>
+          <span>{t.ohm.ohms} [Ω]</span><input inputmode="decimal" bind:value={ohm.ohms} />
+        </label>
+      {/if}
+    </div>
+    {@render output(ohmOut)}
+  </section>
+
+  <section id="resistor" class="calc">
+    <h2>{t.resistor.title}</h2>
+    <p class="soft">{t.resistor.text}</p>
+    <svg viewBox="0 0 120 40" width="240" height="80" aria-hidden="true">
+      <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+      {@html resistorArt}
+    </svg>
+    <div class="fields">
+      <label>
+        <span>{t.resistor.first}</span>
+        <select bind:value={bands.first}>
+          {#each DIGIT_COLOURS.slice(1) as band (band)}<option value={band}>
+              {word(band)}
+            </option>{/each}
+        </select>
+      </label>
+      <label>
+        <span>{t.resistor.second}</span>
+        <select bind:value={bands.second}>
+          {#each DIGIT_COLOURS as band (band)}<option value={band}>{word(band)}</option>{/each}
+        </select>
+      </label>
+      <label>
+        <span>{t.resistor.multiplier}</span>
+        <select bind:value={bands.by}>
+          {#each Object.keys(MULTIPLIERS) as band (band)}<option value={band}>
+              {word(band)}
+            </option>{/each}
+        </select>
+      </label>
+      <label>
+        <span>{t.resistor.tolerance}</span>
+        <select bind:value={bands.tolerance}>
+          {#each Object.keys(TOLERANCES) as band (band)}<option value={band}>
+              {word(band)}
+            </option>{/each}
+        </select>
+      </label>
+    </div>
+    {@render output(bandsOut)}
+  </section>
+{/if}
 
 <style>
   input,

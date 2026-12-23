@@ -7,12 +7,20 @@ import PageHead from '../../components/PageHead.astro';
 import Safety from '../../components/Safety.astro';
 import Layout from '../../layouts/Layout.astro';
 import { texts } from '../../lib/i18n';
-import { langPaths, link } from '../../lib/site';
+import { GUIDES, langPaths, link, posterUrl } from '../../lib/site';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = texts(lang);
 const page = t.pages.knowledge;
+const pictures = {
+  'socket-wiring': 'socket',
+  'two-way-switch-diagram': 'switchTwoWay',
+  'rcd-wiring': 'rcd2',
+  'consumer-unit-diagram': 'isolator',
+  'sockets-per-circuit': 'mcb',
+  'cable-size-calculator': 'joint',
+} as const;
 const more = ['symbols', 'glossary', 'calculators', 'sources', 'about'] as const;
 ---
 
@@ -26,6 +34,25 @@ const more = ['symbols', 'glossary', 'calculators', 'sources', 'about'] as const
   <PageHead title={page.name} lead={t.knowledge.intro} />
   <div class="shell body">
     <Chapters lang={lang} heading="h2" />
+    <section aria-labelledby="guides">
+      <h2 id="guides">{t.guide.heading}</h2>
+      <p>{t.guide.intro}</p>
+      <ul class="guides">
+        {GUIDES.map((id) => (
+          <li class="sheet">
+            <img
+              src={posterUrl(pictures[id])}
+              alt=""
+              width="96"
+              height="96"
+              loading="lazy"
+              decoding="async"
+            />
+            <a href={link(lang, id)}>{t.pages[id].h1}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
     <div class="side">
       <h2>{t.knowledge.more}</h2>
       <ul>
@@ -46,6 +73,36 @@ const more = ['symbols', 'glossary', 'calculators', 'sources', 'about'] as const
   .body {
     display: grid;
     gap: 2.8rem;
+  }
+  .guides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0.8rem;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .guides li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 0.8rem 1rem;
+  }
+  .guides img {
+    width: 5rem;
+    height: 5rem;
+    object-fit: contain;
+  }
+  .guides a {
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  .guides a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
   .side ul {
     display: flex;

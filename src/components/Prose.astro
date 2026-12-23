@@ -10,7 +10,10 @@ import { SOURCES, type SourceId } from '../lib/content/sources';
 import { texts } from '../lib/i18n';
 import { lessonPath, lessonWords } from '../lib/lesson-texts';
 import { lessonById, solvedCircuit } from '../lib/lessons';
+import { HOUSEHOLD_PRICE } from '../lib/content/sources';
+import { encodeCircuit } from '../lib/share';
 import { type Lang, link } from '../lib/site';
+import Calculators from './Calculators.svelte';
 import Drawing from './Drawing.astro';
 import PartSymbols from './PartSymbols.astro';
 import Safety from './Safety.astro';
@@ -21,7 +24,8 @@ interface Props {
   article: Article;
 }
 const { lang, article } = Astro.props;
-const t = texts(lang).knowledge;
+const all = texts(lang);
+const t = all.knowledge;
 const order = sourcesIn(article.blocks);
 const context: InlineContext = {
   page: (id) => link(lang, id),
@@ -33,6 +37,11 @@ const context: InlineContext = {
   },
 };
 const mark = (value: string) => inline(value, context);
+/* Links that open a finished circuit on the bench, made while the page is built. */
+const codes = new Map<string, string>();
+for (const block of article.blocks)
+  if ('open' in block)
+    codes.set(block.open, await encodeCircuit(solvedCircuit(lessonById(block.open)!)));
 ---
 
 <div class="prose">
@@ -81,6 +90,55 @@ const mark = (value: string) => inline(value, context);
       );
     if ('figure' in block)
       return <Drawing lang={lang} id={block.figure} caption={mark(block.caption)} />;
+    if ('open' in block)
+      return (
+        <p class="open">
+          <a class="btn btn-main" href={`${link(lang, 'bench')}#c=${codes.get(block.open)}`}>
+            {all.guide.open}
+          </a>
+          <span class="soft">{all.guide.openNote}</span>
+        </p>
+      );
+    if ('views' in block) {
+      const circuit = solvedCircuit(lessonById(block.views)!);
+      return (
+        <figure class="drawing both">
+          {(['picture', 'schematic'] as const).map((view) => (
+            <div
+              class="scroll"
+              tabindex="0"
+              role="group"
+              aria-label={`${view === 'picture' ? all.guide.picture : all.guide.diagram}: ${block.caption}`}
+            >
+              <Scene circuit={circuit} view={view} label={block.caption} />
+            </div>
+          ))}
+          <figcaption>{block.caption}</figcaption>
+        </figure>
+      );
+    }
+    if ('calc' in block)
+      return (
+        <Calculators
+          client:load
+          lang={lang}
+          t={all.calculators}
+          price={HOUSEHOLD_PRICE}
+          only={block.calc}
+        />
+      );
+    if ('faq' in block)
+      return (
+        <section class="faq" aria-labelledby="faq">
+          <h2 id="faq">{all.guide.faq}</h2>
+          {block.faq.map((item) => (
+            <details class="sheet">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </section>
+      );
     if ('symbols' in block) return <PartSymbols lang={lang} types={block.symbols} named />;
     if ('scene' in block)
       return (
@@ -258,6 +316,54 @@ const mark = (value: string) => inline(value, context);
       linear-gradient(to left, var(--wall) 40%, transparent) 100% 0 / 3rem 100% no-repeat local,
       linear-gradient(to right, var(--line), transparent) 0 0 / 0.9rem 100% no-repeat scroll,
       linear-gradient(to left, var(--line), transparent) 100% 0 / 0.9rem 100% no-repeat scroll;
+  }
+  .prose .open {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.1rem;
+  }
+  .prose .both {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+    max-width: none;
+  }
+  .prose .both .scroll {
+    padding: 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--board);
+  }
+  .prose .both .scroll svg {
+    min-width: 0;
+    max-height: 32rem;
+  }
+  .prose .faq {
+    margin-top: 2.6rem;
+  }
+  .prose .faq details {
+    margin-top: 0.6rem;
+    padding: 0.2rem 1.1rem;
+  }
+  .prose .faq summary {
+    min-height: var(--control);
+    padding-block: 0.65rem;
+    font-weight: 650;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .prose .faq details p {
+    max-width: 70ch;
+    padding-bottom: 0.9rem;
+  }
+  @media (min-width: 80rem) {
+    .prose .both {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .prose .both figcaption {
+      grid-column: 1 / -1;
+    }
   }
   .prose figcaption {
     margin-top: 0.5rem;

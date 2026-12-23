@@ -9,12 +9,22 @@ import Reviewer from '../../components/Reviewer.astro';
 import Layout from '../../layouts/Layout.astro';
 import { ARTICLES_EN } from '../../lib/content/articles.en';
 import { ARTICLES_PL } from '../../lib/content/articles.pl';
+import { faqOf, GUIDE_LINKS, guide } from '../../lib/content/guides';
 import { ABOUT, ACCESSIBILITY } from '../../lib/content/pages';
 import { ARTICLE_PHOTOS } from '../../lib/content/photos';
 import { sourcesIn } from '../../lib/content/render';
 import { CHECKED, checkedOn } from '../../lib/content/sources';
 import { fill, texts } from '../../lib/i18n';
-import { type ArticleId, ARTICLES, at, langPaths, link, TEXT_PAGES } from '../../lib/site';
+import {
+  type ArticleId,
+  ARTICLES,
+  at,
+  type GuideId,
+  GUIDES,
+  langPaths,
+  link,
+  TEXT_PAGES,
+} from '../../lib/site';
 
 export const getStaticPaths = () =>
   langPaths().flatMap(({ params, props }) =>
@@ -24,8 +34,10 @@ const { lang, id } = Astro.props;
 const t = texts(lang);
 const page = t.pages[id];
 const chapter = (ARTICLES as readonly string[]).includes(id);
-const article =
-  id === 'about'
+const short = (GUIDES as readonly string[]).includes(id);
+const article = short
+  ? guide(lang, id as GuideId)
+  : id === 'about'
     ? ABOUT[lang]
     : id === 'accessibility'
       ? ACCESSIBILITY[lang]
@@ -46,15 +58,16 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   title={page.title}
   description={page.description}
   crumbs={[
-    ...(chapter ? [{ name: t.pages.knowledge.name, page: 'knowledge' }] : []),
+    ...(chapter || short ? [{ name: t.pages.knowledge.name, page: 'knowledge' }] : []),
     { name: page.name, page: id },
   ]}
   schema={
-    chapter
+    chapter || short
       ? [
+          ...faqOf(article),
           {
             '@type': 'TechArticle',
-            headline: page.name,
+            headline: 'h1' in page ? page.h1 : page.name,
             description: page.description,
             inLanguage: lang,
             dateModified: read,
@@ -80,7 +93,12 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
         : []
   }
 >
-  <PageHead title={page.name} lead={article.lead} photo={cover} lang={lang} />
+  <PageHead
+    title={'h1' in page ? page.h1 : page.name}
+    lead={article.lead}
+    photo={cover}
+    lang={lang}
+  />
   <div class="shell layout">
     <nav class="toc" aria-label={t.knowledge.toc}>
       <details open data-toc>
@@ -114,6 +132,20 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
           <h2 id="photos">{t.knowledge.photos}</h2>
           <Photos lang={lang} photos={photos} />
         </section>
+      )}
+      {short && (
+        <nav class="next" aria-labelledby="related">
+          <h2 id="related">{t.guide.related}</h2>
+          <ul>
+            {GUIDE_LINKS[id as GuideId].map((other) => (
+              <li>
+                <a class="btn" href={link(lang, other)}>
+                  {t.pages[other].name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
       {next && (
         <p class="next">
@@ -157,7 +189,7 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   .toc {
     position: sticky;
     z-index: 15;
-    top: 0.5rem;
+    top: 4.7rem;
     align-self: start;
     border: 1.5px solid var(--edge);
     border-radius: var(--radius-low);
@@ -202,13 +234,21 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   .next {
     margin-top: 2.5rem;
   }
+  .next ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+    padding: 0;
+    list-style: none;
+  }
   @media (min-width: 64rem) {
     .layout {
       grid-template-columns: 15rem minmax(0, 1fr);
       gap: 3.5rem;
     }
     .toc {
-      top: 1.2rem;
+      top: 5.8rem;
       border: 0;
       background: none;
       box-shadow: none;
@@ -222,7 +262,7 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
       display: none;
     }
     .toc ul {
-      max-height: none;
+      max-height: calc(100svh - 10rem);
       padding: 0;
     }
     .toc a {

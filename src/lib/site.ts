@@ -11,6 +11,21 @@ export const AUTHOR = 'https://dawidolko.pl';
 
 export const NAV = ['project', 'bench', 'lessons', 'knowledge', 'symbols', 'calculators'] as const;
 
+/* Two practice pages of their own, reached from the tasks. */
+export const TOOLS = ['meter', 'exam'] as const;
+
+/* Guides: one question each, with a diagram that opens on the bench. */
+export const GUIDES = [
+  'socket-wiring',
+  'two-way-switch-diagram',
+  'rcd-wiring',
+  'consumer-unit-diagram',
+  'sockets-per-circuit',
+  'cable-size-calculator',
+] as const;
+export type GuideId = (typeof GUIDES)[number];
+export type GuideTextId = GuideId | (typeof TOOLS)[number];
+
 export const ARTICLES = [
   'basics',
   'conductors',
@@ -30,9 +45,10 @@ export type ArticleId = (typeof ARTICLES)[number];
 
 export const EXTRA = ['glossary', 'about', 'sources', 'support', 'accessibility'] as const;
 
-export type PageId = 'home' | (typeof NAV)[number] | ArticleId | (typeof EXTRA)[number];
+export type PageId =
+  'home' | (typeof NAV)[number] | GuideTextId | ArticleId | (typeof EXTRA)[number];
 
-export const PAGES: PageId[] = ['home', ...NAV, ...ARTICLES, ...EXTRA];
+export const PAGES: PageId[] = ['home', ...NAV, ...TOOLS, ...GUIDES, ...ARTICLES, ...EXTRA];
 
 /* Every part of the bench has a page of its own under the atlas. */
 export const partPath = (type: string): string =>
@@ -49,11 +65,12 @@ export const posterUrl = (type: string, side: 'front' | 'ends' = 'front'): strin
 export const photoUrl = (id: string, small = false): string =>
   at(`/photos/${id}${small ? '-s' : ''}.webp`);
 
-/* The sharing picture: a part and a chapter have one of their own, drawn by `npm run share:cards`. */
+/* Pages with a sharing picture of their own, drawn by `npm run share:cards`. */
+export const CARDS: readonly string[] = [...ARTICLES, ...GUIDES, ...TOOLS, 'project'];
 export const cardOf = (lang: Lang, page: string): string =>
   page.startsWith('symbols/')
     ? `/og/${lang}-part-${page.slice('symbols/'.length)}.jpg`
-    : (ARTICLES as readonly string[]).includes(page)
+    : CARDS.includes(page)
       ? `/og/${lang}-${page}.jpg`
       : `/og-${lang}.png`;
 
@@ -67,5 +84,5 @@ export const link = (lang: Lang, page: string): string => at(pathOf(lang, page))
 export const langPaths = () =>
   LANGS.map((lang) => ({ params: { lang: lang === 'pl' ? undefined : lang }, props: { lang } }));
 
-/* Pages made of typed text blocks: the chapters and two pages about the site. */
-export const TEXT_PAGES = [...ARTICLES, 'about', 'accessibility'] as const;
+/* Pages made of typed text blocks: chapters, guides and two pages about the site. */
+export const TEXT_PAGES = [...ARTICLES, ...GUIDES, 'about', 'accessibility'] as const;

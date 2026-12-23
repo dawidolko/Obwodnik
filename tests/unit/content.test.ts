@@ -8,6 +8,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { ARTICLES_EN } from '../../src/lib/content/articles.en.ts';
 import { ARTICLES_PL } from '../../src/lib/content/articles.pl.ts';
+import { GUIDES_EN } from '../../src/lib/content/guides.en.ts';
+import { GUIDES_PL } from '../../src/lib/content/guides.pl.ts';
 import { TERMS } from '../../src/lib/content/glossary.ts';
 import { ABOUT, ACCESSIBILITY } from '../../src/lib/content/pages.ts';
 import { PART_GUIDES } from '../../src/lib/content/parts.ts';
@@ -67,6 +69,11 @@ const pairs: [string, Article, Article][] = [
     id,
     ARTICLES_PL[id as keyof typeof ARTICLES_PL],
     ARTICLES_EN[id as keyof typeof ARTICLES_EN],
+  ]),
+  ...Object.keys(GUIDES_PL).map((id): [string, Article, Article] => [
+    id,
+    GUIDES_PL[id as keyof typeof GUIDES_PL],
+    GUIDES_EN[id as keyof typeof GUIDES_EN],
   ]),
   ['about', ABOUT.pl, ABOUT.en],
   ['accessibility', ACCESSIBILITY.pl, ACCESSIBILITY.en],
