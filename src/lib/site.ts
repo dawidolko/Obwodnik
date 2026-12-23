@@ -49,6 +49,14 @@ export const posterUrl = (type: string, side: 'front' | 'ends' = 'front'): strin
 export const photoUrl = (id: string, small = false): string =>
   at(`/photos/${id}${small ? '-s' : ''}.webp`);
 
+/* The sharing picture: a part and a chapter have one of their own, drawn by `npm run share:cards`. */
+export const cardOf = (lang: Lang, page: string): string =>
+  page.startsWith('symbols/')
+    ? `/og/${lang}-part-${page.slice('symbols/'.length)}.jpg`
+    : (ARTICLES as readonly string[]).includes(page)
+      ? `/og/${lang}-${page}.jpg`
+      : `/og-${lang}.png`;
+
 /* The path of a page without the base, as the sitemap and the tests need it. */
 export const pathOf = (lang: Lang, page: string): string =>
   `${lang === 'en' ? '/en' : ''}/${page === 'home' ? '' : `${page}/`}`;

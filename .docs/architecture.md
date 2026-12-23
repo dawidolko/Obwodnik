@@ -27,11 +27,13 @@ A task has parts, an example solution and checks. A check runs the simulation th
 
 ## Drawings (`src/lib/draw/`)
 
-`picture.ts` and `symbol.ts` return SVG markup for a part; `router.ts` finds right-angled paths on a 10 unit grid with A* and prices for bends, crossings and shared runs; `scene.ts` puts a circuit together. The bench, the static pictures on the pages and the exported files all use the same functions. `figures.ts` holds the explanatory drawings of the chapters.
+`picture.ts` and `symbol.ts` return SVG markup for a part; `router.ts` finds right-angled paths on a 10 unit grid with A* and prices for bends, crossings and shared runs; `scene.ts` puts a circuit together. The bench, the static pictures on the pages and the exported files all use the same functions. `figures.ts` and `figures-install.ts` hold the explanatory drawings of the chapters. A drawing with `panels` lays them side by side or, on a phone, one under another; no panel is wider than 440 units, which a test checks.
+
+`standard.ts` holds the printed symbols: for each part the installation symbol of a plan and the circuit symbol of a diagram, at rest, on one scale, with their numbers in PN-EN 60617. `PartSymbols.astro` shows them. They are apart from `symbol.ts`, which has to keep to the outline and terminals of the bench.
 
 ## Models (`src/lib/three/`)
 
-`kit.ts` has the materials and the small shapes, `models.ts` builds each of the 35 parts from them in centimetres, with an anchor at every terminal, and `viewer.ts` holds the light, the camera and the turning. No model file is loaded and no maker's name is printed. The viewer draws only when something moves. It is a chunk of its own, imported when a stage comes near the window, so a page without a model does not pay for three.js.
+`kit.ts` has the materials and the small shapes, `models.ts` builds each of the 37 parts from them in centimetres, with an anchor at every terminal, and `viewer.ts` holds the light, the camera and the turning. No model file is loaded and no maker's name is printed. The viewer draws only when something moves. It is a chunk of its own, imported when a stage comes near the window, so a page without a model does not pay for three.js.
 
 `src/components/model/Device3D.svelte` is the stage. It starts as a still picture and puts the names of the terminals beside the model as HTML with leader lines; the canvas and these names are hidden from screen readers, which read the list in `Endings.svelte`. The words come from `content/terminals.ts`. `npm run posters` draws the stills to `public/models/`; run it after every change to a model.
 
@@ -43,11 +45,11 @@ A task has parts, an example solution and checks. A check runs the simulation th
 
 `model.svelte.ts` holds the circuit, history, result, findings and the last sentence said aloud. `Board.svelte` handles pointers and keys: a press goes to the nearest terminal within reach, then a lever, a part, a wire or the background. `ListPanel.svelte` is the text equivalent. `Hero.svelte` on the home page is the same board with one wire missing.
 
-A shared circuit travels in the address after `#c=` as compressed JSON. `share.ts` checks every field on the way in and drops the whole link if anything is unknown, too large or malformed.
+The connector is the one part whose terminals depend on a setting, so anything that needs the terminals or the size of a placed part asks `specOf(part)`, not `CATALOG[type]`. A shared circuit travels in the address after `#c=` as compressed JSON. `share.ts` keeps its own fixed order of parts, so links made earlier stay valid, and checks every field on the way in and drops the whole link if anything is unknown, too large or malformed.
 
 ## Pages
 
-`src/pages/[...lang]/` builds Polish at `/` and English at `/en/` with the same slugs. Interface texts are in `lang/`, chapters are typed blocks in `src/lib/content/` with inline marks for links and sources. Each part has a page at `symbols/<part>/`, built from `catalog.ts`, `content/parts.ts` and `content/photos.ts`. Every path goes through `at()` or `link()` in `src/lib/site.ts`, so the site works under a project path or on its own domain.
+`src/pages/[...lang]/` builds Polish at `/` and English at `/en/` with the same slugs. Interface texts are in `lang/`, chapters are typed blocks in `src/lib/content/` with inline marks for links and sources. Each part has a page at `symbols/<part>/`, built from `catalog.ts`, `content/parts.pl.ts`, `content/parts.en.ts` and `content/photos.ts`. Every path goes through `at()` or `link()` in `src/lib/site.ts`, so the site works under a project path or on its own domain.
 
 ## Security and privacy
 

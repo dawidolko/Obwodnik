@@ -97,7 +97,9 @@ for (const [path, html] of [...pages, ['/404', readFileSync('dist/404.html', 'ut
   }
   if (!html.includes(`<link rel="canonical" href="${ORIGIN}${path}"`))
     fail(`${path} canonical is not its own address`);
-  if (!meta(html, 'og:image').startsWith(`${ORIGIN}${BASE}/`)) fail(`${path} has no og:image`);
+  const card = meta(html, 'og:image');
+  if (!card.startsWith(`${ORIGIN}${BASE}/`)) fail(`${path} has no og:image`);
+  else if (!existsSync(fileOf(new URL(card).pathname))) fail(`${path} has no file for ${card}`);
   const pair = path.startsWith(`${BASE}/en/`)
     ? path.replace(`${BASE}/en/`, `${BASE}/`)
     : path.replace(`${BASE}/`, `${BASE}/en/`);

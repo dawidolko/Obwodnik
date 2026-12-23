@@ -57,7 +57,7 @@ export const BOARD: Item[] = [
     ],
   },
   {
-    page: 'consumer-unit',
+    page: 'spd',
     areas: [[196, 772, 172, 206]],
     pl: [
       'Ogranicznik przepięć',
@@ -75,10 +75,10 @@ export const BOARD: Item[] = [
     en: ['Three-pole switch', 'One common lever disconnects three lines at the same time.'],
   },
   {
-    page: 'consumer-unit',
+    page: 'phaseLamps',
     areas: [[498, 772, 42, 184]],
     pl: [
-      'Lampki obecności faz',
+      'Lampki kontroli faz',
       'Trzy zielone lampki, po jednej na fazę. Gdy jedna gaśnie, brakuje tej fazy.',
     ],
     en: [
