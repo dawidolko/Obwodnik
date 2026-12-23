@@ -553,7 +553,8 @@
       "Drag a part to move it. Modular devices snap to the rail.",
       "Two fingers zoom and move the board. With a mouse: Ctrl and the wheel, and dragging the background.",
       "Keyboard: up and down arrows change the part, left and right the terminal, Enter connects or switches.",
-      "Shift with an arrow moves the part, Delete removes, Esc cancels, Ctrl+Z undoes."
+      "Shift with an arrow moves the part, Delete removes, Esc cancels, Ctrl+Z undoes.",
+      "In the Save tab you can turn a finished circuit into a task for someone else and send it as a link."
     ],
     "more": "Read more about it",
     "find": "Find a part",
@@ -1515,5 +1516,25 @@
     "real": "What it is like in reality",
     "quit": "Stop",
     "wiresCount": "Wires: {n}"
+  },
+  "ownTask": {
+    "title": "Your own task",
+    "text": "Wire the circuit that is to be the model, describe the goal and send the link. The other person gets the same parts without wires. Any wiring that behaves the same passes.",
+    "goal": "What has to be done",
+    "example": "e.g. The lamp is switched from two places",
+    "hint": "Hint {n} (optional)",
+    "make": "Make a link to the task",
+    "link": "Link to the task",
+    "copied": "The link to the task is copied.",
+    "copyFailed": "The task is ready. Copy the link from the field.",
+    "wires": "Wire a circuit first.",
+    "idle": "Nothing works in this circuit in any position. Finish it before you make a task of it.",
+    "danger": "The simulation sees a hazard in this circuit. Correct it before you make a task of it.",
+    "by": "A task from a link. The words were written by the person who sent it, not by Obwodnik.",
+    "works": "Everything works as in the model, in each position of switches and breakers",
+    "safe": "The simulation sees no fault that the model does not have",
+    "loaded": "A task from a link is open. Wire the parts.",
+    "badLink": "This link cannot be opened as a task.",
+    "leave": "Finish and go back to your bench"
   }
 }

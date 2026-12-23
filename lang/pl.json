@@ -553,7 +553,8 @@
       "Przeciągnij część, aby ją przesunąć. Aparaty modułowe przyciąga szyna.",
       "Dwoma palcami przybliżasz i przesuwasz planszę. Myszą: Ctrl i kółko, przeciąganie tła.",
       "Klawiatura: strzałki góra i dół zmieniają część, lewo i prawo zacisk, Enter łączy lub przełącza.",
-      "Shift ze strzałką przesuwa część, Delete usuwa, Esc anuluje, Ctrl+Z cofa."
+      "Shift ze strzałką przesuwa część, Delete usuwa, Esc anuluje, Ctrl+Z cofa.",
+      "Z gotowego obwodu zrobisz w zakładce Zapis zadanie dla kogoś innego i wyślesz je linkiem."
     ],
     "more": "Czytaj o tym więcej",
     "find": "Szukaj części",
@@ -1515,5 +1516,25 @@
     "real": "Jak to jest naprawdę",
     "quit": "Przerwij",
     "wiresCount": "Przewody: {n}"
+  },
+  "ownTask": {
+    "title": "Własne zadanie",
+    "text": "Połącz obwód, który ma być wzorem, opisz cel i wyślij link. Druga osoba dostanie te same części bez przewodów. Zaliczy każde połączenie, które działa tak samo.",
+    "goal": "Co trzeba zrobić",
+    "example": "np. Lampa ma się zapalać z dwóch miejsc",
+    "hint": "Podpowiedź {n} (nieobowiązkowa)",
+    "make": "Zrób link do zadania",
+    "link": "Link do zadania",
+    "copied": "Link do zadania skopiowany.",
+    "copyFailed": "Zadanie gotowe. Skopiuj link z pola.",
+    "wires": "Najpierw połącz obwód.",
+    "idle": "W tym obwodzie nic nie zadziała w żadnym położeniu. Dokończ go, zanim zrobisz z niego zadanie.",
+    "danger": "Symulacja widzi w tym obwodzie zagrożenie. Popraw go, zanim zrobisz z niego zadanie.",
+    "by": "Zadanie z linku. Treść napisała osoba, która go wysłała, a nie Obwodnik.",
+    "works": "Wszystko działa jak we wzorze, w każdym położeniu łączników i wyłączników",
+    "safe": "Symulacja nie widzi błędów, których nie ma we wzorze",
+    "loaded": "Otwarto zadanie z linku. Połącz części.",
+    "badLink": "Tego linku nie da się otworzyć jako zadania.",
+    "leave": "Zakończ i wróć na swój stół"
   }
 }

@@ -108,11 +108,13 @@ const fromBase64Url = (value: string): Uint8Array<ArrayBuffer> => {
   return bytes;
 };
 
-export async function encodeCircuit(circuit: Circuit): Promise<string> {
-  const source = new Blob([JSON.stringify(pack(circuit))]).stream();
-  const squeezed = source.pipeThrough(new CompressionStream('deflate-raw'));
+/* Any text as compressed letters that are safe in a link. */
+export async function encodeText(text: string): Promise<string> {
+  const squeezed = new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'));
   return toBase64Url(new Uint8Array(await new Response(squeezed).arrayBuffer()));
 }
+export const encodeCircuit = (circuit: Circuit): Promise<string> =>
+  encodeText(JSON.stringify(pack(circuit)));
 
 /* Stops reading once the text grows past the limit, so a crafted link cannot fill memory. */
 async function readLimited(stream: ReadableStream<Uint8Array>): Promise<string> {
@@ -130,13 +132,21 @@ async function readLimited(stream: ReadableStream<Uint8Array>): Promise<string> 
   }
 }
 
-export async function decodeCircuit(value: string): Promise<Circuit | null> {
+export async function decodeText(value: string): Promise<string | null> {
   if (value.length > MAX_TEXT || !/^[\w-]+$/.test(value)) return null;
   try {
     const opened = new Blob([fromBase64Url(value)])
       .stream()
       .pipeThrough(new DecompressionStream('deflate-raw'));
-    return unpack(JSON.parse(await readLimited(opened)));
+    return await readLimited(opened);
+  } catch {
+    return null;
+  }
+}
+
+export async function decodeCircuit(value: string): Promise<Circuit | null> {
+  try {
+    return unpack(JSON.parse((await decodeText(value)) ?? 'null'));
   } catch {
     return null;
   }

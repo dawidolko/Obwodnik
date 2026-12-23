@@ -9,6 +9,7 @@
   import { onMount } from 'svelte';
   import { type BenchTexts, put } from '../../lib/describe.ts';
   import { lessonById, runChecks, solvedCircuit, startCircuit } from '../../lib/lessons.ts';
+  import { decodeTask, type OwnTask, ownLesson } from '../../lib/own-task.ts';
   import { decodeCircuit } from '../../lib/share.ts';
   import type { Lang } from '../../lib/site.ts';
   import type { Circuit, PartType } from '../../lib/sim/index.ts';
@@ -20,6 +21,7 @@
   import Inspector from './Inspector.svelte';
   import ListPanel from './ListPanel.svelte';
   import { BenchModel } from './model.svelte.ts';
+  import OwnTaskForm from './OwnTaskForm.svelte';
   import Palette from './Palette.svelte';
   import Quick from './Quick.svelte';
   import TaskPanel, { type TaskTexts } from './TaskPanel.svelte';
@@ -30,36 +32,57 @@
     lang: Lang;
     t: BenchTexts;
     benchUrl: string;
+    tasksUrl?: string;
     atlasUrl: string;
     lessonId?: string;
     task?: TaskTexts;
     examples?: { id: string; title: string }[];
   }
-  let { lang, t, benchUrl, atlasUrl, lessonId, task, examples = [] }: Props = $props();
+  let {
+    lang,
+    t,
+    benchUrl,
+    tasksUrl = '',
+    atlasUrl,
+    lessonId,
+    task,
+    examples = [],
+  }: Props = $props();
 
   type Tab = 'task' | 'palette' | 'check' | 'list' | 'file';
   /* The finished circuits an empty board offers, from the simplest one up. */
   const STARTERS = ['lamp', 'twoWay', 'smallBoard'];
   const blank: Circuit = { parts: [], wires: [] };
+  /* A task from a visitor's link takes the place of a lesson of the site. */
+  let own = $state.raw<OwnTask | null>(null);
   /* The lesson and the texts belong to the page and never change on it. */
   // svelte-ignore state_referenced_locally
-  const lesson = lessonId ? lessonById(lessonId) : undefined;
+  const fixed = lessonId ? lessonById(lessonId) : undefined;
+  const lesson = $derived(own ? ownLesson(own) : fixed);
+  const words = $derived<TaskTexts | undefined>(
+    own
+      ? {
+          goal: own.goal,
+          intro: t.ownTask.by,
+          hints: own.hints,
+          checks: [t.ownTask.works, t.ownTask.safe],
+          next: null,
+          all: tasksUrl,
+        }
+      : task,
+  );
   // svelte-ignore state_referenced_locally
-  const model = new BenchModel(lesson ? startCircuit(lesson) : blank, t, {
-    locked: Boolean(lesson),
-    mm2: lesson?.mm2 ?? 1.5,
+  const model = new BenchModel(fixed ? startCircuit(fixed) : blank, t, {
+    locked: Boolean(fixed),
+    mm2: fixed?.mm2 ?? 1.5,
   });
-  const tabs: { id: Tab; name: string }[] = [
-    // svelte-ignore state_referenced_locally
+  const tabs = $derived<{ id: Tab; name: string }[]>([
     lesson ? { id: 'task', name: t.bench.tabTask } : { id: 'palette', name: t.bench.tabPalette },
-    // svelte-ignore state_referenced_locally
     { id: 'check', name: t.bench.tabCheck },
-    // svelte-ignore state_referenced_locally
     { id: 'list', name: t.bench.tabList },
-    // svelte-ignore state_referenced_locally
     { id: 'file', name: t.bench.tabFile },
-  ];
-  let tab = $state<Tab>(lesson ? 'task' : 'palette');
+  ]);
+  let tab = $state<Tab>(fixed ? 'task' : 'palette');
   let ready = $state(false);
   let helped = $state(false);
   let hints = $state(0);
@@ -91,7 +114,7 @@
   );
 
   $effect(() => {
-    if (!ready || !lesson || helped || !passed.every(Boolean)) return;
+    if (!ready || !lesson || own || helped || !passed.every(Boolean)) return;
     writeStars(
       lesson.id,
       starsFor(
@@ -103,7 +126,7 @@
 
   $effect(() => {
     const circuit = model.circuit;
-    if (!ready) return;
+    if (!ready || own) return;
     const later = setTimeout(() => {
       if (lesson) writeWork(lesson.id, circuit);
       else writeBench(circuit);
@@ -120,13 +143,39 @@
   }
 
   async function openLink() {
-    const code = /^#c=(.+)$/.exec(location.hash)?.[1];
-    if (!code || lesson) return false;
+    const [, kind, code] = /^#([cz])=(.+)$/.exec(location.hash) ?? [];
+    if (!code || fixed) return false;
+    if (kind === 'z') return startTask(await decodeTask(code));
+    if (own) leave();
     const circuit = await decodeCircuit(code);
     history.replaceState(null, '', location.pathname + location.search);
     model.say(circuit ? t.bench.loaded : t.bench.badLink);
     if (circuit) model.load(circuit);
     return circuit !== null;
+  }
+
+  function startTask(next: OwnTask | null) {
+    history.replaceState(null, '', location.pathname + location.search);
+    if (!next) {
+      model.say(t.ownTask.badLink);
+      return false;
+    }
+    own = next;
+    model.locked = true;
+    model.load({ parts: next.circuit.parts, wires: [] });
+    model.say(t.ownTask.loaded);
+    hints = 0;
+    helped = false;
+    tab = 'task';
+    return true;
+  }
+  /* Back to the visitor's own bench, which the task has not touched. */
+  function leave() {
+    own = null;
+    model.locked = false;
+    model.load(readBench() ?? blank);
+    model.said = '';
+    tab = 'palette';
   }
 
   onMount(() => {
@@ -247,12 +296,20 @@
       aria-labelledby={tab === 'palette' ? 'tab-check' : `tab-${tab}`}
       tabindex="0"
     >
-      {#if tab === 'task' && lesson && task}
-        <TaskPanel {model} {t} {lesson} {task} {passed} bind:helped bind:open={hints} />
+      {#if tab === 'task' && lesson && words}
+        <TaskPanel {model} {t} {lesson} task={words} {passed} bind:helped bind:open={hints} />
+        {#if own}
+          <p class="leave">
+            <button type="button" class="btn" onclick={leave}>{t.ownTask.leave}</button>
+          </p>
+        {/if}
       {:else if tab === 'list'}
         <ListPanel {model} {t} {lang} />
       {:else if tab === 'file'}
-        <FilePanel {model} {t} {benchUrl} {examples} />
+        <FilePanel {model} {t} {benchUrl} examples={lesson ? [] : examples} />
+        {#if !lesson}
+          <OwnTaskForm {model} {t} {benchUrl} />
+        {/if}
       {:else}
         <CheckPanel {model} {t} {lang} />
       {/if}
@@ -399,6 +456,9 @@
     background: var(--plate);
     color: var(--ink);
     box-shadow: inset 0 -3px 0 var(--main);
+  }
+  .leave {
+    margin-top: 1.2rem;
   }
   .flag {
     display: grid;

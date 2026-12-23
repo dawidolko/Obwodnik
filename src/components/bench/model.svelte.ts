@@ -51,7 +51,7 @@ export class BenchModel {
   selected = $state.raw<Selection>(null);
   said = $state('');
   fits = $state(0);
-  locked: boolean;
+  locked = $state(false);
   t: BenchTexts;
   private timer: ReturnType<typeof setInterval> | undefined;
 

@@ -22,6 +22,7 @@ export type BenchTexts = Pick<
   | 'diag'
   | 'lessonUi'
   | 'home'
+  | 'ownTask'
 > & { ends: Record<PartType, Record<string, TerminalWords>> };
 
 export const benchTexts = (texts: Texts, lang: Lang): BenchTexts => ({
@@ -35,6 +36,7 @@ export const benchTexts = (texts: Texts, lang: Lang): BenchTexts => ({
   diag: texts.diag,
   lessonUi: texts.lessonUi,
   home: texts.home,
+  ownTask: texts.ownTask,
   ends: terminalTexts(lang),
 });
 
