@@ -17,7 +17,7 @@ import {
   trench,
 } from './figures-install.ts';
 import { SYMBOLS } from './standard.ts';
-import { circle, path, rect, text } from './svg.ts';
+import { circle, group, path, rect, text } from './svg.ts';
 
 export interface Panel {
   viewBox: string;
@@ -208,15 +208,18 @@ function earthing(pl: boolean): Figure {
     path(`M30 ${y}H${left}`, 'f-line') +
     dot(30, y) +
     ground(30, 184);
-  const load = (n: number, pe: number | null) =>
+  const consumer = (n: number, pe: number | null) =>
     rect(210, 158, 96, 40, 'f-plate', 4) +
     t(258, 183, pl ? 'odbiornik' : 'load') +
     path(`M228 ${yL}V158M258 ${n}V158`, 'f-line') +
     dot(228, yL) +
     dot(258, n) +
     (pe === null
-      ? path('M306 178H318V184', 'f-line') + ground(318, 184)
+      ? path('M306 172H332V184', 'f-line') + ground(332, 184)
       : path(`M288 ${pe}V158`, 'f-line') + dot(288, pe));
+  /* With an electrode of its own the load stands further in, to leave room for it. */
+  const load = (n: number, pe: number | null) =>
+    pe === null ? group(consumer(n, pe), 'transform="translate(-30 0)"') : consumer(n, pe);
   const panel = (title: string, inner: string): Panel => ({
     viewBox: '0 0 340 210',
     inner:

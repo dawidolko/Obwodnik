@@ -729,6 +729,11 @@ export const ARTICLES_PL: Record<ArticleId, Article> = {
               'nie używaj obwodu, wezwij elektryka',
             ],
             [
+              'Gniazdo działa tylko przy włączonym łączniku',
+              'gniazdo załączane łącznikiem, dozwolone, na przykład do lampy stojącej',
+              'to nie usterka: opisz gniazdo, a [taki układ](lesson:switchedSocket) możesz połączyć na próbę',
+            ],
+            [
               'Lampa działa tylko w niektórych położeniach łączników',
               'pomylony zacisk P w układzie schodowym',
               'sprawdź to w [zadaniu](lesson:twoWay), naprawę zleć',

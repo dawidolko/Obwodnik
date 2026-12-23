@@ -257,7 +257,7 @@ export const PARTS_EN: Record<PartType, PartGuide> = {
     check:
       'L–N 230 V, L–PE 230 V, N–PE about zero. Then PE continuity and the fault loop with an installation tester, and finally the TEST button of the residual-current device.',
     mistake:
-      'A bridge between PE and N in a three-wire installation (TN-S). The working current runs through PE, the residual-current device trips, and if N breaks the cases of appliances get 230 V.',
+      'A bridge between PE and N in a three-wire installation (TN-S). Part of the working current then runs through PE, so the residual-current device trips. Without one the fault shows no sign until somebody measures the installation.',
     look: 'A round recess with two holes and a pin. The Schuko version has two clips at the sides instead of the pin.',
     more: [
       {

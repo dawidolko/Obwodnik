@@ -258,7 +258,7 @@ export const PARTS_PL: Record<PartType, PartGuide> = {
     check:
       'L–N 230 V, L–PE 230 V, N–PE około zera. Potem ciągłość PE i pętla zwarcia miernikiem instalacji, a na końcu przycisk TEST wyłącznika różnicowoprądowego.',
     mistake:
-      'Mostek między PE i N w instalacji trójprzewodowej (TN-S). Prąd roboczy płynie przez PE, wyłącznik różnicowoprądowy opada, a przy przerwie w N obudowy urządzeń dostają 230 V.',
+      'Mostek między PE i N w instalacji trójprzewodowej (TN-S). Część prądu roboczego płynie wtedy przez PE, więc wyłącznik różnicowoprądowy wyłącza. Bez niego błąd nie daje żadnego objawu, aż ktoś zmierzy instalację.',
     look: 'Okrągłe zagłębienie z dwoma otworami i bolcem. Wersja Schuko ma zamiast bolca dwie blaszki po bokach.',
     more: [
       {

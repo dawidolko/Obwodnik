@@ -734,6 +734,11 @@ export const ARTICLES_EN: Record<ArticleId, Article> = {
               'do not use the circuit, call an electrician',
             ],
             [
+              'A socket works only while a switch is on',
+              'a socket fed through a switch, which is allowed, for example for a floor lamp',
+              'this is not a fault: label the socket, and try [such a circuit](lesson:switchedSocket) yourself',
+            ],
+            [
               'A lamp works only in some switch positions',
               'terminal P mixed up in two-way switching',
               'see it in the [task](lesson:twoWay), leave the repair to a professional',
