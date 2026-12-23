@@ -643,6 +643,17 @@ function readingOf(part: Part, state: PartState, r: Run): Reading {
 }
 
 function solutionOf(circuit: Circuit, state: SimState, r: Run): Solution {
+  /*
+   * On a battery the direction is plain. On the mains it is the one of the
+   * moment when the voltage of the wire is positive: out of the supply on the
+   * line, back to it on the neutral.
+   */
+  const against = (wire: Circuit['wires'][number]) => {
+    const [a, b] = [r.volts.get(wire.a)!, r.volts.get(wire.b)!];
+    const [re, im, direct] = r.current(`wire:${wire.id}`);
+    if (Math.abs(direct) > Math.hypot(re, im)) return direct < 0;
+    return re * (a[0] + b[0]) + im * (a[1] + b[1]) < 0;
+  };
   const lowVoltageLive = (ref: string) => {
     const value = r.volts.get(ref)!;
     return Math.hypot(value[0], value[1]) > LIVE_VOLTS;
@@ -652,7 +663,15 @@ function solutionOf(circuit: Circuit, state: SimState, r: Run): Solution {
     wires: Object.fromEntries(
       circuit.wires.map((wire) => {
         const amps = size(r.current(`wire:${wire.id}`));
-        return [wire.id, { amps: amps < FLOW_AMPS ? 0 : amps, live: lowVoltageLive(wire.a) }];
+        const flows = amps >= FLOW_AMPS;
+        return [
+          wire.id,
+          {
+            amps: flows ? amps : 0,
+            live: lowVoltageLive(wire.a),
+            ...(flows && against(wire) ? { back: true } : {}),
+          },
+        ];
       }),
     ),
     readings: Object.fromEntries(

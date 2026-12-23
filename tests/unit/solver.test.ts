@@ -3,6 +3,8 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { lessonById, solvedCircuit } from '../../src/lib/lessons.ts';
+import { act, simulate } from '../../src/lib/sim/index.ts';
 import { type Branch, branchCurrent, GROUND, size, solve } from '../../src/lib/sim/solver.ts';
 
 const near = (value: number, wanted: number, by = 1e-3) =>
@@ -56,4 +58,37 @@ test('an island without a source stays at zero', () => {
     { a: 'x', b: 'y', ohms: 5 },
   ]);
   near(size(volts.get('x')!), 0);
+});
+
+test('the dashes run from the supply to the load on the line and back on the neutral', () => {
+  for (const [id, line, neutral] of [
+    ['lamp', 'E1.L', 'E1.N'],
+    ['threePhases', 'XS2.L', 'XS2.N'],
+  ] as const) {
+    const circuit = solvedCircuit(lessonById(id)!);
+    let result = simulate(circuit);
+    if (id === 'lamp') result = act(circuit, result.state, { kind: 'toggle', part: 'S1' });
+    for (const [end, into] of [
+      [line, true],
+      [neutral, false],
+    ] as const) {
+      const wire = circuit.wires.find((item) => item.a === end || item.b === end)!;
+      const flow = result.solution.wires[wire.id]!;
+      assert.ok(flow.amps > 0, `${id} ${end}`);
+      assert.equal((wire.b === end) !== Boolean(flow.back), into, `${id} ${end}`);
+    }
+  }
+  const battery = solvedCircuit(lessonById('led')!);
+  const hold = { kind: 'press', part: 'S1', down: true } as const;
+  const on = act(battery, simulate(battery).state, hold).solution;
+  const mirrored = {
+    ...battery,
+    wires: battery.wires.map((wire) => ({ ...wire, a: wire.b, b: wire.a })),
+  };
+  const other = act(mirrored, simulate(mirrored).state, hold).solution;
+  for (const { id } of battery.wires) {
+    assert.ok(on.wires[id]!.amps > 0);
+    assert.ok(!on.wires[id]!.back, `${id} follows plus to minus`);
+    assert.ok(other.wires[id]!.back, `${id} drawn the other way`);
+  }
 });

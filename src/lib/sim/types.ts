@@ -107,7 +107,8 @@ export interface Reading {
 
 export interface Solution {
   volts: Record<string, Phasor>;
-  wires: Record<string, { amps: number; live: boolean }>;
+  /* `back` when the current runs from the second end of the wire to the first. */
+  wires: Record<string, { amps: number; live: boolean; back?: boolean }>;
   readings: Record<string, Reading>;
   currents: Record<string, number>;
 }

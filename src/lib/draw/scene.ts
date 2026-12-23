@@ -16,13 +16,14 @@ export type View = 'picture' | 'schematic';
 export interface Flow {
   amps: number;
   live: boolean;
+  back?: boolean;
 }
 
 export function wireMarkup(wire: Wire, d: string, flow: Flow, view: View): string {
   const width = 3.6 + wire.mm2 * 0.55;
   const line = (cls: string, w: number) => `<path d="${d}" class="${cls}" stroke-width="${w}"/>`;
   const live = flow.live ? line('w-live', width + 9) : '';
-  const moving = flow.amps > 0 ? `<path d="${d}" class="w-flow"/>` : '';
+  const moving = flow.amps > 0 ? `<path d="${d}" class="w-flow${flow.back ? ' back' : ''}"/>` : '';
   if (view === 'schematic')
     return (flow.live ? line('w-live', 9) : '') + path(d, 'w-plan') + moving;
   return (

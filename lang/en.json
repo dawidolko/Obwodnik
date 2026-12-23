@@ -554,7 +554,8 @@
       "Two fingers zoom and move the board. With a mouse: Ctrl and the wheel, and dragging the background.",
       "Keyboard: up and down arrows change the part, left and right the terminal, Enter connects or switches.",
       "Shift with an arrow moves the part, Delete removes, Esc cancels, Ctrl+Z undoes.",
-      "In the Save tab you can turn a finished circuit into a task for someone else and send it as a link."
+      "In the Save tab you can turn a finished circuit into a task for someone else and send it as a link.",
+      "The dashes run from the supply through the load and back, as at the moment when the line voltage is positive. At 50 Hz the current changes direction a hundred times a second."
     ],
     "more": "Read more about it",
     "find": "Find a part",

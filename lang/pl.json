@@ -554,7 +554,8 @@
       "Dwoma palcami przybliżasz i przesuwasz planszę. Myszą: Ctrl i kółko, przeciąganie tła.",
       "Klawiatura: strzałki góra i dół zmieniają część, lewo i prawo zacisk, Enter łączy lub przełącza.",
       "Shift ze strzałką przesuwa część, Delete usuwa, Esc anuluje, Ctrl+Z cofa.",
-      "Z gotowego obwodu zrobisz w zakładce Zapis zadanie dla kogoś innego i wyślesz je linkiem."
+      "Z gotowego obwodu zrobisz w zakładce Zapis zadanie dla kogoś innego i wyślesz je linkiem.",
+      "Kreski biegną od zasilania przez odbiornik i z powrotem, jak w chwili dodatniego napięcia fazy. Przy 50 Hz prąd zmienia kierunek sto razy na sekundę."
     ],
     "more": "Czytaj o tym więcej",
     "find": "Szukaj części",
