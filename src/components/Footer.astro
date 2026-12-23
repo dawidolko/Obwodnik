@@ -4,7 +4,7 @@
  * and the install and support buttons. The install button shows only when
  * public/pwa.js finds that the browser can install the app.
  */
-import { ARTICLES, AUTHOR, EXTRA, type Lang, link, REPO } from '../lib/site';
+import { ARTICLES, AUTHOR, EXTRA, GUIDES, type Lang, link, REPO } from '../lib/site';
 import { texts } from '../lib/i18n';
 import Reviewer from './Reviewer.astro';
 
@@ -35,6 +35,16 @@ const t = texts(lang);
         {ARTICLES.map((id) => (
           <li>
             <a href={link(lang, id)}>{t.articles[id]}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <nav aria-label={t.guide.heading}>
+      <h2>{t.guide.heading}</h2>
+      <ul>
+        {GUIDES.map((id) => (
+          <li>
+            <a href={link(lang, id)}>{t.pages[id].name}</a>
           </li>
         ))}
       </ul>
@@ -125,7 +135,7 @@ const t = texts(lang);
   }
   @media (min-width: 45rem) {
     .cols {
-      grid-template-columns: 1.6fr 1fr 1fr;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
     }
     nav:first-of-type ul {
       columns: 1;

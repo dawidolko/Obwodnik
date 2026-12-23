@@ -161,7 +161,7 @@ html {
   font-family: var(--text);
   font-size: 100%;
   line-height: 1.65;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: 5.6rem;
   -webkit-text-size-adjust: 100%;
 }
 body {

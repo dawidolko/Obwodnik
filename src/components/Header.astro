@@ -1,13 +1,26 @@
 ---
 /*
- * The header: one graphite row with the name, the sections, both languages and
- * the day and night switch. Below 64rem the sections move into a full-height
- * sheet laid out like a consumer unit: one breaker per page on a DIN rail,
- * with the current one switched on.
+ * The header: one graphite row with the name, two tools, three wide menus,
+ * the way to the bench, both languages and the day and night switch. The
+ * menus are native popovers, so they work without scripts; a line of script
+ * only sets them right under the row. Below 64rem everything moves into a
+ * full-height sheet laid out like a consumer unit: groups of breakers on a
+ * DIN rail, with the current page switched on.
  */
-import type { Lang, PageId } from '../lib/site';
-import { ARTICLES, EXTRA, LANGS, link, NAV } from '../lib/site';
-import { texts } from '../lib/i18n';
+import { fill, texts } from '../lib/i18n';
+import { PART_TYPES } from '../lib/sim/catalog';
+import {
+  ARTICLES,
+  EXTRA,
+  GUIDES,
+  type Lang,
+  LANGS,
+  link,
+  type PageId,
+  photoUrl,
+  posterUrl,
+} from '../lib/site';
+import { TASKS } from '../lib/tasks';
 import Logo from './Logo.astro';
 
 interface Props {
@@ -17,58 +30,146 @@ interface Props {
 }
 const { lang, page, target } = Astro.props;
 const t = texts(lang);
-const section = page.startsWith('lessons')
+const isIn = (list: readonly string[]) => list.includes(page);
+/* The entry of the menu a page belongs to. */
+const place = page.startsWith('lessons')
   ? 'lessons'
   : page.startsWith('symbols')
     ? 'symbols'
-    : (ARTICLES as readonly string[]).includes(page) || page === 'glossary'
-      ? 'knowledge'
-      : page;
-const nav: readonly PageId[] = NAV;
-const MARKS: Record<string, string> = {
-  project: 'M3 3.5h16v15H3zM10.5 3.5v6.5M10.5 14v4.5M10.5 10H19',
-  bench: 'M3 6h5v5H3zM14 13h5v5h-5zM5.5 11v3a3 3 0 0 0 3 3H14M8 8.5h5a3 3 0 0 1 3 3V13',
-  lessons: 'M3 5.5l1.7 1.7L8 4M3 15.5l1.7 1.7L8 14M11.5 6H19M11.5 16H19',
-  knowledge: 'M11 5.5C9 4 6 3.5 3 4v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4c-3-.5-6 0-8 1.5zM11 5.5v13',
-  symbols: 'M3 11h4M15 11h4M11 7a4 4 0 1 0 0 8a4 4 0 1 0 0-8M8.3 8.3l5.4 5.4M13.7 8.3l-5.4 5.4',
-  calculators: 'M5 3h12v16H5zM8 6.5h6M8 11h.1M11 11h.1M14 11h.1M8 15h.1M11 15h.1M14 15h.1',
-  home: 'M3 10l8-7 8 7M5 8.5V19h12V8.5',
-};
-const names = { pl: 'Polski', en: 'English' };
-const rows = [
-  { id: 'home', name: t.site.home },
-  ...nav.map((id) => ({ id, name: t.nav[id as keyof typeof t.nav] })),
+    : isIn(GUIDES)
+      ? 'guides'
+      : isIn(ARTICLES)
+        ? 'knowledge'
+        : page;
+
+interface Item {
+  id: string;
+  name: string;
+  text: string;
+  href: string;
+  image: string;
+}
+const { blurbs } = t.nav;
+const item = (id: PageId, image: string, name?: string, text?: string): Item => ({
+  id,
+  name: name ?? (id === 'home' ? t.site.home : t.pages[id].name),
+  text: text ?? blurbs[id as keyof typeof blurbs] ?? '',
+  href: link(lang, id),
+  image,
+});
+const groups = [
+  {
+    id: 'learn',
+    name: t.nav.learn,
+    items: [
+      item(
+        'lessons',
+        posterUrl('switchTwoWay'),
+        undefined,
+        fill(blurbs.lessons, { n: TASKS.length }),
+      ),
+      item('meter', photoUrl('multimeter', true)),
+      item('exam', posterUrl('contactor')),
+    ],
+  },
+  {
+    id: 'know',
+    name: t.nav.know,
+    items: [
+      item('knowledge', posterUrl('rcd2'), t.nav.chapters),
+      {
+        ...item('knowledge', posterUrl('socket'), t.guide.heading, blurbs.guides),
+        id: 'guides',
+        href: `${link(lang, 'knowledge')}#guides`,
+      },
+      item('glossary', posterUrl('relay')),
+      item('sources', posterUrl('meter')),
+    ],
+  },
+  {
+    id: 'tools',
+    name: t.nav.tools,
+    items: [
+      item('symbols', posterUrl('mcb')),
+      item('calculators', posterUrl('resistor')),
+      item('bench', posterUrl('lamp'), undefined, fill(blurbs.bench, { n: PART_TYPES.length })),
+    ],
+  },
 ];
+const names = { pl: 'Polski', en: 'English' };
+const sheet = [
+  {
+    id: 'main',
+    name: t.site.name,
+    items: [
+      { id: 'home', name: t.site.home, href: link(lang, 'home') },
+      { id: 'project', name: t.nav.project, href: link(lang, 'project') },
+      { id: 'bench', name: t.nav.bench, href: link(lang, 'bench') },
+    ],
+  },
+  ...groups.map((group) => ({
+    ...group,
+    items: group.items.filter(({ id }) => id !== 'bench'),
+  })),
+];
+const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') : undefined);
 ---
 
-<header class="site-head band">
+<header class="site-head band" data-site-head>
   <div class="shell row">
     <a class="brand" href={link(lang, 'home')} aria-current={page === 'home' ? 'page' : undefined}>
       <Logo />
       <span>{t.site.name}</span>
     </a>
     <nav aria-label={t.site.nav}>
-      <ul>
-        {nav.map((id) => {
-          const on = section === id;
-          return (
-            <li>
-              <a
-                href={link(lang, id)}
-                class:list={['section', { on }]}
-                aria-current={on ? (page === id ? 'page' : 'true') : undefined}
-              >
-                <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">
-                  <path d={MARKS[id]} />
-                </svg>
-                <span>{t.nav[id as keyof typeof t.nav]}</span>
-              </a>
-            </li>
-          );
-        })}
+      <ul class="entries">
+        <li>
+          <a
+            href={link(lang, 'project')}
+            class:list={['section', { on: place === 'project' }]}
+            aria-current={current('project')}
+          >
+            {t.nav.project}
+          </a>
+        </li>
+        {groups.map((group) => (
+          <li>
+            <button
+              type="button"
+              class:list={[
+                'section',
+                { on: group.items.some(({ id }) => id === place && id !== 'bench') },
+              ]}
+              popovertarget={`menu-${group.id}`}
+            >
+              {group.name}
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                <path d="M2 4l4 4 4-4" />
+              </svg>
+            </button>
+            <div class="wide-menu" id={`menu-${group.id}`} popover data-wide-menu>
+              <ul>
+                {group.items.map((entry) => (
+                  <li>
+                    <a href={entry.href} aria-current={current(entry.id)}>
+                      <img src={entry.image} alt="" width="96" height="96" loading="lazy" />
+                      <span>
+                        <b>{entry.name}</b>
+                        <small>{entry.text}</small>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
       </ul>
     </nav>
     <div class="tools">
+      <a class="btn btn-main bench-link" href={link(lang, 'bench')} aria-current={current('bench')}>
+        {t.nav.openBench}
+      </a>
       <div class="languages seg" role="group" aria-label={t.site.languages}>
         {LANGS.map((code) => (
           <a
@@ -120,31 +221,29 @@ const rows = [
     </div>
     <div class="menu-body">
       <nav aria-label={t.site.nav}>
-        <ul class="rail">
-          {rows.map(({ id, name }) => {
-            const on = id === 'home' ? page === 'home' : section === id;
-            return (
-              <li>
-                <a
-                  href={link(lang, id as PageId)}
-                  class:list={['breaker', { on }]}
-                  aria-current={on ? 'page' : undefined}
-                >
-                  <span class="lever" aria-hidden="true" />
-                  <span class="label">{name}</span>
-                  <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">
-                    <path d={MARKS[id]} />
-                  </svg>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        {sheet.map((group) => (
+          <section>
+            <h2 class:list={{ 'hidden-text': group.id === 'main' }}>{group.name}</h2>
+            <ul class="rail">
+              {group.items.map(({ id, name, href }) => {
+                const on = place === id;
+                return (
+                  <li>
+                    <a href={href} class:list={['breaker', { on }]} aria-current={current(id)}>
+                      <span class="lever" aria-hidden="true" />
+                      <span class="label">{name}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
       </nav>
       <nav aria-label={t.site.more}>
         <p class="menu-more">{t.site.more}</p>
         <ul class="extra">
-          {EXTRA.map((id) => (
+          {EXTRA.filter((id) => id !== 'glossary' && id !== 'sources').map((id) => (
             <li>
               <a href={link(lang, id)} aria-current={page === id ? 'page' : undefined}>
                 {t.pages[id].name}
@@ -173,6 +272,13 @@ const rows = [
 <script>
   const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
   const opener = document.querySelector<HTMLAnchorElement>('[data-menu-open]');
+  /* The wide menus open right under the row, wherever the page is scrolled to. */
+  const row = document.querySelector<HTMLElement>('[data-site-head]');
+  document.querySelectorAll<HTMLElement>('[data-wide-menu]').forEach((panel) =>
+    panel.addEventListener('beforetoggle', () => {
+      panel.style.top = `${Math.max(0, row?.getBoundingClientRect().bottom ?? 0)}px`;
+    }),
+  );
   if (menu && opener && typeof menu.showModal === 'function') {
     opener.setAttribute('role', 'button');
     opener.setAttribute('aria-haspopup', 'dialog');
@@ -199,7 +305,26 @@ const rows = [
 
 <style>
   .site-head {
+    position: sticky;
+    z-index: 30;
+    top: 0;
     border-bottom: 1px solid var(--band-line);
+  }
+  /* Next to a full tool the row scrolls away: the window belongs to the board. */
+  :global(body:has(.bench, .project)) .site-head {
+    position: static;
+  }
+  @supports (animation-timeline: scroll()) {
+    .site-head {
+      animation: edge linear both;
+      animation-timeline: scroll();
+      animation-range: 0 5rem;
+    }
+  }
+  @keyframes edge {
+    to {
+      box-shadow: 0 0.6rem 1.4rem -0.7rem rgb(0 0 0 / 0.55);
+    }
   }
   .row {
     display: flex;
@@ -237,6 +362,12 @@ const rows = [
     list-style: none;
   }
   .section {
+    position: relative;
+    border: 0;
+    background: none;
+    font-size: inherit;
+    font-family: inherit;
+    cursor: pointer;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -265,9 +396,74 @@ const rows = [
     color: var(--on-band);
   }
   .section.on {
+    color: var(--on-band);
+  }
+  .section.on::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.8rem 0.15rem;
+    height: 3px;
+    border-radius: 2px;
     background: var(--main);
-    box-shadow: 0 3px 0 #8a6100;
-    color: var(--on-main);
+  }
+  .section:has(+ :popover-open) {
+    background: var(--band-high);
+    color: var(--on-band);
+  }
+  .section:has(+ :popover-open) svg {
+    rotate: 180deg;
+  }
+  .wide-menu {
+    position: fixed;
+    inset: 4.2rem 0 auto;
+    width: min(100% - 2rem, 74rem);
+    margin: 0.4rem auto 0;
+    padding: 1rem;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--plate);
+    color: var(--ink);
+    box-shadow: 0 1.4rem 3rem -1rem rgb(0 0 0 / 0.5);
+  }
+  .wide-menu ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.6rem;
+  }
+  .wide-menu a {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: center;
+    height: 100%;
+    padding: 0.7rem;
+    border-radius: var(--radius-low);
+    color: inherit;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .wide-menu a:hover {
+    background: var(--tint);
+  }
+  .wide-menu a[aria-current] {
+    box-shadow: inset 0 0 0 2px var(--main);
+  }
+  .wide-menu img {
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: var(--radius-low);
+    background: var(--board);
+    object-fit: contain;
+  }
+  .wide-menu b {
+    display: block;
+    font-size: 1.05rem;
+  }
+  .wide-menu small {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--ink-soft);
+    font-size: 0.93rem;
   }
   .tools {
     display: flex;
@@ -335,10 +531,21 @@ const rows = [
     overflow-y: auto;
     padding: var(--space-4) 1rem calc(var(--space-6) + env(safe-area-inset-bottom));
   }
+  .menu-body section + section {
+    margin-top: var(--space-5);
+  }
+  .menu-body h2 {
+    margin-bottom: var(--space-2);
+    color: var(--on-band-soft);
+    font-family: var(--text);
+    font-size: 1rem;
+    font-weight: 640;
+    letter-spacing: 0;
+  }
   .rail {
     position: relative;
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
   /* The DIN rail the breakers sit on. */
   .rail::before {
@@ -353,10 +560,10 @@ const rows = [
   .breaker {
     position: relative;
     display: grid;
-    grid-template-columns: 3.4rem minmax(0, 1fr) auto;
+    grid-template-columns: 3.4rem minmax(0, 1fr);
     align-items: center;
     gap: var(--space-3);
-    min-height: 3.6rem;
+    min-height: 3.1rem;
     padding-right: var(--space-4);
     border: 1.5px solid var(--band-edge);
     border-radius: var(--radius-low);
@@ -375,7 +582,7 @@ const rows = [
   .lever {
     justify-self: center;
     width: 1.5rem;
-    height: 2.4rem;
+    height: 2rem;
     border-radius: 6px;
     background: linear-gradient(#111416 0 50%, #e8ecee 50% 100%);
     box-shadow: 0 0 0 3px #15181a;
@@ -421,16 +628,20 @@ const rows = [
     .row > nav {
       display: block;
     }
-    .row > nav ul {
+    .entries {
       display: flex;
+      gap: 0.2rem;
     }
     .menu-open {
       display: none;
     }
   }
-  @media (min-width: 64rem) and (max-width: 76rem) {
-    .section svg {
-      display: none;
+  .bench-link {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .bench-link {
+      display: inline-flex;
     }
   }
   @media (max-width: 22.5rem) {
