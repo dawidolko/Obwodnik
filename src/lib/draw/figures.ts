@@ -333,11 +333,11 @@ const ROOM_SHAPES: Record<
 
 /* Where each name stands clear of doors, switches and furniture. */
 const ROOM_NAMES: Record<Room, [number, number]> = {
-  kitchen: [76, 104],
-  bathroom: [296, 62],
-  child: [488, 66],
-  living: [92, 296],
-  hall: [430, 306],
+  kitchen: [150, 104],
+  bathroom: [326, 56],
+  child: [548, 106],
+  living: [190, 292],
+  hall: [548, 322],
 };
 
 /* The flat. With links each room is a link to its section of the rooms page. */
@@ -350,7 +350,7 @@ export function flat(lang: Lang, href?: (room: Room) => string): Figure {
     const inner =
       rect(x, y, w, h, 'f-room') +
       (id === 'hall' ? rect(350, 200, 120, 61, 'f-room') : '') +
-      t(left, base, name, 'f-big f-room-name', 'start');
+      t(left, base, name, 'f-big f-room-name', 'middle');
     return href ? `<a href="${href(id)}" class="f-room-link">${inner}</a>` : inner;
   }).join('');
   const walls = path(

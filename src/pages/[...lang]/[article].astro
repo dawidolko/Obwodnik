@@ -14,7 +14,7 @@ import { ARTICLE_PHOTOS } from '../../lib/content/photos';
 import { sourcesIn } from '../../lib/content/render';
 import { CHECKED, checkedOn } from '../../lib/content/sources';
 import { fill, texts } from '../../lib/i18n';
-import { type ArticleId, ARTICLES, langPaths, link, TEXT_PAGES } from '../../lib/site';
+import { type ArticleId, ARTICLES, at, langPaths, link, TEXT_PAGES } from '../../lib/site';
 
 export const getStaticPaths = () =>
   langPaths().flatMap(({ params, props }) =>
@@ -62,7 +62,22 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
             author: { '@type': 'Person', name: 'Dawid Olko', url: 'https://dawidolko.pl' },
           },
         ]
-      : []
+      : id === 'about'
+        ? [
+            {
+              '@type': 'Person',
+              name: 'Łukasz Karpiński',
+              honorificPrefix: 'inż.',
+              jobTitle: lang === 'pl' ? 'Elektryk' : 'Electrician',
+              image: new URL(at('/people/lukasz-karpinski-420.webp'), Astro.site).href,
+              affiliation: {
+                '@type': 'CollegeOrUniversity',
+                name:
+                  lang === 'pl' ? 'Politechnika Rzeszowska' : 'Rzeszów University of Technology',
+              },
+            },
+          ]
+        : []
   }
 >
   <PageHead title={page.name} lead={article.lead} photo={cover} lang={lang} />
@@ -78,7 +93,7 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
           ))}
           {id === 'about' && (
             <li>
-              <a href="#review">{t.credit.title}</a>
+              <a href="#review">{t.credit.short}</a>
             </li>
           )}
           {photos.length > 0 && (

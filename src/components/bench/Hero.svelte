@@ -3,6 +3,7 @@
   is the same board and the same simulation as the bench, without the panels.
 -->
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { ampsText, type BenchTexts, diagText, put } from '../../lib/describe.ts';
   import { lessonById, solvedCircuit } from '../../lib/lessons.ts';
   import type { Lang } from '../../lib/site.ts';
@@ -13,10 +14,22 @@
   let { lang, t }: { lang: Lang; t: BenchTexts } = $props();
 
   const MISSING = ['S1.1', 'E1.L'];
+  /* Laid out across, so the circuit fills the sheet; a phone gets it upright. */
+  const PLACES: Record<string, [x: number, y: number]> = {
+    X1: [40, 60],
+    F1: [270, 40],
+    S1: [400, 130],
+    E1: [560, 40],
+  };
+  let wide = $state(true);
   function almost(): Circuit {
     const circuit = solvedCircuit(lessonById('lamp')!);
     return {
       ...circuit,
+      parts: circuit.parts.map((part) => {
+        const place = wide && PLACES[part.id];
+        return place ? { ...part, x: place[0], y: place[1] } : part;
+      }),
       wires: circuit.wires.filter((wire) => !(wire.a === MISSING[0] && wire.b === MISSING[1])),
     };
   }
@@ -40,6 +53,12 @@
     return model.picked ? model.said : t.home.waiting;
   });
   const hint = $derived(state === 'waiting' ? MISSING[0]! : null);
+
+  onMount(() => {
+    if (!matchMedia('(max-width: 40rem)').matches) return;
+    wide = false;
+    again();
+  });
 
   function again() {
     model.load(almost());
@@ -68,7 +87,7 @@
     background: var(--plate);
   }
   .stage {
-    height: clamp(21rem, 52vw, 33rem);
+    height: clamp(21rem, 38vw, 27rem);
   }
   .status {
     display: flex;

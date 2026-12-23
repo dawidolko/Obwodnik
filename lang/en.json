@@ -774,7 +774,7 @@
     "partsText": "For every part: where it is mounted, which wire goes to which terminal, how to check it, the usual mistake, both symbols and photographs.",
     "partsAll": "See all parts ({n})",
     "toLessonsShort": "Start the first task",
-    "puzzleTitle": "One wire is missing.",
+    "puzzleTitle": "One wire is missing",
     "puzzleText": "Tap terminal ↓ of switch S1, then terminal L of lamp E1. If you join them well, the lamp lights up.",
     "h1": "Turn it, name it, wire it.",
     "lead": "Look at the devices from the consumer unit and the wall from every side, see which wire goes into which terminal, then join the circuit on the screen.",
@@ -1005,17 +1005,45 @@
   },
   "credit": {
     "line": "Technical review notes: Łukasz Karpiński, BEng",
-    "title": "Technical review notes",
+    "title": "An electrician put this site right",
+    "short": "Technical review notes",
     "name": "Łukasz Karpiński, BEng",
+    "role": "electrician, finishing electrical engineering at Rzeszów University of Technology",
     "alt": "Portrait of Łukasz Karpiński, BEng",
-    "text": "In December 2026 the electrical engineer Łukasz Karpiński looked through the site and sent a list of remarks. We worked them into the site:",
+    "text": "Łukasz works as an electrician, holds an engineering degree (inżynier) and is finishing further studies in electrical engineering at Rzeszów University of Technology. In December 2026 Łukasz went through the whole site and sent a list of remarks: what was drawn wrong, what had the wrong name and what was missing.",
+    "thanks": "Obwodnik is more exact for it. Every remark was worked in, and below you can see what changed.",
+    "changes": "What changed thanks to these remarks",
+    "before": "Before",
+    "after": "Now",
+    "see": "See: {name}",
     "list": [
-      "installation symbols of switches drawn anew, with circuit symbols beside them,",
-      "the side of the line in a socket, the PE to N bridge in a TN-C system and a socket controlled by a switch,",
-      "one installation connector in five sizes,",
-      "the earth right at the point where PEN is split in the TN-C-S drawing,",
-      "new chapters: the meter, surge protection, flush and surface accessories, cables in the ground, phase lamps."
+      {
+        "name": "Switch symbols",
+        "before": "Tiny marks on the plan, hard to read on a phone.",
+        "after": "Large symbols after PN-EN 60617 with the symbol of the diagram beside them."
+      },
+      {
+        "name": "Socket with earth",
+        "before": "No word on the side of the line; the PE to N bridge described only as a fault.",
+        "after": "Line on the left as accepted practice, and separate explanations for TN-C and TN-S."
+      },
+      {
+        "name": "Installation connector",
+        "before": "Two separate parts: for three and for five conductors.",
+        "after": "One part under its proper name, in five sizes."
+      },
+      {
+        "name": "The PEN split",
+        "before": "The earth in the TN-C-S drawing stood beside the point of the split.",
+        "after": "The earth leaves from the very point where PEN divides into PE and N."
+      },
+      {
+        "name": "New chapters",
+        "before": "No meter, surge protection, accessories, cables in the ground or phase lamps.",
+        "after": "Five chapters with drawings, symbols, parts and sources."
+      }
     ],
-    "limit": "The remarks concerned the places named here. They are not an acceptance or approval of the whole site, and the author answers for its content."
+    "limit": "The remarks concerned the places named here. They are not an acceptance or approval of the whole site, and the author answers for its content.",
+    "more": "Read about these changes"
   }
 }

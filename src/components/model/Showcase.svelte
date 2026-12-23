@@ -60,7 +60,7 @@
     min-height: var(--control);
   }
   .stage {
-    height: clamp(22rem, 58vh, 35rem);
+    height: clamp(19rem, calc(100svh - 25.5rem), 35rem);
   }
   @media (max-width: 63.99rem) {
     .stage {
@@ -130,7 +130,7 @@
   img {
     display: block;
     width: 100%;
-    height: 7.4rem;
+    height: 4.6rem;
     object-fit: cover;
     transition: scale 0.4s;
   }
@@ -144,7 +144,7 @@
     width: 100%;
     padding: 0.5rem 0.7rem 0.6rem;
     background: var(--band-high);
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     font-weight: 640;
     line-height: 1.25;
   }

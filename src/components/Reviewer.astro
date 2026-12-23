@@ -1,19 +1,29 @@
 ---
 /*
- * Who sent technical remarks and what was done with them. `line` is the one
- * line of the footer and of the list of tasks; without it the whole section
- * with the portrait is shown on the page about the site.
+ * Łukasz Karpiński, the electrician who sent technical remarks, and what was
+ * done with them. `line` is the one line of the footer, `home` the wide band
+ * of the home page, and without either the whole section with every change is
+ * shown on the page about the site.
  */
-import { texts } from '../lib/i18n';
-import { at, type Lang, link } from '../lib/site';
+import { SYMBOLS } from '../lib/draw/standard';
+import { fill, texts } from '../lib/i18n';
+import { at, type Lang, link, partPath } from '../lib/site';
 
 interface Props {
   lang: Lang;
   line?: boolean;
+  home?: boolean;
 }
-const { lang, line = false } = Astro.props;
+const { lang, line = false, home = false } = Astro.props;
 const t = texts(lang).credit;
 const portrait = (width: number) => at(`/people/lukasz-karpinski-${width}.webp`);
+const places = [
+  { href: link(lang, partPath('switchTwoWay')), mark: SYMBOLS.switchTwoWay.plan },
+  { href: link(lang, partPath('socket')), mark: SYMBOLS.socket.plan },
+  { href: link(lang, partPath('joint')), mark: SYMBOLS.joint.circuit },
+  { href: `${link(lang, 'protection')}#earthing`, mark: SYMBOLS.busPE.circuit },
+  { href: link(lang, 'energy-meter'), mark: SYMBOLS.meter.circuit },
+];
 ---
 
 {line ? (
@@ -22,26 +32,61 @@ const portrait = (width: number) => at(`/people/lukasz-karpinski-${width}.webp`)
     <a href={`${link(lang, 'about')}#review`}>{t.line}</a>
   </p>
 ) : (
-  <section id="review" class="sheet review" aria-labelledby="review-title">
-    <img
-      src={portrait(420)}
-      srcset={`${portrait(210)} 210w, ${portrait(420)} 420w`}
-      sizes="(min-width: 44rem) 13rem, 9rem"
-      alt={t.alt}
-      width="420"
-      height="525"
-      loading="lazy"
-    />
-    <div>
-      <h2 id="review-title">{t.title}</h2>
-      <p class="name">{t.name}</p>
-      <p>{t.text}</p>
-      <ul>
-        {t.list.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-      <p class="soft">{t.limit}</p>
+  <section id="review" class:list={['review', { home, band: home }]} aria-labelledby="review-title">
+    <div class:list={['inner', { shell: home }]}>
+      <figure>
+        <img
+          src={portrait(420)}
+          srcset={`${portrait(210)} 210w, ${portrait(420)} 420w`}
+          sizes="(min-width: 64rem) 24rem, 88vw"
+          alt={t.alt}
+          width="420"
+          height="525"
+          loading="lazy"
+        />
+        <figcaption>
+          <strong>{t.name}</strong>
+          <span>{t.role}</span>
+        </figcaption>
+      </figure>
+      <div class="words">
+        <h2 id="review-title">{t.title}</h2>
+        <p class="lead">{t.text}</p>
+        <p>{t.thanks}</p>
+        <h3>{t.changes}</h3>
+        <ul>
+          {t.list.map((item, i) => (
+            <li>
+              <span class="mark" aria-hidden="true">
+                {places[i]?.mark && (
+                  <svg viewBox={places[i].mark.viewBox} set:html={places[i].mark.inner} />
+                )}
+              </span>
+              <div>
+                <a href={places[i]!.href}>{item.name}</a>
+                <dl>
+                  <div class="old">
+                    <dt>{t.before}</dt>
+                    <dd>{item.before}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.after}</dt>
+                    <dd>{item.after}</dd>
+                  </div>
+                </dl>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="limit">{t.limit}</p>
+        {home && (
+          <p class="more">
+            <a class="btn" href={`${link(lang, 'about')}#review`}>
+              {t.more}
+            </a>
+          </p>
+        )}
+      </div>
     </div>
   </section>
 )}
@@ -65,38 +110,137 @@ const portrait = (width: number) => at(`/people/lukasz-karpinski-${width}.webp`)
     color: inherit;
   }
   .review {
-    display: grid;
-    gap: 1.2rem;
-    max-width: 52rem;
-    margin-top: 2.8rem;
-    padding: 1.3rem;
+    --soft: var(--ink-soft);
+    --rule: var(--line);
+    margin-top: 3rem;
     scroll-margin-top: 1rem;
   }
-  .review > img {
-    width: 9rem;
-    height: auto;
-    border-radius: var(--radius-low);
+  .home {
+    --soft: var(--on-band-soft);
+    --rule: var(--band-line);
+    margin-top: 4.5rem;
+    padding-block: 3.5rem;
   }
-  .name {
-    margin: 0.2rem 0 0.7rem;
-    font-size: 1.1rem;
-    font-weight: 700;
+  .inner {
+    display: grid;
+    gap: 2rem;
+  }
+  figure {
+    align-self: start;
+    max-width: 26rem;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  figcaption {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.9rem 1.1rem 1rem;
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--main);
+    color: var(--on-main);
+    line-height: 1.4;
+  }
+  figcaption strong {
+    font-family: var(--display);
+    font-size: 1.08rem;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 1.05rem + 1.7vw, 2.3rem);
+    line-height: 1.15;
+  }
+  .words p {
+    max-width: 64ch;
+    margin-top: 1rem;
+    color: var(--soft);
+  }
+  h3 {
+    margin-top: 1.8rem;
   }
   ul {
-    margin: 0.6rem 0 0.9rem;
-    padding-left: 1.2rem;
+    margin-top: 0.6rem;
+    padding: 0;
+    list-style: none;
   }
-  li + li {
-    margin-top: 0.3rem;
+  li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1.1rem;
+    align-items: center;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--rule);
   }
-  @media (min-width: 44rem) {
-    .review {
-      grid-template-columns: 13rem 1fr;
-      gap: 1.8rem;
-      padding: 1.6rem;
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: var(--radius-low);
+    background: var(--plate);
+    color: var(--ink);
+  }
+  .home .mark {
+    border: 1px solid var(--rule);
+  }
+  .mark svg {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+  li a {
+    display: inline-block;
+    padding-block: 0.15rem;
+    color: inherit;
+    font-weight: 700;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+    gap: 0.6rem;
+    line-height: 1.45;
+  }
+  dl > div + div {
+    margin-top: 0.2rem;
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0;
+  }
+  .old {
+    color: var(--soft);
+  }
+  .old dt {
+    font-weight: 500;
+  }
+  .words .limit {
+    margin-top: 0.4rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+    font-size: var(--step-small);
+  }
+  @media (max-width: 40rem) {
+    li {
+      grid-template-columns: 3.4rem 1fr;
+      align-items: start;
     }
-    .review > img {
-      width: 100%;
+    .mark {
+      width: 3.4rem;
+      height: 3.4rem;
+    }
+    .mark svg {
+      width: 2.6rem;
+      height: 2.6rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .home .inner {
+      grid-template-columns: 24rem minmax(0, 1fr);
+      gap: 3.5rem;
     }
   }
 </style>

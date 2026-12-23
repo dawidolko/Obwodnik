@@ -6,8 +6,8 @@
  * light along the live and the neutral wires, lights a lamp when it passes
  * and lets the plate glow round the pointer. No light runs in the green and
  * yellow wire, because no current flows there in a healthy circuit. All of it
- * is decoration. The wide drawing is laid out in pixels from the middle of
- * the page, so its wires keep to the gaps between the words and the model.
+ * is decoration. The wires keep to the edges of
+ * the hero and the plate fades out behind the words, so nothing crosses them.
  */
 import { pathData, type Point } from '../lib/draw/router';
 
@@ -34,29 +34,21 @@ interface Drawing {
 const home: Drawing[] = [
   {
     name: 'wide',
-    box: '-676 0 2600 640',
+    box: '-676 0 2600 60',
     width: 2600,
-    height: 640,
+    height: 60,
     wires: [
       {
         core: 'l',
         at: [
           [-676, 14],
-          [421, 14],
-          [421, 262],
-          [1287, 262],
-          [1287, 96],
-          [1924, 96],
+          [1924, 14],
         ],
       },
       {
         core: 'n',
         at: [
-          [1924, 107],
-          [1298, 107],
-          [1298, 273],
-          [410, 273],
-          [410, 25],
+          [1924, 25],
           [-676, 25],
         ],
       },
@@ -64,77 +56,30 @@ const home: Drawing[] = [
         core: 'pe',
         at: [
           [-676, 36],
-          [399, 36],
-          [399, 284],
-          [1309, 284],
-          [1309, 118],
-          [1924, 118],
-        ],
-      },
-      {
-        core: 'l',
-        at: [
-          [421, 262],
-          [421, 568],
-          [1924, 568],
-        ],
-      },
-      {
-        core: 'n',
-        at: [
-          [1924, 579],
-          [-676, 579],
-        ],
-      },
-      {
-        core: 'l',
-        at: [
-          [-676, 330],
-          [-60, 330],
-          [-60, 568],
-          [421, 568],
-        ],
-      },
-      {
-        core: 'n',
-        at: [
-          [-71, 579],
-          [-71, 341],
-          [-676, 341],
+          [1924, 36],
         ],
       },
     ],
-    lamps: [
-      [421, 450],
-      [1287, 180],
-      [-60, 450],
-    ],
-    switches: [[421, 350]],
-    joints: [
-      [421, 262],
-      [421, 568],
-      [-71, 579],
-    ],
+    lamps: [],
+    joints: [],
   },
   {
     name: 'narrow',
-    box: '0 0 1300 1200',
+    box: '0 0 1300 40',
     width: 1300,
-    height: 1200,
+    height: 40,
     wires: [
       {
         core: 'l',
         at: [
           [0, 9],
-          [1293, 9],
-          [1293, 1200],
+          [1300, 9],
         ],
       },
       {
         core: 'n',
         at: [
-          [1286, 1200],
-          [1286, 16],
+          [1300, 16],
           [0, 16],
         ],
       },
@@ -192,10 +137,6 @@ const id = `plate-${kind}`;
       <pattern id={id} width="48" height="40" patternUnits="userSpaceOnUse">
         <path d="M8 10H20M32 30H44"></path>
       </pattern>
-      <radialGradient id={`glow-${kind}`}>
-        <stop offset="0.2" stop-color="#ffc933" stop-opacity="0.55"></stop>
-        <stop offset="1" stop-color="#ffc933" stop-opacity="0"></stop>
-      </radialGradient>
     </defs>
     <rect width="100%" height="100%" fill={`url(#${id})`}></rect>
   </svg>
@@ -224,7 +165,6 @@ const id = `plate-${kind}`;
         ))}
         {drawing.lamps.map(([x, y]) => (
           <g class="lamp" data-lamp={`${x} ${y}`} transform={`translate(${x} ${y})`}>
-            <circle r="64" class="glow" fill={`url(#glow-${kind})`} />
             <circle r="15" class="bulb" />
             <path d="M-10.6 -10.6L10.6 10.6M10.6 -10.6L-10.6 10.6" class="mark" />
           </g>
@@ -242,6 +182,14 @@ const id = `plate-${kind}`;
 </script>
 
 <style>
+  .plate {
+    mask-image: linear-gradient(90deg, transparent 38%, #000000 70%);
+  }
+  @media (max-width: 63.99rem) {
+    .plate {
+      display: none;
+    }
+  }
   .wiring {
     --x: 66%;
     --y: 40%;
@@ -349,19 +297,11 @@ const id = `plate-${kind}`;
     stroke-width: 2.4;
     transition: fill 0.9s;
   }
-  .glow {
-    opacity: 0;
-    transition: opacity 1.1s;
-  }
   .lamp .mark {
     transition: stroke 0.9s;
   }
   .lamp:global(.on) .bulb {
     fill: #ffc933;
-    transition-duration: 0.12s;
-  }
-  .lamp:global(.on) .glow {
-    opacity: 1;
     transition-duration: 0.12s;
   }
   .lamp:global(.on) .mark {

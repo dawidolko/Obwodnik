@@ -10,6 +10,7 @@ import Hero from '../../components/bench/Hero.svelte';
 import Showcase from '../../components/model/Showcase.svelte';
 import PartCard from '../../components/PartCard.astro';
 import RealBoard from '../../components/RealBoard.astro';
+import Reviewer from '../../components/Reviewer.astro';
 import Safety from '../../components/Safety.astro';
 import Schedule from '../../components/Schedule.astro';
 import Wiring from '../../components/Wiring.astro';
@@ -139,6 +140,8 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
     <Schedule lang={lang} heading="h3" />
   </section>
 
+  <Reviewer lang={lang} home />
+
   <section class="shell part">
     <div class="intro">
       <h2>{t.home.partsTitle}</h2>
@@ -203,8 +206,8 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
 <style>
   .hero {
     position: relative;
-    padding-block: 3rem 2.2rem;
-    background-image: radial-gradient(56rem 36rem at 70% 32%, #4a545c, transparent 72%);
+    padding-block: 3.4rem 1.6rem;
+    background-image: linear-gradient(90deg, var(--band) 30%, var(--band-high));
   }
   .hero > .shell {
     position: relative;
@@ -237,7 +240,7 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(70rem 40rem at 78% 40%, rgb(255 194 26 / 0.42), transparent 70%);
+    background: var(--band-high);
     opacity: 0;
     transition: opacity 0.9s;
     pointer-events: none;
@@ -298,6 +301,19 @@ const reference = [NAV[4], NAV[3], 'glossary'] as const;
     max-width: none;
   }
   @media (min-width: 64rem) {
+    .part:not(.plan) > .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.4rem 2.8rem;
+      align-items: end;
+    }
+    .part:not(.plan) > .intro h2 {
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+    .part:not(.plan) > .intro .progress {
+      grid-column: 2;
+    }
     .hero > .shell {
       grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
       align-items: center;

@@ -774,7 +774,7 @@
     "partsText": "Przy każdej części: gdzie się ją montuje, który przewód do którego zacisku, jak ją sprawdzić, typowy błąd, oba symbole i zdjęcia.",
     "partsAll": "Zobacz wszystkie części ({n})",
     "toLessonsShort": "Zacznij pierwsze zadanie",
-    "puzzleTitle": "Brakuje jednego przewodu.",
+    "puzzleTitle": "Brakuje jednego przewodu",
     "puzzleText": "Dotknij zacisku ↓ przy łączniku S1, potem zacisku L przy lampie E1. Jeśli dobrze połączysz, lampa zaświeci.",
     "h1": "Obróć, rozpoznaj, podłącz.",
     "lead": "Obejrzyj z każdej strony aparaty z rozdzielnicy i ze ściany, sprawdź, który przewód wchodzi do którego zacisku, a potem połącz obwód na ekranie.",
@@ -1005,17 +1005,45 @@
   },
   "credit": {
     "line": "Uwagi merytoryczne: inż. Łukasz Karpiński",
-    "title": "Uwagi merytoryczne",
+    "title": "Tę stronę poprawił elektryk",
+    "short": "Uwagi merytoryczne",
     "name": "inż. Łukasz Karpiński",
+    "role": "elektryk, kończy studia z elektrotechniki na Politechnice Rzeszowskiej",
     "alt": "Portret inż. Łukasza Karpińskiego",
-    "text": "W grudniu 2026 inżynier elektryk Łukasz Karpiński przejrzał stronę i przekazał listę uwag. Wprowadziliśmy je do serwisu:",
+    "text": "Łukasz pracuje jako elektryk, ma tytuł inżyniera i kończy elektrotechnikę na Politechnice Rzeszowskiej. W grudniu 2026 przeszedł przez cały serwis i przysłał listę uwag: co jest źle narysowane, co ma złą nazwę i czego brakuje.",
+    "thanks": "Dzięki temu Obwodnik jest dokładniejszy. Każdą uwagę wprowadziliśmy, a poniżej możesz zobaczyć, co się zmieniło.",
+    "changes": "Co się zmieniło dzięki tym uwagom",
+    "before": "Było",
+    "after": "Jest",
+    "see": "Zobacz: {name}",
     "list": [
-      "symbole instalacyjne łączników narysowane od nowa, obok nich symbole obwodowe,",
-      "strona fazy w gnieździe, mostek PE i N w układzie TN-C oraz gniazdo sterowane łącznikiem,",
-      "jedna złączka instalacyjna w pięciu rozmiarach,",
-      "uziemienie wprost w punkcie rozdziału PEN na rysunku TN-C-S,",
-      "nowe rozdziały: licznik, ograniczniki przepięć, osprzęt pod- i natynkowy, kable w ziemi, lampki faz."
+      {
+        "name": "Symbole łączników",
+        "before": "Drobne znaki na planie, trudne do odczytania na telefonie.",
+        "after": "Duże symbole według PN-EN 60617, a obok nich symbol ze schematu."
+      },
+      {
+        "name": "Gniazdo z uziemieniem",
+        "before": "Bez słowa o stronie fazy, mostek PE i N opisany tylko jako błąd.",
+        "after": "Faza po lewej jako przyjęta praktyka i osobne wyjaśnienie dla TN-C i TN-S."
+      },
+      {
+        "name": "Złączka instalacyjna",
+        "before": "Dwie osobne części: na trzy i na pięć przewodów.",
+        "after": "Jedna część o właściwej nazwie, w pięciu rozmiarach."
+      },
+      {
+        "name": "Rozdział PEN",
+        "before": "Uziemienie na rysunku TN-C-S narysowane obok punktu rozdziału.",
+        "after": "Uziemienie wychodzi wprost z punktu, w którym PEN dzieli się na PE i N."
+      },
+      {
+        "name": "Nowe rozdziały",
+        "before": "Brakowało licznika, ochrony przeciwprzepięciowej, osprzętu, kabli w ziemi i lampek faz.",
+        "after": "Pięć rozdziałów z rysunkami, symbolami, częściami i źródłami."
+      }
     ],
-    "limit": "Uwagi dotyczyły wskazanych miejsc. Nie są odbiorem ani zatwierdzeniem całej strony, a za treść odpowiada autor."
+    "limit": "Uwagi dotyczyły wskazanych miejsc. Nie są odbiorem ani zatwierdzeniem całej strony, a za treść odpowiada autor.",
+    "more": "Przeczytaj o tych zmianach"
   }
 }

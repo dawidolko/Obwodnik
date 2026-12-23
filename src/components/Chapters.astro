@@ -66,6 +66,37 @@ const t = texts(lang);
     height: 10rem;
     object-fit: cover;
   }
+  /* Thirteen cards fill whole rows: the first one is as wide or as large as the grid needs. */
+  @media (min-width: 37rem) {
+    ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    li:first-child {
+      grid-column: 1 / -1;
+    }
+    li:first-child img {
+      height: 15rem;
+    }
+  }
+  @media (min-width: 52rem) {
+    ol {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 72rem) {
+    ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    li:first-child {
+      grid-area: 1 / 1 / 3 / 3;
+    }
+    li:first-child img {
+      height: 25rem;
+    }
+    li:first-child :is(h2, h3) {
+      font-size: 1.7rem;
+    }
+  }
   .number {
     display: grid;
     place-items: center;
@@ -81,6 +112,11 @@ const t = texts(lang);
   }
   h2 {
     font-size: 1.35rem;
+  }
+  h2,
+  h3 {
+    hyphens: auto;
+    overflow-wrap: anywhere;
   }
   a {
     color: var(--ink);
