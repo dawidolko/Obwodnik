@@ -5,10 +5,13 @@
 import en from '../../lang/en.json';
 import pl from '../../lang/pl.json';
 import type { Lang } from './site.ts';
+import { tieAll } from './tie.ts';
 
 export type Texts = typeof pl;
 
-const FILES: Record<Lang, Texts> = { pl, en: en as Texts };
+/* Titles and descriptions for search engines stay as they are written. */
+const set = (file: Texts): Texts => ({ ...tieAll(file), pages: file.pages });
+const FILES: Record<Lang, Texts> = { pl: set(pl), en: set(en as Texts) };
 
 export const texts = (lang: Lang): Texts => FILES[lang];
 

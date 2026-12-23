@@ -317,6 +317,11 @@
     color: var(--danger);
   }
   @media (max-width: 47.99rem) {
+    .fields,
+    .fields label,
+    .fields input {
+      width: 100%;
+    }
     thead {
       position: absolute;
       width: 1px;

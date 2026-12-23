@@ -3,6 +3,7 @@
  * sentence explanation in both languages, and a chapter to read on in.
  */
 import type { ArticleId, Lang } from '../site.ts';
+import { tie } from '../tie.ts';
 
 export interface Term {
   id: string;
@@ -373,7 +374,7 @@ const ROWS: Row[] = [
 export const TERMS: Term[] = ROWS.map(([id, pl, en, textPl, textEn, see]) => ({
   id,
   term: { pl, en },
-  text: { pl: textPl, en: textEn },
+  text: { pl: tie(textPl), en: tie(textEn) },
   see,
 }));
 

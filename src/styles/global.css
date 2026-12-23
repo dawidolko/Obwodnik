@@ -388,7 +388,7 @@ abbr {
   .site-foot li a,
   .site-foot .base a,
   .crumbs a,
-  main li > a:only-child,
+  main li:not(.prose li) > a:only-child,
   .credit a {
     display: inline-flex;
     align-items: center;

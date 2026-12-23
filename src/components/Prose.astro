@@ -13,6 +13,7 @@ import { lessonById, solvedCircuit } from '../lib/lessons';
 import { HOUSEHOLD_PRICE } from '../lib/content/sources';
 import { encodeCircuit } from '../lib/share';
 import { type Lang, link } from '../lib/site';
+import { tieAll } from '../lib/tie';
 import Calculators from './Calculators.svelte';
 import Drawing from './Drawing.astro';
 import PartSymbols from './PartSymbols.astro';
@@ -23,7 +24,8 @@ interface Props {
   lang: Lang;
   article: Article;
 }
-const { lang, article } = Astro.props;
+const { lang } = Astro.props;
+const article: Article = { ...Astro.props.article, blocks: tieAll(Astro.props.article.blocks) };
 const all = texts(lang);
 const t = all.knowledge;
 const order = sourcesIn(article.blocks);

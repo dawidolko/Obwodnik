@@ -5,8 +5,9 @@ import en from '../../lang/lessons.en.json';
 import pl from '../../lang/lessons.pl.json';
 import { type Lesson, LESSONS } from './lessons.ts';
 import type { Lang } from './site.ts';
+import { tieAll } from './tie.ts';
 
-const FILES = { pl, en };
+const FILES = { pl: tieAll(pl), en: tieAll(en) };
 type LessonKey = keyof typeof pl.lessons;
 type CheckKey = keyof typeof pl.checks;
 

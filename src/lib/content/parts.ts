@@ -6,6 +6,7 @@
  */
 import type { PartType } from '../sim/types.ts';
 import type { ArticleId, Lang } from '../site.ts';
+import { tieAll } from '../tie.ts';
 import { PARTS_EN } from './parts.en.ts';
 import { PARTS_PL } from './parts.pl.ts';
 import type { SourceId } from './sources.ts';
@@ -22,10 +23,10 @@ export interface PartGuide {
   sources?: SourceId[];
 }
 
-export const PART_GUIDES: Record<Lang, Record<PartType, PartGuide>> = {
+export const PART_GUIDES: Record<Lang, Record<PartType, PartGuide>> = tieAll({
   pl: PARTS_PL,
   en: PARTS_EN,
-};
+});
 
 export const PART_CHAPTER: Partial<Record<PartType, ArticleId>> = {
   supply1: 'energy-meter',

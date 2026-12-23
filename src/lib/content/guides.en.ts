@@ -9,7 +9,10 @@ export const GUIDES_EN: Record<GuideTextId, Article> = {
   'socket-wiring': {
     lead: 'A Polish socket takes three cores: brown L on the left contact, blue N on the right one, green-yellow PE on the pin. Below is a diagram you can open and practise on.',
     blocks: [
-      { views: 'socket', caption: 'A socket on a B16 circuit: pictures on top, a diagram below.' },
+      {
+        views: 'socket',
+        caption: 'A socket on a B16 circuit: the same wiring in pictures and as a diagram.',
+      },
       { open: 'socket' },
       { h: 'Which core on which terminal', id: 'terminals' },
       {

@@ -11,7 +11,7 @@ export const GUIDES_PL: Record<GuideTextId, Article> = {
     blocks: [
       {
         views: 'socket',
-        caption: 'Gniazdo na obwodzie B16: u góry z obrazkami, niżej jako schemat.',
+        caption: 'Gniazdo na obwodzie B16: ten sam obwód z obrazkami i jako schemat.',
       },
       { open: 'socket' },
       { h: 'Który przewód na który zacisk', id: 'terminals' },

@@ -323,11 +323,10 @@
     position: sticky;
     z-index: 21;
     top: 0;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.3rem 1.2rem;
+    gap: 0 1.2rem;
     padding: 0.6rem 1rem;
     border-radius: var(--radius-low);
   }
@@ -335,9 +334,13 @@
     font-size: 1.05rem;
   }
   .status p {
-    margin-left: auto;
+    grid-row: 2;
     font-variant-numeric: tabular-nums;
     font-weight: 700;
+  }
+  .status :global(.btn) {
+    grid-row: 1 / span 2;
+    grid-column: 2;
   }
   .status .late {
     color: var(--main);
