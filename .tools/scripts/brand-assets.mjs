@@ -71,8 +71,8 @@ p{margin-top:${height * 0.045}px;font-size:${height * 0.045}px;line-height:1.4;c
 .stage img{position:absolute;height:${height * 0.98}px}
 .stage .rcd2{left:${-height * 0.22}px;top:${height * 0.01}px}
 .stage .socket{left:${height * 0.3}px;top:${height * 0.36}px;height:${height * 0.62}px}
-.stage .joint3{left:${height * 0.34}px;top:${-height * 0.02}px;height:${height * 0.44}px}
-</style>${wires(width, height)}<div class="words"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><h1>${title}</h1><p>${text}</p></div><div class="stage">${still('joint3')}${still('socket')}${still('rcd2')}</div>`;
+.stage .joint{left:${height * 0.34}px;top:${-height * 0.02}px;height:${height * 0.44}px}
+</style>${wires(width, height)}<div class="words"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><h1>${title}</h1><p>${text}</p></div><div class="stage">${still('joint')}${still('socket')}${still('rcd2')}</div>`;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
 async function shot(html, width, height, options = {}) {

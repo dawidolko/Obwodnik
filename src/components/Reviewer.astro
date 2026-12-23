@@ -1,0 +1,101 @@
+---
+/*
+ * Who sent technical remarks and what was done with them. `line` is the one
+ * line of the footer and of the list of tasks; without it the whole section
+ * with the portrait is shown on the page about the site.
+ */
+import { texts } from '../lib/i18n';
+import { at, type Lang, link } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  line?: boolean;
+}
+const { lang, line = false } = Astro.props;
+const t = texts(lang).credit;
+const portrait = (width: number) => at(`/people/lukasz-karpinski-${width}.webp`);
+---
+
+{line ? (
+  <p class="line">
+    <img src={portrait(210)} alt="" width="40" height="50" loading="lazy" />
+    <a href={`${link(lang, 'about')}#review`}>{t.line}</a>
+  </p>
+) : (
+  <section id="review" class="sheet review" aria-labelledby="review-title">
+    <img
+      src={portrait(420)}
+      srcset={`${portrait(210)} 210w, ${portrait(420)} 420w`}
+      sizes="(min-width: 44rem) 13rem, 9rem"
+      alt={t.alt}
+      width="420"
+      height="525"
+      loading="lazy"
+    />
+    <div>
+      <h2 id="review-title">{t.title}</h2>
+      <p class="name">{t.name}</p>
+      <p>{t.text}</p>
+      <ul>
+        {t.list.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <p class="soft">{t.limit}</p>
+    </div>
+  </section>
+)}
+
+<style>
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .line img {
+    flex: none;
+    width: 40px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  .line a {
+    display: inline-block;
+    padding-block: 0.65rem;
+  }
+  .review {
+    display: grid;
+    gap: 1.2rem;
+    max-width: 52rem;
+    margin-top: 2.8rem;
+    padding: 1.3rem;
+    scroll-margin-top: 1rem;
+  }
+  .review > img {
+    width: 9rem;
+    height: auto;
+    border-radius: var(--radius-low);
+  }
+  .name {
+    margin: 0.2rem 0 0.7rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  ul {
+    margin: 0.6rem 0 0.9rem;
+    padding-left: 1.2rem;
+  }
+  li + li {
+    margin-top: 0.3rem;
+  }
+  @media (min-width: 44rem) {
+    .review {
+      grid-template-columns: 13rem 1fr;
+      gap: 1.8rem;
+      padding: 1.6rem;
+    }
+    .review > img {
+      width: 100%;
+    }
+  }
+</style>

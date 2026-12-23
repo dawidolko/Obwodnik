@@ -8,7 +8,7 @@
  * yet). An empty list on a complete circuit means nothing was found, not that
  * a real installation would be safe.
  */
-import { CATALOG, numberParam, param, splitRef } from './catalog.ts';
+import { specOf, numberParam, param, splitRef } from './catalog.ts';
 import { contactPairs, isOvercurrent, MODEL, overloads, polesOf } from './engine.ts';
 import {
   buildNets,
@@ -131,7 +131,7 @@ export function diagnose(circuit: Circuit, result: SimResult): Diagnosis[] {
     if (mains && EARTHED.has(part.type)) {
       const caseRef = ref(part, 'PE');
       const caseVolts = size(solution.volts[caseRef] ?? [0, 0, 0]);
-      const fedAtAll = CATALOG[part.type].terminals.some(
+      const fedAtAll = specOf(part).terminals.some(
         (terminal) => terminal.role !== 'earth' && any.has(ref(part, terminal.id), lines),
       );
       if (caseVolts > HARMFUL_VOLTS)

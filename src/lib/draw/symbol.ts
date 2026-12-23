@@ -13,6 +13,7 @@ import { circle, group, path, rect, text } from './svg.ts';
 
 const line = (d: string) => path(d, 's-line');
 const dashed = (d: string) => path(d, 's-dash');
+const ring = (x: number, y: number) => circle(x, y, 3.5, 's-ring');
 const dot = (x: number, y: number) => circle(x, y, 3.5, 's-dot');
 const label = (
   x: number,
@@ -55,8 +56,10 @@ function breaker(part: Part, state: PartState): string {
         (x) =>
           blade(x, closed(state)) +
           breakerCross(x) +
-          rect(x - 6, 88, 12, 10, 's-box') +
-          line(`M${x} 102a5 5 0 0 1 0 10`),
+          rect(x - 14, 84, 28, 16, 's-box') +
+          rect(x - 14, 100, 28, 16, 's-box') +
+          line(`M${x} 84v3h6v10h-6v3`) +
+          text(x, 112, 'I >', 's-text s-small'),
       )
       .join('') +
     (xs.length > 1 ? dashed(`M${xs[0]! - 9} 62H${xs.at(-1)! - 9}`) : '') +
@@ -106,7 +109,9 @@ const SYMBOLS: Record<Part['type'], Symbol> = {
     [30, 80, 130, 180, 230].map((x) => line(`M${x} 80V34M${x - 6} 40l6-8 6 8`)).join('') +
     (state.tripped ? act('toggle', 10, 4, 240, 40) : ''),
   isolator: (_, { state }) =>
-    [30, 90].map((x) => blade(x, closed(state)) + line(`M${x - 7} 40h14`)).join('') +
+    [30, 90]
+      .map((x) => blade(x, closed(state)) + line(`M${x - 8} 34h16`) + circle(x, 39, 4.5, 's-ring'))
+      .join('') +
     dashed('M21 62H81') +
     act('toggle', 6, 30, 108, 70),
   mcb: (part, { state }) => breaker(part, state),
@@ -122,38 +127,39 @@ const SYMBOLS: Record<Part['type'], Symbol> = {
   busN: () => path('M10 20H230', 's-bar') + busDrops(6) + label(236, 14, 'N', 'end'),
   busPE: () => path('M10 20H230', 's-bar') + busDrops(6) + label(236, 14, 'PE', 'end'),
   rail: () => dashed('M0 65H600'),
-  joint3: () => line('M20 20H100') + busDrops(3, 50),
-  joint5: () => line('M20 20H180') + busDrops(5, 50),
+  joint: (part) => {
+    const ways = numberParam(part, 'ways');
+    return line(`M20 20H${ways * 40 - 20}`) + busDrops(ways, 50);
+  },
   switch1: (_, { state }) => flat(20, 70, state.on === true) + act('toggle', 4, 14, 82, 60),
+  /* Two contacts on one feed: each blade turns on the L riser. */
   switch2: (_, { state }) =>
-    line('M20 110V50') +
-    dot(20, 50) +
-    line('M60 110V50M100 110V74') +
-    circle(60, 50, 3.5, 's-ring') +
-    line(state.on ? 'M20 50H57' : 'M20 50L52 30') +
-    line('M20 74H64') +
-    dot(20, 74) +
-    circle(100, 74, 3.5, 's-ring') +
-    line(state.on2 ? 'M64 74H97' : 'M64 74L92 58') +
-    act('toggle', 4, 20, 56, 40) +
-    act('toggle2', 62, 50, 50, 36),
+    line('M20 110V26M60 110V70M66 26H100V110') +
+    dot(20, 26) +
+    dot(20, 70) +
+    ring(62, 26) +
+    ring(60, 70) +
+    line(state.on ? 'M20 70H57' : 'M20 70L52 50') +
+    line(state.on2 ? 'M20 26H59' : 'M20 26L54 6') +
+    act('toggle', 4, 48, 64, 34) +
+    act('toggle2', 4, 2, 100, 40),
+  /* One blade that always rests on 1 or on 2. */
   switchTwoWay: (_, { state }) =>
-    line('M20 110V60M60 110V34M100 110V60') +
-    dot(20, 60) +
-    circle(60, 34, 3.5, 's-ring') +
-    line('M100 60V84H76') +
-    circle(74, 84, 3.5, 's-ring') +
-    line(state.on ? 'M20 60L70 82' : 'M20 60L56 36') +
-    act('toggle', 4, 14, 112, 84),
+    line('M20 110V48M60 110V74M64 22H100V110') +
+    dot(20, 48) +
+    ring(60, 22) +
+    ring(60, 70) +
+    line(state.on ? 'M20 48L57 24' : 'M20 48L57 68') +
+    act('toggle', 4, 8, 112, 78),
+  /* Two linked blades: straight through, or crossed over. */
   switchInter: (_, { state }) =>
-    line('M20 110V34M60 110V76M100 110V34M140 110V76') +
-    line('M60 76H40M140 76H120') +
-    dot(20, 34) +
-    dot(40, 76) +
-    circle(100, 34, 3.5, 's-ring') +
-    circle(120, 76, 3.5, 's-ring') +
-    line(state.on ? 'M20 34L116 74M40 76L96 36' : 'M20 34H96M40 76H116') +
-    act('toggle', 4, 14, 152, 84),
+    line('M20 110V26H46M60 110V74H46M100 110V74H112M140 110V26H112') +
+    dot(46, 26) +
+    dot(46, 74) +
+    ring(110, 26) +
+    ring(110, 74) +
+    line(state.on ? 'M46 26H107M46 74H107' : 'M46 26L107 72M46 74L107 28') +
+    act('toggle', 4, 8, 152, 84),
   push: (_, { state }) =>
     flat(20, 70, state.pressed === true) + line('M44 12V38M37 12h14') + act('press', 4, 6, 82, 68),
   dimmer: (part, { state }) =>
@@ -161,22 +167,60 @@ const SYMBOLS: Record<Part['type'], Symbol> = {
     line('M34 66L60 22M60 22l-9 5M60 22l1 10') +
     label(45, 90, `${numberParam(part, 'level')}%`) +
     act('toggle', 4, 14, 82, 62),
-  motion: (_, { state }) =>
-    rect(10, 10, 100, 70, 's-box') +
-    line('M20 110V80M60 110V80M100 110V80') +
-    line('M28 58l12-26 12 26M34 46h12') +
-    line('M66 58a18 18 0 0 1 0-26M74 54a12 12 0 0 1 0-18') +
-    ((state.motionUntil ?? 0) > 0 && state.energised
-      ? dot(96, 24)
-      : circle(96, 24, 3.5, 's-ring')) +
-    act('motion', 10, 10, 100, 70),
+  motion: (_, { state }) => {
+    const on = (state.motionUntil ?? 0) > 0 && state.energised === true;
+    return (
+      rect(8, 6, 104, 80, 's-box') +
+      line('M20 110V32M68 32H100V110M20 54H38M60 110V66') +
+      dot(20, 32) +
+      dot(20, 54) +
+      ring(64, 32) +
+      line(on ? 'M20 32H61' : 'M20 32L58 12') +
+      rect(38, 44, 44, 22, 's-box') +
+      label(60, 60, 'PIR') +
+      act('motion', 8, 6, 104, 80)
+    );
+  },
+  /* Three female contacts; with something plugged in and working they are filled. */
   socket: (part, { reading }) =>
-    line('M20 140V70M110 140V70M60 140V40') +
-    path('M24 70a41 41 0 0 1 82 0', 's-line') +
-    line('M20 70H24M106 70H110M44 38h42') +
-    line('M65 38V28') +
-    (reading?.works ? dot(65, 58) : '') +
+    [20, 60, 110]
+      .map(
+        (x) =>
+          line(`M${x} 140V66`) +
+          path(`M${x - 13} 53a13 13 0 0 0 26 0`, 's-line') +
+          (reading?.works && x !== 60 ? dot(x, 53) : ''),
+      )
+      .join('') +
+    line('M60 96H78V102M68 102h20M72 107h12M76 112h4') +
+    dot(60, 96) +
     (param(part, 'fault') === 'none' ? '' : line('M36 96l10-8-4 14 12-8')),
+  meter: () =>
+    line('M30 0V34M150 0V34M30 96V130M150 96V130') +
+    rect(12, 34, 156, 62, 's-box') +
+    line('M12 50H168') +
+    label(90, 79, 'kWh'),
+  spd: () =>
+    [30, 90]
+      .map(
+        (x) =>
+          line(`M${x} 0V56M${x} 72V104`) +
+          rect(x - 11, 32, 22, 56, 's-box') +
+          line(`M${x} 32V56M${x} 72V88`) +
+          path(`M${x - 6} 56h12l-6 16z`, 's-dot'),
+      )
+      .join('') +
+    line('M30 104H90M60 104V130') +
+    dot(60, 104),
+  phaseLamps: (_, { reading }) =>
+    [30, 90, 150]
+      .map(
+        (x, i) =>
+          line(`M${x} 0V40M${x} 72V100`) +
+          lampAt(x, 56, Boolean((reading?.level ?? 0) & (2 ** i)), 16),
+      )
+      .join('') +
+    line('M30 100H150M90 100V130') +
+    dot(90, 100),
   lamp: (part, { reading }) =>
     line('M20 0V70H47M110 0V70H83') +
     lampAt(65, 70, Boolean(reading?.works)) +

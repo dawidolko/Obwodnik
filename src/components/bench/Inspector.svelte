@@ -16,7 +16,7 @@
     stateText,
   } from '../../lib/describe.ts';
   import type { Lang } from '../../lib/site.ts';
-  import { CATALOG, param } from '../../lib/sim/index.ts';
+  import { CATALOG, specOf, param } from '../../lib/sim/index.ts';
   import type { BenchModel } from './model.svelte.ts';
 
   let { model, t, lang }: { model: BenchModel; t: BenchTexts; lang: Lang } = $props();
@@ -101,11 +101,11 @@
         </button>
       {/if}
     </div>
-    {#if CATALOG[part.type].terminals.length > 0}
+    {#if specOf(part).terminals.length > 0}
       <details class="ends">
         <summary>{t.bench.endsOf}</summary>
         <dl>
-          {#each CATALOG[part.type].terminals as terminal (terminal.id)}
+          {#each specOf(part).terminals as terminal (terminal.id)}
             {@const [name, connects] = t.ends[part.type][terminal.id]!}
             <div>
               <dt><b>{terminal.mark}</b> {name}</dt>

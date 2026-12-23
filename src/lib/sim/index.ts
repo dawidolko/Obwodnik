@@ -10,6 +10,7 @@ export {
   numberParam,
   param,
   PART_TYPES,
+  specOf,
   splitRef,
   terminalOf,
   WIRE_SIZES,

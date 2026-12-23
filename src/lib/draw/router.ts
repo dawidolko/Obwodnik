@@ -6,7 +6,7 @@
  * The result depends only on the input, so the server and the browser draw
  * the same picture.
  */
-import { CATALOG, type Side, splitRef, terminalOf } from '../sim/catalog.ts';
+import { specOf, type Side, splitRef, terminalOf } from '../sim/catalog.ts';
 import type { Circuit, Part, Wire } from '../sim/types.ts';
 
 export type Point = [x: number, y: number];
@@ -42,8 +42,8 @@ export function boundsOf(parts: Part[], margin = 40): Box {
   if (parts.length === 0) return { x: 0, y: 0, w: 640, h: 480 };
   const left = Math.min(...parts.map((part) => part.x));
   const top = Math.min(...parts.map((part) => part.y));
-  const right = Math.max(...parts.map((part) => part.x + CATALOG[part.type].w));
-  const bottom = Math.max(...parts.map((part) => part.y + CATALOG[part.type].h));
+  const right = Math.max(...parts.map((part) => part.x + specOf(part).w));
+  const bottom = Math.max(...parts.map((part) => part.y + specOf(part).h));
   return {
     x: left - margin,
     y: top - margin,
@@ -135,7 +135,7 @@ export function routeWires(circuit: Circuit, only?: Wire[]): Map<string, Point[]
   const usedV = new Uint8Array(cells);
   const at = (x: number, y: number) => (y - y0) * cols + (x - x0);
   for (const part of solid) {
-    const { w, h } = CATALOG[part.type];
+    const { w, h } = specOf(part);
     const left = Math.round(part.x / CELL);
     const top = Math.round(part.y / CELL);
     const right = left + Math.round(w / CELL);
@@ -146,7 +146,7 @@ export function routeWires(circuit: Circuit, only?: Wire[]): Map<string, Point[]
         if (x >= left && x <= right && y >= top && y <= bottom) blocked[at(x, y)] = 1;
         else near[at(x, y)] = 1;
       }
-    const named = CATALOG[part.type].terminals.some((terminal) => terminal.side === 'up')
+    const named = specOf(part).terminals.some((terminal) => terminal.side === 'up')
       ? { x: Math.round((left + right) / 2) - 1, y: bottom + 1 }
       : { x: left, y: top - 2 };
     for (let y = named.y; y <= named.y + 1; y += 1)

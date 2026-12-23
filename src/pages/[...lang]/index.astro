@@ -33,7 +33,7 @@ const shown: PartType[] = [
   'rcd2',
   'switchTwoWay',
   'socket',
-  'joint3',
+  'joint',
   'lamp',
   'contactor',
   'led',
@@ -45,7 +45,7 @@ const exhibits = (
     ['socket', SHOTS.socketE],
     ['switchTwoWay', SHOTS.switchMulti],
     ['contactor', SHOTS.contactorDin],
-    ['joint3', SHOTS.wago3],
+    ['joint', SHOTS.wago3],
     ['motor', SHOTS.motor],
   ] as const
 ).map(([type, photo]) => ({

@@ -5,12 +5,14 @@
 import PageHead from '../../components/PageHead.astro';
 import Photos from '../../components/Photos.astro';
 import Prose from '../../components/Prose.astro';
+import Reviewer from '../../components/Reviewer.astro';
 import Layout from '../../layouts/Layout.astro';
 import { ARTICLES_EN } from '../../lib/content/articles.en';
 import { ARTICLES_PL } from '../../lib/content/articles.pl';
 import { ABOUT, ACCESSIBILITY } from '../../lib/content/pages';
 import { ARTICLE_PHOTOS } from '../../lib/content/photos';
-import { CHECKED } from '../../lib/content/sources';
+import { sourcesIn } from '../../lib/content/render';
+import { CHECKED, checkedOn } from '../../lib/content/sources';
 import { fill, texts } from '../../lib/i18n';
 import { type ArticleId, ARTICLES, langPaths, link, TEXT_PAGES } from '../../lib/site';
 
@@ -31,9 +33,11 @@ const article =
 const headings = article.blocks.flatMap((block) => ('h' in block ? [block] : []));
 const next = chapter ? ARTICLES[ARTICLES.indexOf(id as ArticleId) + 1] : undefined;
 const [cover, ...photos] = ARTICLE_PHOTOS[id] ?? [];
+/* The day the newest of its sources was read. */
+const read = sourcesIn(article.blocks).map(checkedOn).sort().at(-1) ?? CHECKED;
 const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   dateStyle: 'long',
-}).format(new Date(CHECKED));
+}).format(new Date(read));
 ---
 
 <Layout
@@ -53,7 +57,7 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
             headline: page.name,
             description: page.description,
             inLanguage: lang,
-            dateModified: CHECKED,
+            dateModified: read,
             isAccessibleForFree: true,
             author: { '@type': 'Person', name: 'Dawid Olko', url: 'https://dawidolko.pl' },
           },
@@ -72,6 +76,11 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
               <a href={`#${item.id}`}>{item.h}</a>
             </li>
           ))}
+          {id === 'about' && (
+            <li>
+              <a href="#review">{t.credit.title}</a>
+            </li>
+          )}
           {photos.length > 0 && (
             <li>
               <a href="#photos">{t.knowledge.photos}</a>
@@ -84,6 +93,7 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
       <Prose lang={lang} article={article}>
         <Fragment slot="checked">{fill(t.knowledge.checked, { date: checked })}.</Fragment>
       </Prose>
+      {id === 'about' && <Reviewer lang={lang} />}
       {photos.length > 0 && (
         <section class="photos" aria-labelledby="photos">
           <h2 id="photos">{t.knowledge.photos}</h2>

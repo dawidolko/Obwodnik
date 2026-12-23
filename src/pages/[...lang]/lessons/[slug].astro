@@ -5,6 +5,7 @@
  * circuit as a diagram.
  */
 import Bench from '../../../components/bench/Bench.svelte';
+import PartSymbols from '../../../components/PartSymbols.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Safety from '../../../components/Safety.astro';
 import Scene from '../../../components/Scene.astro';
@@ -13,7 +14,7 @@ import { benchTexts } from '../../../lib/describe';
 import { fill, texts } from '../../../lib/i18n';
 import { checkWords, lessonPath, lessonWords } from '../../../lib/lesson-texts';
 import { LESSONS, solvedCircuit } from '../../../lib/lessons';
-import { langPaths, link, partPath } from '../../../lib/site';
+import { langPaths, link } from '../../../lib/site';
 
 export const getStaticPaths = () =>
   langPaths().flatMap(({ params, props }) =>
@@ -27,7 +28,9 @@ const t = texts(lang);
 const words = lessonWords(lang, lesson.id);
 const path = lessonPath(lesson.id);
 const next = LESSONS[index + 1];
-const parts = [...new Set(solvedCircuit(lesson).parts.map((item) => item.type))];
+const parts = [...new Set(solvedCircuit(lesson).parts.map((item) => item.type))].filter(
+  (type) => type !== 'rail',
+);
 const task = {
   goal: words.goal,
   intro: words.intro,
@@ -98,15 +101,8 @@ const description = fill(t.knowledge.lessonDescription, { goal: words.goal });
     </section>
     <section class="used">
       <h2>{t.lessonUi.parts}</h2>
-      <ul class="chips">
-        {parts.map((type) => (
-          <li>
-            <a class="btn chip" href={link(lang, partPath(type))}>
-              {t.parts[type].name}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <p class="soft">{t.lessonUi.partsNote}</p>
+      <PartSymbols lang={lang} types={parts} named />
     </section>
     <details>
       <summary>{t.lessonUi.solution}</summary>

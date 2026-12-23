@@ -4,12 +4,14 @@
  * of the real device, where it is met, how it is wired, the common mistake,
  * its symbol and the tasks that use it.
  */
+import Drawing from '../../../components/Drawing.astro';
+import PartSymbols from '../../../components/PartSymbols.astro';
 import PartStage from '../../../components/model/PartStage.svelte';
 import PageHead from '../../../components/PageHead.astro';
 import Photos from '../../../components/Photos.astro';
 import Safety from '../../../components/Safety.astro';
 import Layout from '../../../layouts/Layout.astro';
-import { PART_GUIDES } from '../../../lib/content/parts';
+import { PART_CHAPTER, PART_GUIDES } from '../../../lib/content/parts';
 import { PHOTOS } from '../../../lib/content/photos';
 import { SOURCES, type SourceId } from '../../../lib/content/sources';
 import { deviceOf } from '../../../lib/device';
@@ -19,7 +21,7 @@ import { symbol } from '../../../lib/draw/symbol';
 import { fill, texts } from '../../../lib/i18n';
 import { lessonPath, lessonWords } from '../../../lib/lesson-texts';
 import { LESSONS } from '../../../lib/lessons';
-import { CATALOG, defaultParams, type Part, PART_TYPES } from '../../../lib/sim';
+import { CATALOG, defaultParams, type Part, PART_TYPES, specOf } from '../../../lib/sim';
 import { langPaths, link, partPath, posterUrl } from '../../../lib/site';
 
 export const getStaticPaths = () =>
@@ -34,7 +36,8 @@ const t = texts(lang);
 const { name, does } = t.parts[type];
 const { w, h, prefix, terminals } = CATALOG[type];
 const guide = PART_GUIDES[lang][type];
-const source = guide.source ? SOURCES[guide.source as SourceId] : undefined;
+const sources = (guide.sources ?? []).map((id: SourceId) => SOURCES[id]);
+const chapter = PART_CHAPTER[type];
 const path = partPath(type);
 
 const short = `${name}. ${does}`;
@@ -48,9 +51,22 @@ const drawings = [
   { label: t.symbols.looks, view: 'picture', inner: picture(part) + ends('picture') },
   { label: t.symbols.symbol, view: 'schematic', inner: symbol(part) + ends('schematic') },
 ];
+/* The connector comes in several sizes; every one is drawn. */
+const sizes =
+  type === 'joint'
+    ? CATALOG.joint.params.ways!.options.map((ways) => {
+        const item: Part = { ...part, params: { ways } };
+        const spec = specOf(item);
+        const inner =
+          picture(item) +
+          spec.terminals.map((terminal) => terminalMarkup(item, terminal, 'picture')).join('');
+        return { ways: Number(ways), w: spec.w, h: spec.h, inner };
+      })
+    : [];
 const facts = [
   { title: t.symbols.uses, text: guide.uses },
   { title: t.symbols.wiring, text: guide.wiring },
+  { title: t.symbols.check, text: guide.check },
   { title: t.symbols.look, text: guide.look },
 ];
 const tasks = LESSONS.filter((lesson) => lesson.parts.some((item) => item.type === type));
@@ -84,6 +100,37 @@ const beside = [
     <div class="main">
       <PartStage client:load device={deviceOf(lang, type)} t={t.model} />
       <section>
+        <h2>{t.symbols.printed}</h2>
+        <PartSymbols lang={lang} types={[type]} />
+        <p class="soft small rest">
+          {t.symbols.stateNote} <a href={SOURCES.symbols.url}>{SOURCES.symbols.title[lang]}</a>.
+        </p>
+      </section>
+      {guide.figures?.map(({ id, caption }) => (
+        <section class="sheet plate">
+          <Drawing lang={lang} id={id} caption={caption} />
+        </section>
+      ))}
+      {sizes.length > 0 && (
+        <section>
+          <h2>{t.symbols.sizes}</h2>
+          <ul class="sizes sheet">
+            {sizes.map((spec) => (
+              <li>
+                <svg
+                  viewBox={`-6 -6 ${spec.w + 12} ${spec.h + 24}`}
+                  width={spec.w * 0.62}
+                  aria-hidden="true"
+                  class="picture"
+                  set:html={spec.inner}
+                />
+                <span>{fill(t.symbols.ways, { n: spec.ways })}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section>
         <h2>{t.symbols.photos}</h2>
         <Photos lang={lang} photos={PHOTOS[type]} />
       </section>
@@ -96,13 +143,32 @@ const beside = [
           <p>{text}</p>
         </section>
       ))}
+      {guide.more?.map(({ title, text }) => (
+        <section>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </section>
+      ))}
       <section class="mistake">
         <h2>{t.symbols.mistake}</h2>
         <p>{guide.mistake}</p>
       </section>
-      {source && (
+      {sources.length > 0 && (
         <p class="soft small">
-          {t.symbols.source}: <a href={source.url}>{source.title[lang]}</a>, {source.publisher}
+          {t.symbols.source}:{' '}
+          {sources.map((source, i) => (
+            <>
+              {i > 0 && '; '}
+              <a href={source.url}>{source.title[lang]}</a>, {source.publisher}
+            </>
+          ))}
+        </p>
+      )}
+      {chapter && (
+        <p>
+          <a class="btn" href={link(lang, chapter)}>
+            {t.symbols.chapter}: {t.articles[chapter]}
+          </a>
         </p>
       )}
       <section>
@@ -121,7 +187,6 @@ const beside = [
             </figure>
           ))}
         </div>
-        <p class="soft small rest">{t.symbols.stateNote}</p>
         <p class="try">
           <a class="btn btn-main" href={link(lang, 'bench')}>
             {t.symbols.tryIt}
@@ -218,6 +283,24 @@ const beside = [
   }
   .rest {
     margin-top: 0.7rem;
+  }
+  .plate {
+    padding: 1rem;
+  }
+  .sizes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.2rem 1.8rem;
+    margin: 0.8rem 0 0;
+    padding: 1.1rem;
+    list-style: none;
+  }
+  .sizes svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 0.3rem;
   }
   .try {
     margin-top: 1rem;

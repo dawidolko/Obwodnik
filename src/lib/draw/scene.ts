@@ -4,7 +4,7 @@
  * export and the brand images use sceneSvg; the bench draws the same pieces
  * one by one so it can keep the focus and move single parts.
  */
-import { CATALOG, type Terminal } from '../sim/catalog.ts';
+import { specOf, type Terminal } from '../sim/catalog.ts';
 import type { Circuit, Part, SimResult, Wire } from '../sim/types.ts';
 import { picture } from './picture.ts';
 import { boundsOf, type Box, pathData, routeWires } from './router.ts';
@@ -43,7 +43,7 @@ export function partMarkup(part: Part, result: SimResult | null, view: View): st
 }
 
 /* Bars and connectors join all their terminals, so numbers would say nothing. */
-const isMarked = (part: Part) => !['busN', 'busPE', 'joint3', 'joint5'].includes(part.type);
+const isMarked = (part: Part) => !['busN', 'busPE', 'joint'].includes(part.type);
 
 export function terminalMarkup(part: Part, terminal: Terminal, view: View): string {
   const { x, y, side } = terminal;
@@ -58,7 +58,7 @@ export function terminalMarkup(part: Part, terminal: Terminal, view: View): stri
 
 /* Where the name goes: clear of the side the wires leave from. */
 export function nameMarkup(part: Part, view: View): string {
-  const { w, h, terminals, din } = CATALOG[part.type];
+  const { w, h, terminals, din } = specOf(part);
   if (part.type === 'rail') return '';
   if (din && view === 'picture') return text(w / 2, 27, part.id, 'b-name b-name-in');
   const up = terminals.some((terminal) => terminal.side === 'up');
@@ -103,8 +103,9 @@ export function sceneMarkup(
       .map((part) =>
         place(
           part,
-          CATALOG[part.type].terminals.map((item) => terminalMarkup(part, item, view)).join('') +
-            nameMarkup(part, view),
+          specOf(part)
+            .terminals.map((item) => terminalMarkup(part, item, view))
+            .join('') + nameMarkup(part, view),
         ),
       )
       .join('');

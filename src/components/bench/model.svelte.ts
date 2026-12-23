@@ -20,7 +20,7 @@ import {
   act,
   type Action,
   advance,
-  CATALOG,
+  specOf,
   type Circuit,
   diagnose,
   initialState,
@@ -287,6 +287,6 @@ export class BenchModel {
 
   terminals(id: string) {
     const part = this.circuit.parts.find((item) => item.id === id);
-    return part ? CATALOG[part.type].terminals.map((terminal) => `${id}.${terminal.id}`) : [];
+    return part ? specOf(part).terminals.map((terminal) => `${id}.${terminal.id}`) : [];
   }
 }

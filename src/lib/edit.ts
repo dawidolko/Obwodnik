@@ -2,7 +2,7 @@
  * Pure changes to a circuit: adding, moving, joining, removing. Each returns
  * a new circuit, so the bench can keep a simple list for undo and redo.
  */
-import { CATALOG, defaultParams, splitRef, terminalOf } from './sim/catalog.ts';
+import { CATALOG, specOf, defaultParams, splitRef, terminalOf } from './sim/catalog.ts';
 import type { Circuit, Part, PartType, Wire, WireColor } from './sim/types.ts';
 
 export const GRID = 10;
@@ -40,7 +40,7 @@ const overlaps = (circuit: Circuit, type: PartType, x: number, y: number) => {
   const { w, h } = CATALOG[type];
   return circuit.parts.some((part) => {
     if ((part.type === 'rail') !== (type === 'rail')) return false;
-    const spec = CATALOG[part.type];
+    const spec = specOf(part);
     return (
       x < part.x + spec.w + 30 &&
       x + w + 30 > part.x &&
@@ -107,9 +107,9 @@ function onRail(circuit: Circuit, rail: Part): string[] {
   return circuit.parts
     .filter(
       (part) =>
-        CATALOG[part.type].din &&
+        specOf(part).din &&
         part.y === rail.y &&
-        part.x + CATALOG[part.type].w > rail.x &&
+        part.x + specOf(part).w > rail.x &&
         part.x < rail.x + CATALOG.rail.w,
     )
     .map((part) => part.id);
@@ -127,17 +127,23 @@ export const removeWire = (circuit: Circuit, id: string): Circuit => ({
   wires: circuit.wires.filter((wire) => wire.id !== id),
 });
 
-export const setParam = (
+/* A smaller connector loses its last ways, and the wires in them go too. */
+export function setParam(
   circuit: Circuit,
   id: string,
   key: string,
   value: string | number,
-): Circuit => ({
-  ...circuit,
-  parts: circuit.parts.map((part) =>
+): Circuit {
+  const parts = circuit.parts.map((part) =>
     part.id === id ? { ...part, params: { ...part.params, [key]: value } } : part,
-  ),
-});
+  );
+  const changed = parts.find((part) => part.id === id);
+  const held = (ref: string) => {
+    const [owner, terminal] = splitRef(ref);
+    return owner !== id || Boolean(changed && terminalOf(changed, terminal));
+  };
+  return { parts, wires: circuit.wires.filter((wire) => held(wire.a) && held(wire.b)) };
+}
 
 export const setWire = (circuit: Circuit, id: string, patch: Partial<Wire>): Circuit => ({
   ...circuit,
@@ -183,7 +189,7 @@ export function autoColour(circuit: Circuit, a: string, b: string): WireColor {
   if (roles.includes('minus')) return 'black';
   if (roles.includes('plus')) return 'red';
   for (const { part } of ends) {
-    if (!part?.type.startsWith('joint')) continue;
+    if (part?.type !== 'joint') continue;
     const there = circuit.wires.find(
       (wire) => splitRef(wire.a)[0] === part.id || splitRef(wire.b)[0] === part.id,
     );
@@ -208,7 +214,7 @@ export function autoColour(circuit: Circuit, a: string, b: string): WireColor {
   const feeds =
     roles.includes('line') &&
     ends.some(({ part }) =>
-      ['supply1', 'supply3', 'mcb', 'fuse', 'rcd2', 'isolator'].includes(part?.type ?? ''),
+      ['supply1', 'supply3', 'mcb', 'fuse', 'rcd2', 'isolator', 'meter'].includes(part?.type ?? ''),
     );
   if (second) return 'grey';
   return feeds ? 'brown' : 'black';

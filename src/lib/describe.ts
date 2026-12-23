@@ -6,7 +6,7 @@
 import { terminalTexts, type TerminalWords } from './content/terminals.ts';
 import type { Texts } from './i18n.ts';
 import type { Lang } from './site.ts';
-import { CATALOG, splitRef, terminalOf } from './sim/catalog.ts';
+import { specOf, splitRef, terminalOf } from './sim/catalog.ts';
 import { isProtective } from './sim/engine.ts';
 import type { Circuit, Diagnosis, Part, PartType, SimResult, Wire } from './sim/types.ts';
 
@@ -55,7 +55,7 @@ export function refText(circuit: Circuit, ref: string): string {
   const [id, terminal] = splitRef(ref);
   const part = circuit.parts.find((item) => item.id === id);
   const mark = part ? terminalOf(part, terminal)?.mark : undefined;
-  const joined = part && ['busN', 'busPE', 'joint3', 'joint5'].includes(part.type);
+  const joined = part && ['busN', 'busPE', 'joint'].includes(part.type);
   return `${id}:${joined ? terminal : (mark ?? terminal)}`;
 }
 
@@ -99,6 +99,8 @@ export const LOADS = new Set([
   'bell',
   'led',
   'buzzer',
+  'meter',
+  'phaseLamps',
 ]);
 const COILS = new Set(['relay', 'contactor', 'motion', 'stairTimer']);
 const HANDLED = new Set([
@@ -174,5 +176,5 @@ export const partName = (part: Part, t: BenchTexts): string => t.parts[part.type
 
 export const terminalRefs = (circuit: Circuit): string[] =>
   circuit.parts.flatMap((part) =>
-    CATALOG[part.type].terminals.map((terminal) => `${part.id}.${terminal.id}`),
+    specOf(part).terminals.map((terminal) => `${part.id}.${terminal.id}`),
   );

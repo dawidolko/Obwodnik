@@ -5,7 +5,7 @@
  * switch contact in whatever position. The diagnostics compare the depths to
  * tell a missing wire from an open switch.
  */
-import { CATALOG, splitRef } from './catalog.ts';
+import { specOf, splitRef } from './catalog.ts';
 import { contactPairs, isOvercurrent, isProtective, isResidual, polesOf } from './engine.ts';
 import type { Circuit, Part } from './types.ts';
 
@@ -17,7 +17,7 @@ export interface Nets {
 
 export type Through = (part: Part) => [string, string][];
 
-const joints = new Set(['busN', 'busPE', 'joint3', 'joint5']);
+const joints = new Set(['busN', 'busPE', 'joint']);
 
 export function buildNets(circuit: Circuit, through: Through = () => []): Nets {
   const parent = new Map<string, string>();
@@ -30,7 +30,7 @@ export function buildNets(circuit: Circuit, through: Through = () => []): Nets {
     parent.set(find(a), find(b));
   };
   for (const part of circuit.parts) {
-    const { terminals } = CATALOG[part.type];
+    const { terminals } = specOf(part);
     for (const terminal of terminals)
       parent.set(`${part.id}.${terminal.id}`, `${part.id}.${terminal.id}`);
     if (joints.has(part.type))
@@ -50,7 +50,7 @@ export function buildNets(circuit: Circuit, through: Through = () => []): Nets {
 }
 
 export const protectionPoles: Through = (part) =>
-  isProtective(part.type) ? polesOf(part.type) : [];
+  isProtective(part.type) ? polesOf(part.type) : part.type === 'meter' ? contactPairs('meter') : [];
 
 export const everyContact: Through = (part) => [
   ...protectionPoles(part),
@@ -71,7 +71,7 @@ export function supplyTerminals(circuit: Circuit): {
   const out = { lines: [] as string[], neutrals: [] as string[], earths: [] as string[] };
   for (const part of circuit.parts) {
     if (part.type !== 'supply1' && part.type !== 'supply3') continue;
-    for (const terminal of CATALOG[part.type].terminals) {
+    for (const terminal of specOf(part).terminals) {
       const ref = `${part.id}.${terminal.id}`;
       if (terminal.role === 'line') out.lines.push(ref);
       else if (terminal.role === 'neutral') out.neutrals.push(ref);

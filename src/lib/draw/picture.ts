@@ -165,14 +165,54 @@ const PICTURES: Record<Part['type'], Drawing> = {
         small(179, 90, '30 mA') +
         text(120, 111, 'RCD', 'a-print'),
     ),
+  meter: (_, { reading }) =>
+    module(
+      180,
+      rect(20, 40, 140, 34, 'a-slot', 3) +
+        text(
+          90,
+          63,
+          `${((reading?.power ?? 0) / 1000).toFixed(3).replace('.', ',')} kW`,
+          'a-lever-mark a-digits',
+        ) +
+        indicator(34, 85, reading?.works === true) +
+        small(110, 89, '1000 imp/kWh') +
+        text(90, 111, 'kWh', 'a-print'),
+    ),
+  spd: () =>
+    module(
+      120,
+      [30, 90]
+        .map(
+          (x) =>
+            rect(x - 22, 38, 44, 54, 'a-button', 3) +
+            rect(x - 9, 44, 18, 11, 'a-window', 1.5) +
+            path(`M${x + 3} 60l-8 12h7l-3 12 9-14h-7z`, 'a-warn'),
+        )
+        .join('') + text(60, 111, 'SPD T2', 'a-print'),
+    ),
+  phaseLamps: (_, { reading }) =>
+    module(
+      180,
+      [0, 1, 2]
+        .map((i) => {
+          const lit = Boolean((reading?.level ?? 0) & (2 ** i));
+          const x = 30 + i * 60;
+          return (
+            circle(x, 62, 11, lit ? 'a-lamp-on' : 'a-lamp-off') +
+            (lit ? rays(x, 62, 14, 20, 8) : '') +
+            small(x, 91, `L${i + 1}`)
+          );
+        })
+        .join('') + text(90, 111, '3 × 230 V', 'a-print'),
+    ),
   busN: () => rect(1, 6, 238, 28, 'a-bus a-bus-n', 3) + bars('n'),
   busPE: () => rect(1, 6, 238, 28, 'a-bus a-bus-pe', 3) + bars('pe'),
   rail: () =>
     rect(0, 46, 600, 38, 'a-metal', 1) +
     path('M0 53H600M0 77H600', 'a-line') +
     Array.from({ length: 12 }, (_, i) => rect(14 + i * 50, 61, 22, 8, 'a-slot', 4)).join(''),
-  joint3: () => connector(3),
-  joint5: () => connector(5),
+  joint: (part) => connector(numberParam(part, 'ways')),
   switch1: (_, { state }) => plate(90, rocker(13, 64, state.on === true)),
   switch2: (_, { state }) =>
     plate(120, rocker(13, 46, state.on === true) + rocker(61, 46, state.on2 === true, 'toggle2')),

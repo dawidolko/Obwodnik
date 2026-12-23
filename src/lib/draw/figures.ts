@@ -4,13 +4,29 @@
  * a drawing is the same in both.
  */
 import type { FigureId } from '../content/types.ts';
+import type { PartType } from '../sim/types.ts';
 import type { Lang } from '../site.ts';
+import {
+  meterChain,
+  mounting,
+  phaseLamps,
+  socketFront,
+  socketTnc,
+  spdLeads,
+  spdPlaces,
+  trench,
+} from './figures-install.ts';
+import { SYMBOLS } from './standard.ts';
 import { circle, path, rect, text } from './svg.ts';
 
-export interface Figure {
+export interface Panel {
   viewBox: string;
   inner: string;
+}
+/* One drawing, or `panels` that stand side by side and, on a phone, one under another. */
+export interface Figure extends Panel {
   label: string;
+  panels?: Panel[];
 }
 
 const t = (
@@ -31,10 +47,10 @@ const wave = (x: number, y: number, w: number, a: number, shift: number) => {
 };
 
 function waves(pl: boolean): Figure {
-  const x = 60;
-  const w = 560;
+  const x = 34;
+  const w = 350;
   return {
-    viewBox: '0 0 700 250',
+    viewBox: '0 0 410 250',
     label: pl
       ? 'Wykres napięcia trzech faz w czasie: trzy jednakowe fale L1, L2 i L3 przesunięte o jedną trzecią okresu, okres trwa 20 milisekund.'
       : 'Voltage of three phases over time: three identical waves L1, L2 and L3 shifted by a third of a cycle, one cycle lasts 20 milliseconds.',
@@ -43,13 +59,13 @@ function waves(pl: boolean): Figure {
       path(wave(x, 115, w, 80, 0), 'f-wave f-l1') +
       path(wave(x, 115, w, 80, -1 / 3), 'f-wave f-l2') +
       path(wave(x, 115, w, 80, -2 / 3), 'f-wave f-l3') +
-      t(x + 70, 26, 'L1', 'f-strong') +
-      t(x + 163, 26, 'L2', 'f-strong') +
-      t(x + 257, 26, 'L3', 'f-strong') +
+      t(x + w / 8, 26, 'L1', 'f-strong') +
+      t(x + (w * 7) / 24, 26, 'L2', 'f-strong') +
+      t(x + (w * 11) / 24, 26, 'L3', 'f-strong') +
       path(`M${x} 222H${x + w / 2}M${x} 216v12M${x + w / 2} 216v12`, 'f-axis') +
       t(x + w / 4, 243, pl ? 'jeden okres: 20 ms' : 'one cycle: 20 ms') +
-      t(x + w + 24, 134, pl ? 'czas' : 'time', 'f-text', 'end') +
-      t(48, 28, 'U', 'f-strong', 'end'),
+      t(x + w + 18, 134, pl ? 'czas' : 'time', 'f-text', 'end') +
+      t(26, 28, 'U', 'f-strong', 'end'),
   };
 }
 
@@ -64,11 +80,11 @@ function cable(pl: boolean): Figure {
       : '') +
     circle(cx, 95, 15, 'f-copper');
   const row = (y: number, x: number, main: string, sub: string) =>
-    path(`M${x} 129V${y - 5}H400`, 'f-lead') +
-    t(410, y, main, 'f-strong', 'start') +
-    t(410, y + 18, sub, 'f-text', 'start');
+    path(`M${x} 129V${y - 5}H268`, 'f-lead') +
+    t(276, y, main, 'f-strong', 'start') +
+    t(276, y + 18, sub, 'f-text', 'start');
   return {
-    viewBox: '0 0 700 270',
+    viewBox: '10 0 440 280',
     label: pl
       ? 'Przekrój przewodu trzyżyłowego: żyła brązowa L, żółto-zielona PE i niebieska N we wspólnej powłoce.'
       : 'Cross-section of a three-core cable: brown L, green and yellow PE and blue N cores in one sheath.',
@@ -78,65 +94,72 @@ function cable(pl: boolean): Figure {
       core(165, 'f-green', true) +
       core(250, 'f-blue', false) +
       t(165, 28, pl ? 'powłoka' : 'sheath') +
-      row(165, 250, 'N', pl ? 'neutralny, niebieski' : 'neutral, blue') +
-      row(207, 165, 'PE', pl ? 'ochronny, żółto-zielony' : 'protective, green and yellow') +
-      row(249, 80, 'L', pl ? 'fazowy, brązowy' : 'line, brown'),
+      row(176, 250, pl ? 'N, neutralny' : 'N, neutral', pl ? 'niebieski' : 'blue') +
+      row(
+        218,
+        165,
+        pl ? 'PE, ochronny' : 'PE, protective',
+        pl ? 'żółto-zielony' : 'green and yellow',
+      ) +
+      row(260, 80, pl ? 'L, fazowy' : 'L, line', pl ? 'brązowy' : 'brown'),
   };
 }
 
 function protection(pl: boolean): Figure {
-  const column = (x: number, title: string, watches: string[], saves: string, icon: string) =>
-    rect(x, 10, 210, 230, 'f-plate', 5) +
-    path(`M${x} 52H${x + 210}`, 'f-axis') +
-    t(x + 105, 38, title, 'f-strong') +
-    icon +
-    t(x + 105, 162, watches[0]!) +
-    t(x + 105, 182, watches[1]!) +
-    t(x + 105, 220, saves, 'f-strong');
+  const column = (title: string, watches: string[], saves: string, icon: string): Panel => ({
+    viewBox: '0 0 230 232',
+    inner:
+      rect(1, 1, 228, 230, 'f-plate', 6) +
+      path('M1 46H229', 'f-axis') +
+      t(115, 30, title, 'f-strong') +
+      icon +
+      t(115, 154, watches[0]!) +
+      t(115, 175, watches[1]!) +
+      t(115, 212, saves, 'f-strong'),
+  });
   return {
-    viewBox: '0 0 700 250',
+    viewBox: '',
+    inner: '',
     label: pl
       ? 'Wyłącznik nadprądowy mierzy wielkość prądu i chroni przewód. Różnicowoprądowy porównuje prąd wychodzący i powracający i chroni człowieka. Ogranicznik przepięć reaguje na skok napięcia i chroni sprzęt.'
       : 'A circuit breaker measures how large the current is and protects the cable. A residual-current device compares outgoing and returning current and protects a person. A surge protective device reacts to a voltage peak and protects equipment.',
-    inner:
+    panels: [
       column(
-        10,
         pl ? 'nadprądowy' : 'circuit breaker',
         pl
           ? ['Ile prądu płynie?', 'Zwarcie, przeciążenie']
           : ['How much current?', 'Short, overload'],
         pl ? 'chroni przewód' : 'protects the cable',
-        path('M75 100H155', 'f-thick') + path('M141 84l18 16-18 16', 'f-thick f-none'),
-      ) +
+        path('M68 92H158M142 76l18 16-18 16', 'f-thick f-none'),
+      ),
       column(
-        245,
         pl ? 'różnicowoprądowy' : 'residual-current',
         pl ? ['Czy tyle samo wraca?', 'Upływ do ziemi'] : ['Does as much return?', 'Leak to earth'],
         pl ? 'chroni człowieka' : 'protects a person',
-        path('M305 88H385M373 76l14 12-14 12M395 118H315M327 106l-14 12 14 12', 'f-thick f-none'),
-      ) +
+        path('M75 78H157M143 64l16 14-16 14M159 112H77M91 98l-16 14 16 14', 'f-thick f-none'),
+      ),
       column(
-        480,
         pl ? 'przepięciowy' : 'surge device',
         pl
           ? ['Czy napięcie skoczyło?', 'Wyładowanie w linię']
           : ['Did voltage jump?', 'Lightning on a line'],
         pl ? 'chroni sprzęt' : 'protects equipment',
-        path('M535 116H575L588 72L600 116H636', 'f-thick f-none'),
+        path('M65 110H98L112 66L124 110H165', 'f-thick f-none'),
       ),
+    ],
   };
 }
 
 function curves(pl: boolean): Figure {
-  const x = (n: number) => 90 + (Math.log(n) / Math.log(30)) * 580;
+  const x = (n: number) => 44 + (Math.log(n) / Math.log(30)) * 356;
   const row = (y: number, name: string, from: number, to: number) =>
-    t(30, y + 23, name, 'f-big') +
+    t(20, y + 23, name, 'f-big') +
     rect(x(1), y, x(from) - x(1), 34, 'f-hold') +
     rect(x(from), y, x(to) - x(from), 34, 'f-band') +
     rect(x(to), y, x(30) - x(to), 34, 'f-trip') +
     t((x(from) + x(to)) / 2, y + 23, `${from}–${to}`, 'f-strong f-on');
   return {
-    viewBox: '0 0 700 262',
+    viewBox: '0 0 412 306',
     label: pl
       ? 'Pasma działania natychmiastowego: B od 3 do 5, C od 5 do 10, D od 10 do 20 razy prąd znamionowy. Poniżej pasma wyłącznik natychmiast nie działa, powyżej działa na pewno.'
       : 'Bands of instantaneous tripping: B from 3 to 5, C from 5 to 10, D from 10 to 20 times the rated current. Below the band the breaker does not trip at once, above it always does.',
@@ -148,139 +171,151 @@ function curves(pl: boolean): Figure {
       [1, 2, 3, 5, 10, 20, 30]
         .map((n) => path(`M${x(n)} 160v8`, 'f-axis') + t(x(n), 186, String(n)))
         .join('') +
-      t(
-        380,
-        208,
-        pl ? 'ile razy więcej niż prąd znamionowy In' : 'how many times the rated current In',
-      ) +
-      rect(90, 232, 20, 14, 'f-hold') +
-      t(118, 244, pl ? 'nie działa od razu' : 'no instant trip', 'f-text', 'start') +
-      rect(270, 232, 20, 14, 'f-band') +
-      t(298, 244, pl ? 'może zadziałać' : 'may trip', 'f-text', 'start') +
-      rect(440, 232, 20, 14, 'f-trip') +
-      t(468, 244, pl ? 'działa na pewno' : 'always trips', 'f-text', 'start'),
+      t(222, 208, pl ? 'krotność prądu znamionowego In' : 'multiple of the rated current In') +
+      rect(44, 228, 20, 14, 'f-hold') +
+      t(74, 240, pl ? 'elektromagnes nie zadziała' : 'the magnet does not act', 'f-text', 'start') +
+      rect(44, 254, 20, 14, 'f-band') +
+      t(74, 266, pl ? 'może zadziałać' : 'it may act', 'f-text', 'start') +
+      rect(44, 280, 20, 14, 'f-trip') +
+      t(74, 292, pl ? 'zadziała na pewno' : 'it always acts', 'f-text', 'start'),
   };
 }
 
 const ground = (x: number, y: number) =>
-  path(`M${x} ${y}v14M${x - 14} ${y + 14}h28M${x - 9} ${y + 20}h18M${x - 4} ${y + 26}h8`, 'f-line');
+  path(`M${x - 16} ${y}h32M${x - 10} ${y + 7}h20M${x - 4} ${y + 14}h8`, 'f-line');
+const run = (d: string, kind: 'brown' | 'blue' | 'green') =>
+  path(d, `f-wire f-${kind}-line`) + (kind === 'green' ? path(d, 'f-wire f-yellow-dash') : '');
 
+/*
+ * The four earthing systems. In each panel L runs on top, N in the middle and
+ * PE at the bottom; the star point of the source is earthed on the left. In
+ * TN-C-S the PEN reaches one node: the earth electrode hangs from that very
+ * node, PE goes straight on and N leaves it upwards.
+ */
 function earthing(pl: boolean): Figure {
-  const panel = (ox: number, oy: number, name: string, kind: 'c' | 's' | 'cs' | 'tt') => {
-    const yL = oy + 58;
-    const yN = oy + 88;
-    const yPE = oy + 118;
-    const loadX = ox + 250;
-    const split = ox + 150;
-    const wires =
-      path(`M${ox + 44} ${yL}H${ox + 325}`, 'f-wire f-brown-line') +
-      (kind === 'c'
-        ? path(`M${ox + 44} ${yN}H${ox + 325}`, 'f-wire f-green-line') +
-          path(`M${ox + 44} ${yN}H${ox + 325}`, 'f-wire f-yellow-dash')
-        : '') +
-      (kind === 's'
-        ? path(`M${ox + 44} ${yN}H${ox + 325}`, 'f-wire f-blue-line') +
-          path(`M${ox + 44} ${yN}V${yPE}H${ox + 325}`, 'f-wire f-green-line') +
-          path(`M${ox + 44} ${yN}V${yPE}H${ox + 325}`, 'f-wire f-yellow-dash')
-        : '') +
-      (kind === 'cs'
-        ? path(`M${split} ${yN}H${ox + 325}`, 'f-wire f-blue-line') +
-          path(`M${ox + 44} ${yN}H${split}V${yPE}H${ox + 325}`, 'f-wire f-green-line') +
-          path(`M${ox + 44} ${yN}H${split}V${yPE}H${ox + 325}`, 'f-wire f-yellow-dash')
-        : '') +
-      (kind === 'tt' ? path(`M${ox + 44} ${yN}H${ox + 325}`, 'f-wire f-blue-line') : '');
-    const caseY = kind === 'c' ? yN : yPE;
-    const marks =
-      t(ox + 318, yL - 7, 'L', 'f-text', 'end') +
-      t(
-        ox + (kind === 'cs' ? 100 : 318),
-        yN - 7,
-        kind === 'c' || kind === 'cs' ? 'PEN' : 'N',
-        'f-text',
-        kind === 'cs' ? 'middle' : 'end',
-      ) +
-      (kind === 'cs' ? t(ox + 318, yN - 7, 'N', 'f-text', 'end') : '') +
-      (kind === 's' || kind === 'cs' ? t(ox + 318, yPE - 7, 'PE', 'f-text', 'end') : '');
-    const load =
-      rect(loadX - 40, oy + 142, 80, 42, 'f-plate', 4) +
-      path(`M${loadX - 20} ${yL}V${oy + 142}M${loadX} ${yN}V${oy + 142}`, 'f-line') +
-      circle(loadX - 20, yL, 3.5, 'f-dot') +
-      circle(loadX, yN, 3.5, 'f-dot') +
-      (kind === 'tt'
-        ? path(`M${loadX + 40} ${oy + 163}H${loadX + 62}`, 'f-line') + ground(loadX + 62, oy + 163)
-        : path(`M${loadX + 28} ${caseY}V${oy + 142}`, 'f-line') +
-          circle(loadX + 28, caseY, 3.5, 'f-dot')) +
-      t(loadX, oy + 168, pl ? 'odbiornik' : 'load');
-    const source =
-      circle(ox + 30, yL + 8, 15, 'f-none f-line') +
-      circle(ox + 30, yN - 8, 15, 'f-none f-line') +
-      path(`M${ox + 44} ${yN}H${ox + 30}V${oy + 142}`, 'f-line') +
-      ground(ox + 30, oy + 142) +
-      (kind === 'cs'
-        ? path(`M${split} ${yPE}V${oy + 142}`, 'f-line') + ground(split, oy + 142)
-        : '');
-    return (
-      rect(ox, oy + 8, 338, 192, 'f-frame', 5) +
-      t(ox + 14, oy + 33, name, 'f-big', 'start') +
-      wires +
-      marks +
-      load +
-      source
-    );
-  };
-  return {
-    viewBox: '0 0 700 416',
-    label: pl
-      ? 'Cztery układy sieci. TN-C: obudowa odbiornika połączona ze wspólnym przewodem PEN. TN-S: osobne przewody N i PE od źródła. TN-C-S: PEN dzieli się na N i PE w budynku, miejsce podziału jest uziemione. TT: obudowa połączona z własnym uziomem odbiorcy.'
-      : 'Four earthing systems. TN-C: the case of the load is joined to a shared PEN conductor. TN-S: separate N and PE from the source. TN-C-S: PEN splits into N and PE in the building and the splitting point is earthed. TT: the case is joined to the consumer’s own earth electrode.',
+  const yL = 62;
+  const yN = 94;
+  const yPE = 126;
+  const left = 46;
+  const end = 326;
+  const split = 146;
+  const name = (x: number, y: number, value: string) => t(x, y - 8, value, 'f-strong', 'end');
+  const dot = (x: number, y: number) => circle(x, y, 5, 'f-dot');
+  const source = (y: number) =>
+    circle(30, yL + 9, 14, 'f-none f-line') +
+    circle(30, yL + 27, 14, 'f-none f-line') +
+    path(`M42 ${yL}H${left}M30 ${yL + 41}V184`, 'f-line') +
+    path(`M30 ${y}H${left}`, 'f-line') +
+    dot(30, y) +
+    ground(30, 184);
+  const load = (n: number, pe: number | null) =>
+    rect(210, 158, 96, 40, 'f-plate', 4) +
+    t(258, 183, pl ? 'odbiornik' : 'load') +
+    path(`M228 ${yL}V158M258 ${n}V158`, 'f-line') +
+    dot(228, yL) +
+    dot(258, n) +
+    (pe === null
+      ? path('M306 178H318V184', 'f-line') + ground(318, 184)
+      : path(`M288 ${pe}V158`, 'f-line') + dot(288, pe));
+  const panel = (title: string, inner: string): Panel => ({
+    viewBox: '0 0 340 210',
     inner:
-      panel(4, 0, 'TN-C', 'c') +
-      panel(358, 0, 'TN-S', 's') +
-      panel(4, 208, 'TN-C-S', 'cs') +
-      panel(358, 208, 'TT', 'tt'),
+      rect(1, 1, 338, 208, 'f-frame', 6) +
+      t(14, 29, title, 'f-big', 'start') +
+      run(`M${left} ${yL}H${end}`, 'brown') +
+      name(end, yL, 'L') +
+      inner,
+  });
+  return {
+    viewBox: '',
+    inner: '',
+    label: pl
+      ? 'Cztery układy sieci. TN-C: obudowa odbiornika połączona ze wspólnym przewodem PEN. TN-S: osobne przewody N i PE od źródła. TN-C-S: PEN dzieli się na N i PE w jednym węźle i ten węzeł jest wprost uziemiony. TT: obudowa połączona z własnym uziomem odbiorcy.'
+      : 'Four earthing systems. TN-C: the case of the load is joined to a shared PEN conductor. TN-S: separate N and PE from the source. TN-C-S: PEN splits into N and PE at one node and that node is earthed directly. TT: the case is joined to the consumer’s own earth electrode.',
+    panels: [
+      panel(
+        'TN-C',
+        run(`M${left} ${yN + 16}H${end}`, 'green') +
+          name(end, yN + 16, 'PEN') +
+          source(yN + 16) +
+          load(yN + 16, yN + 16),
+      ),
+      panel(
+        'TN-S',
+        run(`M${left} ${yN}H${end}`, 'blue') +
+          run(`M${left} ${yPE}H${end}`, 'green') +
+          name(end, yN, 'N') +
+          name(end, yPE, 'PE') +
+          source(yN) +
+          path(`M30 ${yPE}H${left}`, 'f-line') +
+          dot(30, yPE) +
+          load(yN, yPE),
+      ),
+      panel(
+        'TN-C-S',
+        run(`M${split} ${yPE}V${yN}H${end}`, 'blue') +
+          run(`M${left} ${yPE}H${end}`, 'green') +
+          name(118, yPE, 'PEN') +
+          name(end, yN, 'N') +
+          name(end, yPE, 'PE') +
+          path(`M${split} ${yPE}V184`, 'f-line') +
+          ground(split, 184) +
+          circle(split, yPE, 7, 'f-dot') +
+          source(yPE) +
+          load(yN, yPE),
+      ),
+      panel(
+        'TT',
+        run(`M${left} ${yN}H${end}`, 'blue') + name(end, yN, 'N') + source(yN) + load(yN, null),
+      ),
+    ],
   };
 }
 
+/* A bath from the side, 1.3 units to a centimetre. */
 function bathroom(pl: boolean): Figure {
+  const floor = 336;
+  const top = floor - 225 * 1.3;
   return {
-    viewBox: '0 0 700 400',
+    viewBox: '0 0 420 384',
     label: pl
       ? 'Widok z boku na wannę. Strefa 0 to wnętrze wanny, strefa 1 sięga nad wanną do 225 cm od podłogi, strefa 2 to 60 cm obok, do tej samej wysokości. Dalej można montować gniazda.'
       : 'Side view of a bath. Zone 0 is inside the bath, zone 1 reaches 225 cm above the floor over the bath, zone 2 is the next 60 cm at the same height. Sockets may be placed beyond.',
     inner:
-      rect(60, 40, 260, 310, 'f-zone1') +
-      rect(320, 40, 110, 310, 'f-zone2') +
-      path('M60 20V350H680M60 20H680', 'f-wall') +
-      path('M70 262H310V330Q310 346 294 346H86Q70 346 70 330Z', 'f-tub') +
-      path('M84 276H296V322Q296 332 286 332H94Q84 332 84 322Z', 'f-zone0') +
-      path('M92 262V206h30v10', 'f-thick f-none') +
-      t(190, 309, pl ? 'strefa 0' : 'zone 0', 'f-strong') +
-      t(190, 130, pl ? 'strefa 1' : 'zone 1', 'f-big') +
-      t(190, 154, 'IPX4') +
-      t(375, 130, pl ? 'strefa 2' : 'zone 2', 'f-big') +
-      t(375, 154, 'IPX4') +
-      t(560, 130, pl ? 'poza strefami' : 'outside zones', 'f-big') +
-      t(560, 154, pl ? 'tu gniazda, z ochroną 30 mA' : 'sockets here, with 30 mA') +
-      rect(538, 262, 44, 44, 'f-plate', 5) +
-      circle(560, 284, 14, 'f-none f-line') +
-      circle(555, 285, 2.2, 'f-dot') +
-      circle(565, 285, 2.2, 'f-dot') +
-      path('M30 40V350M24 40h12M24 350h12', 'f-axis') +
-      `<text x="18" y="195" class="f-text" text-anchor="middle" transform="rotate(-90 18 195)">225 cm</text>` +
-      path('M320 370H430M320 364v12M430 364v12', 'f-axis') +
-      t(375, 392, '60 cm'),
+      rect(46, top, 190, floor - top, 'f-zone1') +
+      rect(236, top, 78, floor - top, 'f-zone2') +
+      path(`M46 20V${floor}H410M46 20H410`, 'f-wall') +
+      path('M56 262H226V318Q226 332 212 332H70Q56 332 56 318Z', 'f-tub') +
+      path('M68 274H214V310Q214 320 206 320H76Q68 320 68 310Z', 'f-zone0') +
+      path('M76 262V214h26v10', 'f-thick f-none') +
+      t(141, 303, pl ? 'strefa 0' : 'zone 0', 'f-strong') +
+      t(141, 126, pl ? 'strefa 1' : 'zone 1', 'f-big') +
+      t(141, 148, 'IPX4') +
+      t(275, 126, pl ? 'strefa 2' : 'zone 2', 'f-big') +
+      t(275, 148, 'IPX4') +
+      t(364, 126, pl ? 'dalej' : 'beyond', 'f-big') +
+      t(364, 148, pl ? 'gniazda' : 'sockets') +
+      t(364, 168, '30 mA') +
+      rect(342, 262, 44, 44, 'f-plate', 5) +
+      circle(364, 284, 14, 'f-none f-line') +
+      circle(359, 287, 2.2, 'f-dot') +
+      circle(369, 287, 2.2, 'f-dot') +
+      circle(364, 277, 2.2, 'f-dot') +
+      path(`M26 ${top}V${floor}M20 ${top}h12M20 ${floor}h12`, 'f-axis') +
+      `<text x="14" y="190" class="f-strong" text-anchor="middle" transform="rotate(-90 14 190)">225 cm</text>` +
+      path('M236 354H314M236 348v12M314 348v12', 'f-axis') +
+      t(275, 376, '60 cm', 'f-strong'),
   };
 }
 
-/* Symbols on a floor plan: a half circle for a socket, a crossed circle for a lamp. */
+/* The printed installation symbols on the plan, about 50 units across. */
+const onPlan = (type: PartType, x: number, y: number, turn = 0, cy = 70) =>
+  `<g transform="translate(${x} ${y}) rotate(${turn}) scale(0.38) translate(-70 ${-cy})">${SYMBOLS[type].plan!.inner}</g>`;
 /* The stem of a socket stands on the wall and its open side faces the room. */
-const planSocket = (x: number, y: number, turn = 0) =>
-  `<g transform="translate(${x} ${y}) rotate(${turn + 180}) translate(0 19)">${path('M-9 0A9 9 0 0 1 9 0M0 -9V-16M-7 -9.5H7', 'f-line f-none')}</g>`;
-const planLamp = (x: number, y: number) =>
-  circle(x, y, 11, 'f-none f-line') +
-  path(`M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16`, 'f-line');
-const planSwitch = (x: number, y: number, turn = 0) =>
-  `<g transform="translate(${x} ${y}) rotate(${turn})">${circle(0, 0, 4, 'f-dot')}${path('M0 0L12 -16L18 -11', 'f-line f-none')}</g>`;
+const planSocket = (x: number, y: number, turn = 0) => onPlan('socket', x, y, turn + 180, 22);
+const planLamp = (x: number, y: number) => onPlan('lamp', x, y);
+const planSwitch = (x: number, y: number, turn = 0) => onPlan('switch1', x, y, turn, 84);
+const planTwoWay = (x: number, y: number, turn = 0) => onPlan('switchTwoWay', x, y, turn);
 
 export const ROOMS = ['kitchen', 'hall', 'bathroom', 'living', 'child'] as const;
 export type Room = (typeof ROOMS)[number];
@@ -298,11 +333,11 @@ const ROOM_SHAPES: Record<
 
 /* Where each name stands clear of doors, switches and furniture. */
 const ROOM_NAMES: Record<Room, [number, number]> = {
-  kitchen: [38, 74],
-  bathroom: [306, 47],
-  child: [488, 74],
-  living: [170, 252],
-  hall: [408, 296],
+  kitchen: [76, 104],
+  bathroom: [296, 62],
+  child: [488, 66],
+  living: [92, 296],
+  hall: [430, 306],
 };
 
 /* The flat. With links each room is a link to its section of the rooms page. */
@@ -315,7 +350,7 @@ export function flat(lang: Lang, href?: (room: Room) => string): Figure {
     const inner =
       rect(x, y, w, h, 'f-room') +
       (id === 'hall' ? rect(350, 200, 120, 61, 'f-room') : '') +
-      t(left, base, name, 'f-big', 'start');
+      t(left, base, name, 'f-big f-room-name', 'start');
     return href ? `<a href="${href(id)}" class="f-room-link">${inner}</a>` : inner;
   }).join('');
   const walls = path(
@@ -335,32 +370,32 @@ export function flat(lang: Lang, href?: (room: Room) => string): Figure {
     path('M628 40h80v130h-80zM628 78h80', 'f-door') +
     path('M40 390h170v54H40zM40 408h170', 'f-door');
   const installation =
-    planLamp(150, 130) +
-    planLamp(330, 90) +
-    planLamp(570, 150) +
-    planLamp(190, 320) +
-    planLamp(540, 340) +
-    planSocket(120, 21, 180) +
-    planSocket(140, 21, 180) +
-    planSocket(21, 120, 90) +
-    planSocket(290, 21, 180) +
-    planSocket(610, 21, 180) +
-    planSocket(719, 200, -90) +
-    planSocket(21, 300, 90) +
-    planSocket(21, 340, 90) +
-    planSocket(250, 459) +
-    planSocket(280, 459) +
-    planSwitch(136, 208, 90) +
-    planSwitch(268, 120, -60) +
-    planSwitch(488, 246) +
-    planSwitch(362, 306) +
-    planSwitch(650, 444) +
-    planSwitch(362, 408, 60) +
-    rect(690, 300, 24, 78, 'f-plate', 2) +
-    path('M690 326h24M690 352h24', 'f-axis') +
-    circle(536, 474, 6, 'f-plate');
+    planLamp(150, 150) +
+    planLamp(330, 104) +
+    planLamp(560, 150) +
+    planLamp(190, 344) +
+    planLamp(560, 366) +
+    planSocket(90, 24, 180) +
+    planSocket(130, 24, 180) +
+    planSocket(24, 140, 90) +
+    planSocket(440, 24, 180) +
+    planSocket(600, 24, 180) +
+    planSocket(716, 200, -90) +
+    planSocket(24, 300, 90) +
+    planSocket(24, 346, 90) +
+    planSocket(250, 456) +
+    planSocket(292, 456) +
+    planSwitch(140, 222, 60) +
+    planSwitch(262, 108, -70) +
+    planSwitch(484, 240, 0) +
+    planSwitch(364, 306, 30) +
+    planTwoWay(376, 420, 20) +
+    planTwoWay(674, 440, 20) +
+    rect(686, 290, 30, 80, 'f-plate', 2) +
+    path('M686 317h30M686 343h30', 'f-axis') +
+    onPlan('push', 528, 474);
   return {
-    viewBox: '0 0 740 490',
+    viewBox: '8 8 724 486',
     label: pl
       ? 'Plan mieszkania: kuchnia, łazienka, pokój dziecka, salon i przedpokój z rozdzielnicą przy drzwiach oraz symbolami gniazd, lamp i łączników.'
       : 'Plan of a flat: kitchen, bathroom, child’s room, living room and hall with the consumer unit by the door and symbols of sockets, lamps and switches.',
@@ -375,7 +410,17 @@ const FIGURES: Record<FigureId, (pl: boolean, lang: Lang) => Figure> = {
   curves,
   earthing,
   bathroom,
+  socketFront,
+  socketTnc,
+  meterChain,
+  spdPlaces,
+  spdLeads,
+  mounting,
+  trench,
+  phaseLamps,
   plan: (_, lang) => flat(lang),
 };
+
+export const FIGURE_IDS = Object.keys(FIGURES) as FigureId[];
 
 export const figure = (id: FigureId, lang: Lang): Figure => FIGURES[id](lang === 'pl', lang);

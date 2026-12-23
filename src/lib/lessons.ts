@@ -193,11 +193,11 @@ const thickEnough = (id: string, loads: string[], mm2: number) =>
     (circuit) => {
       const passable = new Set(
         circuit.parts
-          .filter((part) => loads.includes(part.id) || part.type.startsWith('joint'))
+          .filter((part) => loads.includes(part.id) || part.type === 'joint')
           .map((part) => part.id),
       );
       const joints = new Set(
-        circuit.parts.filter((part) => part.type.startsWith('joint')).map((part) => part.id),
+        circuit.parts.filter((part) => part.type === 'joint').map((part) => part.id),
       );
       const touches = (wire: Wire, point: string) =>
         [wire.a, wire.b].some(
@@ -422,9 +422,9 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
       ['X1', 'supply1', 40, 40],
       ['F1', 'mcb', 40, 200, { curve: 'B', rating: 10 }],
       ['S1', 'switch1', 40, 400],
-      ['Z1', 'joint3', 250, 60],
-      ['Z2', 'joint3', 410, 60],
-      ['Z3', 'joint3', 570, 60],
+      ['Z1', 'joint', 250, 60],
+      ['Z2', 'joint', 410, 60],
+      ['Z3', 'joint', 570, 60],
       ['E1', 'lamp', 270, 290],
       ['E2', 'lamp', 490, 290],
     ]),

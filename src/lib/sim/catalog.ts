@@ -65,6 +65,11 @@ const breakerParams = (rating: number): Record<string, ParamSpec> => ({
 const busTerminals = (role: TerminalRole, mark: string) =>
   [1, 2, 3, 4, 5, 6].map((n) => t(String(n), mark, 20 + (n - 1) * 40, 40, 'down', role));
 
+const jointTerminals = (ways: number) =>
+  Array.from({ length: ways }, (_, i) =>
+    t(String(i + 1), String(i + 1), 20 + i * 40, 50, 'down', 'switched'),
+  );
+
 export const CATALOG: Record<PartType, PartSpec> = {
   supply1: {
     group: 'supply',
@@ -172,6 +177,47 @@ export const CATALOG: Record<PartType, PartSpec> = {
     ],
     params: {},
   },
+  meter: {
+    group: 'supply',
+    prefix: 'P',
+    w: 180,
+    h: 130,
+    din: true,
+    terminals: [
+      up('li', 'L', 30, 'line'),
+      up('ni', 'N', 150, 'neutral'),
+      bottom130('lo', "L'", 30, 'line'),
+      bottom130('no', "N'", 150, 'neutral'),
+    ],
+    params: {},
+  },
+  spd: {
+    group: 'protection',
+    prefix: 'F',
+    w: 120,
+    h: 130,
+    din: true,
+    terminals: [
+      up('L', 'L', 30, 'line'),
+      up('N', 'N', 90, 'neutral'),
+      bottom130('PE', 'PE', 60, 'earth'),
+    ],
+    params: {},
+  },
+  phaseLamps: {
+    group: 'automation',
+    prefix: 'H',
+    w: 180,
+    h: 130,
+    din: true,
+    terminals: [
+      up('L1', 'L1', 30, 'line'),
+      up('L2', 'L2', 90, 'line'),
+      up('L3', 'L3', 150, 'line'),
+      bottom130('N', 'N', 90, 'neutral'),
+    ],
+    params: {},
+  },
   busN: {
     group: 'joining',
     prefix: 'N',
@@ -196,25 +242,13 @@ export const CATALOG: Record<PartType, PartSpec> = {
     terminals: [],
     params: {},
   },
-  joint3: {
+  joint: {
     group: 'joining',
     prefix: 'Z',
     w: 120,
     h: 50,
-    terminals: [1, 2, 3].map((n) =>
-      t(String(n), String(n), 20 + (n - 1) * 40, 50, 'down', 'switched'),
-    ),
-    params: {},
-  },
-  joint5: {
-    group: 'joining',
-    prefix: 'Z',
-    w: 200,
-    h: 50,
-    terminals: [1, 2, 3, 4, 5].map((n) =>
-      t(String(n), String(n), 20 + (n - 1) * 40, 50, 'down', 'switched'),
-    ),
-    params: {},
+    terminals: jointTerminals(3),
+    params: { ways: { default: 3, options: [2, 3, 4, 5, 8] } },
   },
   switch1: {
     group: 'switching',
@@ -470,6 +504,20 @@ export const CATALOG: Record<PartType, PartSpec> = {
   },
 };
 
+/*
+ * The size and terminals of one part. All parts of a type are alike except
+ * the connector, whose width and terminals follow its number of ways.
+ */
+const JOINTS = new Map<number, PartSpec>();
+export function specOf(part: Pick<Part, 'type' | 'params'>): PartSpec {
+  const spec = CATALOG[part.type];
+  const ways = Number(part.params.ways);
+  if (part.type !== 'joint' || !ways || ways === spec.terminals.length) return spec;
+  if (!JOINTS.has(ways))
+    JOINTS.set(ways, { ...spec, w: ways * 40, terminals: jointTerminals(ways) });
+  return JOINTS.get(ways)!;
+}
+
 export const PART_TYPES = Object.keys(CATALOG) as PartType[];
 
 export const GROUPS: Group[] = [
@@ -513,5 +561,5 @@ export function splitRef(ref: string): [part: string, terminal: string] {
 }
 
 export function terminalOf(part: Part, id: string): Terminal | undefined {
-  return CATALOG[part.type].terminals.find((terminal) => terminal.id === id);
+  return specOf(part).terminals.find((terminal) => terminal.id === id);
 }

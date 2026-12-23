@@ -6,6 +6,7 @@
  */
 import { ARTICLES, AUTHOR, EXTRA, type Lang, link, REPO } from '../lib/site';
 import { texts } from '../lib/i18n';
+import Reviewer from './Reviewer.astro';
 
 interface Props {
   lang: Lang;
@@ -56,6 +57,7 @@ const t = texts(lang);
     <p>
       <a href={AUTHOR}>{t.footer.author}</a>
     </p>
+    <Reviewer lang={lang} line />
     <p>{t.footer.licence}</p>
   </div>
 </footer>

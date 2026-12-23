@@ -5,8 +5,10 @@
  * of each part.
  */
 import PageHead from '../../../components/PageHead.astro';
+import PartSymbols from '../../../components/PartSymbols.astro';
 import PartCard from '../../../components/PartCard.astro';
 import Layout from '../../../layouts/Layout.astro';
+import { SOURCES } from '../../../lib/content/sources';
 import { texts } from '../../../lib/i18n';
 import { CATALOG, GROUPS, PART_TYPES } from '../../../lib/sim';
 import { at, langPaths, partPath, pathOf } from '../../../lib/site';
@@ -45,6 +47,11 @@ const page = t.pages.symbols;
           </a>
         </li>
       ))}
+      <li>
+        <a class="btn chip" href="#table">
+          {t.symbols.table}
+        </a>
+      </li>
     </ul>
   </PageHead>
   <div class="shell">
@@ -68,6 +75,14 @@ const page = t.pages.symbols;
         </ul>
       </section>
     ))}
+    <section class="table">
+      <h2 id="table">{t.symbols.table}</h2>
+      <p>{t.symbols.tableText}</p>
+      <PartSymbols lang={lang} types={PART_TYPES.filter((type) => type !== 'rail')} named />
+      <p class="soft small">
+        {t.symbols.stateNote} <a href={SOURCES.symbols.url}>{SOURCES.symbols.title[lang]}</a>.
+      </p>
+    </section>
   </div>
 </Layout>
 

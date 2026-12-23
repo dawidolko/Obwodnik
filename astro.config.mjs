@@ -12,6 +12,15 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   output: 'static',
   trailingSlash: 'always',
+  /* The two connectors became one part; links to their old pages still lead there. */
+  redirects: Object.fromEntries(
+    ['', '/en'].flatMap((lang) =>
+      ['joint3', 'joint5'].map((old) => [
+        `${lang}/symbols/${old}`,
+        `${(process.env.BASE_PATH ?? '').replace(/\/$/, '')}${lang}/symbols/joint/`,
+      ]),
+    ),
+  ),
   build: { format: 'directory', inlineStylesheets: 'never' },
   security: {
     csp: {
