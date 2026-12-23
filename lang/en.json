@@ -172,7 +172,7 @@
     "meter": {
       "name": "Tester",
       "title": "Installation tester: practise measurements | Obwodnik",
-      "description": "Measure PE continuity, insulation, the fault loop and a residual-current device on a circuit with a hidden fault. A report to print and twelve cases.",
+      "description": "Measure PE continuity, insulation, the fault loop and a residual-current device on a circuit with a hidden fault. A report to print and fourteen cases.",
       "h1": "Measuring an installation with a virtual tester"
     },
     "exam": {
@@ -845,9 +845,6 @@
     "lessonsTitle": "{n} tasks on eleven paths",
     "lessonsText": "From a battery and an LED to reversing a motor and judging a report. Stars are kept in your browser.",
     "lessonsAll": "See all tasks",
-    "planTitle": "What is in the walls of a flat",
-    "planText": "Choose a room. You will see which circuits it needs, where the zones of a bathroom are and how high the bell push is.",
-    "planLabel": "Plan of a flat with the installation marked",
     "knowledgeTitle": "Before you reach for a wire",
     "knowledgeText": "Thirteen chapters, from voltage to cables in the ground. Numbers and rules come with their source.",
     "toolsTitle": "Work it out and look it up",
@@ -861,13 +858,31 @@
     "toLessonsShort": "Start the first task",
     "puzzleTitle": "One wire is missing",
     "puzzleText": "Tap terminal ↓ of switch S1, then terminal L of lamp E1. If you join them well, the lamp lights up.",
-    "h1": "Turn it, name it, wire it.",
-    "lead": "Look at the devices from the consumer unit and the wall from every side, see which wire goes into which terminal, then join the circuit on the screen.",
+    "h1": "Design the wiring, then switch it on.",
+    "lead": "Place sockets and lamps on a plan, divide them into circuits and see the finished consumer unit. Then wire circuits on the bench and find faults with a meter.",
     "devices": "Choose a device",
     "devicePage": "Description and wiring",
     "boardTitle": "This is what a real consumer unit looks like",
     "boardText": "A photograph from a Polish home. Point at a device in the picture or in the list to see what it is and what it is for.",
-    "boardAlt": "An open domestic consumer unit: three rows of devices on rails, bars with blue and with green and yellow wires."
+    "boardAlt": "An open domestic consumer unit: three rows of devices on rails, bars with blue and with green and yellow wires.",
+    "toProject": "Design a flat",
+    "turnTitle": "Turn it, name it, wire it",
+    "turnText": "Devices from the consumer unit and from the wall, seen from every side, next to a photograph of the real thing.",
+    "flat": {
+      "label": "Plan of a studio flat under voltage",
+      "light": "Light",
+      "tip": "Tap a room to switch its light. Add heaters and see when the breaker trips.",
+      "heaters": "2200 W heaters in the room",
+      "less": "Unplug a heater",
+      "more": "Plug in a heater",
+      "breakers": "Breakers in the consumer unit",
+      "draws": "{device}: {amps} flows.",
+      "tripped": "Overload: {amps} in one circuit, so {device} tripped. Unplug a heater and switch it on again.",
+      "cut": "{device} is off, this circuit has no voltage.",
+      "on": "the light is on",
+      "off": "the light is off",
+      "total": "Total"
+    }
   },
   "knowledge": {
     "intro": "Thirteen chapters, from voltage to measurements and faults. Each has drawings, symbols and sources.",
@@ -883,7 +898,7 @@
     "photos": "What it really looks like"
   },
   "symbols": {
-    "intro": "Thirty-seven parts of a home installation and of battery circuits. On the page of a part: a model to turn, both symbols, terminals, wiring, checking and photographs.",
+    "intro": "Thirty-eight parts of a home installation and of battery circuits. On the page of a part: a model to turn, both symbols, terminals, wiring, checking and photographs.",
     "looks": "on the bench",
     "symbol": "in the diagram of the bench",
     "terminals": "Terminals",
@@ -1459,7 +1474,7 @@
     "date": "Date",
     "by": "Made by",
     "training": "A report from an exercise in a simulation. It is not a handover document.",
-    "cases": "Twelve cases in order",
+    "cases": "Fourteen cases in order",
     "casesText": "Each has a situation, three hints and a question about the verdict. The easiest come first.",
     "result": "The installation {state}",
     "fit": "is fit for use",

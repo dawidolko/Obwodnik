@@ -1,13 +1,14 @@
 ---
 /*
- * The home page: a device to turn with photographs of the real ones, a real
+ * The home page: a flat under voltage to play with, a real
  * consumer unit with every device named, a circuit with one wire missing, the
- * tasks as a circuit schedule, a plan of a flat, the chapters and the
+ * tasks as a circuit schedule, the devices to turn, the chapters and the
  * reference pages, and a plain word about real installations.
  */
 import Chapters from '../../components/Chapters.astro';
 import Hero from '../../components/bench/Hero.svelte';
 import Showcase from '../../components/model/Showcase.svelte';
+import FlatHero from '../../components/project/FlatHero.svelte';
 import PartCard from '../../components/PartCard.astro';
 import RealBoard from '../../components/RealBoard.astro';
 import Reviewer from '../../components/Reviewer.astro';
@@ -18,7 +19,6 @@ import Layout from '../../layouts/Layout.astro';
 import { SHOTS } from '../../lib/content/photos';
 import { benchTexts } from '../../lib/describe';
 import { deviceOf } from '../../lib/device';
-import { flat } from '../../lib/draw/figures';
 import { fill, texts } from '../../lib/i18n';
 import { TASKS } from '../../lib/tasks';
 import { PART_TYPES, type PartType } from '../../lib/sim';
@@ -28,7 +28,6 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = texts(lang);
 const page = t.pages.home;
-const plan = flat(lang, (room) => `${link(lang, 'rooms')}#${room}`);
 const shown: PartType[] = [
   'mcb',
   'rcd2',
@@ -89,21 +88,15 @@ const reference = ['calculators', 'symbols', 'glossary'] as const;
         <h1>{t.home.h1}</h1>
         <p class="lead">{t.home.lead}</p>
         <p class="go">
-          <a class="btn btn-main btn-large" href={link(lang, 'lessons')}>
-            {t.home.toLessons}
+          <a class="btn btn-main btn-large" href={link(lang, 'project')}>
+            {t.home.toProject}
           </a>
-          <a class="btn btn-large" href={link(lang, 'bench')}>
-            {t.home.toBench}
+          <a class="btn btn-large" href={link(lang, 'lessons')}>
+            {t.home.toLessons}
           </a>
         </p>
       </div>
-      <Showcase
-        client:load
-        exhibits={exhibits}
-        t={t.model}
-        words={{ devices: t.home.devices, devicePage: t.home.devicePage }}
-        authors={`${link(lang, 'sources')}#photos`}
-      />
+      <FlatHero client:load lang={lang} names={t.project.names} t={t.home.flat} />
     </div>
   </section>
 
@@ -137,6 +130,22 @@ const reference = ['calculators', 'symbols', 'glossary'] as const;
 
   <Reviewer lang={lang} home />
 
+  <section class="band turn">
+    <div class="shell">
+      <div class="words">
+        <h2>{t.home.turnTitle}</h2>
+        <p class="lead">{t.home.turnText}</p>
+      </div>
+      <Showcase
+        client:visible
+        exhibits={exhibits}
+        t={t.model}
+        words={{ devices: t.home.devices, devicePage: t.home.devicePage }}
+        authors={`${link(lang, 'sources')}#photos`}
+      />
+    </div>
+  </section>
+
   <section class="shell part">
     <div class="intro">
       <h2>{t.home.partsTitle}</h2>
@@ -152,14 +161,6 @@ const reference = ['calculators', 'symbols', 'glossary'] as const;
         {fill(t.home.partsAll, { n: PART_TYPES.length })}
       </a>
     </p>
-  </section>
-
-  <section class="shell part plan">
-    <div class="intro">
-      <h2>{t.home.planTitle}</h2>
-      <p>{t.home.planText}</p>
-    </div>
-    <svg viewBox={plan.viewBox} role="group" aria-label={t.home.planLabel} set:html={plan.inner} />
   </section>
 
   <section class="shell part">
@@ -248,6 +249,14 @@ const reference = ['calculators', 'symbols', 'glossary'] as const;
     display: grid;
     gap: 1.6rem;
   }
+  .turn {
+    margin-top: 4.5rem;
+    padding-block: 2.6rem 1.6rem;
+  }
+  .turn > .shell {
+    display: grid;
+    gap: 1rem 2rem;
+  }
   .go {
     display: flex;
     flex-wrap: wrap;
@@ -276,11 +285,6 @@ const reference = ['calculators', 'symbols', 'glossary'] as const;
   .all {
     margin-top: 1.4rem;
   }
-  .plan svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
   .two {
     display: grid;
     gap: 1.1rem;
@@ -292,13 +296,13 @@ const reference = ['calculators', 'symbols', 'glossary'] as const;
     max-width: none;
   }
   @media (min-width: 64rem) {
-    .part:not(.plan) > .intro {
+    .part > .intro {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 0.4rem 2.8rem;
       align-items: end;
     }
-    .part:not(.plan) > .intro h2 {
+    .part > .intro h2 {
       font-size: 2rem;
       line-height: 1.15;
     }
@@ -306,16 +310,14 @@ const reference = ['calculators', 'symbols', 'glossary'] as const;
       grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
       align-items: center;
     }
+    .turn > .shell {
+      grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+      align-items: center;
+    }
     .puzzle > .shell {
       grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
       align-items: center;
       gap: 2.8rem;
-    }
-    .plan {
-      display: grid;
-      grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
-      gap: 2.8rem;
-      align-items: center;
     }
     .two {
       grid-template-columns: 1fr 1fr;

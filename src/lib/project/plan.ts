@@ -84,8 +84,11 @@ export function nameSpots(project: Project, size = 1): Map<string, { x: number; 
     const h = 20 * size;
     const middle = { x: room.x + room.w / 2, y: room.y + room.h / 2 };
     let best = { ...middle, cost: Infinity };
-    for (let x = room.x + w + 12; x <= room.x + room.w - w - 12; x += 10)
-      for (let y = room.y + h + 10; y <= room.y + room.h - h - 10; y += 10) {
+    /* A room narrower than its name still gets the best height in the middle. */
+    const reach = Math.max(room.w / 2 - w - 12, 0);
+    const rise = Math.max(room.h / 2 - h - 10, 0);
+    for (let x = middle.x - reach; x <= middle.x + reach; x += 10)
+      for (let y = middle.y - rise; y <= middle.y + rise; y += 10) {
         const hits = taken.filter(
           (item) => Math.abs(item.x - x) < item.w + w && Math.abs(item.y - y) < item.h + h,
         ).length;

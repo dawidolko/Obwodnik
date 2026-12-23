@@ -172,7 +172,7 @@
     "meter": {
       "name": "Miernik",
       "title": "Miernik instalacji: ćwiczenia z pomiarów | Obwodnik",
-      "description": "Zmierz ciągłość PE, izolację, pętlę zwarcia i różnicówkę na obwodzie z ukrytą usterką. Protokół do druku i dwanaście przypadków do rozwiązania.",
+      "description": "Zmierz ciągłość PE, izolację, pętlę zwarcia i różnicówkę na obwodzie z ukrytą usterką. Protokół do druku i czternaście przypadków do rozwiązania.",
       "h1": "Pomiary instalacji wirtualnym miernikiem"
     },
     "exam": {
@@ -845,9 +845,6 @@
     "lessonsTitle": "{n} zadań w jedenastu ścieżkach",
     "lessonsText": "Od baterii i diody do nawrotu silnika i oceny protokołu. Gwiazdki zapisują się w Twojej przeglądarce.",
     "lessonsAll": "Zobacz wszystkie zadania",
-    "planTitle": "Co jest w ścianach mieszkania",
-    "planText": "Wybierz pomieszczenie. Zobaczysz, jakich obwodów wymaga, gdzie są strefy w łazience i na jakiej wysokości jest przycisk dzwonka.",
-    "planLabel": "Plan mieszkania z zaznaczoną instalacją",
     "knowledgeTitle": "Zanim sięgniesz po przewód",
     "knowledgeText": "Trzynaście rozdziałów: od napięcia po kable w ziemi. Przy liczbach i przepisach stoi źródło.",
     "toolsTitle": "Policz i sprawdź",
@@ -861,13 +858,31 @@
     "toLessonsShort": "Zacznij pierwsze zadanie",
     "puzzleTitle": "Brakuje jednego przewodu",
     "puzzleText": "Dotknij zacisku ↓ przy łączniku S1, potem zacisku L przy lampie E1. Jeśli dobrze połączysz, lampa zaświeci.",
-    "h1": "Obróć, rozpoznaj, podłącz.",
-    "lead": "Obejrzyj z każdej strony aparaty z rozdzielnicy i ze ściany, sprawdź, który przewód wchodzi do którego zacisku, a potem połącz obwód na ekranie.",
+    "h1": "Zaprojektuj instalację i włącz prąd.",
+    "lead": "Rozstaw gniazda i lampy na planie, podziel je na obwody i zobacz gotową rozdzielnicę. Potem połącz obwody na stole i znajdź usterki miernikiem.",
     "devices": "Wybierz aparat",
     "devicePage": "Opis i podłączenie",
     "boardTitle": "Tak wygląda prawdziwa rozdzielnica",
     "boardText": "Zdjęcie z polskiego domu. Wskaż aparat na zdjęciu albo na liście, żeby zobaczyć, co to jest i do czego służy.",
-    "boardAlt": "Otwarta rozdzielnica domowa: trzy rzędy aparatów na szynach, listwy z przewodami niebieskimi i żółto-zielonymi."
+    "boardAlt": "Otwarta rozdzielnica domowa: trzy rzędy aparatów na szynach, listwy z przewodami niebieskimi i żółto-zielonymi.",
+    "toProject": "Zaprojektuj mieszkanie",
+    "turnTitle": "Obróć, rozpoznaj, podłącz",
+    "turnText": "Aparaty z rozdzielnicy i ze ściany z każdej strony, obok zdjęcie prawdziwego urządzenia.",
+    "flat": {
+      "label": "Plan kawalerki pod napięciem",
+      "light": "Światło",
+      "tip": "Dotknij pokoju, żeby zapalić światło. Dołóż grzejniki i patrz, kiedy wyłącznik opadnie.",
+      "heaters": "Grzejniki 2200 W w pokoju",
+      "less": "Odłącz grzejnik",
+      "more": "Dołącz grzejnik",
+      "breakers": "Wyłączniki w rozdzielnicy",
+      "draws": "{device}: płynie {amps}.",
+      "tripped": "Przeciążenie: {amps} w jednym obwodzie, więc {device} wyłączył. Odłącz grzejnik i załącz go ponownie.",
+      "cut": "{device} jest wyłączony, w tym obwodzie nie ma napięcia.",
+      "on": "światło świeci",
+      "off": "światło zgaszone",
+      "total": "Razem"
+    }
   },
   "knowledge": {
     "intro": "Trzynaście rozdziałów, od napięcia po pomiary i usterki. Każdy ma rysunki, symbole i źródła.",
@@ -883,7 +898,7 @@
     "photos": "Tak to wygląda naprawdę"
   },
   "symbols": {
-    "intro": "Trzydzieści siedem części domowej instalacji i układów na baterię. Na karcie części: model do obracania, oba symbole, zaciski, sposób łączenia, sprawdzanie i zdjęcia.",
+    "intro": "Trzydzieści osiem części domowej instalacji i układów na baterię. Na karcie części: model do obracania, oba symbole, zaciski, sposób łączenia, sprawdzanie i zdjęcia.",
     "looks": "na stole",
     "symbol": "na schemacie stołu",
     "terminals": "Zaciski",
@@ -1459,7 +1474,7 @@
     "date": "Data",
     "by": "Wykonał",
     "training": "Protokół z ćwiczenia w symulacji. Nie jest dokumentem odbioru instalacji.",
-    "cases": "Dwanaście przypadków po kolei",
+    "cases": "Czternaście przypadków po kolei",
     "casesText": "Każdy ma opis sytuacji, trzy wskazówki i pytanie o ocenę. Od najprostszych.",
     "result": "Instalacja {state}",
     "fit": "nadaje się do użytku",
