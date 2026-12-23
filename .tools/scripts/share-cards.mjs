@@ -1,8 +1,9 @@
 /*
- * Draws the sharing picture of every part and every chapter, 1200 by 630, in
- * both languages, into public/og: a part with its model and its two printed
- * symbols, a chapter with its main drawing. Run it after a change to a model,
- * a symbol, a drawing or a name. CHROME may name another browser.
+ * Draws the sharing picture of every part, chapter, guide and tool, 1200 by
+ * 630, in both languages, into public/og: a part with its model and its two
+ * printed symbols, a chapter with its main drawing, a guide and a practice
+ * page with their circuit, the flat project with a plan. Run it after a change
+ * to a model, a symbol, a drawing or a name. CHROME may name another browser.
  *
  *   npm run share:cards
  */
@@ -11,7 +12,11 @@ import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { figure } from '../../src/lib/draw/figures.ts';
 import { SYMBOLS } from '../../src/lib/draw/standard.ts';
-import { PART_TYPES } from '../../src/lib/sim/index.ts';
+import { sceneMarkup } from '../../src/lib/draw/scene.ts';
+import { lessonById, solvedCircuit } from '../../src/lib/lessons.ts';
+import { planPaper } from '../../src/lib/project/papers.ts';
+import { preset } from '../../src/lib/project/plan.ts';
+import { PART_TYPES, simulate } from '../../src/lib/sim/index.ts';
 
 const DRAWINGS = {
   basics: 'waves',
@@ -27,6 +32,16 @@ const DRAWINGS = {
   measurements: 'curves',
   faults: 'socketTnc',
   tools: 'socketFront',
+};
+const CIRCUITS = {
+  'socket-wiring': 'socket',
+  'two-way-switch-diagram': 'twoWay',
+  'rcd-wiring': 'residual',
+  'consumer-unit-diagram': 'spdBoard',
+  'sockets-per-circuit': 'socketRow',
+  'cable-size-calculator': 'overload',
+  meter: 'smallBoard',
+  exam: 'examStairs',
 };
 const slug = (type) => type.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 const css = (name) => readFileSync(`src/styles/${name}.css`, 'utf8');
@@ -46,7 +61,7 @@ const escape = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const svg = ({ viewBox, inner }) => `<svg viewBox="${viewBox}">${inner}</svg>`;
 
 const page = (title, text, stage, kind) => `<!doctype html><meta charset="utf-8"><style>
-${fonts}${tokens}${css('figures')}
+${fonts}${tokens}${css('figures')}${css('drawing')}${css('project')}
 *{box-sizing:border-box;margin:0}
 body{width:1200px;height:630px;display:grid;grid-template-columns:510px 1fr;gap:40px;padding:56px 56px 78px 64px;background:var(--band);color:var(--on-band);font-family:Onest;overflow:hidden}
 .name{display:flex;align-items:center;gap:12px;font:700 27px Unbounded}
@@ -78,6 +93,14 @@ const chapterStage = (id, lang) => {
   return shown.map(svg).join('');
 };
 
+/* The first sentence of a description says enough beside a picture. */
+const first = (text) => text.split(/(?<=[.?]) /)[0];
+const circuitStage = (id) => {
+  const circuit = solvedCircuit(lessonById(CIRCUITS[id]));
+  const { box, inner } = sceneMarkup(circuit, simulate(circuit), { view: 'picture', margin: 20 });
+  return svg({ viewBox: `${box.x} ${box.y} ${box.w} ${box.h}`, inner });
+};
+
 mkdirSync('public/og', { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
 const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
@@ -93,6 +116,19 @@ for (const lang of ['pl', 'en']) {
       id,
       page(t.pages[id].name, t.articleBlurbs[id], chapterStage(id, lang), 'chapter'),
     ]),
+    ...Object.keys(CIRCUITS).map((id) => [
+      id,
+      page(t.pages[id].h1, first(t.pages[id].description), circuitStage(id), 'chapter'),
+    ]),
+    [
+      'project',
+      page(
+        t.pages.project.h1,
+        first(t.pages.project.description),
+        planPaper(preset('flat2', lang), lang),
+        'chapter',
+      ),
+    ],
   ];
   for (const [name, html] of cards) {
     await tab.setContent(html, { waitUntil: 'load' });
