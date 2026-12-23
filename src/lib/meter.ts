@@ -6,6 +6,7 @@
  * the insulation, a residual-current device that is too slow.
  */
 import { network, simulate, type Circuit, type SimState } from './sim/index.ts';
+import { buildNets, everyContact, supplyTerminals } from './sim/nets.ts';
 import { type Branch, GROUND, solve } from './sim/solver.ts';
 
 export type Dial = 'volts' | 'continuity' | 'insulation' | 'loop' | 'rcd';
@@ -62,14 +63,18 @@ function voltsBetween(branches: Branch[], a: string, b: string): number {
   return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 }
 
-/* A test voltage of 1 V behind 1 ohm. The scale keeps megohms far below the solver's own leak. */
-function ohmsBetween(branches: Branch[], a: string, b: string): number {
+/*
+ * A test voltage of 1 V behind 1 ohm. The scale keeps megohms far below the
+ * solver's own leak. With the supply in the circuit the ground is the star
+ * point of the transformer, so the second lead must not be tied to it.
+ */
+function ohmsBetween(branches: Branch[], a: string, b: string, grounded = false): number {
   if (a === b) return 0;
   const scale = 1e-3;
   const volts = solve([
     ...branches.map((branch) => ({ ...branch, ohms: branch.ohms * scale })),
     { a, b, ohms: 1, emf: [1, 0, 0] },
-    { a: b, b: GROUND, ohms: 1e-6 },
+    { a: b, b: GROUND, ohms: grounded ? 1e9 : 1e-6 },
   ]);
   const v = volts.get(a)![0] - volts.get(b)![0];
   return v / Math.max(1 - v, 1e-15) / scale;
@@ -94,13 +99,13 @@ export function measure(
     return { dial, value, over: value > INSULATION_TOP };
   }
   if (live() < 100) return { dial, value: 0, over: false, dead: true };
-  if (dial === 'loop')
-    return {
-      dial,
-      value: ohmsBetween(branchesOf(circuit, state, fault, 'still', false), a, b),
-      over: false,
-    };
-  const device = circuit.parts.some((part) => part.type.startsWith('rcd'));
+  const loop = ohmsBetween(branchesOf(circuit, state, fault, 'still', false), a, b, true);
+  if (dial === 'loop') return { dial, value: loop, over: loop > CONTINUITY_TOP };
+  /* The test current must leave through PE: between L and N it comes back and nothing trips. */
+  const { earths } = supplyTerminals(circuit);
+  const nets = buildNets(circuit, everyContact);
+  const toEarth = nets.has(a, earths) !== nets.has(b, earths) && loop < CONTINUITY_TOP;
+  const device = toEarth && circuit.parts.some((part) => part.type.startsWith('rcd'));
   const { ms, ma } = fault.rcd ?? HEALTHY;
   return { dial, value: device ? ms : 0, ma: device ? ma : undefined, over: !device || ms > 300 };
 }
@@ -124,7 +129,7 @@ export function readingText(reading: MeterReading, lang: string): string {
   if (dial === 'continuity') return over ? 'OL' : `${digits(value, lang)} Ω`;
   if (dial === 'insulation')
     return over ? '> 500 MΩ' : value < 1000 ? '0 MΩ' : `${digits(value / 1e6, lang)} MΩ`;
-  if (dial === 'loop') return `${digits(value, lang)} Ω`;
+  if (dial === 'loop') return over ? 'OL' : `${digits(value, lang)} Ω`;
   if (ma === undefined || over) return lang === 'pl' ? 'nie wyłącza' : 'does not trip';
   return `${digits(ma, lang)} mA, ${digits(value, lang)} ms`;
 }

@@ -7,7 +7,15 @@
 <script lang="ts">
   import { sceneMarkup } from '../../lib/draw/scene.ts';
   import type { Texts } from '../../lib/i18n.ts';
-  import { type Dial, type HiddenFault, measure, readingText, stateWith } from '../../lib/meter.ts';
+  import type { Snippet } from 'svelte';
+  import {
+    type Dial,
+    type HiddenFault,
+    measure,
+    type MeterReading,
+    readingText,
+    stateWith,
+  } from '../../lib/meter.ts';
   import type { Lang } from '../../lib/site.ts';
   import { type Circuit, simulate, specOf } from '../../lib/sim/index.ts';
 
@@ -18,9 +26,11 @@
     dials: Dial[];
     lang: Lang;
     t: Texts['meterUi'];
-    onread?: (dial: Dial, a: string, b: string, text: string) => void;
+    onread?: (reading: MeterReading, a: string, b: string) => void;
+    /* What the page puts under the controls of the meter. */
+    children?: Snippet;
   }
-  let { circuit, fault, on, dials, lang, t, onread }: Props = $props();
+  let { circuit, fault, on, dials, lang, t, onread, children }: Props = $props();
 
   // svelte-ignore state_referenced_locally
   let closed = $state<string[]>([...on]);
@@ -48,12 +58,13 @@
 
   const state_ = $derived(stateWith(circuit, closed));
   const scene = $derived(sceneMarkup(circuit, simulate(circuit, state_), { margin: 26 }));
-  const text = $derived(readingText(measure(circuit, state_, dial, red, black, fault), lang));
+  const reading = $derived(measure(circuit, state_, dial, red, black, fault));
+  const text = $derived(readingText(reading, lang));
   const levers = $derived(
     circuit.parts.filter((part) => /^(switch1|switchTwoWay|mcb|rcd2|isolator)$/.test(part.type)),
   );
   const point = (ref: string) => refs.find((item) => item.ref === ref) ?? refs[0]!;
-  $effect(() => onread?.(dial, red, black, text));
+  $effect(() => onread?.(reading, red, black));
 
   function place(ref: string) {
     if (turn === 'red') red = ref;
@@ -139,6 +150,7 @@
         {/each}
       </div>
     {/if}
+    {@render children?.()}
   </div>
 </div>
 

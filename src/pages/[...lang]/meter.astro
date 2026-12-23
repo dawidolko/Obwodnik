@@ -1,0 +1,112 @@
+---
+/*
+ * The page of the virtual meter: the tool first, then the cases in order, the
+ * limits with their sources, and questions with answers.
+ */
+import PageHead from '../../components/PageHead.astro';
+import Prose from '../../components/Prose.astro';
+import MeterBench from '../../components/task/MeterBench.svelte';
+import Layout from '../../layouts/Layout.astro';
+import { faqOf, guide } from '../../lib/content/guides';
+import { sourcesIn } from '../../lib/content/render';
+import { checkedOn } from '../../lib/content/sources';
+import { fill, texts } from '../../lib/i18n';
+import { langPaths, link } from '../../lib/site';
+import { taskPath, TASKS } from '../../lib/tasks';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.meter;
+const article = guide(lang, 'meter');
+const cases = TASKS.filter((task) => task.kind === 'find' || task.kind === 'measure').sort(
+  (a, b) => a.level - b.level,
+);
+const levels = { 1: t.lessonUi.level1, 2: t.lessonUi.level2, 3: t.lessonUi.level3 };
+const read = sourcesIn(article.blocks).map(checkedOn).sort().at(-1)!;
+const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
+  dateStyle: 'long',
+}).format(new Date(read));
+---
+
+<Layout
+  lang={lang}
+  page="meter"
+  title={page.title}
+  description={page.description}
+  crumbs={[
+    { name: t.pages.lessons.name, page: 'lessons' },
+    { name: page.name, page: 'meter' },
+  ]}
+  schema={[
+    {
+      '@type': 'WebApplication',
+      name: page.h1,
+      description: page.description,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Any',
+      inLanguage: lang,
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'PLN' },
+    },
+    ...faqOf(article),
+  ]}
+>
+  <PageHead title={page.h1} lead={article.lead} low />
+  <div class="shell body">
+    <MeterBench client:load lang={lang} t={t.meterPage} meterTexts={t.meterUi} />
+    <section aria-labelledby="cases">
+      <h2 id="cases">{t.meterPage.cases}</h2>
+      <p>{t.meterPage.casesText}</p>
+      <ol>
+        {cases.map((task) => (
+          <li class="sheet">
+            <a href={link(lang, taskPath(task))}>{task.title[lang]}</a>
+            <small>
+              {levels[task.level]}, {task.minutes} min
+            </small>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <Prose lang={lang} article={article}>
+      <Fragment slot="checked">{fill(t.knowledge.checked, { date: checked })}.</Fragment>
+    </Prose>
+  </div>
+</Layout>
+
+<style>
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 0.7rem;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    align-content: space-between;
+    gap: 0.2rem;
+    padding: 0.7rem 1rem;
+  }
+  li a {
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  small {
+    color: var(--ink-soft);
+    font-size: 0.93rem;
+  }
+  @media print {
+    section,
+    .body > :global(.prose) {
+      display: none;
+    }
+  }
+</style>
