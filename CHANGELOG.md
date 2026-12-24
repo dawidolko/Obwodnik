@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+New ways to practise:
+
+- Flat project: draw rooms, place sockets, switches, lamps and appliances, divide them into circuits, and get the consumer unit flat and in 3D, a single-line diagram, a table of circuits and a list of materials. Remarks come with the reason and the source. A trial puts the flat under voltage, with one hidden fault to find if you want one. A project stays in the browser, in a file or in a link.
+- The home page opens with a small flat under voltage: switch the light and the heaters on until the breaker trips.
+- 69 tasks on eleven paths with stars in place of eighteen: 34 to wire, 12 to solve with a tester, and others to choose, order or read. Star-delta starting is a question, not a circuit, because the motor on the bench has no six terminals.
+- Measurements: a virtual meter, three circuits with a hidden fault or none, twelve cases in order, and a report to print.
+- Practical part of the ELE.02 exam: sheets with a clock, a circuit to wire, measurements to judge and a score with reasons.
+- Your own task: turn a circuit from the bench into a task with a goal and hints, and send it as a link. Any wiring that behaves like yours passes.
+- Six guides that answer one question each, from wiring a socket to choosing a cable, every one with a circuit that opens on the bench.
+- Impulse relay on the bench with its 3D model, and a break contact on the contactor, so a motor can be turned both ways.
+- Navigation in groups, at the top while you scroll. Each page can be reached from the text of another one.
+- The dashes on a wire move the way the current runs; before, some ran against it.
+- Numbers stay on one line with their units. New sharing pictures for the guides, the meter, the exam and the project.
+- A search plan with the phrase each page answers, in `docs/seo.md`.
+
 Technical review, December 2026. Remarks by Łukasz Karpiński, BEng, worked into the site:
 
 - Installation and circuit symbols of every part drawn anew after PN-EN 60617, large, on one scale and with their numbers. They stand side by side on the page of the part, in a table in the atlas, in the chapters and under every task. The symbols on the bench and on the plan of a flat follow them.

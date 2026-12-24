@@ -1,6 +1,6 @@
 /*
- * Takes the README pictures from the served build: the home page, a part in
- * 3D, a solved task, a small consumer unit as devices and as a diagram, and
+ * Takes the README pictures from the served build: the home page, the project
+ * of a flat with its consumer unit, the meter, a part in 3D, a solved task, a small consumer unit as devices and as a diagram, and
  * the phone views.
  *
  *   npm run build && npm run serve & npm run screenshots
@@ -13,10 +13,22 @@ const phone = { viewport: { width: 390, height: 844 } };
 
 for (const colorScheme of ['light', 'dark']) {
   const home = await open(browser, '/en/', { colorScheme });
-  await home.waitForSelector('.device.live');
-  await home.waitForTimeout(1800);
+  await home.waitForSelector('astro-island:not([ssr]) .breaker');
+  await home.getByRole('button', { name: 'Plug in a heater' }).click();
+  await home.waitForTimeout(600);
   await home.screenshot(file(`home-${colorScheme}`));
   await home.context().close();
+
+  const flat = await open(browser, '/en/project/', { colorScheme });
+  await flat.waitForSelector('astro-island:not([ssr]) .project');
+  await flat.locator('.project').screenshot(file(`project-${colorScheme}`));
+  if (colorScheme === 'light') {
+    await flat.locator('.steps').getByRole('button', { name: 'Consumer unit' }).click();
+    await flat.getByRole('button', { name: '3D view' }).click();
+    await flat.waitForTimeout(2500);
+    await flat.locator('.project').screenshot(file('project-board'));
+  }
+  await flat.context().close();
 
   const part = await open(browser, '/en/symbols/contactor/', { colorScheme });
   await part.waitForSelector('.device.live');
@@ -57,6 +69,12 @@ for (const colorScheme of ['light', 'dark']) {
   await bench.locator('.bench').screenshot(file(`bench-${colorScheme}`));
   await bench.context().close();
 }
+const meter = await open(browser, '/en/meter/');
+await meter.waitForSelector('astro-island:not([ssr]) .meter');
+await meter.locator('astro-island:has(.meter)').evaluate((island) => island.scrollIntoView());
+await meter.screenshot(file('meter'));
+await meter.context().close();
+
 for (const [page, name] of [
   ['protection', 'earthing'],
   ['underground-cables', 'trench'],

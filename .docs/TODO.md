@@ -4,12 +4,12 @@
 
 - [ ] A second read by Łukasz Karpiński or another electrician of the new chapters: meter, surge protection, accessories, cables in the ground, phase lamps.
 - [ ] The current edition of N SEP-E-004, to check the table of distances.
-- [ ] Free photographs of a cable trench and of a rail-mounted energy meter.
+- [ ] Free photographs of a cable trench, a rail-mounted energy meter and an impulse relay.
+- [ ] A read of the tasks, guides and exam sheets by an electrician; the review of December 2026 came before them.
 
 ## Simulation
 
-- [ ] Impulse (latching) relay with several bell pushes.
-- [ ] Motor protection switch and the pair of contactors that turns a motor both ways.
+- [ ] Motor protection switch, and a motor with six terminals for star-delta starting.
 - [ ] A PEN split drawn as its own part, and surges that make a surge device act.
 - [ ] Types AC, A and B of residual-current devices with a direct-current leak.
 - [ ] A cable length for each wire, so voltage drop shows on the board.
@@ -22,8 +22,8 @@
 
 ## Content
 
-- [ ] Limits for residual-current device times and touch currents, once a source that can be named is found. Left out for now.
-- [ ] More tasks: a room with sockets and light on two circuits, a cooker, a bathroom fan with run-on.
+- [ ] Limits for touch currents, once a source that can be named is found. Left out for now.
+- [ ] Replace the guessed phrases in `docs/seo.md` once Search Console has data.
 
 ## Quality
 

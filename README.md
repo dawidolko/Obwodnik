@@ -6,7 +6,7 @@
 
 > Electrical devices to turn in 3D, and circuits you wire on the screen
 
-Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Around the bench there are eighteen guided tasks, thirteen chapters, an atlas of 37 parts with a 3D model, both symbols, named terminals and real photographs, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
+Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Next to the bench you can plan the installation of a whole flat, measure with a virtual meter and sit a practice exam. Around it there are 69 tasks, thirteen chapters, six guides, an atlas of 38 parts with a 3D model, both symbols, named terminals and real photographs, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
 
 [![Deploy](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml)
 ![Astro 7](https://img.shields.io/badge/Astro-7-2f3b52) ![Svelte 5](https://img.shields.io/badge/Svelte-5-2f3b52) ![TypeScript](https://img.shields.io/badge/TypeScript-5-2f3b52) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA_target-16A34A) ![Version](https://img.shields.io/badge/version-1.0.0-blue) ![License](https://img.shields.io/badge/License-MIT-green)
@@ -17,12 +17,17 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 
 ## Features
 
-- **The bench**: 37 parts, from a supply, an energy meter, B and C breakers, fuses, residual-current and surge protective devices and phase lamps to two-way and intermediate switches, a motion sensor, relay, stairwell timer, contactor, bell with transformer and a low-voltage set. Drag them, or tap one terminal and then another.
+- **A flat to plan**: draw rooms, place sockets, switches, lamps and appliances, divide them into circuits. The site draws the consumer unit flat and in 3D, a single-line diagram, a table of circuits and a list of materials, and its remarks name the reason and the source. Then put the flat under voltage and look for a hidden fault.
+- **The bench**: 38 parts, from a supply, an energy meter, B and C breakers, fuses, residual-current and surge protective devices and phase lamps to two-way and intermediate switches, a motion sensor, relay, impulse relay, stairwell timer, contactor, bell with transformer and a low-voltage set. Drag them, or tap one terminal and then another.
 - **A simulation, not an answer key**: nodal analysis of the whole circuit, devices that react to current, leakage and coil voltage, and a separate check for faults that work, such as a switch in the neutral or a missing earth.
 - **Two drawings of one circuit**: the devices as they look and a diagram.
 - **Both symbols of every part**: the installation symbol from a building plan and the circuit symbol from a diagram, drawn to PN-EN 60617 on one scale, with their numbers. They stand on the page of the part, in a table in the atlas, in the chapters and under every task.
 - **Drawings that explain**: earthing systems with the earth right at the PEN split, a cable trench to scale, the way from the service connection to the consumer unit, short leads of a surge device, a socket from the front and its terminals in TN-C and TN-S. On a phone their panels stand one under another.
-- **Eighteen tasks** from a battery and a diode to a two-way circuit, a small consumer unit and a motor with a contactor. Each one tests your own wiring, whatever order you did it in, and gives hints.
+- **69 tasks on eleven paths**: 34 to wire, from a battery and a diode to a motor that turns both ways, 12 to solve with a tester, and others to choose, order or read. A wiring task tests what your circuit does, whatever order you wired it in, and gives hints in three steps.
+- **A virtual meter**: three circuits with a hidden fault or none, twelve cases in order, and a report to print.
+- **A practice room for ELE.02**: a sheet, a clock, a circuit to wire, measurements to judge, and a score with reasons.
+- **Your own task**: turn a circuit into a task with a goal and hints and send it as a link. Nothing is stored on a server.
+- **Six guides**: one question each, with a drawing, a circuit that opens on the bench and the sources.
 - **Wires as in Poland**: line brown, black or grey, neutral blue, protective green and yellow, in five sizes, routed at right angles.
 - **Mouse, touch, keyboard, text**: the same circuit can be built with any of them, and a list of connections says the same as the drawing.
 - **Keep and share**: undo, saving in the browser, a link that carries the whole circuit, SVG, PNG and print.
@@ -38,6 +43,14 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 | Home, light                                           | Home, dark                                          |
 | ----------------------------------------------------- | --------------------------------------------------- |
 | ![Home page, light theme](docs/readme/home-light.png) | ![Home page, dark theme](docs/readme/home-dark.png) |
+
+| The project of a flat, light                          | The project of a flat, dark                         |
+| ----------------------------------------------------- | --------------------------------------------------- |
+| ![A flat, light theme](docs/readme/project-light.png) | ![A flat, dark theme](docs/readme/project-dark.png) |
+
+| Its consumer unit in 3D                             | The virtual meter                       |
+| --------------------------------------------------- | --------------------------------------- |
+| ![The consumer unit](docs/readme/project-board.png) | ![A measurement](docs/readme/meter.png) |
 
 | A part in 3D, light                                       | A part in 3D, dark                                      |
 | --------------------------------------------------------- | ------------------------------------------------------- |
@@ -73,14 +86,14 @@ The site describes rules in its own words and does not reproduce the text of any
 
 ## Technology Stack
 
-| Area       | Choice                                                                     |
-| ---------- | -------------------------------------------------------------------------- |
-| Framework  | Astro 7, fully static, with Svelte 5 islands for the bench and calculators |
-| Simulation | Plain TypeScript without dependencies, tested on its own                   |
-| Drawings   | SVG written for this site, two views from the same data                    |
-| Models     | three.js, loaded only when a model comes into view; shapes built in code   |
-| Tests      | Node test runner, Playwright with axe-core                                 |
-| Hosting    | GitHub Pages, Content-Security-Policy by meta tag                          |
+| Area       | Choice                                                                   |
+| ---------- | ------------------------------------------------------------------------ |
+| Framework  | Astro 7, fully static, with Svelte 5 islands for the interactive parts   |
+| Simulation | Plain TypeScript without dependencies, tested on its own                 |
+| Drawings   | SVG written for this site, two views from the same data                  |
+| Models     | three.js, loaded only when a model comes into view; shapes built in code |
+| Tests      | Node test runner, Playwright with axe-core                               |
+| Hosting    | GitHub Pages, Content-Security-Policy by meta tag                        |
 
 Why this stack: [`.docs/architecture.md`](.docs/architecture.md).
 
@@ -96,7 +109,7 @@ npm ci
 npm run dev            # http://localhost:4321/
 npm run verify         # secrets scan, types, lint, formatting, tests, build, crawl
 npm run serve &        # serves dist/ on 4321
-npm run test:browser   # the bench by mouse, touch and keyboard, axe on every page
+npm run test:browser   # the bench, every main feature at two sizes, axe on every page
 ```
 
 ## Accessibility
@@ -110,16 +123,18 @@ Obwodnik/
 ├── .docs/               Architecture, data sources, roadmap, TODO
 ├── .github/workflows/   deploy.yml
 ├── .tools/scripts/      Secrets scan, server, brand assets, screenshots, photographs, stills
-├── docs/readme/         Banner and screenshots
+├── docs/                Search phrases per page, banner and screenshots
 ├── lang/                Interface and task texts, Polish and English
 ├── public/              Icons, theme, service worker, shared panels, photographs, stills of models
 ├── src/lib/sim/         The simulation and the diagnosis
 ├── src/lib/three/       The 3D models and their viewer
 ├── src/lib/draw/        Symbols, pictures, routing, figures
-├── src/lib/content/     Chapters, glossary, sources
-├── src/components/      Bench and page parts
+├── src/lib/project/     The flat: plan, circuits, rules, papers, trial
+├── src/lib/drills/      Tasks that are not wired
+├── src/lib/content/     Chapters, guides, glossary, sources
+├── src/components/      Bench, project, meter, exam and page parts
 ├── src/pages/           Routes for both languages
-└── tests/               Unit, crawl, bench and axe tests
+└── tests/               Unit, crawl, bench, feature and axe tests
 ```
 
 ## Support

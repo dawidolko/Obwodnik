@@ -2,7 +2,7 @@
 
 ## Why Astro with Svelte islands
 
-Most of the site is text and drawings that never change after the build, and one part, the bench, is a small application. Astro sends the text pages as plain HTML with almost no script. Svelte compiles the bench into a small bundle and its fine-grained updates suit a drawing where one wire changes at a time. A full application framework (Next, SvelteKit) would have sent a router and hydration to every page for no gain. There is no server, no database and no third-party request.
+Most of the site is text and drawings that never change after the build, and a few parts, the bench and the flat project above all, are small applications. Astro sends the text pages as plain HTML with almost no script. Svelte compiles the bench into a small bundle and its fine-grained updates suit a drawing where one wire changes at a time. A full application framework (Next, SvelteKit) would have sent a router and hydration to every page for no gain. There is no server, no database and no third-party request.
 
 ## The simulation (`src/lib/sim/`)
 
@@ -17,6 +17,8 @@ Pure TypeScript with no dependency on the page.
 | `nets.ts`     | Which terminals are joined by wires, connectors and closed contacts                         |
 | `diagnose.ts` | Findings with a severity: faults that trip something and faults that work but are dangerous |
 
+A wire also has a direction: `back` in the result of `engine.ts` says that the current runs against the way the wire was drawn, so the dashes move the right way. For alternating current this is the way power flows.
+
 `simulate(circuit, state)` settles a circuit, `act(circuit, state, action)` is a hand on a lever or a button, `advance(circuit, state, seconds)` moves timers and overloads. The model's constants are in `MODEL` in `engine.ts` and are printed on the About page from the same object.
 
 A supply that feeds a short trips the device whose rating is exceeded the most. An overload is accepted between 1.13 and 1.45 times the rating with a note, as a real breaker may hold it for a long time.
@@ -24,6 +26,18 @@ A supply that feeds a short trips the device whose rating is exceeded the most. 
 ## Tasks (`src/lib/lessons.ts`)
 
 A task has parts, an example solution and checks. A check runs the simulation through every switch position and compares what the loads do, so any wiring that behaves correctly passes. The tests prove that each stored solution passes, that the empty board does not, and that typical wrong wirings fail with the right explanation.
+
+`src/lib/drills/` holds the tasks that are not wired: choose, order, read, find a fault, judge a measurement. Every text is a pair, Polish and English, in the type itself, so neither can be forgotten. `tasks.ts` joins both kinds on eleven paths and `stars.ts` turns the result into one to three stars.
+
+A visitor's own task (`own-task.ts`) travels after `#z=`: the finished circuit, the goal and hints. The link leaves the wires out of the start. An answer passes when every load behaves as in the author's circuit in each position of the switches, buttons and breakers.
+
+## The flat project (`src/lib/project/`)
+
+A project is plain data in centimetres (`types.ts`): rectangular rooms and points. `plan.ts` has the geometry, `circuits.ts` divides points into circuits and derives the devices of the consumer unit, `rules.ts` gives remarks, each with a reason and a source from `sources.ts`, `papers.ts` draws the plan, the single-line diagram, the board, the table and the list of materials, and `live.ts` puts the flat under voltage. `store.ts` keeps a project in the browser and in a link after `#p=` and drops the whole of it if any field is wrong. `FlatHero.svelte` on the home page runs `live.ts` on a small flat.
+
+## The meter and the exam
+
+`meter.ts` reads the simulated circuit through two probes and a dial, and can hide a fault. `report.ts` writes the measurement report. `exam.ts` has the exam sheets and counts the score; the wired part uses the same checks as a task.
 
 ## Drawings (`src/lib/draw/`)
 
@@ -33,7 +47,7 @@ A task has parts, an example solution and checks. A check runs the simulation th
 
 ## Models (`src/lib/three/`)
 
-`kit.ts` has the materials and the small shapes, `models.ts` builds each of the 37 parts from them in centimetres, with an anchor at every terminal, and `viewer.ts` holds the light, the camera and the turning. No model file is loaded and no maker's name is printed. The viewer draws only when something moves. It is a chunk of its own, imported when a stage comes near the window, so a page without a model does not pay for three.js.
+`kit.ts` has the materials and the small shapes, `models.ts` builds each of the 38 parts from them in centimetres, with an anchor at every terminal, and `viewer.ts` holds the light, the camera and the turning. No model file is loaded and no maker's name is printed. The viewer draws only when something moves. It is a chunk of its own, imported when a stage comes near the window, so a page without a model does not pay for three.js.
 
 `src/components/model/Device3D.svelte` is the stage. It starts as a still picture and puts the names of the terminals beside the model as HTML with leader lines; the canvas and these names are hidden from screen readers, which read the list in `Endings.svelte`. The words come from `content/terminals.ts`. `npm run posters` draws the stills to `public/models/`; run it after every change to a model.
 
@@ -49,7 +63,7 @@ The connector is the one part whose terminals depend on a setting, so anything t
 
 ## Pages
 
-`src/pages/[...lang]/` builds Polish at `/` and English at `/en/` with the same slugs. Interface texts are in `lang/`, chapters are typed blocks in `src/lib/content/` with inline marks for links and sources. Each part has a page at `symbols/<part>/`, built from `catalog.ts`, `content/parts.pl.ts`, `content/parts.en.ts` and `content/photos.ts`. Every path goes through `at()` or `link()` in `src/lib/site.ts`, so the site works under a project path or on its own domain.
+`src/pages/[...lang]/` builds Polish at `/` and English at `/en/` with the same slugs. Interface texts are in `lang/`, chapters are typed blocks in `src/lib/content/` with inline marks for links and sources. Each part has a page at `symbols/<part>/`, built from `catalog.ts`, `content/parts.pl.ts`, `content/parts.en.ts` and `content/photos.ts`. The six guides are blocks of the same kind in `content/guides.pl.ts` and `content/guides.en.ts`, with a circuit that opens on the bench. `tie.ts` puts a hard space between a number and its unit and after one-letter Polish words, so tests that compare texts have to accept both spaces. Every path goes through `at()` or `link()` in `src/lib/site.ts`, so the site works under a project path or on its own domain.
 
 ## Security and privacy
 
@@ -58,3 +72,7 @@ Content-Security-Policy with hashes comes from Astro: scripts and styles only fr
 ## Address
 
 The site is published at `https://obwodnik.dawidolko.pl/`, the custom domain of the repository's Pages; GitHub redirects the former address `dawidolko.github.io/Obwodnik/`. `SITE_URL` and `BASE_PATH` move the build to another address, and the server, the crawl and the browser tests read the same two variables.
+
+## Tests in a browser
+
+`tests/crawl.spec.mjs` follows every link, checks titles and descriptions and fails on a page that no other page links to. `bench.spec.mjs` builds circuits by mouse, touch and keyboard. `features.spec.mjs` goes through every main feature at 1440 and 390 pixels. `a11y.spec.mjs` runs axe on every page of the site map.

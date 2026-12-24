@@ -105,7 +105,7 @@ writeFileSync(
       1200,
       630,
       'Obróć, rozpoznaj, podłącz.',
-      '37 części w 3D, ich symbole, zaciski i 18 obwodów do połączenia na ekranie.',
+      '38 części w 3D, projekt mieszkania i 69 zadań: obwody, usterki i pomiary.',
     ),
     1200,
     630,
@@ -113,7 +113,7 @@ writeFileSync(
 );
 const english = [
   'Turn it, name it, wire it.',
-  '37 parts in 3D with their symbols and terminals, and 18 circuits to wire on the screen.',
+  '38 parts in 3D, a flat to plan and 69 tasks: circuits, faults and measurements.',
 ];
 writeFileSync('public/og-en.png', await shot(card(1200, 630, ...english), 1200, 630));
 writeFileSync('docs/readme/banner.png', await shot(card(1600, 640, ...english), 1600, 640));
