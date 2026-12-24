@@ -8,9 +8,9 @@ New ways to practise:
 - The home page opens with a small flat under voltage: switch the light and the heaters on until the breaker trips.
 - 69 tasks on eleven paths with stars in place of eighteen: 34 to wire, 12 to solve with a tester, and others to choose, order or read. Star-delta starting is a question, not a circuit, because the motor on the bench has no six terminals.
 - Measurements: a virtual meter, three circuits with a hidden fault or none, twelve cases in order, and a report to print.
-- Practical part of the ELE.02 exam: sheets with a clock, a circuit to wire, measurements to judge and a score with reasons.
+- Practical part of the ELE.02 exam: sheets with a clock, a circuit to wire, an assessment card to fill in and a score with reasons.
 - Your own task: turn a circuit from the bench into a task with a goal and hints, and send it as a link. Any wiring that behaves like yours passes.
-- Six guides that answer one question each, from wiring a socket to choosing a cable, every one with a circuit that opens on the bench.
+- Six guides that answer one question each, from wiring a socket to choosing a cable, five with a circuit that opens on the bench and one with a calculator.
 - Impulse relay on the bench with its 3D model, and a break contact on the contactor, so a motor can be turned both ways.
 - Navigation in groups, at the top while you scroll. Each page can be reached from the text of another one.
 - The dashes on a wire move the way the current runs; before, some ran against it.

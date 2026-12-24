@@ -25,9 +25,9 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 - **Drawings that explain**: earthing systems with the earth right at the PEN split, a cable trench to scale, the way from the service connection to the consumer unit, short leads of a surge device, a socket from the front and its terminals in TN-C and TN-S. On a phone their panels stand one under another.
 - **69 tasks on eleven paths**: 34 to wire, from a battery and a diode to a motor that turns both ways, 12 to solve with a tester, and others to choose, order or read. A wiring task tests what your circuit does, whatever order you wired it in, and gives hints in three steps.
 - **A virtual meter**: three circuits with a hidden fault or none, twelve cases in order, and a report to print.
-- **A practice room for ELE.02**: a sheet, a clock, a circuit to wire, measurements to judge, and a score with reasons.
+- **A practice room for ELE.02**: a sheet, a clock, a circuit to wire, an assessment card to fill in, and a score with reasons.
 - **Your own task**: turn a circuit into a task with a goal and hints and send it as a link. Nothing is stored on a server.
-- **Six guides**: one question each, with a drawing, a circuit that opens on the bench and the sources.
+- **Six guides**: one question each, with its sources; five have a circuit that opens on the bench, the sixth a calculator.
 - **Wires as in Poland**: line brown, black or grey, neutral blue, protective green and yellow, in five sizes, routed at right angles.
 - **Mouse, touch, keyboard, text**: the same circuit can be built with any of them, and a list of connections says the same as the drawing.
 - **Keep and share**: undo, saving in the browser, a link that carries the whole circuit, SVG, PNG and print.

@@ -63,7 +63,7 @@ The connector is the one part whose terminals depend on a setting, so anything t
 
 ## Pages
 
-`src/pages/[...lang]/` builds Polish at `/` and English at `/en/` with the same slugs. Interface texts are in `lang/`, chapters are typed blocks in `src/lib/content/` with inline marks for links and sources. Each part has a page at `symbols/<part>/`, built from `catalog.ts`, `content/parts.pl.ts`, `content/parts.en.ts` and `content/photos.ts`. The six guides are blocks of the same kind in `content/guides.pl.ts` and `content/guides.en.ts`, with a circuit that opens on the bench. `tie.ts` puts a hard space between a number and its unit and after one-letter Polish words, so tests that compare texts have to accept both spaces. Every path goes through `at()` or `link()` in `src/lib/site.ts`, so the site works under a project path or on its own domain.
+`src/pages/[...lang]/` builds Polish at `/` and English at `/en/` with the same slugs. Interface texts are in `lang/`, chapters are typed blocks in `src/lib/content/` with inline marks for links and sources. Each part has a page at `symbols/<part>/`, built from `catalog.ts`, `content/parts.pl.ts`, `content/parts.en.ts` and `content/photos.ts`. The six guides are blocks of the same kind in `content/guides.pl.ts` and `content/guides.en.ts`; five carry a circuit that opens on the bench, the sixth a calculator. `tie.ts` puts a hard space between a number and its unit and after one-letter Polish words, so tests that compare texts have to accept both spaces. Every path goes through `at()` or `link()` in `src/lib/site.ts`, so the site works under a project path or on its own domain.
 
 ## Security and privacy
 
