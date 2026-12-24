@@ -284,6 +284,15 @@ const reference = ['calculators', 'symbols', 'glossary'] as const;
     padding: 0;
     list-style: none;
   }
+  /* Eight cards, or six where three stand in a row, so no row is left half empty. */
+  @media (min-width: 52rem) and (max-width: 71.99rem) {
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cards > :global(:nth-child(n + 7)) {
+      display: none;
+    }
+  }
   .all {
     margin-top: 1.4rem;
   }

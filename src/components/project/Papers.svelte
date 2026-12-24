@@ -161,4 +161,27 @@
   li b {
     font-size: 1.15rem;
   }
+  /* The whole paper on the width of a sheet, nothing cut off at a scrollbar. */
+  @media print {
+    .paper {
+      padding: 0;
+    }
+    .wide,
+    .scroll {
+      overflow: visible;
+    }
+    .wide > :global(svg) {
+      min-width: 0;
+    }
+    th,
+    td {
+      padding: 0.3rem 0.35rem;
+      font-size: 0.75rem;
+      white-space: normal;
+    }
+    tr,
+    li {
+      break-inside: avoid;
+    }
+  }
 </style>

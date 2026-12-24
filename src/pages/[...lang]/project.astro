@@ -61,7 +61,7 @@ const marks = POINT_TYPES.map((type) => {
   <div class="wide">
     <Project client:load lang={lang} t={t.project} />
   </div>
-  <div class="shell about">
+  <div class="shell about no-print">
     <section>
       <h2>{words.howTitle}</h2>
       <ol>
@@ -99,7 +99,7 @@ const marks = POINT_TYPES.map((type) => {
                 <td>{row.points}</td>
                 <td>{row.watts} W</td>
                 <td>{row.device}</td>
-                <td>{row.cable}</td>
+                <td>{lang === 'pl' ? row.cable.replace('.', ',') : row.cable}</td>
                 <td>{row.phase}</td>
               </tr>
             ))}

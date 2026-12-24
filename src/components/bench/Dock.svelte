@@ -97,6 +97,12 @@
     border-color: var(--main);
     color: var(--main);
   }
+  @media (max-width: 22rem) {
+    .dock {
+      gap: 0.15rem;
+      padding-inline: 0.35rem;
+    }
+  }
   @media (min-width: 64rem), print {
     .dock {
       display: none;

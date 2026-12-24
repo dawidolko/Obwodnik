@@ -172,7 +172,7 @@
     "meter": {
       "name": "Miernik",
       "title": "Miernik instalacji: ćwiczenia z pomiarów | Obwodnik",
-      "description": "Zmierz ciągłość PE, izolację, pętlę zwarcia i różnicówkę na obwodzie z ukrytą usterką. Protokół do druku i czternaście przypadków do rozwiązania.",
+      "description": "Zmierz ciągłość PE, izolację, pętlę zwarcia i różnicówkę na obwodzie z ukrytą usterką. Protokół do druku i dwanaście przypadków do rozwiązania.",
       "h1": "Pomiary instalacji wirtualnym miernikiem"
     },
     "exam": {
@@ -1416,7 +1416,7 @@
     ],
     "rulesTitle": "Co sprawdza strona",
     "rulesText": "Podczas rysowania działa {n} reguł. Przy każdej jest powód i źródło, w którym ją przeczytaliśmy.",
-    "exampleTitle": "Przykład: dwa pokoje, 48 m²",
+    "exampleTitle": "Przykład: dwa pokoje, 51 m²",
     "exampleText": "Tak wygląda automatyczny podział gotowego mieszkania z płytą, piekarnikiem, zmywarką i pralką, zasilanego trzema fazami. Moc gniazd liczymy po 200 W na punkt, a płytę jako 7200 W.",
     "faqTitle": "Pytania o projekt instalacji",
     "faq": [
@@ -1477,7 +1477,7 @@
     "date": "Data",
     "by": "Wykonał",
     "training": "Protokół z ćwiczenia w symulacji. Nie jest dokumentem odbioru instalacji.",
-    "cases": "Czternaście przypadków po kolei",
+    "cases": "Dwanaście przypadków po kolei",
     "casesText": "Każdy ma opis sytuacji, trzy wskazówki i pytanie o ocenę. Od najprostszych.",
     "result": "Instalacja {state}",
     "fit": "nadaje się do użytku",

@@ -153,8 +153,7 @@
           class="lever"
         />
       {/if}
-      <text x={x + w / 2} y={y + 36} class="mark">{item.id}</text>
-      {' '}
+      <text x={x + w / 2} y={y + 36} class="mark">{`${item.id} `}</text>
       <text x={x + w / 2} y={y + 88} class="value">{printed(item)}</text>
     </g>
     {#if item.line}

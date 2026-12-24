@@ -262,9 +262,10 @@
     background: var(--danger-tint);
   }
   .say {
-    min-height: 1.7rem;
-    margin-top: 0.8rem;
     max-width: 68ch;
+  }
+  .say:not(:empty) {
+    margin-top: 0.8rem;
   }
   .bad {
     color: var(--danger);

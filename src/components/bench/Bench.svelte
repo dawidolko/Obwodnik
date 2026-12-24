@@ -478,6 +478,11 @@
     font-variant-numeric: tabular-nums;
     color: var(--ink-soft);
   }
+  @media (max-width: 22rem) {
+    .tabs .count {
+      display: none;
+    }
+  }
   .panel {
     padding: 1rem 0.9rem 1.2rem;
   }
@@ -552,6 +557,18 @@
     }
     .tab-palette {
       display: none !important;
+    }
+  }
+  /* A tablet on its side or a small laptop: the board keeps half of the width. */
+  @media (min-width: 64rem) and (max-width: 77.99rem) {
+    .bench {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+    }
+    .bench.free {
+      grid-template-columns: 12.5rem minmax(0, 1fr) 17.5rem;
+    }
+    .free .palette {
+      padding: 0.6rem;
     }
   }
   @media print {

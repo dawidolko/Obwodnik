@@ -221,6 +221,22 @@
       display: none;
     }
   }
+  /* Beside a narrow bench there is room for the name only. */
+  @media (min-width: 64rem) and (max-width: 77.99rem) {
+    button {
+      grid-template-columns: 3.25rem 1fr;
+      gap: 0.5rem;
+    }
+    button svg {
+      width: 3.25rem;
+    }
+    .name {
+      font-size: 0.9rem;
+    }
+    .does {
+      display: none;
+    }
+  }
   .ghost {
     position: fixed;
     z-index: 70;

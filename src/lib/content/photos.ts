@@ -811,13 +811,13 @@ export const PHOTOS: Record<PartType, Photo[]> = {
 };
 
 export const ARTICLE_PHOTOS: Record<string, Photo[]> = {
-  basics: [SHOTS.meterModern, SHOTS.battery9, SHOTS.leds3, SHOTS.motor],
+  basics: [SHOTS.leds3, SHOTS.battery9, SHOTS.meterModern, SHOTS.motor],
   conductors: [SHOTS.cableColours, SHOTS.penSleeve, SHOTS.clampKinds, SHOTS.boxGerman],
   protection: [SHOTS.mcbCoil, SHOTS.mcbBimetal, SHOTS.rcdEti, SHOTS.fuseLinks],
   'surge-protection': [SHOTS.surge, SHOTS.mainSwitch3],
   'energy-meter': [SHOTS.meterCupboard, SHOTS.meterModern, SHOTS.meterFloor, SHOTS.houseConnection],
   'phase-lamps': [SHOTS.railBoard, SHOTS.mainSwitch3],
-  accessories: [SHOTS.switchSocket, SHOTS.boxGerman, SHOTS.damp, SHOTS.switchPl],
+  accessories: [SHOTS.boxGerman, SHOTS.switchSocket, SHOTS.damp, SHOTS.switchPl],
   'underground-cables': [SHOTS.houseConnection, SHOTS.cableColours],
   'consumer-unit': [SHOTS.boardSlovakia, SHOTS.railBoard, SHOTS.surge, SHOTS.barsNPe],
   rooms: [SHOTS.switchSocket, SHOTS.lamp6, SHOTS.bellPush, SHOTS.damp],

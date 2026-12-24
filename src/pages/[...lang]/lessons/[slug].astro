@@ -102,8 +102,9 @@ const bench = drill?.bench && solvedCircuit(lessonById(drill.bench.lesson)!);
   <PageHead title={title} lead={drill ? goal : undefined} low={Boolean(lesson)} />
   <div class="shell progress">
     <p>
-      <a href={`${link(lang, 'lessons')}#${entry.path}`}>{t.tasks.paths[entry.path]}</a>,
-      {t.tasks.kinds[entry.kind]}, {fill(t.lessonUi.minutes, { n: entry.minutes })}
+      <a href={`${link(lang, 'lessons')}#${entry.path}`}>{t.tasks.paths[entry.path]}</a>
+      {` · ${t.tasks.kinds[entry.kind]}, `}
+      {fill(t.lessonUi.minutes, { n: entry.minutes })}
     </p>
     <ol aria-hidden="true" data-rail>
       {TASKS.filter((item) => item.path === entry.path).map((item) => (
@@ -157,11 +158,15 @@ const bench = drill?.bench && solvedCircuit(lessonById(drill.bench.lesson)!);
   <div class="shell more">
     {lesson && (
       <>
-        <section>
-          <h2>{t.lessonUi.why}</h2>
-          <p>{words!.why}</p>
-          <h2>{t.lessonUi.real}</h2>
-          <p>{words!.real}</p>
+        <section class="told">
+          <div>
+            <h2>{t.lessonUi.why}</h2>
+            <p>{words!.why}</p>
+          </div>
+          <div>
+            <h2>{t.lessonUi.real}</h2>
+            <p>{words!.real}</p>
+          </div>
           <Safety lang={lang} short />
         </section>
         <section class="used">
@@ -229,20 +234,22 @@ const bench = drill?.bench && solvedCircuit(lessonById(drill.bench.lesson)!);
     gap: 2rem;
     padding-top: 2.2rem;
   }
-  section > * + * {
+  section > * + *,
+  .told h2 + p {
     margin-top: 0.7rem;
   }
-  section > h2 {
+  section h2 {
     font-size: 1.35rem;
   }
-  section > p + h2 {
-    margin-top: 1.5rem;
-  }
-  section > p {
+  section p {
     max-width: 66ch;
   }
-  section > :global(.safety) {
-    margin-top: 1.6rem;
+  .told {
+    display: grid;
+    gap: 1.6rem 2.5rem;
+  }
+  .told > div {
+    margin-top: 0;
   }
   summary {
     display: list-item;
@@ -299,18 +306,17 @@ const bench = drill?.bench && solvedCircuit(lessonById(drill.bench.lesson)!);
   }
   .turn .all {
     grid-column: 1 / -1;
+    justify-self: start;
     min-height: var(--control);
   }
   .used {
-    grid-column: 1 / -1;
     min-width: 0;
   }
-  @media (min-width: 64rem) {
-    .more {
+  @media (min-width: 48rem) {
+    .told {
       grid-template-columns: 1fr 1fr;
-      align-items: start;
     }
-    .turn {
+    .told > :global(.safety) {
       grid-column: 1 / -1;
     }
   }

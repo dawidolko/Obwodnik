@@ -394,14 +394,15 @@ abbr {
   .site-foot li a,
   .site-foot .base a,
   .crumbs a,
-  main li:not(.prose li) > a:only-child,
+  main li:not(.prose li, .crumbs li) > a:only-child,
   .credit a {
     display: inline-flex;
     align-items: center;
     min-height: var(--control);
     min-width: var(--control);
   }
-  .crumbs li:not(:last-child) a {
+  .crumbs li:not(:last-child) a,
+  .credit a {
     min-width: 0;
   }
 }

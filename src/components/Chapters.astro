@@ -19,7 +19,7 @@ const t = texts(lang);
   {ARTICLES.map((id, index) => (
     <li class="sheet">
       <img
-        src={photoUrl(ARTICLE_PHOTOS[id]![0]!.id, true)}
+        src={photoUrl(ARTICLE_PHOTOS[id]![0]!.id, index > 0)}
         alt=""
         width="480"
         height="300"

@@ -89,10 +89,13 @@ export function nameSpots(project: Project, size = 1): Map<string, { x: number; 
     const rise = Math.max(room.h / 2 - h - 10, 0);
     for (let x = middle.x - reach; x <= middle.x + reach; x += 10)
       for (let y = middle.y - rise; y <= middle.y + rise; y += 10) {
-        const hits = taken.filter(
-          (item) => Math.abs(item.x - x) < item.w + w && Math.abs(item.y - y) < item.h + h,
-        ).length;
-        const cost = hits * 5000 + Math.hypot(x - middle.x, y - middle.y);
+        /* What it covers counts most, so where nothing is free the name covers the least. */
+        const covered = taken.reduce((sum, item) => {
+          const across = item.w + w - Math.abs(item.x - x);
+          const down = item.h + h - Math.abs(item.y - y);
+          return across > 0 && down > 0 ? sum + 300 + across * down : sum;
+        }, 0);
+        const cost = covered + Math.hypot(x - middle.x, y - middle.y);
         if (cost < best.cost) best = { x, y, cost };
       }
     spots.set(room.id, { x: best.x, y: best.y });

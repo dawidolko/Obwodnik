@@ -18,6 +18,7 @@
     U3,
     yearlyCost,
   } from '../lib/calc.ts';
+  import { tie } from '../lib/tie.ts';
   import { put } from '../lib/describe.ts';
   import { picture } from '../lib/draw/picture.ts';
   import type { Texts } from '../lib/i18n.ts';
@@ -204,9 +205,9 @@
 {#snippet output(result: { answer: string; extra: string; working: string } | null)}
   <div class="out" aria-live="polite">
     {#if result}
-      <p class="answer">{result.answer}</p>
-      {#if result.extra}<p>{result.extra}</p>{/if}
-      <p class="working"><span>{t.working}:</span> {result.working}</p>
+      <p class="answer">{tie(result.answer)}</p>
+      {#if result.extra}<p>{tie(result.extra)}</p>{/if}
+      <p class="working"><span>{t.working}:</span> {tie(result.working)}</p>
     {:else}
       <p>{t.bad}</p>
     {/if}

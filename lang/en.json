@@ -172,7 +172,7 @@
     "meter": {
       "name": "Tester",
       "title": "Installation tester: practise measurements | Obwodnik",
-      "description": "Measure PE continuity, insulation, the fault loop and a residual-current device on a circuit with a hidden fault. A report to print and fourteen cases.",
+      "description": "Measure PE continuity, insulation, the fault loop and a residual-current device on a circuit with a hidden fault. A report to print and twelve cases.",
       "h1": "Measuring an installation with a virtual tester"
     },
     "exam": {
@@ -1416,7 +1416,7 @@
     ],
     "rulesTitle": "What the page checks",
     "rulesText": "{n} rules work while you draw. Each one has a reason and the source we read it in.",
-    "exampleTitle": "Example: two rooms, 48 m²",
+    "exampleTitle": "Example: two rooms, 51 m²",
     "exampleText": "This is the automatic division of a ready flat with a hob, an oven, a dishwasher and a washing machine on three phases. A socket counts as 200 W and the hob as 7200 W.",
     "faqTitle": "Questions about planning an installation",
     "faq": [
@@ -1477,7 +1477,7 @@
     "date": "Date",
     "by": "Made by",
     "training": "A report from an exercise in a simulation. It is not a handover document.",
-    "cases": "Fourteen cases in order",
+    "cases": "Twelve cases in order",
     "casesText": "Each has a situation, three hints and a question about the verdict. The easiest come first.",
     "result": "The installation {state}",
     "fit": "is fit for use",

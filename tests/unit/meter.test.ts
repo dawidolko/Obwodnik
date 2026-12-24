@@ -5,9 +5,17 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import en from '../../lang/en.json' with { type: 'json' };
+import pl from '../../lang/pl.json' with { type: 'json' };
 import { FIND_DRILLS } from '../../src/lib/drills/find.ts';
 import { lessonById, solvedCircuit } from '../../src/lib/lessons.ts';
 import { type Dial, type HiddenFault, measure, stateWith } from '../../src/lib/meter.ts';
+
+test('the page says how many cases it has', () => {
+  assert.equal(FIND_DRILLS.length, 12);
+  assert.match(en.meterPage.cases, /^Twelve /);
+  assert.match(pl.meterPage.cases, /^Dwanaście/);
+});
 
 const read = (
   lesson: string,
