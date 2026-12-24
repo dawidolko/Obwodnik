@@ -9,7 +9,7 @@
 Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Next to the bench you can plan the installation of a whole flat, measure with a virtual meter and sit a practice exam. Around it there are 69 tasks, thirteen chapters, six guides, an atlas of 38 parts with a 3D model, both symbols, named terminals and real photographs, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
 
 [![Deploy](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml)
-![Astro 7](https://img.shields.io/badge/Astro-7-2f3b52) ![Svelte 5](https://img.shields.io/badge/Svelte-5-2f3b52) ![TypeScript](https://img.shields.io/badge/TypeScript-5-2f3b52) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA_target-16A34A) ![Version](https://img.shields.io/badge/version-1.0.0-blue) ![License](https://img.shields.io/badge/License-MIT-green)
+![Astro 7](https://img.shields.io/badge/Astro-7-2f3b52) ![Svelte 5](https://img.shields.io/badge/Svelte-5-2f3b52) ![TypeScript](https://img.shields.io/badge/TypeScript-5-2f3b52) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA_target-16A34A) ![Version](https://img.shields.io/badge/version-2.0.0-blue) ![License](https://img.shields.io/badge/License-MIT-green)
 
 **[Live site](https://obwodnik.dawidolko.pl/)** · [Screenshots](#screenshots) · [Safety](#safety-and-limits) · [Getting started](#getting-started)
 
