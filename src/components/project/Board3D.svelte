@@ -123,7 +123,7 @@
     position: relative;
     height: 100%;
     min-height: 20rem;
-    background: radial-gradient(circle at 50% 40%, #3a4248, var(--band) 75%);
+    background: var(--stage);
   }
   canvas {
     position: absolute;

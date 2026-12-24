@@ -13,7 +13,7 @@
 </script>
 
 <div class="part">
-  <div class="ground">
+  <div class="ground paper">
     <div class="stage"><Device3D {device} {t} bind:active /></div>
   </div>
   <section class="list" aria-labelledby="terminals">
@@ -30,7 +30,7 @@
 <style>
   .ground {
     border-radius: var(--radius);
-    background: radial-gradient(60% 75% at 50% 42%, #4a545c, var(--band-high) 62%, var(--band));
+    background: var(--stage);
     overflow: hidden;
   }
   .stage {

@@ -74,22 +74,25 @@ const t = texts(lang);
 
 <style>
   .site-foot {
-    margin-top: 4.5rem;
-    padding-bottom: 9.5rem;
+    margin-top: clamp(2.6rem, 4.6vw, 4.2rem);
+    padding-bottom: 5.6rem;
   }
   .cols {
     display: grid;
     gap: 2rem;
-    padding-block: 3rem 1.8rem;
+    padding-block: 2.6rem 1.8rem;
   }
   .name {
     font-family: var(--display);
-    font-size: 1.12rem;
-    font-weight: 700;
+    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+    font-stretch: 125%;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1;
   }
   .about p + p {
-    max-width: 44ch;
-    margin-top: 0.4rem;
+    max-width: 40ch;
+    margin-top: 0.9rem;
     color: var(--on-band-soft);
   }
   .actions {
@@ -105,7 +108,7 @@ const t = texts(lang);
     display: inline-flex;
   }
   h2 {
-    font-size: 1.02rem;
+    font-size: 1.1rem;
     margin-bottom: 0.4rem;
   }
   ul {
@@ -116,10 +119,12 @@ const t = texts(lang);
     display: inline-block;
     padding: 0.28rem 0;
     color: var(--on-band-soft);
+    text-decoration: none;
   }
   li a:hover,
   .base a:hover {
     color: var(--on-band);
+    text-decoration: underline;
   }
   .base a {
     color: inherit;
@@ -136,10 +141,21 @@ const t = texts(lang);
   }
   @media (min-width: 45rem) {
     .cols {
-      grid-template-columns: 1.4fr repeat(3, 1fr);
+      grid-template-columns: 1.7fr 1.1fr 0.8fr;
+    }
+    .about {
+      grid-column: 1 / -1;
     }
     nav:first-of-type ul {
-      columns: 1;
+      columns: 2;
+    }
+  }
+  @media (min-width: 64rem) {
+    .cols {
+      grid-template-columns: 1.3fr 1.7fr 1.1fr 0.8fr;
+    }
+    .about {
+      grid-column: auto;
     }
   }
 </style>

@@ -82,6 +82,11 @@ const more = ['symbols', 'glossary', 'calculators', 'sources', 'about'] as const
     padding: 0;
     list-style: none;
   }
+  @media (min-width: 64rem) {
+    .guides {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
   .guides li {
     position: relative;
     display: grid;

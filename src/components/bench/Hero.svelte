@@ -79,14 +79,18 @@
 
 <style>
   .hero-board {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     border: 1px solid var(--line);
     color: var(--ink);
-    --focus: var(--neutral);
+    --focus: var(--ink);
     border-radius: var(--radius);
     overflow: hidden;
     background: var(--plate);
   }
   .stage {
+    flex: 1 0 auto;
     height: clamp(21rem, 38vw, 27rem);
   }
   .status {
@@ -95,7 +99,7 @@
     gap: 0.75rem;
     min-height: 4rem;
     padding: 0.6rem 0.9rem;
-    border-top: 1.5px solid var(--edge);
+    border-top: 1px solid var(--line);
     font-weight: 600;
     line-height: 1.4;
   }

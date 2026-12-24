@@ -1,146 +1,247 @@
 ---
 /*
- * The chapters as cards with a photograph, in the order they are meant to be
- * read.
+ * The chapters in the order they are meant to be read. As a wall of
+ * photographs, each with its number and a white label, or with `index` as a
+ * list with outlined numbers beside one large photograph.
  */
-import { ARTICLE_PHOTOS } from '../lib/content/photos';
+import Credit from './Credit.astro';
+import { ARTICLE_PHOTOS, SHOTS } from '../lib/content/photos';
 import { texts } from '../lib/i18n';
 import { ARTICLES, type Lang, link, photoUrl } from '../lib/site';
 
 interface Props {
   lang: Lang;
   heading?: 'h2' | 'h3';
+  index?: boolean;
 }
-const { lang, heading: Heading = 'h3' } = Astro.props;
+const { lang, heading: Heading = 'h3', index = false } = Astro.props;
 const t = texts(lang);
+const cover = SHOTS.ferrules;
 ---
 
-<ol>
-  {ARTICLES.map((id, index) => (
-    <li class="sheet">
+{index ? (
+  <div class="index">
+    <figure>
       <img
-        src={photoUrl(ARTICLE_PHOTOS[id]![0]!.id, index > 0)}
-        alt=""
-        width="480"
-        height="300"
+        src={photoUrl(cover.id)}
+        alt={cover[lang]}
+        width={cover.width}
+        height={cover.height}
         loading="lazy"
+        decoding="async"
       />
-      <span class="number" aria-hidden="true">
-        {index + 1}
-      </span>
-      <Heading>
-        <a href={link(lang, id)}>{t.articles[id]}</a>
-      </Heading>
-      <p>{t.articleBlurbs[id]}</p>
-    </li>
-  ))}
-</ol>
+      <figcaption>
+        <Credit lang={lang} photo={cover} />
+      </figcaption>
+    </figure>
+    <ol>
+      {ARTICLES.map((id, i) => (
+        <li>
+          <span class="number outlined" aria-hidden="true">
+            {i + 1}
+          </span>
+          <Heading>
+            <a href={link(lang, id)}>{t.articles[id]}</a>
+          </Heading>
+          <p>{t.articleBlurbs[id]}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+) : (
+  <ol class="wall">
+    {ARTICLES.map((id, i) => (
+      <li>
+        <img src={photoUrl(ARTICLE_PHOTOS[id]![0]!.id)} alt="" loading="lazy" decoding="async" />
+        <div>
+          <Heading>
+            <a href={link(lang, id)}>{`${i + 1}. ${t.articles[id]}`}</a>
+          </Heading>
+          <p>{t.articleBlurbs[id]}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+)}
 
 <style>
   ol {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: 1.1rem;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
   li {
     position: relative;
-    display: grid;
-    align-content: start;
-    gap: 0.35rem;
-    padding-bottom: 1.4rem;
-    overflow: hidden;
-    transition: border-color 0.2s;
-  }
-  li > :not(img) {
-    margin-inline: 1.2rem;
-  }
-  li:hover,
-  li:focus-within {
-    border-color: var(--ink);
-  }
-  img {
-    display: block;
-    width: 100%;
-    height: 10rem;
-    object-fit: cover;
-  }
-  /* Thirteen cards fill whole rows: the first one is as wide or as large as the grid needs. */
-  @media (min-width: 37rem) {
-    ol {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    li:first-child {
-      grid-column: 1 / -1;
-    }
-    li:first-child img {
-      height: 15rem;
-    }
-  }
-  @media (min-width: 52rem) {
-    ol {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 72rem) {
-    ol {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    li:first-child {
-      grid-area: 1 / 1 / 3 / 3;
-    }
-    li:first-child img {
-      height: 25rem;
-    }
-    li:first-child :is(h2, h3) {
-      font-size: 1.7rem;
-    }
-  }
-  .number {
-    display: grid;
-    place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    margin-top: -1.5rem;
-    border: 3px solid var(--plate);
-    border-radius: 50%;
-    background: var(--main);
-    color: var(--on-main);
-    font-weight: 740;
-    font-variant-numeric: tabular-nums;
-  }
-  h2 {
-    font-size: 1.35rem;
   }
   h2,
   h3 {
+    font-family: var(--display);
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     hyphens: auto;
-    overflow-wrap: anywhere;
   }
   a {
-    color: var(--ink);
+    color: inherit;
     text-decoration: none;
-  }
-  li:hover a {
-    text-decoration: underline;
   }
   a::after {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: var(--radius);
-  }
-  a:focus-visible {
-    outline: 0;
-  }
-  a:focus-visible::after {
-    outline: 3px solid var(--focus);
-    outline-offset: -3px;
   }
   p {
-    font-size: 0.97rem;
-    line-height: 1.55;
     color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .index {
+    display: grid;
+    gap: 1.4rem 2.6rem;
+  }
+  .index figure img {
+    display: block;
+    width: 100%;
+    height: 12rem;
+    border: 1px solid var(--line);
+    object-fit: cover;
+    object-position: 100% 50%;
+  }
+  figcaption {
+    margin-top: 0.3rem;
+  }
+  .index ol {
+    border-top: 2px solid var(--ink);
+  }
+  .index li {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    align-content: center;
+    column-gap: 0.7rem;
+    min-height: 4.6rem;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .index h3 {
+    align-self: end;
+    font-size: 1.12rem;
+  }
+  .index p {
+    grid-column: 2;
+  }
+  .number {
+    grid-row: 1 / 3;
+    align-self: center;
+    font-size: 2.6rem;
+    letter-spacing: -0.02em;
+  }
+  .index li:is(:hover, :focus-within) .number {
+    color: var(--main);
+    -webkit-text-stroke-color: var(--main);
+  }
+  .index li:is(:hover, :focus-within) a {
+    text-decoration: underline;
+  }
+  @media (min-width: 44rem) {
+    .index ol {
+      columns: 2;
+      column-gap: 2.2rem;
+    }
+    .index li {
+      break-inside: avoid;
+    }
+  }
+  @media (min-width: 64rem) {
+    .index {
+      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+    }
+    .index figure {
+      display: flex;
+      flex-direction: column;
+    }
+    .index figure img {
+      flex: 1;
+      height: 0;
+      min-height: 26rem;
+    }
+  }
+
+  .wall {
+    display: grid;
+    grid-auto-rows: 13rem;
+    gap: 6px;
+  }
+  .wall li {
+    background: var(--tint);
+    overflow: hidden;
+  }
+  .wall li::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--line);
+    pointer-events: none;
+  }
+  .wall img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .wall li:hover img {
+    scale: 1.045;
+  }
+  .wall div {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    max-width: calc(100% - 1rem);
+    padding: 0.55rem 0.9rem 0.6rem;
+    background: var(--wall);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .wall li:is(:hover, :focus-within) div,
+  .wall li:is(:hover, :focus-within) p {
+    background: var(--main);
+    color: var(--on-main);
+  }
+  .wall a::after {
+    inset: -20rem -100vw 0 0;
+  }
+  .wall a:focus-visible {
+    outline-offset: 1px;
+    outline-color: var(--on-main);
+  }
+  .wall :is(h2, h3) {
+    font-size: 1.1rem;
+  }
+  @media (min-width: 37rem) {
+    .wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wall li:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 52rem) {
+    .wall {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 72rem) {
+    .wall {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 14rem;
+    }
+    .wall li:first-child {
+      grid-area: 1 / 1 / 3 / 3;
+    }
+    .wall li:first-child :is(h2, h3) {
+      font-size: 2rem;
+    }
   }
 </style>

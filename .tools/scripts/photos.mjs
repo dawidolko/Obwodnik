@@ -2,7 +2,8 @@
  * Fetches the photographs listed in src/lib/content/photos.ts from Wikimedia
  * Commons, scales them to two widths and writes them as WebP into
  * public/photos, with their sizes in src/lib/content/photo-sizes.json. A
- * photograph that is already there is left alone.
+ * photograph that is already there is left alone. The one behind the title of
+ * the home page gets a third, wider copy for screens it has to fill.
  *
  *   npm run photos
  */
@@ -74,6 +75,14 @@ await Promise.all(
     }
   }),
 );
+for (const id of ['boardSlovakia']) {
+  if (existsSync(`${FOLDER}/${id}-l.webp`)) continue;
+  await sharp(`${FOLDER}/${id}.webp`)
+    .resize({ width: 2000, kernel: 'lanczos3' })
+    .sharpen({ sigma: 1.1, m1: 0.6, m2: 1.6 })
+    .webp({ quality: 60, effort: 6 })
+    .toFile(`${FOLDER}/${id}-l.webp`);
+}
 writeFileSync(
   LIST,
   `${JSON.stringify(Object.fromEntries(Object.entries(sizes).sort()), null, 2)}\n`,

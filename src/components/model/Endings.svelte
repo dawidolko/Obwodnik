@@ -64,9 +64,8 @@
     min-width: 2.1rem;
     height: 2.1rem;
     padding: 0 0.35rem;
-    border-radius: 6px;
-    background: var(--main);
-    color: var(--on-main);
+    background: var(--ink);
+    color: var(--wall);
     font-weight: 760;
     line-height: 1;
   }

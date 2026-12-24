@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.png" alt="Obwodnik: turn it, name it, wire it" width="100%"></a>
+  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.jpg" alt="Obwodnik: look inside the switchboard" width="100%"></a>
 </p>
 
 # Obwodnik
@@ -9,7 +9,7 @@
 Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Next to the bench you can plan the installation of a whole flat, measure with a virtual meter and sit a practice exam. Around it there are 69 tasks, thirteen chapters, six guides, an atlas of 38 parts with a 3D model, both symbols, named terminals and real photographs, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
 
 [![Deploy](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml)
-![Astro 7](https://img.shields.io/badge/Astro-7-2f3b52) ![Svelte 5](https://img.shields.io/badge/Svelte-5-2f3b52) ![TypeScript](https://img.shields.io/badge/TypeScript-5-2f3b52) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA_target-16A34A) ![Version](https://img.shields.io/badge/version-2.0.0-blue) ![License](https://img.shields.io/badge/License-MIT-green)
+![Astro 7](https://img.shields.io/badge/Astro-7-2f3b52) ![Svelte 5](https://img.shields.io/badge/Svelte-5-2f3b52) ![TypeScript](https://img.shields.io/badge/TypeScript-5-2f3b52) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA_target-16A34A) ![Version](https://img.shields.io/badge/version-2.1.0-blue) ![License](https://img.shields.io/badge/License-MIT-green)
 
 **[Live site](https://obwodnik.dawidolko.pl/)** · [Screenshots](#screenshots) · [Safety](#safety-and-limits) · [Getting started](#getting-started)
 
@@ -99,7 +99,7 @@ Why this stack: [`.docs/architecture.md`](.docs/architecture.md).
 
 ## Design
 
-The look comes from an electrical cabinet: graphite for the frame and the stage of the models, light grey for the wall, white sheets for the work and the yellow of a lit lamp for what to press. The tasks are listed like the circuit schedule on the door of the unit. Cable colours keep their meaning and are used for cables only. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. Headings are set in Unbounded, wide and heavy like the print on a device, and everything else in Onest; both are cut down to the Polish and English letters (`.tools/fonts/subset.py`) and served from the site. Behind the heroes lies a perforated mounting plate with wires: light runs along L and back along N and lights the lamps it passes, none runs in PE, and with reduced motion the drawing stands still.
+The look comes from the inside of a switchboard: real photographs fill their places edge to edge and carry white labels like marking strips, on white paper with black type and square corners. The one accent is the green of the protective conductor; its yellow is only a thin stripe under the header and beside the safety notice. Cable colours keep their meaning in the drawings. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. Headings are set in the wide, heavy cut of Mona Sans and everything else in Onest; both are cut down to the Polish and English letters (`.tools/fonts/subset.py`) and served from the site. Every photograph names its author and licence next to it.
 
 ## Getting Started
 
@@ -147,7 +147,7 @@ Technical review notes: Łukasz Karpiński, BEng.
 
 ## License
 
-The code is under MIT, see [LICENSE](LICENSE). Unbounded and Onest are licensed under the SIL Open Font License. The photographs in `public/photos/` are not covered by MIT: each keeps the licence of its author, listed with links on the page [Sources](https://obwodnik.dawidolko.pl/en/sources/#photos).
+The code is under MIT, see [LICENSE](LICENSE). Mona Sans and Onest are licensed under the SIL Open Font License. The photographs in `public/photos/` are not covered by MIT: each keeps the licence of its author, listed with links on the page [Sources](https://obwodnik.dawidolko.pl/en/sources/#photos).
 
 ## Author
 

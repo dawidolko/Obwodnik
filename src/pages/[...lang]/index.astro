@@ -1,44 +1,34 @@
 ---
 /*
- * The home page: a flat under voltage to play with, a real
- * consumer unit with every device named, a circuit with one wire missing, the
- * tasks as a circuit schedule, the devices to turn, the chapters and the
- * reference pages, and a plain word about real installations.
+ * The home page: an open consumer unit with the title on it, the parts of the
+ * site as a wall of photographs, a modern consumer unit with every device
+ * named, a circuit and a flat to play with, the electrician who corrected the
+ * site, the tasks, the devices to turn, the chapters and a plain word about
+ * real installations.
  */
+import BoardHero from '../../components/BoardHero.astro';
 import Chapters from '../../components/Chapters.astro';
 import Hero from '../../components/bench/Hero.svelte';
 import Showcase from '../../components/model/Showcase.svelte';
 import FlatHero from '../../components/project/FlatHero.svelte';
-import PartCard from '../../components/PartCard.astro';
-import Practice from '../../components/Practice.astro';
+import Mosaic from '../../components/Mosaic.astro';
 import RealBoard from '../../components/RealBoard.astro';
 import Reviewer from '../../components/Reviewer.astro';
 import Safety from '../../components/Safety.astro';
 import Schedule from '../../components/Schedule.astro';
-import Wiring from '../../components/Wiring.astro';
 import Layout from '../../layouts/Layout.astro';
 import { SHOTS } from '../../lib/content/photos';
 import { benchTexts } from '../../lib/describe';
 import { deviceOf } from '../../lib/device';
 import { fill, texts } from '../../lib/i18n';
 import { TASKS } from '../../lib/tasks';
-import { PART_TYPES, type PartType } from '../../lib/sim';
+import { PART_TYPES } from '../../lib/sim';
 import { langPaths, link, partPath, photoUrl } from '../../lib/site';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = texts(lang);
 const page = t.pages.home;
-const shown: PartType[] = [
-  'mcb',
-  'rcd2',
-  'switchTwoWay',
-  'socket',
-  'joint',
-  'lamp',
-  'contactor',
-  'led',
-];
 const exhibits = (
   [
     ['rcd2', SHOTS.rcdEaton],
@@ -60,7 +50,6 @@ const exhibits = (
     licenceUrl: photo.licenceUrl,
   },
 }));
-const reference = ['calculators', 'symbols', 'glossary'] as const;
 ---
 
 <Layout
@@ -82,78 +71,67 @@ const reference = ['calculators', 'symbols', 'glossary'] as const;
     },
   ]}
 >
-  <section class="band hero">
-    <Wiring />
-    <div class="shell">
-      <div class="words">
-        <h1>{t.home.h1}</h1>
-        <p class="lead">{t.home.lead}</p>
-        <p class="go">
-          <a class="btn btn-main btn-large" href={link(lang, 'project')}>
-            {t.home.toProject}
-          </a>
-          <a class="btn btn-large" href={link(lang, 'lessons')}>
-            {t.home.toLessons}
-          </a>
-        </p>
-      </div>
-      <FlatHero client:load lang={lang} names={t.project.names} t={t.home.flat} />
+  <BoardHero lang={lang} />
+
+  <section class="part">
+    <div class="shell section-head">
+      <h2>{t.home.mapTitle}</h2>
+      <p>{t.home.mapText}</p>
     </div>
+    <Mosaic lang={lang} />
   </section>
 
-  <section class="shell part">
-    <div class="intro">
-      <h2>{t.home.boardTitle}</h2>
-      <p>{t.home.boardText}</p>
-    </div>
-    <RealBoard lang={lang} />
-  </section>
+  <RealBoard lang={lang} />
 
-  <section class="band puzzle">
+  <section class="try">
     <div class="shell">
-      <div>
+      <div class="wire">
         <h2>{t.home.puzzleTitle}</h2>
-        <p class="lead" id="hero-lead">
-          {t.home.puzzleText}
-        </p>
+        <p id="hero-lead">{t.home.puzzleText}</p>
+        <Hero client:visible={{ rootMargin: '500px' }} lang={lang} t={benchTexts(t, lang)} />
       </div>
-      <Hero client:visible lang={lang} t={benchTexts(t, lang)} />
+      <div class="plan">
+        <h2>{t.home.flatTitle}</h2>
+        <p>
+          {t.home.flatText} <a href={link(lang, 'project')}>{t.home.toProject}</a>
+        </p>
+        <FlatHero
+          client:visible={{ rootMargin: '500px' }}
+          lang={lang}
+          names={t.project.names}
+          t={t.home.flat}
+        />
+      </div>
     </div>
-  </section>
-
-  <section class="shell part">
-    <div class="intro">
-      <h2>{fill(t.home.lessonsTitle, { n: TASKS.length })}</h2>
-      <p>{t.home.lessonsText}</p>
-    </div>
-    <Schedule lang={lang} brief />
-    <Practice lang={lang} />
   </section>
 
   <Reviewer lang={lang} home />
 
-  <section class="shell part">
-    <div class="intro">
-      <h2>{t.home.partsTitle}</h2>
-      <p>{t.home.partsText}</p>
+  <section class="shell part tasks">
+    <div>
+      <h2>
+        <span class="outlined">{TASKS.length}</span> {t.home.lessonsTitle}
+      </h2>
+      <p>{t.home.lessonsText}</p>
+      <p>
+        <a class="btn btn-main btn-large" href={link(lang, 'lessons')}>
+          {t.home.lessonsAll}
+        </a>
+      </p>
     </div>
-    <ul class="cards">
-      {shown.map((type) => (
-        <PartCard lang={lang} type={type} />
-      ))}
-    </ul>
-    <p class="all">
-      <a class="btn" href={link(lang, 'symbols')}>
-        {fill(t.home.partsAll, { n: PART_TYPES.length })}
-      </a>
-    </p>
+    <Schedule lang={lang} brief />
   </section>
 
-  <section class="band turn">
+  <section class="band paper turn">
     <div class="shell">
       <div class="words">
         <h2>{t.home.turnTitle}</h2>
-        <p class="lead">{t.home.turnText}</p>
+        <p>{t.home.turnText}</p>
+        <p>
+          <a class="btn" href={link(lang, 'symbols')}>
+            {fill(t.home.partsAll, { n: PART_TYPES.length })}
+          </a>
+        </p>
       </div>
       <Showcase
         client:visible
@@ -166,172 +144,117 @@ const reference = ['calculators', 'symbols', 'glossary'] as const;
   </section>
 
   <section class="shell part">
-    <div class="intro">
+    <div class="section-head">
       <h2>{t.home.knowledgeTitle}</h2>
       <p>{t.home.knowledgeText}</p>
     </div>
-    <Chapters lang={lang} />
+    <Chapters lang={lang} index />
   </section>
 
-  <section class="shell part two">
-    <div class="sheet">
-      <h2>{t.home.toolsTitle}</h2>
-      <p>{t.home.toolsText}</p>
-      <p class="go">
-        {reference.map((id) => (
-          <a class="btn" href={link(lang, id)}>
-            {t.pages[id].name}
-          </a>
-        ))}
-      </p>
-    </div>
-    <div class="sheet">
+  <section class="shell part last">
+    <Safety lang={lang} />
+    <div>
       <h2>{t.home.aboutTitle}</h2>
       <p>{t.home.aboutText}</p>
-      <p class="go">
-        <a class="btn" href={link(lang, 'about')}>
-          {t.home.aboutLink}
-        </a>
+      <p>
+        <a href={link(lang, 'about')}>{t.home.aboutLink}</a>
       </p>
     </div>
-  </section>
-
-  <section class="shell part">
-    <Safety lang={lang} />
   </section>
 </Layout>
 
 <style>
-  .hero {
-    position: relative;
-    padding-block: 3.4rem 1.6rem;
-    background-image: linear-gradient(90deg, var(--band) 30%, var(--band-high));
+  .part {
+    margin-top: clamp(2.6rem, 4.6vw, 4.2rem);
   }
-  .hero > .shell {
-    position: relative;
+  .part > .section-head {
+    margin-bottom: clamp(1.1rem, 2vw, 1.7rem);
+  }
+  .try {
+    padding-block: clamp(2.4rem, 4vw, 3.6rem);
+    background: var(--plate-low);
+  }
+  .try > .shell,
+  .tasks,
+  .last {
     display: grid;
-    gap: 1rem 2rem;
+    gap: 2.4rem 1.6rem;
   }
-  .hero h1 {
-    font-size: clamp(1.95rem, 1.2rem + 2.6vw, 3.2rem);
-    font-weight: 760;
-    line-height: 1.12;
+  .try > .shell > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
   }
-  .band .lead {
-    margin-top: 0.9rem;
-    color: var(--on-band-soft);
+  .try h2 {
+    font-size: clamp(1.45rem, 1.1rem + 1.35vw, 2.2rem);
+    font-weight: 850;
+    line-height: 1.05;
   }
-  @media (max-width: 40rem) {
-    .hero .btn {
-      min-height: 3rem;
-      padding-inline: 0.9rem;
-      font-size: 1rem;
-    }
+  .try p {
+    max-width: 58ch;
+    margin: 0.6rem 0 1.1rem;
+    color: var(--ink-soft);
   }
-  .puzzle {
-    position: relative;
-    margin-top: 4.5rem;
-    padding-block: 2.6rem 3rem;
+  .try :global(astro-island) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
   }
-  /* The room gets lighter when the visitor has lit the lamp. */
-  .puzzle::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--band-high);
-    opacity: 0;
-    transition: opacity 0.9s;
-    pointer-events: none;
+  .tasks h2 {
+    font-size: var(--step-section);
+    font-weight: 850;
+    line-height: 1.02;
   }
-  .puzzle:has(:global(.hero-board.on))::before {
-    opacity: 1;
+  .tasks h2 span {
+    display: block;
+    font-size: clamp(6rem, 13vw, 12rem);
+    letter-spacing: -0.02em;
   }
-  .puzzle > .shell {
-    position: relative;
-    display: grid;
-    gap: 1.6rem;
+  .tasks p {
+    margin-top: 1.1rem;
+    max-width: 42ch;
+    color: var(--ink-soft);
   }
   .turn {
-    margin-top: 4.5rem;
-    padding-block: 2.6rem 1.6rem;
+    --band: var(--tint);
+    margin-top: clamp(2.6rem, 4.6vw, 4.2rem);
+    padding-block: clamp(2rem, 3.4vw, 3rem) 1.6rem;
   }
   .turn > .shell {
     display: grid;
-    gap: 1rem 2rem;
+    gap: 0.6rem 2rem;
   }
-  .go {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem;
-    margin-top: 1.4rem;
+  .turn h2 {
+    font-size: var(--step-section);
+    font-weight: 850;
+    line-height: 1.02;
   }
-  .part {
-    margin-top: 4.5rem;
+  .words p {
+    max-width: 40ch;
+    margin-top: 1.1rem;
   }
-  .intro {
-    margin-bottom: 1.6rem;
+  .last h2 {
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
   }
-  .intro p,
-  .two p {
+  .last p {
     max-width: 62ch;
-    margin-top: 0.5rem;
-    color: var(--ink-soft);
-  }
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: 1.1rem;
-    padding: 0;
-    list-style: none;
-  }
-  /* Eight cards, or six where three stand in a row, so no row is left half empty. */
-  @media (min-width: 52rem) and (max-width: 71.99rem) {
-    .cards {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .cards > :global(:nth-child(n + 7)) {
-      display: none;
-    }
-  }
-  .all {
-    margin-top: 1.4rem;
-  }
-  .two {
-    display: grid;
-    gap: 1.1rem;
-  }
-  .two > div {
-    padding: 1.5rem 1.6rem 1.7rem;
-  }
-  .two .go {
-    max-width: none;
+    margin-top: 0.7rem;
   }
   @media (min-width: 64rem) {
-    .part > .intro {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 0.4rem 2.8rem;
-      align-items: end;
+    .try > .shell {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
     }
-    .part > .intro h2 {
-      font-size: 2rem;
-      line-height: 1.15;
-    }
-    .hero > .shell {
-      grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
-      align-items: center;
+    .tasks {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+      gap: 3rem;
     }
     .turn > .shell {
-      grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
       align-items: center;
     }
-    .puzzle > .shell {
-      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-      align-items: center;
-      gap: 2.8rem;
-    }
-    .two {
-      grid-template-columns: 1fr 1fr;
+    .last {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 3rem;
     }
   }
 </style>

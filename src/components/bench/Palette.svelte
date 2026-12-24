@@ -159,7 +159,6 @@
     border: 1.5px solid var(--line);
     border-radius: var(--radius-low);
     background: var(--plate-low);
-    box-shadow: 0 3px 0 var(--key);
     color: var(--ink);
     text-align: left;
     cursor: grab;
@@ -173,7 +172,6 @@
   }
   button:active {
     translate: 0 2px;
-    box-shadow: 0 1px 0 var(--key);
   }
   button svg {
     pointer-events: none;

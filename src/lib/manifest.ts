@@ -22,8 +22,8 @@ export function manifest(lang: Lang): Response {
     start_url: link(lang, 'home'),
     scope: at('/'),
     display: 'standalone',
-    background_color: '#edf2fd',
-    theme_color: '#191d20',
+    background_color: '#ffffff',
+    theme_color: '#ffffff',
     categories: ['education'],
     icons: [
       icon('/icon-192.png', '192x192'),

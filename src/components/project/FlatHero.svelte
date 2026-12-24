@@ -253,7 +253,7 @@
     font-size: 25px;
   }
   .works {
-    fill: var(--main);
+    fill: var(--live);
   }
   .desk {
     padding: 0.8rem 0.9rem 0.9rem;
@@ -344,7 +344,6 @@
     width: 1.35rem;
     height: 2.3rem;
     padding-top: 0.12rem;
-    border-radius: 4px;
     background: linear-gradient(#1d4f8f 50%, #15191c 50%);
     color: #ffffff;
     font-size: 0.8rem;

@@ -10,7 +10,7 @@ import '../styles/controls.css';
 import '../styles/drawing.css';
 import '../styles/figures.css';
 import '../styles/project.css';
-import display from '../assets/fonts/unbounded-latin.woff2?url';
+import display from '../assets/fonts/mona-sans-latin.woff2?url';
 import text from '../assets/fonts/onest-latin.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -77,8 +77,8 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
         <link rel="alternate" hreflang="x-default" href={absolute(pathOf('pl', page))} />
       </>
     )}
-    <meta name="theme-color" content="#191d20" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0e10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0c0b" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href={at('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={at('/favicon.ico')} sizes="32x32" />
     <link rel="apple-touch-icon" href={at('/apple-touch-icon.png')} />
@@ -110,7 +110,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
     {[display, text].map((file) => (
       <link rel="preload" as="font" type="font/woff2" href={file} crossorigin />
     ))}
-    <script is:inline src={at('/a11y/a11y-panel.js')} data-accent="#1248c4" defer></script>
+    <script is:inline src={at('/a11y/a11y-panel.js')} data-accent="#00753a" defer></script>
     <script is:inline src={at('/support/support-button.js')} defer></script>
     <script is:inline src={at('/pwa.js')} defer></script>
   </head>
@@ -121,7 +121,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
     <Header lang={lang} page={page} target={noindex ? 'home' : page} />
     <main id="main" tabindex="-1">
       {trail.length > 1 && page !== 'bench' && (
-        <nav class="crumbs band" aria-label={t.site.crumbs}>
+        <nav class="crumbs band paper" aria-label={t.site.crumbs}>
           <ol class="shell">
             {trail.map((item, i) => (
               <li>
@@ -143,7 +143,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': structur
 
 <style>
   .crumbs {
-    padding-top: 0.8rem;
+    padding-top: 1rem;
     font-size: 0.95rem;
   }
   .crumbs ol {

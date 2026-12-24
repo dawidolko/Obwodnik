@@ -495,7 +495,7 @@
     stroke-dasharray: 7 5;
   }
   .on .reach {
-    fill: var(--main);
+    fill: var(--live);
     fill-opacity: 0.85;
   }
   .chosen .reach {

@@ -256,7 +256,7 @@
   stroke-linecap: round;
 }
 .f-seal {
-  fill: var(--main);
+  fill: var(--live);
   stroke: #18242b;
   stroke-width: 1.8;
 }
@@ -268,7 +268,7 @@
   stroke-linejoin: round;
 }
 .f-lamp {
-  fill: var(--main);
+  fill: var(--live);
   stroke: var(--ink);
   stroke-width: 2;
 }

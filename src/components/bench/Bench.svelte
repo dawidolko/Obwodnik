@@ -364,9 +364,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    box-shadow:
-      inset 0 0 0 3px var(--main),
-      inset 0 0 3.5rem rgb(255 194 26 / 0.45);
+    box-shadow: inset 0 0 0 4px var(--live);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.35s;
@@ -388,7 +386,7 @@
   }
   .desk:has(:global(.w-flow)) .pilot {
     border-color: #8a6100;
-    background: var(--main);
+    background: var(--live);
     box-shadow: 0 0 0.9rem 0.25rem rgb(255 194 26 / 0.7);
   }
   .line {
@@ -433,7 +431,6 @@
     border: 1.5px solid transparent;
     border-radius: var(--radius-low);
     background: var(--plate-low);
-    box-shadow: 0 2px 0 var(--key);
     color: var(--ink-soft);
     font-size: 0.94rem;
     font-weight: 640;
@@ -455,7 +452,6 @@
     border-color: var(--edge);
     background: var(--plate);
     color: var(--ink);
-    box-shadow: inset 0 -3px 0 var(--main);
   }
   .leave {
     margin-top: 1.2rem;
@@ -465,7 +461,6 @@
     place-items: center;
     width: 1.2rem;
     height: 1.2rem;
-    border-radius: 6px;
     background: var(--live-ink);
     color: var(--plate);
     font-size: 0.85rem;
