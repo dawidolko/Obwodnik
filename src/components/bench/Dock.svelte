@@ -94,8 +94,8 @@
     padding: 0;
   }
   .delete:not(:disabled) {
-    border-color: var(--main);
-    color: var(--main);
+    border-color: var(--on-band);
+    color: var(--on-band);
   }
   @media (max-width: 22rem) {
     .dock {

@@ -1,13 +1,12 @@
 ---
 /*
- * The opening of an inner page on the graphite ground: its one h1 and a lead
- * sentence, beside a photograph where the page has one. The low form leaves
- * the height of the window to the bench.
+ * The opening of an inner page: its one h1 in large black type and a lead
+ * sentence, beside a photograph that runs to the edge of the window where the
+ * page has one. The low form leaves the height of the window to the bench.
  */
 import type { Photo } from '../lib/content/photos';
 import { type Lang, photoUrl } from '../lib/site';
 import Credit from './Credit.astro';
-import Wiring from './Wiring.astro';
 
 interface Props {
   title: string;
@@ -19,8 +18,7 @@ interface Props {
 const { title, lead, low = false, photo, lang = 'pl' } = Astro.props;
 ---
 
-<div class:list={['band', 'opening', { low, pictured: photo }]}>
-  {!low && <Wiring kind="head" />}
+<div class:list={['band', 'paper', 'opening', { low, pictured: photo }]}>
   <div class="shell head">
     <div class="words">
       <h1>{title}</h1>
@@ -46,47 +44,78 @@ const { title, lead, low = false, photo, lang = 'pl' } = Astro.props;
 
 <style>
   .opening {
-    position: relative;
-    margin-bottom: 2.2rem;
-    padding-block: 1.6rem 4rem;
+    margin-bottom: 2rem;
+    padding-block: 1.4rem 0;
   }
-  .head {
-    position: relative;
+  .words {
+    padding-bottom: 1.8rem;
+    border-bottom: 2px solid var(--ink);
   }
   .lead {
-    margin-top: 0.8rem;
-    color: var(--on-band-soft);
-  }
-  .opening :global(a:not(.btn)) {
-    color: inherit;
+    margin-top: 1rem;
+    color: var(--ink-soft);
   }
   .pictured .head {
     display: grid;
-    gap: 1.4rem;
+  }
+  .pictured .words {
+    border: 0;
+  }
+  figure {
+    margin-inline: -1rem;
   }
   img {
     display: block;
     width: 100%;
-    height: clamp(12rem, 24vw, 19rem);
-    border-radius: var(--radius);
+    height: clamp(13rem, 52vw, 20rem);
     object-fit: cover;
   }
   figcaption {
-    margin-top: 0.4rem;
-  }
-  figcaption :global(.credit) {
-    color: var(--on-band-soft);
+    margin-top: 0.3rem;
+    padding-inline: 1rem;
   }
   @media (min-width: 60rem) {
+    .opening:not(.low, .pictured) .words {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 1rem 3rem;
+      align-items: end;
+    }
+    .opening:not(.low, .pictured) .words > :global(:nth-child(n + 3)) {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+    .pictured {
+      padding-top: 0;
+    }
     .pictured .head {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 3rem;
       align-items: center;
+    }
+    .pictured .words {
+      padding-block: 2rem;
+    }
+    .pictured h1 {
+      font-size: clamp(2.05rem, 0.9rem + 2.9vw, 3.6rem);
+    }
+    figure {
+      margin-inline: 0 calc((100vw - min(100vw - 2rem, var(--shell))) / -2);
+    }
+    figcaption {
+      padding-inline: 0;
+    }
+    img {
+      height: clamp(19rem, 30vw, 28rem);
     }
   }
   .low {
     margin-bottom: 0.75rem;
-    padding-block: 0.5rem 0.8rem;
+    padding-block: 0.6rem 0;
+  }
+  .low .words {
+    padding-bottom: 0.6rem;
+    border: 0;
   }
   .low h1 {
     font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.8rem);

@@ -72,7 +72,7 @@ export const cardOf = (lang: Lang, page: string): string =>
     ? `/og/${lang}-part-${page.slice('symbols/'.length)}.jpg`
     : CARDS.includes(page)
       ? `/og/${lang}-${page}.jpg`
-      : `/og-${lang}.png`;
+      : `/og-${lang}.jpg`;
 
 /* The path of a page without the base, as the sitemap and the tests need it. */
 export const pathOf = (lang: Lang, page: string): string =>

@@ -36,6 +36,8 @@ for (const viewport of SIZES) {
   {
     const page = await visit('/');
     const kitchen = page.getByRole('button', { name: 'Światło: Aneks' });
+    await kitchen.scrollIntoViewIfNeeded();
+    await page.waitForSelector('astro-island:not([ssr]) .flat');
     await press(kitchen);
     check((await kitchen.getAttribute('aria-pressed')) === 'true', `${at} hero: a room lights up`);
     const more = page.getByRole('button', { name: 'Dołącz grzejnik' });

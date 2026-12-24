@@ -343,7 +343,7 @@
     grid-column: 2;
   }
   .status .late {
-    color: var(--main);
+    color: #ffb3b3;
   }
   .documents,
   .card,
@@ -441,7 +441,6 @@
     height: 0.6rem;
     margin-top: 0.3rem;
     border: 1px solid var(--edge);
-    border-radius: 4px;
     overflow: hidden;
   }
   .scale i {

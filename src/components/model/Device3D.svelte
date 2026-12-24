@@ -356,8 +356,8 @@
     stroke-linejoin: round;
   }
   circle {
-    fill: var(--main);
-    stroke: #15191c;
+    fill: var(--on-band);
+    stroke: var(--band);
     stroke-width: 2;
   }
   polyline.active {
@@ -387,9 +387,8 @@
     min-width: 1.9rem;
     height: 1.9rem;
     padding: 0 0.35rem;
-    border-radius: 6px;
-    background: var(--main);
-    color: var(--on-main);
+    background: var(--on-band);
+    color: var(--band);
     font-size: 0.94rem;
     font-weight: 760;
     line-height: 1;
@@ -400,7 +399,7 @@
   .device:not(.wide) .tag b {
     min-width: 1.6rem;
     height: 1.6rem;
-    border: 2px solid #15191c;
+    border: 2px solid var(--band);
     font-size: 0.82rem;
   }
   .wide .tag {
@@ -429,7 +428,10 @@
     line-height: 1.35;
   }
   .tag.active b {
-    outline: 3px solid var(--on-band);
+    background: var(--main);
+    color: var(--on-main);
+    outline: 2px solid var(--on-band);
+    outline-offset: 2px;
   }
   .controls {
     position: absolute;
@@ -497,8 +499,6 @@
     .controls {
       bottom: 0;
       padding: 0.45rem 0.5rem 0.6rem;
-      border-top: 2px solid var(--main);
-      background: rgb(12 14 16 / 0.92);
     }
   }
   /* Four square buttons leave a small phone too little room for the words in one line. */

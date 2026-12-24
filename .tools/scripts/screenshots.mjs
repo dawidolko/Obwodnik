@@ -13,8 +13,6 @@ const phone = { viewport: { width: 390, height: 844 } };
 
 for (const colorScheme of ['light', 'dark']) {
   const home = await open(browser, '/en/', { colorScheme });
-  await home.waitForSelector('astro-island:not([ssr]) .breaker');
-  await home.getByRole('button', { name: 'Plug in a heater' }).click();
   await home.waitForTimeout(600);
   await home.screenshot(file(`home-${colorScheme}`));
   await home.context().close();

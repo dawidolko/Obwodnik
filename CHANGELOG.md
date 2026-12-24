@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- The home page opens with a photograph of an open switchboard with its parts named, then a wall of photographs leads to every part of the site. The mounting plate with drawn wires is gone.
+- A new look on every page: white paper, black type, square corners and one accent, the green of the protective conductor, with its yellow only as a thin stripe. The dark theme follows it.
+- Headings are set in Mona Sans in place of Unbounded.
+- Sections stand closer together. The home page is about a fifth shorter on a computer and a third shorter on a phone.
+- The portrait of the reviewer is shown at the size its file allows, next to a photograph of the trade.
+- Title and description of the home page name what people look for: wiring diagrams, the consumer unit and the residual-current device.
+- New icons, sharing pictures and README banner in the same look.
+
 ## 2.0.0 (2026-12-24)
 
 New ways to practise:

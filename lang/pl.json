@@ -2,7 +2,7 @@
   "site": {
     "name": "Obwodnik",
     "tagline": "Instalacje elektryczne, które łączysz na ekranie",
-    "ogAlt": "Obwód z lampą, łącznikiem i wyłącznikiem nadprądowym narysowany w Obwodniku",
+    "ogAlt": "Otwarta rozdzielnica z żółto-zielonymi przewodami i rzędem wyłączników, obok napis: Zajrzyj do rozdzielnicy.",
     "skip": "Przejdź do treści",
     "theme": "Tryb nocny",
     "nav": "Główna nawigacja",
@@ -43,8 +43,8 @@
   "pages": {
     "home": {
       "name": "Start",
-      "title": "Obwodnik: połącz obwód i zobacz, czy działa",
-      "description": "Obróć w 3D aparaty z rozdzielnicy, poznaj zaciski i symbole, a potem połącz obwód: symulacja pokaże, co świeci, co wyłączyło i dlaczego. Za darmo."
+      "title": "Instalacje elektryczne: schematy i symulator | Obwodnik",
+      "description": "Schemat podłączenia gniazdka, różnicówki i włącznika schodowego, rozdzielnica krok po kroku i symulator, w którym połączysz własny obwód. Za darmo."
     },
     "project": {
       "name": "Projekt mieszkania",
@@ -226,7 +226,7 @@
     "support": "Wesprzyj autora",
     "code": "Kod na GitHubie",
     "author": "Autor: Dawid Olko",
-    "licence": "Kod na licencji MIT. Kroje pisma Unbounded i Onest na licencji OFL."
+    "licence": "Kod na licencji MIT. Kroje pisma Mona Sans i Onest na licencji OFL."
   },
   "safety": {
     "label": "Bezpieczeństwo",
@@ -842,26 +842,20 @@
     "solved": "Świeci. Płynie {amps} A i tak samo działa każdy obwód na tej stronie.",
     "wrong": "Ten przewód nie prowadzi fazy do lampy. {title}.",
     "again": "Od początku",
-    "toBench": "Otwórz pusty stół",
     "toLessons": "Przejdź do zadań",
-    "lessonsTitle": "{n} zadań w jedenastu ścieżkach",
+    "lessonsTitle": "zadań w jedenastu ścieżkach",
     "lessonsText": "Od baterii i diody do nawrotu silnika i oceny protokołu. Gwiazdki zapisują się w Twojej przeglądarce.",
     "lessonsAll": "Zobacz wszystkie zadania",
     "knowledgeTitle": "Zanim sięgniesz po przewód",
     "knowledgeText": "Trzynaście rozdziałów: od napięcia po kable w ziemi. Przy liczbach i przepisach stoi źródło.",
-    "toolsTitle": "Policz i sprawdź",
-    "toolsText": "Kalkulatory pokazują wzór z podstawionymi liczbami. Atlas ma symbol instalacyjny i obwodowy każdej części.",
     "aboutTitle": "Kto to robi i za ile",
     "aboutText": "Obwodnik robi Dawid Olko, po technikum elektrycznym, dziś programista. Uwagi merytoryczne dał inż. Łukasz Karpiński. Strona jest darmowa, bez reklam, kont i śledzenia, z otwartym kodem.",
     "aboutLink": "Jak działa symulacja i co pomija",
-    "partsTitle": "Poznaj części, zanim je połączysz",
-    "partsText": "Przy każdej części: gdzie się ją montuje, który przewód do którego zacisku, jak ją sprawdzić, typowy błąd, oba symbole i zdjęcia.",
     "partsAll": "Zobacz wszystkie części ({n})",
-    "toLessonsShort": "Zacznij pierwsze zadanie",
     "puzzleTitle": "Brakuje jednego przewodu",
     "puzzleText": "Dotknij zacisku ↓ przy łączniku S1, potem zacisku L przy lampie E1. Jeśli dobrze połączysz, lampa zaświeci.",
-    "h1": "Zaprojektuj instalację i włącz prąd.",
-    "lead": "Rozstaw gniazda i lampy na planie, podziel je na obwody i zobacz gotową rozdzielnicę. Potem połącz obwody na stole i znajdź usterki miernikiem.",
+    "h1": "Zajrzyj do rozdzielnicy",
+    "lead": "Połącz obwód na ekranie, włącz prąd i zobacz, co zadziała, a co wyłączy.",
     "devices": "Wybierz aparat",
     "devicePage": "Opis i podłączenie",
     "boardTitle": "Tak wygląda prawdziwa rozdzielnica",
@@ -884,7 +878,19 @@
       "on": "światło świeci",
       "off": "światło zgaszone",
       "total": "Razem"
-    }
+    },
+    "toBenchMain": "Połącz swój obwód",
+    "heroAlt": "Otwarta stara rozdzielnica: na górze szyna z żółto-zielonymi przewodami, pod nią rząd czarnych wyłączników.",
+    "spots": {
+      "bar": "Szyna przewodów ochronnych",
+      "wire": "Żółto-zielony to PE",
+      "breaker": "Wyłączniki nadprądowe"
+    },
+    "mapTitle": "Ćwicz, licz, sprawdzaj",
+    "mapText": "Każdy dział działa w przeglądarce, bez konta i bez opłat.",
+    "mapPhotos": "Zdjęcia w tej części:",
+    "flatTitle": "Zaprojektuj instalację i włącz prąd",
+    "flatText": "Rozstaw gniazda i lampy na planie, podziel je na obwody i zobacz gotową rozdzielnicę."
   },
   "knowledge": {
     "intro": "Trzynaście rozdziałów, od napięcia po pomiary i usterki. Każdy ma rysunki, symbole i źródła.",
@@ -1103,7 +1109,7 @@
   },
   "photoCredits": {
     "title": "Autorzy zdjęć",
-    "text": "Wszystkie zdjęcia aparatów pochodzą z Wikimedia Commons. Zostały pomniejszone i zapisane w formacie WebP, a poza tym są bez zmian. Licencja MIT kodu strony ich nie obejmuje: każde ma własną."
+    "text": "Wszystkie zdjęcia aparatów pochodzą z Wikimedia Commons. Zostały pomniejszone i zapisane w formacie WebP, a poza tym są bez zmian. Jedno, na górze strony głównej, ma też kopię powiększoną do 2000 pikseli i lekko wyostrzoną. Licencja MIT kodu strony ich nie obejmuje: każde ma własną."
   },
   "credit": {
     "line": "Uwagi merytoryczne: inż. Łukasz Karpiński",

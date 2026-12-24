@@ -1,24 +1,27 @@
 /*
- * The look of the site: the greys of an electrical cabinet, graphite for the
- * frame and the stage of the models, white sheets for the work, the yellow of
- * a lit lamp for the one main action, copper for marks that ask for attention
- * and blue for links. Colours of cables keep their usual meaning
- * and are used for cables only. Unbounded, wide
- * and heavy like the print on a device, sets the headings; Onest sets the rest. Every pair of text and ground has a contrast of at least
+ * The look of the site: white paper, black type and one accent, the green of
+ * the protective conductor. Its yellow appears only as the stripes of the thin
+ * conductor under the header and beside a warning. Photographs fill their
+ * places edge to edge and carry white labels, like the marking strips of a
+ * consumer unit; every corner is square. Colours of cables keep their usual
+ * meaning in the drawings. Mona Sans in its wide, heavy cut sets the headings
+ * and Onest the rest. Every pair of text and ground has a contrast of at least
  * 4.5 to 1, every border of a control at least 3 to 1.
  */
 @font-face {
-  font-family: 'Unbounded';
+  font-family: 'Mona Sans';
   font-display: swap;
-  font-weight: 500 800;
-  src: url('../assets/fonts/unbounded-polish.woff2') format('woff2');
+  font-weight: 600 900;
+  font-stretch: 100% 125%;
+  src: url('../assets/fonts/mona-sans-polish.woff2') format('woff2');
   unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C;
 }
 @font-face {
-  font-family: 'Unbounded';
+  font-family: 'Mona Sans';
   font-display: swap;
-  font-weight: 500 800;
-  src: url('../assets/fonts/unbounded-latin.woff2') format('woff2');
+  font-weight: 600 900;
+  font-stretch: 100% 125%;
+  src: url('../assets/fonts/mona-sans-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2026, U+20AC, U+2191, U+2193, U+2212;
 }
 @font-face {
@@ -36,9 +39,9 @@
   unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2026, U+20AC, U+2191, U+2193, U+2212;
 }
 @font-face {
-  font-family: 'Unbounded Fallback';
+  font-family: 'Mona Sans Fallback';
   src: local('Arial Black'), local('Arial Bold');
-  size-adjust: 108%;
+  size-adjust: 104%;
 }
 @font-face {
   font-family: 'Onest Fallback';
@@ -50,20 +53,21 @@
   color-scheme: light;
   --chevron: url('/icons/chevron-ink.svg');
   --text: 'Onest', 'Onest Fallback', Arial, sans-serif;
-  --display: 'Unbounded', 'Unbounded Fallback', 'Arial Black', sans-serif;
-  --wall: #eceeed;
+  --display: 'Mona Sans', 'Mona Sans Fallback', 'Arial Black', sans-serif;
+  --wall: #ffffff;
   --plate: #ffffff;
-  --plate-low: #f5f6f5;
-  --ink: #15191c;
-  --ink-soft: #4a5359;
-  --line: #d3d8d6;
-  --edge: #6f7a80;
-  --main: #ffc21a;
-  --main-high: #ffd55c;
-  --on-main: #15191c;
+  --plate-low: #f3f5f4;
+  --ink: #0a0a0a;
+  --ink-soft: #474d4a;
+  --line: #d6dbd8;
+  --edge: #6d7671;
+  --main: #00753a;
+  --main-high: #005a2c;
+  --on-main: #ffffff;
   --accent: #a8430a;
   --neutral: #0b4fa6;
-  --tint: #e3e8e6;
+  --tint: #e9edeb;
+  --stage: #dfe5e2;
   --earth: #1c7d3c;
   --earth-stripe: #f2c400;
   --live: #ffb800;
@@ -75,22 +79,22 @@
   --good-tint: #dff7e9;
   --board: #f8f9f8;
   --board-dot: #c3cac7;
-  --part: #eceeec;
+  --part: #e9edeb;
   --part-high: #ffffff;
   --part-low: #cbd1ce;
   --part-metal: #b7bfbd;
   --part-ink: #15191c;
   --part-cord: #3b4449;
   --wire-edge: #15191c;
-  --band: #191d20;
-  --band-high: #2a3035;
-  --band-line: #3f474d;
+  --band: #000000;
+  --band-high: #1f2321;
+  --band-line: #3a403d;
   --on-band: #ffffff;
-  --on-band-soft: #c9d0d4;
-  --focus: #0b4fa6;
-  --shade: 0 1px 2px rgb(21 25 28 / 0.08), 0 12px 28px -18px rgb(21 25 28 / 0.35);
-  --radius: 14px;
-  --radius-low: 10px;
+  --on-band-soft: #c6ccc9;
+  --focus: #0a0a0a;
+  --shade: none;
+  --radius: 0px;
+  --radius-low: 0px;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -100,31 +104,35 @@
   --space-7: 3rem;
   --control: 2.75rem;
   --control-large: 3.25rem;
-  --key: #aab2b0;
+  --key: transparent;
   --step-small: 0.9375rem;
   --step-lead: clamp(1.06rem, 1rem + 0.35vw, 1.28rem);
   --step-h3: clamp(1.08rem, 1.04rem + 0.2vw, 1.18rem);
-  --step-h2: clamp(1.18rem, 1rem + 0.85vw, 1.65rem);
-  --step-h1: clamp(1.45rem, 0.8rem + 3.1vw, 2.75rem);
-  --shell: 78rem;
-  --band-edge: #87939a;
+  --step-h2: clamp(1.35rem, 1.1rem + 1vw, 1.95rem);
+  --step-h1: clamp(2.05rem, 1.1rem + 3.9vw, 4.25rem);
+  --step-section: clamp(1.8rem, 1.1rem + 2.7vw, 3.4rem);
+  --shell: 84rem;
+  --link: #00753a;
+  --stripe: repeating-linear-gradient(115deg, #00853f 0 22px, #f5cf00 22px 30px);
+  --band-edge: #8a948f;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
   --chevron: url('/icons/chevron-light.svg');
-  --wall: #121517;
-  --plate: #1f2529;
-  --plate-low: #181c1f;
-  --ink: #f2f4f4;
-  --ink-soft: #b4bdc2;
-  --line: #363f45;
-  --edge: #88949b;
-  --main: #ffc933;
-  --main-high: #ffdc7a;
-  --on-main: #15191c;
+  --wall: #0b0c0b;
+  --plate: #161817;
+  --plate-low: #101211;
+  --ink: #f4f5f4;
+  --ink-soft: #b3bab6;
+  --line: #333936;
+  --edge: #87918b;
+  --main: #4cc07a;
+  --main-high: #74d59a;
+  --on-main: #07130c;
   --accent: #ffb27d;
   --neutral: #8fc1ff;
-  --tint: #2d363c;
+  --tint: #262b28;
+  --stage: #262b28;
   --earth: #7bd49a;
   --earth-stripe: #f2c400;
   --live: #ffd24a;
@@ -143,11 +151,12 @@
   --part-ink: #121517;
   --part-cord: #a9b4b9;
   --wire-edge: #e8eceb;
-  --band: #0c0e10;
-  --band-high: #262c31;
-  --focus: #ffc933;
-  --key: #06080a;
-  --shade: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 30px -18px rgb(0 0 0 / 0.8);
+  --band: #000000;
+  --band-high: #1f2321;
+  --link: #7ddba2;
+  --focus: #ffffff;
+  --key: transparent;
+  --shade: none;
 }
 
 *,
@@ -185,16 +194,19 @@ h3 {
 h1,
 h2 {
   font-family: var(--display);
+  font-stretch: 116%;
   letter-spacing: -0.025em;
   overflow-wrap: break-word;
 }
 h1 {
   font-size: var(--step-h1);
+  font-weight: 850;
+  line-height: 1.02;
 }
 h2 {
   font-size: var(--step-h2);
-  font-weight: 650;
-  line-height: 1.25;
+  font-weight: 800;
+  line-height: 1.12;
 }
 h3 {
   font-size: var(--step-h3);
@@ -209,7 +221,7 @@ table {
   margin: 0;
 }
 a {
-  color: var(--neutral);
+  color: var(--link);
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
 }
@@ -287,14 +299,57 @@ abbr {
   top: 0.75rem;
 }
 
-/* The graphite ground of the header, the head of a page and the footer. */
+/* The black ground of the footer and of a few sections. */
 .band {
-  --focus: #ffc933;
+  --focus: #ffffff;
   color: var(--on-band);
   background-color: var(--band);
 }
 .band .soft {
   color: var(--on-band-soft);
+}
+/* The same parts on paper: the header, the head of a page and the stage of the models. */
+.paper {
+  --focus: var(--ink);
+  --band: var(--wall);
+  --band-high: var(--plate);
+  --band-line: var(--line);
+  --band-edge: var(--edge);
+  --on-band: var(--ink);
+  --on-band-soft: var(--ink-soft);
+}
+/* Outlined numbers: the fill lies over the inner half of the line. */
+.outlined {
+  color: var(--wall);
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 0.9;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px var(--ink);
+}
+/* The head of a section: the title at the left, a short text at the right. */
+.section-head {
+  display: grid;
+  gap: 0.7rem 3rem;
+}
+.section-head h2 {
+  font-size: var(--step-section);
+  font-weight: 850;
+  line-height: 1.02;
+}
+.section-head p {
+  max-width: 52ch;
+  color: var(--ink-soft);
+}
+.band .section-head p {
+  color: var(--on-band-soft);
+}
+@media (min-width: 64rem) {
+  .section-head {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: end;
+  }
 }
 .sheet {
   border: 1px solid var(--line);
@@ -316,8 +371,7 @@ abbr {
   margin-inline: auto;
   padding: 0.75rem 0.75rem 0.75rem 1rem;
   background: var(--plate);
-  border: 1.5px solid var(--ink);
-  border-radius: var(--radius);
+  border: 2px solid var(--ink);
 }
 .pwa-toast p {
   flex: 1;
@@ -329,13 +383,12 @@ abbr {
   border: 1.5px solid var(--edge);
   border-radius: var(--radius-low);
   background: var(--plate-low);
-  box-shadow: 0 3px 0 var(--key);
   cursor: pointer;
 }
 .pwa-toast .pwa-toast-action {
   padding-inline: 0.9rem;
   background: var(--main);
-  border-color: var(--on-main);
+  border-color: var(--main);
   color: var(--on-main);
   font-weight: 650;
 }
@@ -406,20 +459,21 @@ abbr {
     min-width: 0;
   }
 }
-/* Next to a bench, and on every screen without free margins, the two floating buttons wait at the end of the page, so they cover nothing. */
-body:has(.bench, .project) {
+/* The two floating buttons wait side by side at the end of the footer, so they cover nothing. */
+body {
   position: relative;
 }
-body:has(.bench, .project) .a11yp,
-body:has(.bench, .project) .supb {
+body .a11yp,
+body .supb {
   position: absolute;
 }
-@media (max-width: 87.99rem) {
-  body {
-    position: relative;
-  }
-  body .a11yp,
-  body .supb {
-    position: absolute;
-  }
+body .supb--lifted.supb--left {
+  bottom: 16px;
+  left: 76px;
+}
+body .supb--left .supb__panel {
+  left: -60px;
+}
+body .supb {
+  --supb-accent: #00753a;
 }

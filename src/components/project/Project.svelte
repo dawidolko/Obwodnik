@@ -1380,7 +1380,6 @@
   .fill {
     grid-column: 2 / -1;
     height: 5px;
-    border-radius: 3px;
     background: linear-gradient(90deg, var(--main) calc(var(--part) * 100%), var(--line) 0);
   }
   .lever {
@@ -1397,7 +1396,6 @@
     width: 1.3rem;
     height: 2.2rem;
     border: 2px solid var(--ink);
-    border-radius: 4px;
     background: linear-gradient(var(--main) 50%, var(--plate) 50%);
   }
   .off .lever i {

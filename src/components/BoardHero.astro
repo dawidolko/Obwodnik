@@ -1,0 +1,227 @@
+---
+/*
+ * The opening of the home page: an old open consumer unit from edge to edge.
+ * The words stand on a white plate cut out of its corner, so nothing has to
+ * be darkened, and three labels name what the picture shows and lead to the
+ * page about it.
+ */
+import { SHOTS } from '../lib/content/photos';
+import { texts } from '../lib/i18n';
+import { at, type Lang, link, partPath, photoUrl } from '../lib/site';
+import Credit from './Credit.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = texts(lang).home;
+const photo = SHOTS.boardSlovakia;
+const wide = at(`/photos/${photo.id}-l.webp`);
+const spots = [
+  { id: 'bar', href: link(lang, partPath('busPE')) },
+  { id: 'wire', href: link(lang, 'conductors') },
+  { id: 'breaker', href: link(lang, partPath('mcb')) },
+] as const;
+---
+
+<section class="opening">
+  <div class="picture">
+    <div class="frame">
+      <img
+        src={photoUrl(photo.id)}
+        srcset={`${photoUrl(photo.id)} 1200w, ${wide} 2000w`}
+        sizes="(min-width: 48rem) 100vw, 150vw"
+        alt={t.heroAlt}
+        width={photo.width}
+        height={photo.height}
+        fetchpriority="high"
+      />
+      <ul>
+        {spots.map(({ id, href }) => (
+          <li class={id}>
+            <a href={href}>{t.spots[id]}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="plate">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <p class="go">
+      <a class="btn btn-main btn-large" href={link(lang, 'bench')}>
+        {t.toBenchMain}
+      </a>
+      <a class="btn btn-large" href={link(lang, 'lessons')}>
+        {t.toLessons}
+      </a>
+    </p>
+  </div>
+  <p class="shell by">
+    <Credit lang={lang} photo={photo} />
+  </p>
+</section>
+
+<style>
+  .opening {
+    --frame: max(100vw, 33rem);
+    position: relative;
+  }
+  .picture {
+    position: relative;
+    height: 21rem;
+    background: #5d7a6c;
+    overflow: hidden;
+  }
+  .frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--frame);
+    aspect-ratio: 4 / 3;
+    translate: -56% -49%;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: absolute;
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 2px;
+    background: #ffffff;
+  }
+  li a {
+    display: flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.3rem 0.7rem;
+    background: #ffffff;
+    color: #0a0a0a;
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  li a:hover {
+    background: #00753a;
+    color: #ffffff;
+  }
+  li a:focus-visible {
+    outline: 3px solid #0a0a0a;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px #ffffff;
+  }
+  .bar {
+    top: 11%;
+    left: 40.5%;
+  }
+  .bar::before {
+    top: 100%;
+    height: calc(var(--frame) * 0.0735 - 2rem);
+  }
+  .wire {
+    top: 33%;
+    left: 75%;
+  }
+  .wire::before {
+    top: 50%;
+    right: 100%;
+    left: auto;
+    width: calc(var(--frame) * 0.038);
+    height: 2px;
+  }
+  .breaker {
+    top: 73%;
+    left: 49%;
+  }
+  .breaker::before {
+    bottom: 100%;
+    height: 2.2rem;
+  }
+  .plate {
+    position: relative;
+    padding: 1.5rem 1rem 0;
+    background: var(--wall);
+  }
+  h1 {
+    max-width: 6.9em;
+    font-size: clamp(2.5rem, 1.1rem + 5.6vw, 5.8rem);
+    font-stretch: 125%;
+    font-weight: 900;
+    letter-spacing: -0.028em;
+    line-height: 0.96;
+  }
+  .lead {
+    max-width: 34ch;
+    margin-top: 1rem;
+    color: var(--ink);
+  }
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.3rem;
+  }
+  .by {
+    margin-top: 0.8rem;
+  }
+  @media (max-width: 47.99rem) {
+    .wire {
+      display: none;
+    }
+  }
+  @media (min-width: 48rem) {
+    .picture {
+      height: clamp(30rem, min(54vw, calc(100svh - 7.4rem)), 60rem);
+    }
+    .bar {
+      top: 19.2%;
+      right: 84.2%;
+      left: auto;
+    }
+    .bar a {
+      max-width: 10.4rem;
+      white-space: normal;
+    }
+    .bar::before {
+      top: 50%;
+      left: 100%;
+      width: calc(var(--frame) * 0.02);
+      height: 2px;
+    }
+    .breaker {
+      top: 67%;
+      left: 64%;
+    }
+    .frame {
+      translate: -50% -45.5%;
+    }
+    .plate {
+      position: absolute;
+      bottom: 1.9rem;
+      left: 0;
+      margin: 0;
+      padding: 2rem 1rem 0.4rem max(1rem, (100vw - var(--shell)) / 2);
+    }
+    .by {
+      min-height: 1.9rem;
+      margin-top: 0;
+      padding-top: 0.35rem;
+      text-align: right;
+      line-height: 1.5;
+    }
+  }
+</style>

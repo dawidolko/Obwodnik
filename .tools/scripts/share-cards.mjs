@@ -46,38 +46,53 @@ const CIRCUITS = {
 const slug = (type) => type.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 const css = (name) => readFileSync(`src/styles/${name}.css`, 'utf8');
 const tokens = css('global').match(/:root \{[\s\S]*?\n\}/)[0];
-const fonts = ['Unbounded', 'Onest']
-  .flatMap((face) =>
+const fonts = [
+  ['Mona Sans', 'mona-sans', '600 900', 'font-stretch:100% 125%;'],
+  ['Onest', 'onest', '400 800', ''],
+]
+  .flatMap(([face, file, weights, more]) =>
     [
       ['polish', 'U+0104-017C'],
       ['latin', 'U+0000-00FF, U+2013-2212'],
     ].map(
       ([part, range]) =>
-        `@font-face{font-family:'${face}';font-weight:400 800;unicode-range:${range};src:url(data:font/woff2;base64,${readFileSync(`src/assets/fonts/${face.toLowerCase()}-${part}.woff2`).toString('base64')}) format('woff2')}`,
+        `@font-face{font-family:'${face}';font-weight:${weights};${more}unicode-range:${range};src:url(data:font/woff2;base64,${readFileSync(`src/assets/fonts/${file}-${part}.woff2`).toString('base64')}) format('woff2')}`,
     ),
   )
   .join('');
+const logo = readFileSync('public/favicon.svg', 'utf8');
 const escape = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const svg = ({ viewBox, inner }) => `<svg viewBox="${viewBox}">${inner}</svg>`;
+
+const size = (title) => {
+  const longest = Math.max(...title.split(' ').map((word) => word.length));
+  return Math.min(title.length > 34 ? 40 : title.length > 20 ? 46 : 58, Math.floor(630 / longest));
+};
+const tie = (value) =>
+  escape(value)
+    .replace(/(?<=(^|\s)\p{L}) /gu, '\u00a0')
+    .replace(/(?<=\d)-(?=\p{L})/gu, '\u2011');
 
 const page = (title, text, stage, kind) => `<!doctype html><meta charset="utf-8"><style>
 ${fonts}${tokens}${css('figures')}${css('drawing')}${css('project')}
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;display:grid;grid-template-columns:510px 1fr;gap:40px;padding:56px 56px 78px 64px;background:var(--band);color:var(--on-band);font-family:Onest;overflow:hidden}
-.name{display:flex;align-items:center;gap:12px;font:700 27px Unbounded}
-.name i{width:30px;height:36px;border-radius:5px;background:#fff;border:3px solid #ffc21a}
-h1{margin-top:44px;font:750 ${title.length > 26 ? 40 : 50}px/1.14 Unbounded;letter-spacing:-.025em;overflow-wrap:break-word}
-p{margin-top:22px;font-size:25px;line-height:1.38;color:var(--on-band-soft)}
-.plate{display:flex;align-items:center;justify-content:center;gap:14px;min-width:0;min-height:0;height:496px;padding:22px;border-radius:18px;background:#fff;color:var(--ink)}
+body{position:relative;width:1200px;height:630px;display:grid;grid-template-columns:480px 1fr;gap:40px;padding:0 0 12px 56px;background:#fff;color:var(--ink);font-family:Onest;overflow:hidden}
+.words{display:flex;flex-direction:column;padding:40px 0 44px}
+.name{display:flex;align-items:center;gap:12px;font:800 32px 'Mona Sans';font-stretch:112%;letter-spacing:-.03em}
+.name svg{width:48px;height:48px;margin-left:-4px}
+h1{margin-top:auto;font:880 ${size(title)}px/1.02 'Mona Sans';font-stretch:118%;letter-spacing:-.028em;overflow-wrap:break-word}
+p{margin-top:20px;font-size:26px;line-height:1.36;color:var(--ink-soft)}
+.plate{display:flex;align-items:center;justify-content:center;gap:14px;min-width:0;min-height:0;height:618px;padding:34px;background:var(--stage);color:var(--ink)}
 .plate svg{min-width:0;max-width:100%;max-height:100%;flex:1 1 0;height:100%}
-.part{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:250px 1fr;align-items:stretch;background:none;padding:0}
-.part>div{display:flex;align-items:center;justify-content:center;min-height:0;padding:14px;border-radius:18px;background:#fff}
-.part .model{grid-column:1/-1;background:radial-gradient(60% 90% at 50% 40%,#56616a,#22282c 80%)}
-.part img{height:250px;width:auto}
-.wire{position:absolute;left:0;right:0;height:7px}
-</style><div><div class="name"><i></i>Obwodnik</div><h1>${escape(title)}</h1><p>${escape(text)}</p></div>
-<div class="plate ${kind}">${stage}</div>
-<div class="wire" style="bottom:42px;background:#84532f"></div><div class="wire" style="bottom:26px;background:#2b62a8"></div><div class="wire" style="bottom:10px;background:repeating-linear-gradient(90deg,#2f7a45 0 16px,#c9a81a 16px 30px)"></div>`;
+.chapter{padding:24px;border:24px solid var(--stage);background:#fff}
+.part{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 210px;align-items:stretch;gap:0;padding:0}
+.part>div{display:flex;align-items:center;justify-content:center;min-height:0;padding:18px;background:#fff;border:solid var(--line);border-width:2px 0 0 2px}
+.part .model{grid-column:1/-1;border:0;background:none}
+.part .model+div:last-child{grid-column:1/-1}
+.part img{height:380px;width:auto}
+.stripe{position:absolute;inset:auto 0 0;height:12px;background:var(--stripe)}
+</style><div class="words"><div class="name">${logo}Obwodnik</div><h1>${tie(title)}</h1><p>${tie(text)}</p></div>
+<div class="plate ${kind}">${stage}</div><div class="stripe"></div>`;
 
 const partStage = (type) => {
   const model = readFileSync(`public/models/${type}-front.webp`).toString('base64');

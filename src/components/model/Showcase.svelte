@@ -25,13 +25,14 @@
 
   let index = $state(0);
   const chosen = $derived(exhibits[index]!);
+  const whole = (name: string) => name.replace(/(\d)-/g, '$1-\u2060');
   const credit = $derived(t.photo.split(/\{author\}|\{licence\}/));
 </script>
 
 <div class="stage"><Device3D device={chosen} {t} /></div>
 <div class="shelf">
   <p class="now">
-    <strong>{chosen.name}</strong>
+    <strong>{whole(chosen.name)}</strong>
     <a href={chosen.href}>{words.devicePage}</a>
   </p>
   <ul aria-label={words.devices}>
@@ -39,7 +40,7 @@
       <li>
         <button type="button" aria-pressed={i === index} onclick={() => (index = i)}>
           <img src={item.photo.src} alt="" width="240" height="180" decoding="async" />
-          <span>{item.name}</span>
+          <span>{whole(item.name)}</span>
         </button>
       </li>
     {/each}
@@ -80,8 +81,10 @@
   }
   .now strong {
     font-family: var(--display);
-    font-size: 1.08rem;
-    font-weight: 700;
+    font-size: 1.3rem;
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
   a {
     color: inherit;
@@ -105,24 +108,15 @@
     height: 100%;
     padding: 0;
     border: 2px solid var(--band-line);
-    border-radius: 10px;
     background: var(--band-high);
     color: var(--on-band);
     text-align: left;
     overflow: hidden;
     cursor: pointer;
-    box-shadow: 0 3px 0 rgb(0 0 0 / 0.6);
-    transition:
-      border-color 0.2s,
-      translate 0.08s;
+    transition: border-color 0.2s;
   }
   button:hover {
     border-color: var(--on-band-soft);
-  }
-  button:active,
-  button[aria-pressed='true'] {
-    translate: 0 2px;
-    box-shadow: 0 1px 0 rgb(0 0 0 / 0.6);
   }
   button[aria-pressed='true'] {
     border-color: var(--main);
@@ -130,7 +124,7 @@
   img {
     display: block;
     width: 100%;
-    height: 4.6rem;
+    height: 5.6rem;
     object-fit: cover;
     transition: scale 0.4s;
   }

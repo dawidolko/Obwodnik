@@ -162,7 +162,6 @@
     margin-left: 0.6rem;
     padding: 0.05rem 0.5rem;
     border: 1.5px solid var(--edge);
-    border-radius: 6px;
     font-size: 0.92rem;
     font-weight: 600;
     white-space: nowrap;
@@ -209,7 +208,6 @@
     min-width: 1.7rem;
     margin-right: 0.35rem;
     padding: 0.05rem 0.3rem;
-    border-radius: 5px;
     background: var(--main);
     color: var(--on-main);
     text-align: center;

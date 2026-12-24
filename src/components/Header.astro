@@ -1,11 +1,12 @@
 ---
 /*
- * The header: one graphite row with the name, two tools, three wide menus,
+ * The header: one white row with the name, two tools, three wide menus,
  * the way to the bench, both languages and the day and night switch. The
  * menus are native popovers, so they work without scripts; a line of script
  * only sets them right under the row. Below 64rem everything moves into a
- * full-height sheet laid out like a consumer unit: groups of breakers on a
- * DIN rail, with the current page switched on.
+ * full-height sheet laid out like a circuit schedule: a breaker lever before
+ * every line, with the current page switched on. Under the row runs a thin
+ * protective conductor, the only place for its yellow.
  */
 import { fill, texts } from '../lib/i18n';
 import { PART_TYPES } from '../lib/sim/catalog';
@@ -115,7 +116,7 @@ const sheet = [
 const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') : undefined);
 ---
 
-<header class="site-head band" data-site-head>
+<header class="site-head band paper" data-site-head>
   <div class="shell row">
     <a class="brand" href={link(lang, 'home')} aria-current={page === 'home' ? 'page' : undefined}>
       <Logo />
@@ -167,7 +168,7 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
       </ul>
     </nav>
     <div class="tools">
-      <a class="btn btn-main bench-link" href={link(lang, 'bench')} aria-current={current('bench')}>
+      <a class="btn bench-link" href={link(lang, 'bench')} aria-current={current('bench')}>
         {t.nav.openBench}
       </a>
       <div class="languages seg" role="group" aria-label={t.site.languages}>
@@ -308,31 +309,24 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
     position: sticky;
     z-index: 30;
     top: 0;
-    border-bottom: 1px solid var(--band-line);
+  }
+  .site-head::after {
+    content: '';
+    display: block;
+    height: 5px;
+    background: var(--stripe);
   }
   /* Next to a full tool the row scrolls away: the window belongs to the board. */
   :global(body:has(.bench, .project)) .site-head {
     position: static;
-  }
-  @supports (animation-timeline: scroll()) {
-    .site-head {
-      animation: edge linear both;
-      animation-timeline: scroll();
-      animation-range: 0 5rem;
-    }
-  }
-  @keyframes edge {
-    to {
-      box-shadow: 0 0.6rem 1.4rem -0.7rem rgb(0 0 0 / 0.55);
-    }
   }
   .row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    min-height: 4.1rem;
-    padding-block: 0.5rem 0.65rem;
+    min-height: 4rem;
+    padding-block: 0.5rem;
   }
   .brand,
   .menu-name {
@@ -344,9 +338,10 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
     border-radius: var(--radius-low);
     color: inherit;
     font-family: var(--display);
-    font-size: clamp(1rem, 0.7rem + 1.5vw, 1.16rem);
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.15rem, 0.9rem + 1.2vw, 1.5rem);
+    font-stretch: 125%;
+    font-weight: 900;
+    letter-spacing: -0.045em;
     text-decoration: none;
   }
   .brand :global(svg),
@@ -392,7 +387,7 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
     stroke-linejoin: round;
   }
   .section:hover {
-    background: var(--band-high);
+    background: var(--tint);
     color: var(--on-band);
   }
   .section.on {
@@ -401,13 +396,12 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
   .section.on::after {
     content: '';
     position: absolute;
-    inset: auto 0.8rem 0.15rem;
+    inset: auto 0.8rem 0.3rem;
     height: 3px;
-    border-radius: 2px;
     background: var(--main);
   }
   .section:has(+ :popover-open) {
-    background: var(--band-high);
+    background: var(--tint);
     color: var(--on-band);
   }
   .section:has(+ :popover-open) svg {
@@ -417,13 +411,12 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
     position: fixed;
     inset: 4.2rem 0 auto;
     width: min(100% - 2rem, 74rem);
-    margin: 0.4rem auto 0;
+    margin: 0 auto;
     padding: 1rem;
-    border: 1px solid var(--edge);
+    border: 2px solid var(--ink);
     border-radius: var(--radius);
     background: var(--plate);
     color: var(--ink);
-    box-shadow: 0 1.4rem 3rem -1rem rgb(0 0 0 / 0.5);
   }
   .wide-menu ul {
     display: grid;
@@ -475,9 +468,9 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
     padding-inline: 0.5rem;
   }
   .languages a[aria-current] {
-    --key-face: var(--on-band);
-    color: #191d20;
-    box-shadow: inset 0 -3px 0 var(--main);
+    --key-face: var(--ink);
+    border-color: var(--ink);
+    color: var(--wall);
   }
   .tools .languages {
     display: none;
@@ -543,61 +536,34 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
     letter-spacing: 0;
   }
   .rail {
-    position: relative;
-    display: grid;
-    gap: var(--space-2);
-  }
-  /* The DIN rail the breakers sit on. */
-  .rail::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 1.1rem;
-    width: 1.1rem;
-    border-radius: 3px;
-    background: linear-gradient(90deg, #59636a, #aab3b8 30%, #6d777d 70%, #c3cacd);
-    opacity: 0.55;
+    border-top: 2px solid var(--ink);
   }
   .breaker {
-    position: relative;
     display: grid;
-    grid-template-columns: 3.4rem minmax(0, 1fr);
+    grid-template-columns: 1.1rem minmax(0, 1fr);
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-4);
     min-height: 3.1rem;
-    padding-right: var(--space-4);
-    border: 1.5px solid var(--band-edge);
-    border-radius: var(--radius-low);
-    background: var(--band-high);
-    box-shadow: 0 3px 0 rgb(0 0 0 / 0.65);
-    color: var(--on-band);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
     font-family: var(--display);
-    font-size: 1.02rem;
-    font-weight: 600;
+    font-size: 1.3rem;
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     text-decoration: none;
   }
-  .breaker:active {
-    translate: 0 2px;
-    box-shadow: 0 1px 0 rgb(0 0 0 / 0.65);
-  }
   .lever {
-    justify-self: center;
-    width: 1.5rem;
-    height: 2rem;
-    border-radius: 6px;
-    background: linear-gradient(#111416 0 50%, #e8ecee 50% 100%);
-    box-shadow: 0 0 0 3px #15181a;
-  }
-  .breaker.on {
-    border-color: var(--main);
+    height: 1.7rem;
+    border: 2px solid var(--ink);
+    background: linear-gradient(transparent 0 50%, var(--ink) 50% 100%);
   }
   .breaker.on .lever {
-    background: linear-gradient(var(--main) 0 50%, #111416 50% 100%);
-    box-shadow:
-      0 0 0 3px #15181a,
-      0 0 18px 2px rgb(255 194 26 / 0.55);
+    border-color: var(--main);
+    background: linear-gradient(var(--main) 0 50%, transparent 50% 100%);
   }
   .breaker.on .label {
-    color: var(--main);
+    color: var(--link);
   }
   .menu-more {
     margin-bottom: var(--space-2);
@@ -638,6 +604,7 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
   }
   .bench-link {
     display: none;
+    border-color: var(--ink);
   }
   @media (min-width: 48rem) {
     .bench-link {

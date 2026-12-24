@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.png" alt="Obwodnik: turn it, name it, wire it" width="100%"></a>
+  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.jpg" alt="Obwodnik: look inside the switchboard" width="100%"></a>
 </p>
 
 # Obwodnik
@@ -99,7 +99,7 @@ Why this stack: [`.docs/architecture.md`](.docs/architecture.md).
 
 ## Design
 
-The look comes from an electrical cabinet: graphite for the frame and the stage of the models, light grey for the wall, white sheets for the work and the yellow of a lit lamp for what to press. The tasks are listed like the circuit schedule on the door of the unit. Cable colours keep their meaning and are used for cables only. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. Headings are set in Unbounded, wide and heavy like the print on a device, and everything else in Onest; both are cut down to the Polish and English letters (`.tools/fonts/subset.py`) and served from the site. Behind the heroes lies a perforated mounting plate with wires: light runs along L and back along N and lights the lamps it passes, none runs in PE, and with reduced motion the drawing stands still.
+The look comes from the inside of a switchboard: real photographs fill their places edge to edge and carry white labels like marking strips, on white paper with black type and square corners. The one accent is the green of the protective conductor; its yellow is only a thin stripe under the header and beside the safety notice. Cable colours keep their meaning in the drawings. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. Headings are set in the wide, heavy cut of Mona Sans and everything else in Onest; both are cut down to the Polish and English letters (`.tools/fonts/subset.py`) and served from the site. Every photograph names its author and licence next to it.
 
 ## Getting Started
 
@@ -147,7 +147,7 @@ Technical review notes: Łukasz Karpiński, BEng.
 
 ## License
 
-The code is under MIT, see [LICENSE](LICENSE). Unbounded and Onest are licensed under the SIL Open Font License. The photographs in `public/photos/` are not covered by MIT: each keeps the licence of its author, listed with links on the page [Sources](https://obwodnik.dawidolko.pl/en/sources/#photos).
+The code is under MIT, see [LICENSE](LICENSE). Mona Sans and Onest are licensed under the SIL Open Font License. The photographs in `public/photos/` are not covered by MIT: each keeps the licence of its author, listed with links on the page [Sources](https://obwodnik.dawidolko.pl/en/sources/#photos).
 
 ## Author
 
