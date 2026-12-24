@@ -13,8 +13,6 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 
 **[Live site](https://obwodnik.dawidolko.pl/)** · [Screenshots](#screenshots) · [Safety](#safety-and-limits) · [Getting started](#getting-started)
 
----
-
 ## Features
 
 - **A flat to plan**: draw rooms, place sockets, switches, lamps and appliances, divide them into circuits. The site draws the consumer unit flat and in 3D, a single-line diagram, a table of circuits and a list of materials, and its remarks name the reason and the source. Then put the flat under voltage and look for a hidden fault.
@@ -151,4 +149,6 @@ The code is under MIT, see [LICENSE](LICENSE). Mona Sans and Onest are licensed 
 
 ## Author
 
-**Dawid Olko**: [dawidolko.pl](https://dawidolko.pl) · [GitHub](https://github.com/dawidolko)
+**Dawid Olko**, Fullstack / AI Developer
+
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
