@@ -17,6 +17,10 @@ const LETTER: Partial<Record<Point['type'], string>> = {
   boiler: 'B',
   board: 'R',
 };
+/* The letter as part of a spoken name, so that what is seen can also be said. */
+export const letterOf = ({ type }: Point): string =>
+  type !== 'board' && LETTER[type] ? ` ${LETTER[type]}` : '';
+
 export function pointMark(point: Point): string {
   if (point.type === 'bath' || point.type === 'shower') {
     const { w, h } = outline(point);

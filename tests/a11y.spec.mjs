@@ -1,8 +1,9 @@
 /*
  * axe-core (WCAG 2.0, 2.1 and 2.2, levels A and AA) on every page in light
  * and dark, on a desktop and a phone, and on the bench with a circuit, an
- * open list, the schematic view and a fault. Passing is a floor, not a
- * certificate.
+ * open list, the schematic view and a fault, on the steps of the flat project
+ * and in the exam. With --states only these, without the walk through the
+ * pages. Passing is a floor, not a certificate.
  *
  *   npm run build && npm run serve & npm run test:a11y
  */
@@ -32,7 +33,7 @@ async function walk(colorScheme, size, viewport) {
     /* Without fades, so no colour is measured half way. */
     reducedMotion: 'reduce',
   });
-  for (const path of [...pagePaths(), '/404.html']) {
+  for (const path of process.argv.includes('--states') ? [] : [...pagePaths(), '/404.html']) {
     await page.goto(`${HOME}${path}`, { waitUntil: 'networkidle' });
     await audit(page, `${colorScheme} ${size} ${path}`);
   }
@@ -46,6 +47,20 @@ async function walk(colorScheme, size, viewport) {
   await page.getByRole('button', { name: 'Schemat', exact: true }).click();
   await page.getByRole('tab', { name: /Co się dzieje/ }).click();
   await audit(page, `${colorScheme} ${size} bench as a schematic, findings`);
+  await page.goto(`${HOME}/project/`, { waitUntil: 'networkidle' });
+  for (const step of ['Obwody', 'Rozdzielnica', 'Dokumenty', 'Próba']) {
+    await page.locator('.steps').getByRole('button', { name: step }).click();
+    await audit(page, `${colorScheme} ${size} project, ${step}`);
+  }
+  await page.getByRole('button', { name: 'Załącz wszystko' }).click();
+  await audit(page, `${colorScheme} ${size} project under voltage`);
+  await page.goto(`${HOME}/exam/`, { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Zacznij pracę' }).click();
+  await audit(page, `${colorScheme} ${size} exam, at work`);
+  for (const answer of await page.locator('.card fieldset').all())
+    await answer.getByText('nie', { exact: true }).click();
+  await page.getByRole('button', { name: 'Oddaj pracę' }).click();
+  await audit(page, `${colorScheme} ${size} exam, the score`);
   await page.context().close();
 }
 

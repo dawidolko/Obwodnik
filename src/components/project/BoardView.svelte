@@ -3,7 +3,7 @@
   the bars below. A chosen wire lights up between its two ends.
 -->
 <script lang="ts">
-  import { type BoardWire, boardOf, rowsOf } from '../../lib/project/circuits.ts';
+  import { type BoardDevice, type BoardWire, boardOf, rowsOf } from '../../lib/project/circuits.ts';
   import { boardSize, deviceBox, MODULE } from '../../lib/project/papers.ts';
   import type { Project } from '../../lib/project/types.ts';
 
@@ -29,6 +29,18 @@
   const bars = $derived(['PE', ...(groups.length > 0 ? groups : ['N'])]);
   const step = $derived((size.w - 38) / bars.length);
   const barY = $derived(size.h + 10);
+  /* What stands on the front of a device, and its name for a screen reader, which begins with the same words. */
+  const printed = (item: BoardDevice) =>
+    item.kind === 'lamps' ? '' : item.kind === 'rcd' ? '30 mA' : item.label.replace(/^[24]P /, '');
+  const spoken = (item: BoardDevice) =>
+    [
+      item.id,
+      printed(item),
+      item.label.replace(printed(item), '').replace(/\s+/g, ' ').trim(),
+      nameOf(item.line),
+    ]
+      .filter(Boolean)
+      .join(' ');
   const nameOf = (id?: string) => project.lines.find((item) => item.id === id)?.name ?? '';
 
   function end(id: string, top: boolean): [number, number] {
@@ -98,7 +110,7 @@
       ]}
       role="button"
       tabindex="0"
-      aria-label={`${item.id} ${item.label} ${nameOf(item.line)}`}
+      aria-label={spoken(item)}
       aria-pressed={item.id === device}
       onpointerdown={(event) => {
         onpick(item.id);
@@ -142,13 +154,8 @@
         />
       {/if}
       <text x={x + w / 2} y={y + 36} class="mark">{item.id}</text>
-      <text x={x + w / 2} y={y + 88} class="value">
-        {item.kind === 'lamps'
-          ? ''
-          : item.kind === 'rcd'
-            ? '30 mA'
-            : item.label.replace('4P ', '').replace('2P ', '')}
-      </text>
+      {' '}
+      <text x={x + w / 2} y={y + 88} class="value">{printed(item)}</text>
     </g>
     {#if item.line}
       <text transform={`translate(${x + w / 2 + 4} ${y + h + 6}) rotate(38)`} class="name">

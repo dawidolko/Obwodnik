@@ -199,13 +199,13 @@
             type="button"
             class="breaker"
             aria-pressed={closed}
-            aria-label={`${item.id} ${item.label}, ${line.name}, ${ampsText(amps[line.id]!)}`}
             onclick={() => breaker(line.id)}
           >
             <i aria-hidden="true">{closed ? 'I' : 'O'}</i>
             <span>
               <b>{item.id}</b>
-              {item.label}<small>{line.name}</small>
+              {item.label}
+              <small>{line.name}</small>
             </span>
             <em>{ampsText(amps[line.id]!)}</em>
           </button>

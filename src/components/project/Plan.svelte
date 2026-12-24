@@ -7,7 +7,7 @@
   import { onMount, untrack } from 'svelte';
   import { boardOf } from '../../lib/project/circuits.ts';
   import { lampOn, liveLine, runs, type Trial } from '../../lib/project/live.ts';
-  import { metresText, planBox, pointMark } from '../../lib/project/papers.ts';
+  import { letterOf, metresText, planBox, pointMark } from '../../lib/project/papers.ts';
   import {
     centreOf,
     nameSpots,
@@ -356,7 +356,7 @@
         data-id={point.id}
         role="button"
         tabindex="0"
-        aria-label={`${names.points[point.type]} ${marks.get(point.circuit) ?? ''}, ${roomOf(project, point)?.name ?? ''}`}
+        aria-label={`${names.points[point.type]}${letterOf(point)} ${marks.get(point.circuit) ?? ''}, ${roomOf(project, point)?.name ?? ''}`}
         aria-pressed={selected.includes(point.id) || active(point)}
         onkeydown={(event) => key(event, { kind: 'point', id: point.id }, point.x, point.y)}
       >
