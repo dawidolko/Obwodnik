@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.0 (2026-12-24)
 
 - The home page opens with a photograph of an open switchboard with its parts named, then a wall of photographs leads to every part of the site. The mounting plate with drawn wires is gone.
 - A new look on every page: white paper, black type, square corners and one accent, the green of the protective conductor, with its yellow only as a thin stripe. The dark theme follows it.
