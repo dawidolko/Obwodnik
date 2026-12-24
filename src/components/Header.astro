@@ -316,10 +316,6 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
     height: 5px;
     background: var(--stripe);
   }
-  /* Next to a full tool the row scrolls away: the window belongs to the board. */
-  :global(body:has(.bench, .project)) .site-head {
-    position: static;
-  }
   .row {
     display: flex;
     align-items: center;

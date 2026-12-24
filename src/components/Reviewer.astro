@@ -1,394 +1,50 @@
 ---
 /*
- * Łukasz Karpiński, the electrician who sent technical remarks, and what was
- * done with them. `line` is the one line of the footer, `home` the black band
- * of the home page with a photograph of the tools of the trade, and without
- * either the whole section with every change is shown on the page about the
- * site. The portrait is small, so it is never drawn wider than half its pixels.
+ * Łukasz Karpiński, the electrician who sent technical remarks: one line in
+ * the footer (`line`) and a short note on the page about the site. No
+ * portrait, and nothing that reads as an approval of the whole site.
  */
-import Credit from './Credit.astro';
-import { SHOTS } from '../lib/content/photos';
-import { SYMBOLS } from '../lib/draw/standard';
 import { texts } from '../lib/i18n';
-import { at, type Lang, link, partPath, photoUrl } from '../lib/site';
+import { type Lang, link } from '../lib/site';
 
 interface Props {
   lang: Lang;
   line?: boolean;
-  home?: boolean;
 }
-const { lang, line = false, home = false } = Astro.props;
+const { lang, line = false } = Astro.props;
 const t = texts(lang).credit;
-const work = SHOTS.stripper;
-const portrait = (width: number) => at(`/people/lukasz-karpinski-${width}.webp`);
-const places = [
-  { href: link(lang, partPath('switchTwoWay')), mark: SYMBOLS.switchTwoWay.plan },
-  { href: link(lang, partPath('socket')), mark: SYMBOLS.socket.plan },
-  { href: link(lang, partPath('joint')), mark: SYMBOLS.joint.circuit },
-  { href: `${link(lang, 'protection')}#earthing`, mark: SYMBOLS.busPE.circuit },
-  { href: link(lang, 'energy-meter'), mark: SYMBOLS.meter.circuit },
-];
 ---
 
 {line ? (
-  <p class="line">
-    <img src={portrait(210)} alt="" width="40" height="50" loading="lazy" />
-    <a href={`${link(lang, 'about')}#review`}>{t.line}</a>
+  <p>
+    <a class="line" href={`${link(lang, 'about')}#review`}>
+      {t.line}
+    </a>
   </p>
-) : home ? (
-  <section class="band home" aria-labelledby="review-title">
-    <figure class="work">
-      <img
-        src={photoUrl(work.id)}
-        alt={work[lang]}
-        width={work.width}
-        height={work.height}
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption>
-        <Credit lang={lang} photo={work} />
-      </figcaption>
-    </figure>
-    <div class="who">
-      <h2 id="review-title">{t.title}</h2>
-      <img
-        class="portrait"
-        src={portrait(420)}
-        alt={t.alt}
-        width="420"
-        height="525"
-        loading="lazy"
-      />
-      <div class="person">
-        <h3>{t.name}</h3>
-        <p class="role">{t.role}</p>
-        <p>{t.text}</p>
-      </div>
-      <div class="fixed">
-        <h3>{t.changes}</h3>
-        <ul class="signs">
-          {t.list.map((item, i) => (
-            <li>
-              <span class="mark" aria-hidden="true">
-                {places[i]?.mark && (
-                  <svg viewBox={places[i].mark.viewBox} set:html={places[i].mark.inner} />
-                )}
-              </span>
-              <a href={places[i]!.href}>{item.name}</a>
-            </li>
-          ))}
-        </ul>
-        <p class="limit">
-          {t.limit} <a href={`${link(lang, 'about')}#review`}>{t.more}</a>
-        </p>
-      </div>
-    </div>
-  </section>
 ) : (
   <section id="review" class="review" aria-labelledby="review-title">
-    <div class="inner">
-      <figure>
-        <img src={portrait(420)} alt={t.alt} width="420" height="525" loading="lazy" />
-        <figcaption>
-          <strong>{t.name}</strong>
-          <span>{t.role}</span>
-        </figcaption>
-      </figure>
-      <div class="words">
-        <h2 id="review-title">{t.title}</h2>
-        <p class="lead">{t.text}</p>
-        <p>{t.thanks}</p>
-        <h3>{t.changes}</h3>
-        <ul>
-          {t.list.map((item, i) => (
-            <li>
-              <span class="mark" aria-hidden="true">
-                {places[i]?.mark && (
-                  <svg viewBox={places[i].mark.viewBox} set:html={places[i].mark.inner} />
-                )}
-              </span>
-              <div>
-                <a href={places[i]!.href}>{item.name}</a>
-                <dl>
-                  <div class="old">
-                    <dt>{t.before}</dt>
-                    <dd>{item.before}</dd>
-                  </div>
-                  <div>
-                    <dt>{t.after}</dt>
-                    <dd>{item.after}</dd>
-                  </div>
-                </dl>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p class="limit">{t.limit}</p>
-      </div>
-    </div>
+    <h2 id="review-title">{t.short}</h2>
+    <p>{t.text}</p>
+    <p class="limit">{t.limit}</p>
   </section>
 )}
 
 <style>
   .line {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-  }
-  .line img {
-    flex: none;
-    width: 40px;
-    height: 50px;
-    object-fit: cover;
-  }
-  .line a {
     display: inline-block;
     padding-block: 0.65rem;
     color: inherit;
   }
-
-  .home {
-    display: grid;
-  }
-  .work {
-    position: relative;
-    min-height: 15rem;
-    overflow: hidden;
-  }
-  .work img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 40%;
-  }
-  .work figcaption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    padding: 0.15rem 0.7rem 0.25rem 1rem;
-    background: #000000;
-  }
-  .work :global(.credit) {
-    color: var(--on-band-soft);
-  }
-  .who {
-    display: grid;
-    gap: 1.3rem 1.6rem;
-    padding: 1.9rem 1rem 2.4rem;
-  }
-  .who h2 {
-    font-size: min(var(--step-section), 3.2rem);
-    font-weight: 850;
-    line-height: 1.02;
-  }
-  .portrait {
-    display: block;
-    width: 210px;
-    height: auto;
-  }
-  .person h3 {
-    font-family: var(--display);
-    font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
-    font-stretch: 116%;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.08;
-  }
-  .role {
-    margin-top: 0.35rem;
-  }
-  .role + p {
-    max-width: 56ch;
-    margin-top: 0.9rem;
-    color: var(--on-band-soft);
-  }
-  .fixed {
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--band-line);
-  }
-  .signs {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
-    gap: 1rem 0.8rem;
-    margin-top: 0.9rem;
-    padding: 0;
-    list-style: none;
-  }
-  .signs li {
-    position: relative;
-  }
-  .signs .mark {
-    width: 100%;
-    height: 5.4rem;
-    --ink: #0a0a0a;
-    --plate: #ffffff;
-    background: #ffffff;
-    color: #0a0a0a;
-  }
-  .signs svg {
-    width: 4.4rem;
-    height: 4.4rem;
-  }
-  .signs a {
-    display: block;
-    margin-top: 0.45rem;
-    color: var(--on-band);
-    font-size: 0.94rem;
-    font-weight: 640;
-    line-height: 1.25;
-    text-decoration: none;
-  }
-  .signs li:hover a {
-    text-decoration: underline;
-  }
-  .signs a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-  .home .limit {
-    max-width: 74ch;
-    margin-top: 1.1rem;
-    color: var(--on-band-soft);
-    font-size: 0.92rem;
-  }
-  .limit a {
-    color: var(--on-band);
-  }
-  @media (min-width: 42rem) {
-    .who {
-      grid-template-columns: 210px minmax(0, 1fr);
-    }
-    .who h2,
-    .fixed {
-      grid-column: 1 / -1;
-    }
-  }
-  @media (min-width: 64rem) {
-    .home {
-      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
-    }
-    .who {
-      grid-template-columns: 140px minmax(0, 1fr);
-      gap: 1.6rem 2.2rem;
-      max-width: 54rem;
-      padding: 3rem 2rem 2.6rem 2.6rem;
-    }
-    .portrait {
-      position: relative;
-      width: 236px;
-      margin-left: calc(-96px - 2.6rem - 10px);
-      border: 10px solid #000000;
-      box-sizing: content-box;
-    }
-    .person {
-      align-self: center;
-      margin-left: -1.6rem;
-    }
-    .work figcaption {
-      padding-left: 1rem;
-    }
-  }
-
   .review {
-    margin-top: 3rem;
-    scroll-margin-top: 1rem;
+    margin-top: 2.6rem;
+    scroll-margin-top: 6rem;
   }
-  .inner {
-    display: grid;
-    gap: 2rem;
+  .review p {
+    max-width: 66ch;
+    margin-top: 0.9rem;
   }
-  .review figure img {
-    display: block;
-    width: 236px;
-    height: auto;
-  }
-  .review figcaption {
-    display: grid;
-    gap: 0.15rem;
-    margin-top: 0.7rem;
-    line-height: 1.4;
-  }
-  .review figcaption strong {
-    font-family: var(--display);
-    font-size: 1.3rem;
-    font-stretch: 116%;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-  }
-  .words p {
-    max-width: 64ch;
-    margin-top: 1rem;
+  .limit {
     color: var(--ink-soft);
-  }
-  .words h3 {
-    margin-top: 1.8rem;
-  }
-  .words ul {
-    margin-top: 0.6rem;
-    padding: 0;
-    list-style: none;
-  }
-  .words li {
-    display: grid;
-    grid-template-columns: 4.5rem 1fr;
-    gap: 1.1rem;
-    align-items: center;
-    padding-block: 0.9rem;
-    border-top: 1px solid var(--line);
-  }
-  .mark {
-    display: grid;
-    place-items: center;
-    width: 4.5rem;
-    height: 4.5rem;
-    background: var(--plate);
-    color: var(--ink);
-  }
-  .mark svg {
-    width: 3.4rem;
-    height: 3.4rem;
-  }
-  .words li a {
-    display: inline-block;
-    padding-block: 0.15rem;
-    color: inherit;
-    font-weight: 700;
-  }
-  dl > div {
-    display: grid;
-    grid-template-columns: 3.2rem 1fr;
-    gap: 0.6rem;
-    line-height: 1.45;
-  }
-  dl > div + div {
-    margin-top: 0.2rem;
-  }
-  dt {
-    font-weight: 700;
-  }
-  dd {
-    margin: 0;
-  }
-  .old {
-    color: var(--ink-soft);
-  }
-  .old dt {
-    font-weight: 500;
-  }
-  .words .limit {
-    margin-top: 0.4rem;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--line);
     font-size: var(--step-small);
-  }
-  @media (min-width: 56rem) {
-    .inner {
-      grid-template-columns: 236px minmax(0, 1fr);
-      gap: 2.6rem;
-    }
   }
 </style>

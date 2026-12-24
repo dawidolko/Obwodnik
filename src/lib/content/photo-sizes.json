@@ -12,6 +12,7 @@
   "boxGerman": [1200, 1144],
   "buzzer": [1200, 658],
   "buzzerDisc": [1200, 900],
+  "controlCabinet": [1200, 800],
   "cableColours": [1200, 900],
   "clampKinds": [1200, 900],
   "clampMeter": [547, 1200],

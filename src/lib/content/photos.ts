@@ -64,6 +64,15 @@ const RAW = {
     pl: 'Zamknięta skrzynka przyłączowa na ścianie domu w Serbii. W środku są bezpieczniki, a za nimi zaczyna się instalacja budynku.',
     en: 'A closed connection box on the wall of a house in Serbia. The fuses are inside, and the installation of the building starts behind them.',
   },
+  controlCabinet: {
+    page: 'https://commons.wikimedia.org/wiki/File:Automa%C3%A7%C3%A3o_e_acionamentos_el%C3%A9tricos_industriais.jpg',
+    title: 'Automação e acionamentos elétricos industriais',
+    author: 'AndGra',
+    licence: 'CC0',
+    licenceUrl: 'http://creativecommons.org/publicdomain/zero/1.0/deed.en',
+    pl: 'Pomiar w szafie sterowniczej: sondy na zaciskach, multimetr obok, a przy każdym przewodzie oznacznik.',
+    en: 'A reading in a control cabinet: probes on the terminals, a multimeter beside them and a marker on every wire.',
+  },
   cableColours: {
     page: 'https://commons.wikimedia.org/wiki/File:Europe_color_codes.JPG',
     title: 'Europe color codes',

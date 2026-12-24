@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.0 (2026-12-24)
+
+- The home page opens with a photograph across the whole window: an electrician with a meter at a control cabinet, with the title on the dark sleeve. A phone gets its own crop. The cut-out cable is gone.
+- The header stays at the top on every page. Before, it scrolled away on the home page, on the bench and in the flat project.
+- The section about the reviewer is gone from the home page, with the portrait. A short note stays on the page about the site and one line in the footer.
+- Sharing pictures and the README banner show the new photograph.
+
 ## 2.2.0 (2026-12-24)
 
 - The home page opens with one large photograph: a five-core cable with its cores marked L1, L2, L3, N and PE, next to a short title and two buttons. The photograph of a switchboard with labels is gone.

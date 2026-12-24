@@ -18,7 +18,6 @@ import { fill, texts } from '../../lib/i18n';
 import {
   type ArticleId,
   ARTICLES,
-  at,
   type GuideId,
   GUIDES,
   langPaths,
@@ -82,7 +81,6 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
               name: 'Łukasz Karpiński',
               honorificPrefix: 'inż.',
               jobTitle: lang === 'pl' ? 'Elektryk' : 'Electrician',
-              image: new URL(at('/people/lukasz-karpinski-420.webp'), Astro.site).href,
               affiliation: {
                 '@type': 'CollegeOrUniversity',
                 name:

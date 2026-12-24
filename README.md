@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.jpg" alt="Obwodnik: wire it up, switch it on, next to a five-core cable" width="100%"></a>
+  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.jpg" alt="Obwodnik: wire it up, switch it on, over an electrician at a control cabinet" width="100%"></a>
 </p>
 
 # Obwodnik
@@ -32,7 +32,7 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 - **Every part in 3D**: a model to turn by hand, with the buttons or the arrow keys. Each terminal has its name and the wire that belongs in it, on the model and in a list beside it.
 - **Real photographs**: 81 pictures of real devices with author and licence, and a real consumer unit on the home page with every device named.
 - **A page for every part**: what it is for, how it is wired, how to check it, the usual mistake, how to recognise the real device and its symbols.
-- **Reviewed by an engineer**: remarks of Łukasz Karpiński, BEng, from December 2026 are worked into the site and listed on the page about it. They are not an approval of the whole site.
+- **Reviewed by an engineer**: remarks of Łukasz Karpiński, BEng, from December 2026 are worked into the site. They are not an approval of the whole site.
 - **Knowledge with sources**: every number names a source that was opened and the day it was checked.
 - **Works offline** as an installable app, with a light and a dark theme.
 
@@ -97,7 +97,7 @@ Why this stack: [`.docs/architecture.md`](.docs/architecture.md).
 
 ## Design
 
-The home page opens with a five-core cable, its cores marked as on a building site. Real photographs fill their places edge to edge and carry white labels like marking strips, on white paper with black type and square corners. The one accent is the green of the protective conductor; its yellow is only a thin stripe under the header and beside the safety notice. Cable colours keep their meaning in the drawings. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. Headings are set in the wide, heavy cut of Mona Sans and everything else in Onest; both are cut down to the Polish and English letters (`.tools/fonts/subset.py`) and served from the site. Every photograph names its author and licence next to it.
+The home page opens with an electrician at a control cabinet, across the whole window. Real photographs fill their places edge to edge and carry white labels like marking strips, on white paper with black type and square corners. The one accent is the green of the protective conductor; its yellow is only a thin stripe under the header and beside the safety notice. Cable colours keep their meaning in the drawings. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. Headings are set in the wide, heavy cut of Mona Sans and everything else in Onest; both are cut down to the Polish and English letters (`.tools/fonts/subset.py`) and served from the site. Every photograph names its author and licence next to it.
 
 ## Getting Started
 

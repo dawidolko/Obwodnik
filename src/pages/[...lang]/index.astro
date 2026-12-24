@@ -6,14 +6,13 @@
  * site, the tasks, the devices to turn, the chapters and a plain word about
  * real installations.
  */
-import CableHero from '../../components/CableHero.astro';
+import CabinetHero from '../../components/CabinetHero.astro';
 import Chapters from '../../components/Chapters.astro';
 import Hero from '../../components/bench/Hero.svelte';
 import Showcase from '../../components/model/Showcase.svelte';
 import FlatHero from '../../components/project/FlatHero.svelte';
 import Mosaic from '../../components/Mosaic.astro';
 import RealBoard from '../../components/RealBoard.astro';
-import Reviewer from '../../components/Reviewer.astro';
 import Safety from '../../components/Safety.astro';
 import Schedule from '../../components/Schedule.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -71,7 +70,7 @@ const exhibits = (
     },
   ]}
 >
-  <CableHero lang={lang} />
+  <CabinetHero lang={lang} />
 
   <section class="part">
     <div class="shell section-head">
@@ -104,8 +103,6 @@ const exhibits = (
       </div>
     </div>
   </section>
-
-  <Reviewer lang={lang} home />
 
   <section class="shell part tasks">
     <div>

@@ -42,7 +42,7 @@
     .ground {
       position: sticky;
       z-index: 2;
-      top: 0.5rem;
+      top: 4.8rem;
     }
     .stage {
       height: 20rem;

@@ -1,6 +1,6 @@
 {
   "name": "obwodnik",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "description": "Obwodnik: learn electrical installations by wiring circuits on the screen. A bilingual, fully static site with a circuit bench, guided tasks and a reference. Astro with one Svelte 5 island.",
   "type": "module",

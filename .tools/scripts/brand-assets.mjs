@@ -45,22 +45,23 @@ const fonts = [
     ),
   )
   .join('');
-const photo = readFileSync('public/photos/heroCable-l.webp').toString('base64');
+const photo = readFileSync('public/photos/heroCabinet-l.webp').toString('base64');
 const stripe = 'repeating-linear-gradient(115deg,#00853f 0 22px,#f5cf00 22px 30px)';
 
 const card = (width, height, title, text, credit) =>
   `<!doctype html><meta charset="utf-8"><style>${fonts}
 *{box-sizing:border-box;margin:0}
-body{position:relative;width:${width}px;height:${height}px;background:#d3ddd8;color:#0a0a0a;font-family:Onest;overflow:hidden}
-img{position:absolute;left:-6%;top:50%;height:103%;translate:0 -51%;mix-blend-mode:multiply}
+body{position:relative;width:${width}px;height:${height}px;background:#000;color:#fff;font-family:Onest;overflow:hidden}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 62%}
+.shade{position:absolute;inset:0;background:radial-gradient(90% 105% at 0 100%,rgb(0 0 0/.88) 0,rgb(0 0 0/.58) 46%,transparent 78%),linear-gradient(to top,rgb(0 0 0/.5) 0,transparent 30%)}
 .stripe{position:absolute;inset:auto 0 0;height:12px;background:${stripe}}
-.words{position:absolute;right:0;top:0;bottom:12px;width:${Math.round(width * 0.42)}px;padding:0 36px 0 0;display:grid;align-content:center}
-.name{position:absolute;left:40px;top:30px;display:flex;align-items:center;gap:14px;font:800 34px 'Mona Sans';font-stretch:112%;letter-spacing:-.03em}
+.words{position:absolute;left:40px;bottom:52px;width:${Math.round(width * 0.62)}px}
+.name{position:absolute;right:0;top:0;padding:14px 28px 14px 22px;background:#fff;color:#0a0a0a;display:flex;align-items:center;gap:14px;font:800 34px 'Mona Sans';font-stretch:112%;letter-spacing:-.03em}
 .name svg{height:50px}
-h1{font:900 ${Math.round(width * 0.062)}px/.98 'Mona Sans';font-stretch:125%;letter-spacing:-.028em}
-p{max-width:30em;margin-top:22px;font-size:25px;line-height:1.35}
-.by{position:absolute;left:40px;bottom:30px;font-size:16px}
-</style><img src="data:image/webp;base64,${photo}"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><div class="words"><h1>${title}</h1><p>${text}</p></div><div class="by">${credit}</div><div class="stripe"></div>`;
+h1{font:900 ${Math.round(width * 0.062)}px/.98 'Mona Sans';font-stretch:125%;letter-spacing:-.028em;text-wrap:balance}
+p{max-width:30em;margin-top:16px;font-size:24px;line-height:1.35}
+.by{position:absolute;right:0;bottom:12px;padding:4px 16px;background:#000;font-size:15px}
+</style><img src="data:image/webp;base64,${photo}"><div class="shade"></div><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><div class="words"><h1>${title}</h1><p>${text}</p></div><div class="by">${credit}</div><div class="stripe"></div>`;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
 async function shot(html, width, height, options = {}) {
@@ -91,7 +92,7 @@ const words = (lang) => {
   return [
     home.h1.replace(/ (\p{L}) /gu, ' $1\u00a0'),
     home.lead,
-    `${lang === 'pl' ? 'Zdjęcie' : 'Photo'}: Dmitry G, CC BY-SA 3.0, ${home.heroPhotoNote}`,
+    `${lang === 'pl' ? 'Zdjęcie' : 'Photo'}: AndGra, CC0`,
   ];
 };
 for (const lang of ['pl', 'en']) {

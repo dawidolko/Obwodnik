@@ -322,7 +322,7 @@
   .status {
     position: sticky;
     z-index: 21;
-    top: 0;
+    top: 4.35rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;

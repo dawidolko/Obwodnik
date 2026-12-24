@@ -856,7 +856,6 @@
     "puzzleText": "Dotknij zacisku ↓ przy łączniku S1, potem zacisku L przy lampie E1. Jeśli dobrze połączysz, lampa zaświeci.",
     "h1": "Połącz obwód i włącz prąd",
     "lead": "Gniazda, oświetlenie i rozdzielnica na wirtualnym stole. Od razu widać, co działa, a co wyłącza zabezpieczenie.",
-    "heroPhotoNote": "tło usunięte",
     "devices": "Wybierz aparat",
     "devicePage": "Opis i podłączenie",
     "boardTitle": "Tak wygląda prawdziwa rozdzielnica",
@@ -881,7 +880,7 @@
       "total": "Razem"
     },
     "toBenchMain": "Połącz swój obwód",
-    "heroAlt": "Przewód pięciożyłowy: z szarej osłony wychodzą żyły brązowa L1, czarna L2, szara L3, niebieska N i żółto-zielona PE, każda z żółtym oznacznikiem.",
+    "heroAlt": "Elektryk w okularach mierzy napięcie dwiema sondami w szafie sterowniczej pełnej przekaźników, zacisków i niebieskich przewodów, niżej leży multimetr.",
     "mapTitle": "Ćwicz, licz, sprawdzaj",
     "mapText": "Każdy dział działa w przeglądarce, bez konta i bez opłat.",
     "mapPhotos": "Zdjęcia w tej części:",
@@ -1109,46 +1108,9 @@
   },
   "credit": {
     "line": "Uwagi merytoryczne: inż. Łukasz Karpiński",
-    "title": "Tę stronę poprawił elektryk",
     "short": "Uwagi merytoryczne",
-    "name": "inż. Łukasz Karpiński",
-    "role": "elektryk, kończy studia z elektrotechniki na Politechnice Rzeszowskiej",
-    "alt": "Portret inż. Łukasza Karpińskiego",
-    "text": "Łukasz pracuje jako elektryk, ma tytuł inżyniera i kończy elektrotechnikę na Politechnice Rzeszowskiej. W grudniu 2026 przeszedł przez cały serwis i przysłał listę uwag: co jest źle narysowane, co ma złą nazwę i czego brakuje.",
-    "thanks": "Dzięki temu Obwodnik jest dokładniejszy. Każdą uwagę wprowadziliśmy, a poniżej możesz zobaczyć, co się zmieniło.",
-    "changes": "Co się zmieniło dzięki tym uwagom",
-    "before": "Było",
-    "after": "Jest",
-    "see": "Zobacz: {name}",
-    "list": [
-      {
-        "name": "Symbole łączników",
-        "before": "Drobne znaki na planie, trudne do odczytania na telefonie.",
-        "after": "Duże symbole według PN-EN 60617, a obok nich symbol ze schematu."
-      },
-      {
-        "name": "Gniazdo z uziemieniem",
-        "before": "Bez słowa o stronie fazy, mostek PE i N opisany tylko jako błąd.",
-        "after": "Faza po lewej jako przyjęta praktyka i osobne wyjaśnienie dla TN-C i TN-S."
-      },
-      {
-        "name": "Złączka instalacyjna",
-        "before": "Dwie osobne części: na trzy i na pięć przewodów.",
-        "after": "Jedna część o właściwej nazwie, w pięciu rozmiarach."
-      },
-      {
-        "name": "Rozdział PEN",
-        "before": "Uziemienie na rysunku TN-C-S narysowane obok punktu rozdziału.",
-        "after": "Uziemienie wychodzi wprost z punktu, w którym PEN dzieli się na PE i N."
-      },
-      {
-        "name": "Nowe rozdziały",
-        "before": "Brakowało licznika, ochrony przeciwprzepięciowej, osprzętu, kabli w ziemi i lampek faz.",
-        "after": "Pięć rozdziałów z rysunkami, symbolami, częściami i źródłami."
-      }
-    ],
-    "limit": "Uwagi dotyczyły wskazanych miejsc. Nie są odbiorem ani zatwierdzeniem całej strony, a za treść odpowiada autor.",
-    "more": "Przeczytaj o tych zmianach"
+    "text": "Inż. Łukasz Karpiński jest elektrykiem i kończy elektrotechnikę na Politechnice Rzeszowskiej. W grudniu 2026 przysłał listę uwag do rysunków, nazw i brakujących tematów, a my je wprowadziliśmy.",
+    "limit": "Uwagi dotyczyły wskazanych miejsc. Nie są odbiorem ani zatwierdzeniem całej strony, a za treść odpowiada autor."
   },
   "tasks": {
     "paths": {
