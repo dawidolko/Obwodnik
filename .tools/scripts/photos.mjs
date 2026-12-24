@@ -75,14 +75,6 @@ await Promise.all(
     }
   }),
 );
-for (const id of ['boardSlovakia']) {
-  if (existsSync(`${FOLDER}/${id}-l.webp`)) continue;
-  await sharp(`${FOLDER}/${id}.webp`)
-    .resize({ width: 2000, kernel: 'lanczos3' })
-    .sharpen({ sigma: 1.1, m1: 0.6, m2: 1.6 })
-    .webp({ quality: 60, effort: 6 })
-    .toFile(`${FOLDER}/${id}-l.webp`);
-}
 writeFileSync(
   LIST,
   `${JSON.stringify(Object.fromEntries(Object.entries(sizes).sort()), null, 2)}\n`,

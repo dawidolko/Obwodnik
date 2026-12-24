@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.jpg" alt="Obwodnik: look inside the switchboard" width="100%"></a>
+  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.jpg" alt="Obwodnik: wire it up, switch it on, next to a five-core cable" width="100%"></a>
 </p>
 
 # Obwodnik
@@ -97,7 +97,7 @@ Why this stack: [`.docs/architecture.md`](.docs/architecture.md).
 
 ## Design
 
-The look comes from the inside of a switchboard: real photographs fill their places edge to edge and carry white labels like marking strips, on white paper with black type and square corners. The one accent is the green of the protective conductor; its yellow is only a thin stripe under the header and beside the safety notice. Cable colours keep their meaning in the drawings. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. Headings are set in the wide, heavy cut of Mona Sans and everything else in Onest; both are cut down to the Polish and English letters (`.tools/fonts/subset.py`) and served from the site. Every photograph names its author and licence next to it.
+The home page opens with a five-core cable, its cores marked as on a building site. Real photographs fill their places edge to edge and carry white labels like marking strips, on white paper with black type and square corners. The one accent is the green of the protective conductor; its yellow is only a thin stripe under the header and beside the safety notice. Cable colours keep their meaning in the drawings. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. Headings are set in the wide, heavy cut of Mona Sans and everything else in Onest; both are cut down to the Polish and English letters (`.tools/fonts/subset.py`) and served from the site. Every photograph names its author and licence next to it.
 
 ## Getting Started
 

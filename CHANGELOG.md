@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.0 (2026-12-24)
+
+- The home page opens with one large photograph: a five-core cable with its cores marked L1, L2, L3, N and PE, next to a short title and two buttons. The photograph of a switchboard with labels is gone.
+- Sharing pictures and the README banner show the same cable.
+
 ## 2.1.0 (2026-12-24)
 
 - The home page opens with a photograph of an open switchboard with its parts named, then a wall of photographs leads to every part of the site. The mounting plate with drawn wires is gone.

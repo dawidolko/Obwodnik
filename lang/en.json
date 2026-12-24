@@ -854,8 +854,9 @@
     "partsAll": "See all parts ({n})",
     "puzzleTitle": "One wire is missing",
     "puzzleText": "Tap terminal ↓ of switch S1, then terminal L of lamp E1. If you join them well, the lamp lights up.",
-    "h1": "Look inside the switchboard",
-    "lead": "Wire a circuit on the screen, switch it on and see what works and what trips.",
+    "h1": "Wire it up, switch it on",
+    "lead": "Sockets, lighting and a consumer unit on a virtual bench. You see at once what works and what trips.",
+    "heroPhotoNote": "background removed",
     "devices": "Choose a device",
     "devicePage": "Description and wiring",
     "boardTitle": "This is what a real consumer unit looks like",
@@ -880,12 +881,7 @@
       "total": "Total"
     },
     "toBenchMain": "Wire your own circuit",
-    "heroAlt": "An old open consumer unit: a bar with green and yellow wires at the top, a row of black breakers below it.",
-    "spots": {
-      "bar": "Bar of the protective conductors",
-      "wire": "Green and yellow means PE",
-      "breaker": "Circuit breakers"
-    },
+    "heroAlt": "A five-core cable: brown L1, black L2, grey L3, blue N and green and yellow PE come out of a grey sheath, each with a yellow marker.",
     "mapTitle": "Practise, calculate, look up",
     "mapText": "Every part runs in the browser, with no account and no fee.",
     "mapPhotos": "Photographs in this part:",

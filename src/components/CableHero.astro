@@ -1,0 +1,129 @@
+---
+/*
+ * The opening of the home page: a real five-core cable that comes in from the
+ * left edge, its cores marked L1, L2, L3, N and PE, next to a large title. The
+ * ground of the photograph is white and is multiplied with the colour of the
+ * section, so the cable lies on the page with its own shadow and no cut edge.
+ * The section keeps its light ground in the dark theme for the same reason.
+ */
+import { SHOTS } from '../lib/content/photos';
+import { texts } from '../lib/i18n';
+import { at, type Lang, link } from '../lib/site';
+import Credit from './Credit.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = texts(lang).home;
+const file = (size: string) => at(`/photos/heroCable${size}.webp`);
+---
+
+<section class="opening">
+  <img
+    src={file('')}
+    srcset={`${file('-s')} 1000w, ${file('')} 1600w, ${file('-l')} 2400w`}
+    sizes="(min-width: 56rem) 62vw, 100vw"
+    alt={t.heroAlt}
+    width="1600"
+    height="1319"
+    fetchpriority="high"
+  />
+  <div class="words">
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <p class="go">
+      <a class="btn btn-main btn-large" href={link(lang, 'bench')}>
+        {t.toBenchMain}
+      </a>
+      <a class="btn btn-large" href={link(lang, 'lessons')}>
+        {t.toLessons}
+      </a>
+    </p>
+    <p class="by">
+      <Credit lang={lang} photo={SHOTS.cableColours} />, {t.heroPhotoNote}
+    </p>
+  </div>
+</section>
+
+<style>
+  .opening {
+    --ground: #d3ddd8;
+    --ink: #0a0a0a;
+    --ink-soft: #3c4440;
+    --focus: #0a0a0a;
+    --plate: #ffffff;
+    --tint: #e9edeb;
+    --edge: #0a0a0a;
+    --main: #00753a;
+    --main-high: #005a2c;
+    --on-main: #ffffff;
+    position: relative;
+    overflow: hidden;
+    background: var(--ground);
+    color: var(--ink);
+  }
+  :global([data-theme='dark']) .opening {
+    --ground: #b4c1bb;
+    --ink-soft: #2c3330;
+  }
+  img {
+    display: block;
+    width: 108%;
+    max-width: none;
+    height: auto;
+    margin: -3% 0 -3% -10%;
+    mix-blend-mode: multiply;
+  }
+  .words {
+    position: relative;
+    padding: 0 1rem 1.5rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 11.6vw, 4.4rem);
+    font-stretch: 125%;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  .lead {
+    max-width: 34ch;
+    margin-top: 1.5rem;
+    color: var(--ink);
+  }
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+  }
+  .by {
+    margin-top: 1.4rem;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+  }
+  @media (min-width: 56rem) {
+    .opening {
+      display: grid;
+      align-items: center;
+      min-height: clamp(34rem, min(49vw, calc(100svh - 4.4rem)), 66rem);
+    }
+    img {
+      position: absolute;
+      top: 50%;
+      left: -3vw;
+      width: min(61vw, (100svh - 4.4rem) * 1.18, 76rem);
+      margin: 0;
+      translate: 0 -51%;
+    }
+    .words {
+      width: 41vw;
+      margin-left: auto;
+      padding: 2rem max(1rem, (100vw - var(--shell)) / 2) 2rem 0;
+    }
+    h1 {
+      font-size: clamp(3.2rem, 6.5vw, 8.4rem);
+    }
+  }
+</style>

@@ -854,8 +854,9 @@
     "partsAll": "Zobacz wszystkie części ({n})",
     "puzzleTitle": "Brakuje jednego przewodu",
     "puzzleText": "Dotknij zacisku ↓ przy łączniku S1, potem zacisku L przy lampie E1. Jeśli dobrze połączysz, lampa zaświeci.",
-    "h1": "Zajrzyj do rozdzielnicy",
-    "lead": "Połącz obwód na ekranie, włącz prąd i zobacz, co zadziała, a co wyłączy.",
+    "h1": "Połącz obwód i włącz prąd",
+    "lead": "Gniazda, oświetlenie i rozdzielnica na wirtualnym stole. Od razu widać, co działa, a co wyłącza zabezpieczenie.",
+    "heroPhotoNote": "tło usunięte",
     "devices": "Wybierz aparat",
     "devicePage": "Opis i podłączenie",
     "boardTitle": "Tak wygląda prawdziwa rozdzielnica",
@@ -880,12 +881,7 @@
       "total": "Razem"
     },
     "toBenchMain": "Połącz swój obwód",
-    "heroAlt": "Otwarta stara rozdzielnica: na górze szyna z żółto-zielonymi przewodami, pod nią rząd czarnych wyłączników.",
-    "spots": {
-      "bar": "Szyna przewodów ochronnych",
-      "wire": "Żółto-zielony to PE",
-      "breaker": "Wyłączniki nadprądowe"
-    },
+    "heroAlt": "Przewód pięciożyłowy: z szarej osłony wychodzą żyły brązowa L1, czarna L2, szara L3, niebieska N i żółto-zielona PE, każda z żółtym oznacznikiem.",
     "mapTitle": "Ćwicz, licz, sprawdzaj",
     "mapText": "Każdy dział działa w przeglądarce, bez konta i bez opłat.",
     "mapPhotos": "Zdjęcia w tej części:",

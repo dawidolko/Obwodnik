@@ -45,21 +45,21 @@ const fonts = [
     ),
   )
   .join('');
-const photo = readFileSync('public/photos/boardSlovakia-l.webp').toString('base64');
+const photo = readFileSync('public/photos/heroCable-l.webp').toString('base64');
 const stripe = 'repeating-linear-gradient(115deg,#00853f 0 22px,#f5cf00 22px 30px)';
 
 const card = (width, height, title, text, credit) =>
   `<!doctype html><meta charset="utf-8"><style>${fonts}
 *{box-sizing:border-box;margin:0}
-body{position:relative;width:${width}px;height:${height}px;background:#fff;color:#0a0a0a;font-family:Onest;overflow:hidden}
-img{position:absolute;right:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+body{position:relative;width:${width}px;height:${height}px;background:#d3ddd8;color:#0a0a0a;font-family:Onest;overflow:hidden}
+img{position:absolute;left:-6%;top:50%;height:103%;translate:0 -51%;mix-blend-mode:multiply}
 .stripe{position:absolute;inset:auto 0 0;height:12px;background:${stripe}}
-.words{position:absolute;left:0;bottom:12px;width:58%;padding:34px 40px 34px 52px;background:#fff}
-.name{position:absolute;left:0;top:0;display:flex;align-items:center;gap:14px;padding:18px 26px 18px 52px;background:#fff;font:800 34px 'Mona Sans';font-stretch:112%;letter-spacing:-.03em}
+.words{position:absolute;right:0;top:0;bottom:12px;width:${Math.round(width * 0.42)}px;padding:0 36px 0 0;display:grid;align-content:center}
+.name{position:absolute;left:40px;top:30px;display:flex;align-items:center;gap:14px;font:800 34px 'Mona Sans';font-stretch:112%;letter-spacing:-.03em}
 .name svg{height:50px}
-h1{font:900 74px/.97 'Mona Sans';font-stretch:125%;letter-spacing:-.028em}
-p{max-width:30em;margin-top:20px;font-size:27px;line-height:1.35}
-.by{position:absolute;right:0;bottom:12px;padding:7px 14px;background:#fff;font-size:17px}
+h1{font:900 ${Math.round(width * 0.062)}px/.98 'Mona Sans';font-stretch:125%;letter-spacing:-.028em}
+p{max-width:30em;margin-top:22px;font-size:25px;line-height:1.35}
+.by{position:absolute;left:40px;bottom:30px;font-size:16px}
 </style><img src="data:image/webp;base64,${photo}"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><div class="words"><h1>${title}</h1><p>${text}</p></div><div class="by">${credit}</div><div class="stripe"></div>`;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
@@ -88,7 +88,11 @@ writeFileSync('public/icon-512.png', await picture(icon(1.5), 512));
 writeFileSync('public/icon-maskable-512.png', await picture(icon(1.15), 512));
 const words = (lang) => {
   const { home } = JSON.parse(readFileSync(`lang/${lang}.json`, 'utf8'));
-  return [home.h1, home.lead, `${lang === 'pl' ? 'Zdjęcie' : 'Photo'}: Oto Zapletal, CC BY 4.0`];
+  return [
+    home.h1.replace(/ (\p{L}) /gu, ' $1\u00a0'),
+    home.lead,
+    `${lang === 'pl' ? 'Zdjęcie' : 'Photo'}: Dmitry G, CC BY-SA 3.0, ${home.heroPhotoNote}`,
+  ];
 };
 for (const lang of ['pl', 'en']) {
   await sharp(await shot(card(1200, 630, ...words(lang)), 1200, 630))
