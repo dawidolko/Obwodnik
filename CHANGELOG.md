@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Every shared page has a new picture: the page itself above a band with the logo, the name and the address.
+
 ## 2.3.0 (2026-12-24)
 
 - The home page opens with a photograph across the whole window: an electrician with a meter at a control cabinet, with the title on the dark sleeve. A phone gets its own crop. The cut-out cable is gone.

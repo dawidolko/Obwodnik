@@ -65,7 +65,7 @@ export const posterUrl = (type: string, side: 'front' | 'ends' = 'front'): strin
 export const photoUrl = (id: string, small = false): string =>
   at(`/photos/${id}${small ? '-s' : ''}.webp`);
 
-/* Pages with a sharing picture of their own, drawn by `npm run share:cards`. */
+/* Pages with a sharing picture of their own, drawn by standard/share in github.com/dawidolko/dawidolko. */
 export const CARDS: readonly string[] = [...ARTICLES, ...GUIDES, ...TOOLS, 'project'];
 export const cardOf = (lang: Lang, page: string): string =>
   page.startsWith('symbols/')

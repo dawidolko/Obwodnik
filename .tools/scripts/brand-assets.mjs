@@ -1,9 +1,11 @@
 /*
- * Makes the brand files: favicon.svg and .ico, the app icons, the sharing
- * images in both languages and the README banner. The icons are the mark of
- * the header; the sharing images and the banner are the photograph of the home
- * page with its title and the name of the photographer. CHROME may name a
- * browser other than Playwright's own.
+ * Makes the brand files: favicon.svg and .ico, the app icons and the README
+ * banner. The icons are the mark of the header; the banner is the photograph of
+ * the home page with its title and the name of the photographer. CHROME may
+ * name a browser other than Playwright's own. The pictures of shared links
+ * (public/og, public/og-pl.jpg, public/og-en.jpg) are not drawn here:
+ * standard/share in github.com/dawidolko/dawidolko photographs the pages and
+ * adds the band.
  *
  *   npm run brand:assets
  */
@@ -87,20 +89,9 @@ writeFileSync('public/apple-touch-icon.png', await picture(icon(1.5), 180));
 writeFileSync('public/icon-192.png', await picture(icon(1.5), 192));
 writeFileSync('public/icon-512.png', await picture(icon(1.5), 512));
 writeFileSync('public/icon-maskable-512.png', await picture(icon(1.15), 512));
-const words = (lang) => {
-  const { home } = JSON.parse(readFileSync(`lang/${lang}.json`, 'utf8'));
-  return [
-    home.h1.replace(/ (\p{L}) /gu, ' $1\u00a0'),
-    home.lead,
-    `${lang === 'pl' ? 'Zdjęcie' : 'Photo'}: AndGra, CC0`,
-  ];
-};
-for (const lang of ['pl', 'en']) {
-  await sharp(await shot(card(1200, 630, ...words(lang)), 1200, 630))
-    .jpeg({ quality: 82, mozjpeg: true })
-    .toFile(`public/og-${lang}.jpg`);
-}
-await sharp(await shot(card(1600, 680, ...words('en')), 1600, 680))
+const { home } = JSON.parse(readFileSync('lang/en.json', 'utf8'));
+const title = home.h1.replace(/ (\p{L}) /gu, ' $1\u00a0');
+await sharp(await shot(card(1600, 680, title, home.lead, 'Photo: AndGra, CC0'), 1600, 680))
   .jpeg({ quality: 84, mozjpeg: true })
   .toFile('docs/readme/banner.jpg');
 await browser.close();
