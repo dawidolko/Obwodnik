@@ -1,5 +1,6 @@
 /*
  * The sitemap: every page in both languages with its translation beside it.
+ * BUILT: The day of this build: every page is written anew with it.
  */
 import type { APIRoute } from 'astro';
 import { CHECKED } from '../lib/content/sources';
@@ -7,7 +8,6 @@ import { taskPath, TASKS } from '../lib/tasks';
 import { PART_TYPES } from '../lib/sim';
 import { at, LANGS, type Lang, PAGES, partPath, pathOf } from '../lib/site';
 
-/* The day of this build: every page is written anew with it. */
 const BUILT = new Date().toISOString().slice(0, 10);
 
 export const GET: APIRoute = ({ site }) => {

@@ -4,6 +4,7 @@
  * the view keeps every part and every wire in place. Contacts are drawn in
  * the position they are in now, which a printed diagram never does; the
  * symbols page says so.
+ * restBlade: A break contact: closed at rest against a stop on the right, open while the coil pulls.
  */
 import { numberParam, param } from '../sim/catalog.ts';
 import { polesOf } from '../sim/engine.ts';
@@ -26,13 +27,11 @@ const act = (name: string, x: number, y: number, w: number, h: number) =>
 
 const closed = (state: PartState) => state.on === true && !state.tripped && !state.damaged;
 
-/* A vertical contact between (x, 40) and (x, 80); the blade hangs from below. */
 const blade = (x: number, isClosed: boolean) =>
   line(`M${x} 0V40`) +
   line(isClosed ? `M${x} 80V40` : `M${x} 80L${x - 18} 44`) +
   line(`M${x} 80V130`);
 
-/* A break contact: closed at rest against a stop on the right, open while the coil pulls. */
 const restBlade = (x: number, isClosed: boolean) =>
   line(`M${x} 0V40H${x + 15}`) +
   line(isClosed ? `M${x} 80L${x + 16} 35` : `M${x} 80L${x - 6} 48`) +
@@ -40,7 +39,6 @@ const restBlade = (x: number, isClosed: boolean) =>
 
 const breakerCross = (x: number) => line(`M${x - 5} 35l10 10M${x + 5} 35l-10 10`);
 
-/* A contact between two terminals that both sit on the lower edge. */
 function flat(x1: number, x2: number, isClosed: boolean, y = 50, base = 110): string {
   return (
     line(`M${x1} ${base}V${y}`) +
@@ -138,7 +136,6 @@ const SYMBOLS: Record<Part['type'], Symbol> = {
     return line(`M20 20H${ways * 40 - 20}`) + busDrops(ways, 50);
   },
   switch1: (_, { state }) => flat(20, 70, state.on === true) + act('toggle', 4, 14, 82, 60),
-  /* Two contacts on one feed: each blade turns on the L riser. */
   switch2: (_, { state }) =>
     line('M20 110V26M60 110V70M66 26H100V110') +
     dot(20, 26) +
@@ -149,7 +146,6 @@ const SYMBOLS: Record<Part['type'], Symbol> = {
     line(state.on2 ? 'M20 26H59' : 'M20 26L54 6') +
     act('toggle', 4, 48, 64, 34) +
     act('toggle2', 4, 2, 100, 40),
-  /* One blade that always rests on 1 or on 2. */
   switchTwoWay: (_, { state }) =>
     line('M20 110V48M60 110V74M64 22H100V110') +
     dot(20, 48) +
@@ -157,7 +153,6 @@ const SYMBOLS: Record<Part['type'], Symbol> = {
     ring(60, 70) +
     line(state.on ? 'M20 48L57 24' : 'M20 48L57 68') +
     act('toggle', 4, 8, 112, 78),
-  /* Two linked blades: straight through, or crossed over. */
   switchInter: (_, { state }) =>
     line('M20 110V26H46M60 110V74H46M100 110V74H112M140 110V26H112') +
     dot(46, 26) +
@@ -187,7 +182,6 @@ const SYMBOLS: Record<Part['type'], Symbol> = {
       act('motion', 8, 6, 104, 80)
     );
   },
-  /* Three female contacts; with something plugged in and working they are filled. */
   socket: (part, { reading }) =>
     [20, 60, 110]
       .map(

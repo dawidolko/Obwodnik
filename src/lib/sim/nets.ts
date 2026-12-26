@@ -62,7 +62,6 @@ export const withoutOvercurrent: Through = (part) =>
 
 export const withoutResidual: Through = (part) => (isResidual(part.type) ? [] : everyContact(part));
 
-/* The supply terminals of a circuit, split by what they carry. */
 export function supplyTerminals(circuit: Circuit): {
   lines: string[];
   neutrals: string[];

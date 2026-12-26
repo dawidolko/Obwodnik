@@ -3,6 +3,8 @@
  * Renders the typed blocks of a long text: headings with anchors, lists,
  * tables that scroll on narrow screens, formulas, notices, drawings and links
  * to the matching task. Sources are numbered in the order they appear.
+ * codes: Links that open a finished circuit on the bench, made while the page is built.
+ * @media (max-width: 40rem): On a phone every row of a table is a card of its own: nothing to scroll.
  */
 import type { Article } from '../lib/content/types';
 import { inline, type InlineContext, sourcesIn } from '../lib/content/render';
@@ -39,7 +41,6 @@ const context: InlineContext = {
   },
 };
 const mark = (value: string) => inline(value, context);
-/* Links that open a finished circuit on the bench, made while the page is built. */
 const codes = new Map<string, string>();
 for (const block of article.blocks)
   if ('open' in block)
@@ -388,7 +389,6 @@ for (const block of article.blocks)
     margin-top: 0.6rem;
     font-size: 0.95rem;
   }
-  /* On a phone every row of a table is a card of its own: nothing to scroll. */
   @media (max-width: 40rem) {
     .prose table,
     .prose caption,
@@ -437,7 +437,6 @@ for (const block of article.blocks)
       font-weight: 640;
       overflow-wrap: normal;
     }
-    /* With one value per row the column name adds nothing. */
     .prose td:only-of-type {
       grid-template-columns: minmax(0, 1fr);
     }

@@ -75,7 +75,6 @@
   :is(button, a):focus-visible {
     outline-offset: -3px;
   }
-  /* On a narrow screen the inspector right below has the same buttons. */
   @media (max-width: 63.99rem) {
     .quick {
       display: none;

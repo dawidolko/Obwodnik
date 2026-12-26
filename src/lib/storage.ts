@@ -3,6 +3,7 @@
  * circuits, the wiring of each task and which tasks are done. Everything read
  * back is validated like a link, and a browser that refuses storage only
  * loses the memory, not the bench.
+ * STARS: The best number of stars of each task. A task done before stars existed counts as one.
  */
 import { pack, unpack } from './share.ts';
 import type { Circuit } from './sim/types.ts';
@@ -64,7 +65,6 @@ export function readDone(): string[] {
 
 export const writeDone = (ids: string[]) => write(DONE, [...new Set(ids)]);
 
-/* The best number of stars of each task. A task done before stars existed counts as one. */
 const STARS = 'obwodnik:stars';
 export function readStars(): Record<string, number> {
   const kept = read(STARS);

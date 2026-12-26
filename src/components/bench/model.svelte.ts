@@ -2,6 +2,10 @@
  * The state of one bench: the circuit with its undo history, the running
  * simulation, what is picked and selected, and the last thing said aloud.
  * Components only call its methods; all rules live in the pure modules.
+ * load: Replaces everything and starts from rest, as when a circuit is opened.
+ * take: Trips and damage are explained until the device is reset or replaced.
+ * run: The clock ticks only while a timer runs or a breaker heats up.
+ * tapTerminal: First terminal, then second: a wire. The same terminal twice: never mind.
  */
 import { endName, put, refText, type BenchTexts, partName } from '../../lib/describe.ts';
 import type { View } from '../../lib/draw/scene.ts';
@@ -68,7 +72,6 @@ export class BenchModel {
     this.said = this.said === text ? `${text}\u00a0` : text;
   }
 
-  /* Replaces everything and starts from rest, as when a circuit is opened. */
   load(circuit: Circuit) {
     this.circuit = circuit;
     this.past = [];
@@ -80,7 +83,6 @@ export class BenchModel {
     this.fits += 1;
   }
 
-  /* Trips and damage are explained until the device is reset or replaced. */
   private take(result: SimResult) {
     const { parts } = result.state;
     const still = this.remembered.filter((event) => {
@@ -97,7 +99,6 @@ export class BenchModel {
     this.run();
   }
 
-  /* The clock ticks only while a timer runs or a breaker heats up. */
   private run() {
     if (typeof window === 'undefined') return;
     const waiting = isWaiting(this.circuit, this.result);
@@ -163,7 +164,6 @@ export class BenchModel {
     this.say(put(this.t.bench.added, { name: this.t.parts[type].name, id }));
   }
 
-  /* A drag is one step in the history, however many times the part moved. */
   beginMove() {
     this.remember();
   }
@@ -203,7 +203,6 @@ export class BenchModel {
     return true;
   }
 
-  /* First terminal, then second: a wire. The same terminal twice: never mind. */
   tapTerminal(ref: string) {
     if (this.picked === null) {
       this.picked = ref;
@@ -262,7 +261,6 @@ export class BenchModel {
     this.take(act(this.circuit, this.result.state, action));
   }
 
-  /* Holds a push button for a moment, for the keyboard and the list. */
   pulse(part: string) {
     this.do({ kind: 'press', part, down: true });
     setTimeout(() => this.do({ kind: 'press', part, down: false }), 900);
@@ -278,7 +276,6 @@ export class BenchModel {
     else if (name === 'repair') this.do({ kind: 'repair', part });
   }
 
-  /* Parts from top to bottom, left to right: the order the keyboard follows. */
   get reading() {
     return this.circuit.parts
       .filter((part) => part.type !== 'rail' || !this.locked)

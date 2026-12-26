@@ -2,6 +2,8 @@
  * How parts, symbols and wires look. Kept apart from the page styles because
  * the export writes this file into the saved SVG. The plastic keeps its pale
  * colour in both themes, as real devices do; only the wall behind changes.
+ * @media screen and (max-width: 40rem): A phone shows the board small, so the names of terminals and parts
+ * are set larger.
  */
 .a-body,
 .a-raised,
@@ -419,7 +421,6 @@
   stroke: none;
 }
 
-/* A phone shows the board small, so the names of terminals and parts are set larger. */
 @media screen and (max-width: 40rem) {
   .t-mark,
   .b-name {

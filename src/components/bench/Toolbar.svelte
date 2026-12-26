@@ -219,7 +219,6 @@
   .gy {
     background: repeating-linear-gradient(135deg, #2f8a3a 0 5px, #ffd92e 5px 10px);
   }
-  /* Below the two-column bench, history and zoom live in the dock at the thumb. */
   @media (max-width: 63.99rem) {
     .word,
     .history,

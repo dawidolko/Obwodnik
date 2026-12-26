@@ -2,6 +2,7 @@
  * Building blocks of the 3D models: materials, rounded solids, screws, printed
  * marks and wire ends. One unit is one centimetre, the front of a device looks
  * along +z and its top along +y.
+ * wire: The end of a wire: jacket, bare copper at the terminal, the far end cut flat.
  */
 import {
   type BufferGeometry,
@@ -80,7 +81,6 @@ const JACKETS: Record<string, Material> = {
 const STRIPE = plastic('#f5cf1b', 0.5);
 
 export type Jacket = keyof typeof JACKETS;
-/* The second and the third line conductor, by the names of their terminals. */
 const SECOND = new Set(['L2', 'i2', 'o2', '3', '4', 'V']);
 const THIRD = new Set(['L3', 'i3', 'o3', '5', '6', 'W']);
 export const jacketOf = (role: TerminalRole, id = ''): Jacket => {
@@ -111,7 +111,6 @@ export const box = (w: number, h: number, d: number, material: Material, r = 0.0
   solid(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01)), material);
 export const rod = (r: number, length: number, material: Material, to = r, sides = 40) =>
   solid(new CylinderGeometry(to, r, length, sides), material);
-/* A round part whose axis looks at the viewer. */
 export const disc = (r: number, depth: number, material: Material, to = r) => {
   const mesh = rod(r, depth, material, to);
   mesh.rotation.x = Math.PI / 2;
@@ -158,7 +157,6 @@ export const rectHole = (x: number, y: number, w: number, h: number): Path => {
   path.closePath();
   return path;
 };
-/* A flat outline given a thickness, its back at z = 0. */
 export const slab = (shape: Shape, depth: number, material: Material, bevel = 0.06) => {
   const geometry = new ExtrudeGeometry(shape, {
     depth: depth - bevel * 2,
@@ -172,7 +170,6 @@ export const slab = (shape: Shape, depth: number, material: Material, bevel = 0.
   return solid(geometry, material);
 };
 
-/* A screw head with a cross slot, looking at the viewer. */
 export const screw = (r = 0.34, material: Material = MAT.steel) => {
   const group = new Group();
   group.add(disc(r, 0.16, material, r * 0.92));
@@ -183,7 +180,6 @@ export const screw = (r = 0.34, material: Material = MAT.steel) => {
   }
   return group;
 };
-/* The dark well around a terminal screw. */
 export const well = (r = 0.5) => at(disc(r, 0.04, MAT.black), 0, 0, 0);
 
 export interface Print {
@@ -192,7 +188,6 @@ export interface Print {
   weight?: number;
   background?: string;
 }
-/* Printed text, or any drawing, as a thin sheet in front of a surface. */
 export function print(
   w: number,
   h: number,
@@ -240,7 +235,6 @@ export function print(
   return mesh;
 }
 
-/* The end of a wire: jacket, bare copper at the terminal, the far end cut flat. */
 export function wire(from: Vector3, way: Vector3[], jacket: Jacket, r = 0.17): Group {
   const group = new Group();
   const curve = new CatmullRomCurve3([from, ...way]);

@@ -1,6 +1,10 @@
 <!--
   The consumer unit seen from the front, drawn in modules on its rails with
   the bars below. A chosen wire lights up between its two ends.
+  printed: What stands on the front of a device, and its name for a screen reader, which begins with the same
+  words.
+  path: From the lower screw of one device, down the side of the case when it goes far, into the upper screw
+  of the other.
 -->
 <script lang="ts">
   import { type BoardDevice, type BoardWire, boardOf, rowsOf } from '../../lib/project/circuits.ts';
@@ -29,7 +33,6 @@
   const bars = $derived(['PE', ...(groups.length > 0 ? groups : ['N'])]);
   const step = $derived((size.w - 38) / bars.length);
   const barY = $derived(size.h + 10);
-  /* What stands on the front of a device, and its name for a screen reader, which begins with the same words. */
   const printed = (item: BoardDevice) =>
     item.kind === 'lamps' ? '' : item.kind === 'rcd' ? '30 mA' : item.label.replace(/^[24]P /, '');
   const spoken = (item: BoardDevice) =>
@@ -50,7 +53,6 @@
     if (bar >= 0) return [24 + bar * step + step / 2 - 5, barY + 10];
     return id === 'WLZ' ? [size.w / 2, -14] : [size.w - 10, barY + 60];
   }
-  /* A breaker follows the finger along its group, one place at a time. */
   let svg: SVGSVGElement;
   let held: { line: string; x: number } | null = null;
   const across = (event: PointerEvent) =>
@@ -68,7 +70,6 @@
     held.x += Math.sign(by) * MODULE;
   }
 
-  /* From the lower screw of one device, down the side of the case when it goes far, into the upper screw of the other. */
   const path = $derived.by(() => {
     if (!wire) return '';
     const device = boxes.some((item) => item.item.id === wire.to);

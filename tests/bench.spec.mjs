@@ -7,6 +7,10 @@
  * by photograph, and the still picture where the browser has no WebGL.
  *
  *   npm run build && npm run serve & npm run test:bench
+ * Showing the solution is help, not a solved task.
+ * A finger on a phone: parts from the palette, tap and tap, no page scroll lost.
+ * Keyboard only: walk to the terminals on the drawing.
+ * Without a network the bench works after one visit to the home page.
  */
 import { readFileSync } from 'node:fs';
 import { CATALOG } from '../src/lib/sim/index.ts';
@@ -17,7 +21,6 @@ const browser = await launch();
 const { check, finish } = reporter();
 const TYPES = { X: 'supply1', F: 'mcb', S: 'switch1', E: 'lamp' };
 
-/* The middle of a terminal on the screen, from the drawing itself. */
 async function spot(page, ref, type) {
   const [part, id] = ref.split('.');
   const index = CATALOG[type ?? TYPES[part[0]]].terminals.findIndex((item) => item.id === id);
@@ -30,7 +33,6 @@ async function spot(page, ref, type) {
 const wires = (page) => page.locator('[data-wire]').count();
 const tab = (page, name) => page.getByRole('tab', { name }).click();
 
-/* Home: the missing wire, by clicks. */
 {
   const page = await open(browser, '/');
   const status = page.locator('.hero-board .status');
@@ -52,7 +54,6 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   await page.context().close();
 }
 
-/* The models: names, choice, turning, the list of terminals, no WebGL. */
 {
   const page = await open(browser, '/');
   await page.locator('.turn').scrollIntoViewIfNeeded();
@@ -95,7 +96,6 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   await bare.close();
 }
 
-/* A task by mouse: some wires by dragging, some by two clicks. */
 {
   const page = await open(browser, '/lessons/one-lamp/');
   const lesson = lessonById('lamp');
@@ -136,7 +136,6 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   await page.context().close();
 }
 
-/* Showing the solution is help, not a solved task. */
 {
   const page = await open(browser, '/lessons/two-way-switching/');
   await page.getByRole('button', { name: 'Pokaż rozwiązanie' }).click();
@@ -147,7 +146,6 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   await page.context().close();
 }
 
-/* A finger on a phone: parts from the palette, tap and tap, no page scroll lost. */
 {
   const page = await open(browser, '/bench/', {
     viewport: { width: 390, height: 844 },
@@ -176,7 +174,6 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   await page.context().close();
 }
 
-/* The free bench for a newcomer: a circuit to open, a search, quick actions. */
 {
   const page = await open(browser, '/bench/');
   await page.getByLabel('Szukaj części').fill('lacznik schod');
@@ -198,7 +195,6 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   await page.context().close();
 }
 
-/* Keyboard only: walk to the terminals on the drawing. */
 {
   const page = await open(browser, '/lessons/one-lamp/');
   const board = page.locator('.bench .board');
@@ -227,7 +223,6 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   await page.context().close();
 }
 
-/* The text list says and does the same as the drawing. */
 {
   const page = await open(browser, '/lessons/one-lamp/');
   await tab(page, 'Połączenia');
@@ -246,7 +241,6 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   await page.context().close();
 }
 
-/* The free bench: example, views, moving, link, saved copy, files, a short. */
 {
   const page = await open(browser, '/bench/', { permissions: ['clipboard-write'] });
   await tab(page, 'Zapis');
@@ -302,7 +296,6 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   await page.context().close();
 }
 
-/* Without a network the bench works after one visit to the home page. */
 {
   const page = await open(browser, '/');
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -317,7 +310,6 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   await page.context().close();
 }
 
-/* The sizes with the longest words, in both languages. */
 for (const width of [320, 390, 768, 1024, 1440]) {
   const page = await open(browser, '/', { viewport: { width, height: 900 } });
   for (const path of [

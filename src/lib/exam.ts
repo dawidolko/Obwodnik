@@ -3,6 +3,8 @@
  * help: the visitor builds it, fills in an assessment card about the own work
  * and gets points for each result. The card is judged against the circuit
  * that was really built, so an honest "no" earns its point.
+ * late: Working with the clock off never counts as late.
+ * half: Half for the time, half for no shorts, and only when something was built.
  */
 import type { Both } from './drills/types.ts';
 import { type Check, type Lesson, lessonById } from './lessons.ts';
@@ -21,7 +23,6 @@ export interface Sheet {
   card: CardRow[];
 }
 
-/* The checks that count as safety, the rest are the wiring. */
 export const SAFE = ['earthed', 'clean'];
 export const POINTS = { wires: 40, safe: 20, paper: 30, course: 10 } as const;
 
@@ -144,7 +145,6 @@ export const SHEETS: Sheet[] = [
 export const sheetLesson = (sheet: Sheet): Lesson => lessonById(sheet.lesson)!;
 
 export interface Course {
-  /* Working with the clock off never counts as late. */
   late: boolean;
   shorts: number;
 }
@@ -178,7 +178,6 @@ export function score(
     return answers[item.id] === truth ? [] : [{ row: item, truth }];
   });
   const paper = Math.round((POINTS.paper * (sheet.card.length - wrong.length)) / sheet.card.length);
-  /* Half for the time, half for no shorts, and only when something was built. */
   const half = POINTS.course / 2;
   const steady = wires.good === 0 ? 0 : (course.late ? 0 : half) + (course.shorts > 0 ? 0 : half);
   return {

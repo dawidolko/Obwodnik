@@ -4,6 +4,13 @@
   parts, locks them and adds a panel with the checklist. An empty board offers
   finished circuits to open. On a phone the tabs sit under the board and the
   parts become one more tab.
+  The lesson and the texts belong to the page and never change on it.
+  wide: On a wide screen the parts have a column of their own, so their tab is not shown.
+  wiring: The checks look at wiring and settings only, so moving a part costs nothing.
+  kept: Work kept from last time counts only if the task still has the same parts.
+  leave: Back to the visitor's own bench, which the task has not touched.
+  .stage::after: Power on: once current flows, the enclosure lights up and so does the pilot lamp.
+  A tablet on its side or a small laptop: the board keeps half of the width.
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
@@ -50,12 +57,9 @@
   }: Props = $props();
 
   type Tab = 'task' | 'palette' | 'check' | 'list' | 'file';
-  /* The finished circuits an empty board offers, from the simplest one up. */
   const STARTERS = ['lamp', 'twoWay', 'smallBoard'];
   const blank: Circuit = { parts: [], wires: [] };
-  /* A task from a visitor's link takes the place of a lesson of the site. */
   let own = $state.raw<OwnTask | null>(null);
-  /* The lesson and the texts belong to the page and never change on it. */
   // svelte-ignore state_referenced_locally
   const fixed = lessonId ? lessonById(lessonId) : undefined;
   const lesson = $derived(own ? ownLesson(own) : fixed);
@@ -87,11 +91,9 @@
   let helped = $state(false);
   let hints = $state(0);
   const began = Date.now();
-  /* On a wide screen the parts have a column of their own, so their tab is not shown. */
   let wide = $state(true);
   let board = $state<Board>();
 
-  /* The checks look at wiring and settings only, so moving a part costs nothing. */
   const wiring = $derived(
     JSON.stringify([
       model.circuit.wires,
@@ -134,7 +136,6 @@
     return () => clearTimeout(later);
   });
 
-  /* Work kept from last time counts only if the task still has the same parts. */
   function kept(): Circuit | null {
     if (!lesson) return readBench();
     const old = readWork(lesson.id);
@@ -169,7 +170,6 @@
     tab = 'task';
     return true;
   }
-  /* Back to the visitor's own bench, which the task has not touched. */
   function leave() {
     own = null;
     model.locked = false;
@@ -359,7 +359,6 @@
     justify-content: start;
     text-align: left;
   }
-  /* Power on: once current flows, the enclosure lights up and so does the pilot lamp. */
   .stage::after {
     content: '';
     position: absolute;
@@ -554,7 +553,6 @@
       display: none !important;
     }
   }
-  /* A tablet on its side or a small laptop: the board keeps half of the width. */
   @media (min-width: 64rem) and (max-width: 77.99rem) {
     .bench {
       grid-template-columns: minmax(0, 1fr) 20rem;

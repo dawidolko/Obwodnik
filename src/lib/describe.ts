@@ -2,6 +2,7 @@
  * Words for what is on the board: terminal names, wires, states and readings,
  * shared by the text list, the inspector and the spoken announcements, so
  * all of them say the same as the drawing.
+ * ampsText: Small currents need more digits than large ones to say anything.
  */
 import { terminalTexts, type TerminalWords } from './content/terminals.ts';
 import type { Texts } from './i18n.ts';
@@ -48,11 +49,9 @@ export const number = (value: number, lang: Lang, digits = 1): string =>
     maximumFractionDigits: digits,
   }).format(value);
 
-/* Small currents need more digits than large ones to say anything. */
 export const ampsText = (amps: number, lang: Lang): string =>
   number(amps, lang, amps < 0.1 ? 3 : amps < 10 ? 2 : 0);
 
-/* The designation and the terminal mark, written as on drawings: S1:L. */
 export function refText(circuit: Circuit, ref: string): string {
   const [id, terminal] = splitRef(ref);
   const part = circuit.parts.find((item) => item.id === id);
@@ -61,7 +60,6 @@ export function refText(circuit: Circuit, ref: string): string {
   return `${id}:${joined ? terminal : (mark ?? terminal)}`;
 }
 
-/* What the terminal is called, for the line that says what is picked. */
 export function endName(circuit: Circuit, ref: string, t: BenchTexts): string {
   const [id, terminal] = splitRef(ref);
   const part = circuit.parts.find((item) => item.id === id);
@@ -91,7 +89,6 @@ export function terminalText(
   });
 }
 
-/* Loads report whether they work, coils whether they are pulled in, the rest their lever. */
 export const LOADS = new Set([
   'lamp',
   'chandelier',
@@ -132,7 +129,6 @@ export function stateText(part: Part, result: SimResult, t: BenchTexts): string 
 
 export type ActionName = 'toggle' | 'toggle2' | 'press' | 'motion' | 'test' | 'touch' | 'repair';
 
-/* What a visitor may do to a part, the main thing first. */
 export function actionsOf(part: Part, result: SimResult): ActionName[] {
   const state = result.state.parts[part.id] ?? {};
   const list: ActionName[] = [];

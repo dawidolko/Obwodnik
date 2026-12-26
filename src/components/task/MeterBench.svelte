@@ -3,6 +3,7 @@
   nobody can see, the meter, and a report the visitor fills in and judges. A
   reading goes into the row it was taken for. The check compares the verdicts
   with the requirements and only then says what the fault was.
+  pick: The first case is the same for everybody, so the page looks the same before it wakes up.
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
@@ -36,7 +37,6 @@
     verdict: '' | 'good' | 'bad';
   }
   let at = $state(0);
-  /* The first case is the same for everybody, so the page looks the same before it wakes up. */
   let pick = $state(1);
   let round = $state(0);
   let entries = $state<Record<string, Entry>>({});

@@ -2,6 +2,13 @@
  * The explanatory drawings of the chapters, made of plain shapes with classes
  * from figures.css. Words come in through a small dictionary per language, so
  * a drawing is the same in both.
+ * Figure: One drawing, or `panels` that stand side by side and, on a phone, one under another.
+ * earthing: The four earthing systems. In each panel L runs on top, N in the middle and PE at the bottom; the
+ * star point of the source is earthed on the left. In TN-C-S the PEN reaches one node: the earth electrode
+ * hangs from that very node, PE goes straight on and N leaves it upwards.
+ * load: With an electrode of its own the load stands further in, to leave room for it.
+ * planSocket: The stem of a socket stands on the wall and its open side faces the room.
+ * flat: The flat. With links each room is a link to its section of the rooms page.
  */
 import type { FigureId } from '../content/types.ts';
 import type { PartType } from '../sim/types.ts';
@@ -23,7 +30,6 @@ export interface Panel {
   viewBox: string;
   inner: string;
 }
-/* One drawing, or `panels` that stand side by side and, on a phone, one under another. */
 export interface Figure extends Panel {
   label: string;
   panels?: Panel[];
@@ -186,12 +192,6 @@ const ground = (x: number, y: number) =>
 const run = (d: string, kind: 'brown' | 'blue' | 'green') =>
   path(d, `f-wire f-${kind}-line`) + (kind === 'green' ? path(d, 'f-wire f-yellow-dash') : '');
 
-/*
- * The four earthing systems. In each panel L runs on top, N in the middle and
- * PE at the bottom; the star point of the source is earthed on the left. In
- * TN-C-S the PEN reaches one node: the earth electrode hangs from that very
- * node, PE goes straight on and N leaves it upwards.
- */
 function earthing(pl: boolean): Figure {
   const yL = 62;
   const yN = 94;
@@ -217,7 +217,6 @@ function earthing(pl: boolean): Figure {
     (pe === null
       ? path('M306 172H332V184', 'f-line') + ground(332, 184)
       : path(`M288 ${pe}V158`, 'f-line') + dot(288, pe));
-  /* With an electrode of its own the load stands further in, to leave room for it. */
   const load = (n: number, pe: number | null) =>
     pe === null ? group(consumer(n, pe), 'transform="translate(-30 0)"') : consumer(n, pe);
   const panel = (title: string, inner: string): Panel => ({
@@ -275,7 +274,6 @@ function earthing(pl: boolean): Figure {
   };
 }
 
-/* A bath from the side, 1.3 units to a centimetre. */
 function bathroom(pl: boolean): Figure {
   const floor = 336;
   const top = floor - 225 * 1.3;
@@ -311,10 +309,8 @@ function bathroom(pl: boolean): Figure {
   };
 }
 
-/* The printed installation symbols on the plan, about 50 units across. */
 const onPlan = (type: PartType, x: number, y: number, turn = 0, cy = 70) =>
   `<g transform="translate(${x} ${y}) rotate(${turn}) scale(0.38) translate(-70 ${-cy})">${SYMBOLS[type].plan!.inner}</g>`;
-/* The stem of a socket stands on the wall and its open side faces the room. */
 const planSocket = (x: number, y: number, turn = 0) => onPlan('socket', x, y, turn + 180, 22);
 const planLamp = (x: number, y: number) => onPlan('lamp', x, y);
 const planSwitch = (x: number, y: number, turn = 0) => onPlan('switch1', x, y, turn, 84);
@@ -334,7 +330,6 @@ const ROOM_SHAPES: Record<
   hall: { x: 350, y: 260, w: 370, h: 200, pl: 'Przedpokój', en: 'Hall' },
 };
 
-/* Where each name stands clear of doors, switches and furniture. */
 const ROOM_NAMES: Record<Room, [number, number]> = {
   kitchen: [150, 104],
   bathroom: [326, 56],
@@ -343,7 +338,6 @@ const ROOM_NAMES: Record<Room, [number, number]> = {
   hall: [548, 322],
 };
 
-/* The flat. With links each room is a link to its section of the rooms page. */
 export function flat(lang: Lang, href?: (room: Room) => string): Figure {
   const pl = lang === 'pl';
   const rooms = ROOMS.map((id) => {

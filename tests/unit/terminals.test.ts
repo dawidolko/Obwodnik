@@ -10,7 +10,6 @@ import type { Params } from '../../src/lib/sim/types.ts';
 
 test('terminals have words in both languages', () => {
   for (const type of PART_TYPES) {
-    /* The connector is described in its largest size. */
     const params: Params = type === 'joint' ? { ways: 8 } : {};
     const ids = specOf({ type, params })
       .terminals.map((terminal) => terminal.id)

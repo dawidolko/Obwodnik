@@ -4,6 +4,11 @@
   with the buttons and with the arrow keys, and each terminal in sight carries
   its name at the end of a line. The names are also in the list of terminals,
   which is a part of the page, so nothing here is only for the eye.
+  kept: Where each name is now and on which side, so it glides instead of jumping.
+  depth: The further in a terminal is, the further from the middle its name, so the lines do not cross.
+  @media (max-width: 63.99rem): On a phone and tablet the controls are a bar of their own at the thumb.
+  @media (max-width: 23rem): Four square buttons leave a small phone too little room for the words in one
+  line.
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
@@ -34,7 +39,6 @@
   const tags: Record<string, HTMLElement> = {};
   const lines: Record<string, SVGPolylineElement> = {};
   const dots: Record<string, SVGCircleElement> = {};
-  /* Where each name is now and on which side, so it glides instead of jumping. */
   let kept: Record<string, { y: number; left: boolean }> = {};
 
   const few = $derived(device.endings.length <= 4);
@@ -57,7 +61,6 @@
       return;
     }
     const across = [...seen].sort((a, b) => (Math.abs(a.x - b.x) < 12 ? a.y - b.y : a.x - b.x));
-    /* Terminals in one row belong together: all their names go above it or all below. */
     const heights = seen.map((spot) => spot.y);
     const low = Math.min(...heights);
     const high = Math.max(...heights);
@@ -67,7 +70,6 @@
     let moving = false;
     [across.slice(0, half), across.slice(half)].forEach((column, index) => {
       const left = index === 0;
-      /* The further in a terminal is, the further from the middle its name, so the lines do not cross. */
       const depth = (spot: Spot) => (left ? spot.x : width - spot.x);
       const outer = Math.min(...column.map(depth));
       const place = (spot: Spot) => spot.y + (above(spot) ? -0.55 : 0.55) * (depth(spot) - outer);
@@ -86,7 +88,6 @@
         const ceiling = next === undefined ? bottom : next - GAP;
         tops[i] = Math.min(tops[i]!, ceiling - sizes(column[i]!));
       };
-      /* First each half away from its outermost name, then all of them into the stage. */
       for (let i = upper - 2; i >= 0; i--) lift(i);
       for (let i = upper + 1; i < column.length; i++) push(i);
       for (let i = column.length - 1; i >= 0; i--) lift(i);
@@ -494,14 +495,12 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  /* On a phone and tablet the controls are a bar of their own at the thumb. */
   @media (max-width: 63.99rem) {
     .controls {
       bottom: 0;
       padding: 0.45rem 0.5rem 0.6rem;
     }
   }
-  /* Four square buttons leave a small phone too little room for the words in one line. */
   @media (max-width: 23rem) {
     .controls {
       gap: 0.25rem;

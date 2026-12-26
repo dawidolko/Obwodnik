@@ -3,6 +3,7 @@
  * in the ground and phase lamps, and the two drawings of a socket. Each panel
  * is at most 400 units wide, so its words stay readable on a phone, where the
  * panels stand one under another.
+ * socketFace: The front of a socket with a pin: 80 units across, the pin above the holes.
  */
 import type { Figure, Panel } from './figures.ts';
 import { SYMBOLS } from './standard.ts';
@@ -21,7 +22,6 @@ const wire = (d: string, kind: 'brown' | 'black' | 'grey' | 'blue' | 'green') =>
 const node = (x: number, y: number) => circle(x, y, 5, 'f-dot');
 const earth = (x: number, y: number) =>
   line(`M${x - 16} ${y}h32M${x - 10} ${y + 7}h20M${x - 4} ${y + 14}h8`);
-/* A measure with end ticks; the words stand beside or above it. */
 const upright = (x: number, y1: number, y2: number) =>
   path(`M${x} ${y1}V${y2}M${x - 6} ${y1}h12M${x - 6} ${y2}h12`, 'f-axis');
 const at = (x: number, y: number, scale: number, inner: string) =>
@@ -33,7 +33,6 @@ const panel = (w: number, h: number, name: string, inner: string): Panel => ({
   inner: rect(1, 1, w - 2, h - 2, 'f-frame', 6) + t(16, 30, name, 'f-big', 'start') + inner,
 });
 
-/* The front of a socket with a pin: 80 units across, the pin above the holes. */
 function socketFace(x: number, y: number, left: string, right: string): string {
   return (
     rect(x - 62, y - 62, 124, 124, 'f-cover', 12) +
@@ -209,7 +208,6 @@ export function meterChain(pl: boolean): Figure {
   };
 }
 
-/* One surge device: box with the arrow of symbol 07-22-03, 28 wide and 68 high. */
 const arrester = (x: number, y: number) =>
   rect(x - 16, y, 32, 72, 'f-plate', 2) +
   line(`M${x} ${y}v30M${x} ${y + 46}v26`) +
@@ -378,7 +376,6 @@ export function mounting(pl: boolean): Figure {
   };
 }
 
-/* The trench is to scale: 3 units are 1 cm. */
 export function trench(pl: boolean): Figure {
   const top = 50;
   const cableTop = top + 70 * 3;

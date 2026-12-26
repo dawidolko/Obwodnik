@@ -4,6 +4,12 @@
  * same network of resistors the simulation uses. A hidden fault changes that
  * network without changing the drawing: a broken or bad wire, a leak through
  * the insulation, a residual-current device that is too slow.
+ * over: Above the range of the meter: an open circuit or insulation better than it can show.
+ * dead: The test needs mains voltage on the leads and there is none.
+ * ohmsBetween: A test voltage of 1 V behind 1 ohm. The scale keeps megohms far below the solver's own leak.
+ * With the supply in the circuit the ground is the star point of the transformer, so the second lead must not
+ * be tied to it.
+ * The test current must leave through PE: between L and N it comes back and nothing trips.
  */
 import { network, simulate, type Circuit, type SimState } from './sim/index.ts';
 import { buildNets, everyContact, supplyTerminals } from './sim/nets.ts';
@@ -22,10 +28,8 @@ export interface HiddenFault {
 export interface MeterReading {
   dial: Dial;
   value: number;
-  /* Above the range of the meter: an open circuit or insulation better than it can show. */
   over: boolean;
   ma?: number;
-  /* The test needs mains voltage on the leads and there is none. */
   dead?: boolean;
 }
 
@@ -63,11 +67,6 @@ function voltsBetween(branches: Branch[], a: string, b: string): number {
   return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 }
 
-/*
- * A test voltage of 1 V behind 1 ohm. The scale keeps megohms far below the
- * solver's own leak. With the supply in the circuit the ground is the star
- * point of the transformer, so the second lead must not be tied to it.
- */
 function ohmsBetween(branches: Branch[], a: string, b: string, grounded = false): number {
   if (a === b) return 0;
   const scale = 1e-3;
@@ -101,7 +100,6 @@ export function measure(
   if (live() < 100) return { dial, value: 0, over: false, dead: true };
   const loop = ohmsBetween(branchesOf(circuit, state, fault, 'still', false), a, b, true);
   if (dial === 'loop') return { dial, value: loop, over: loop > CONTINUITY_TOP };
-  /* The test current must leave through PE: between L and N it comes back and nothing trips. */
   const { earths } = supplyTerminals(circuit);
   const nets = buildNets(circuit, everyContact);
   const toEarth = nets.has(a, earths) !== nets.has(b, earths) && loop < CONTINUITY_TOP;
@@ -110,7 +108,6 @@ export function measure(
   return { dial, value: device ? ms : 0, ma: device ? ma : undefined, over: !device || ms > 300 };
 }
 
-/* The state the test starts in: everything at rest, the listed switches on. */
 export function stateWith(circuit: Circuit, on: string[] = []): SimState {
   const { state } = simulate(circuit);
   for (const id of on) state.parts[id] = { ...state.parts[id], on: !state.parts[id]?.on };

@@ -1,6 +1,8 @@
 /*
  * Pure changes to a circuit: adding, moving, joining, removing. Each returns
  * a new circuit, so the bench can keep a simple list for undo and redo.
+ * autoColour: The colour a wire most likely needs: by the job of its two ends, or, at a connector, the colour
+ * already arriving there.
  */
 import { CATALOG, specOf, defaultParams, splitRef, terminalOf } from './sim/catalog.ts';
 import type { Circuit, Part, PartType, Wire, WireColor } from './sim/types.ts';
@@ -20,7 +22,6 @@ export function freshId(circuit: Circuit, type: PartType): string {
   return `${prefix}${n}`;
 }
 
-/* Snaps to the grid, and a rail device to the nearest rail beside it. */
 export function snapped(circuit: Circuit, type: PartType, x: number, y: number, self = '') {
   const at = { x: snap(x), y: snap(y) };
   if (!CATALOG[type].din) return at;
@@ -50,7 +51,6 @@ const overlaps = (circuit: Circuit, type: PartType, x: number, y: number) => {
   });
 };
 
-/* The free place nearest to the wanted point, searched in growing rings. */
 export function freeSpot(circuit: Circuit, type: PartType, x: number, y: number) {
   const { w, h } = CATALOG[type];
   const cx = snap(x - w / 2);
@@ -102,7 +102,6 @@ export function movePart(circuit: Circuit, id: string, x: number, y: number): Ci
   };
 }
 
-/* Devices clipped to a rail travel with it. */
 function onRail(circuit: Circuit, rail: Part): string[] {
   return circuit.parts
     .filter(
@@ -127,7 +126,6 @@ export const removeWire = (circuit: Circuit, id: string): Circuit => ({
   wires: circuit.wires.filter((wire) => wire.id !== id),
 });
 
-/* A smaller connector loses its last ways, and the wires in them go too. */
 export function setParam(
   circuit: Circuit,
   id: string,
@@ -173,10 +171,6 @@ export function connect(
 const SECOND_PHASE = /\.(L2|i2|o2|V)$/;
 const THIRD_PHASE = /\.(L3|i3|o3|W)$/;
 
-/*
- * The colour a wire most likely needs: by the job of its two ends, or, at a
- * connector, the colour already arriving there.
- */
 export function autoColour(circuit: Circuit, a: string, b: string): WireColor {
   const ends = [a, b].map((ref) => {
     const [id, terminal] = splitRef(ref);

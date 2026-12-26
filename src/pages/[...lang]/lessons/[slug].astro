@@ -3,6 +3,8 @@
  * One task. A wired one has the bench with the parts laid out, and below it
  * the reason behind the wiring, what is different in a real installation and
  * the circuit as a diagram. Any other shows its situation and its questions.
+ * links: The name of a page a task points to: a part, a task, a chapter with a section.
+ * .progress: The tasks as modules on a rail: lit when done, raised for this one.
  */
 import Bench from '../../../components/bench/Bench.svelte';
 import PartSymbols from '../../../components/PartSymbols.astro';
@@ -57,7 +59,6 @@ const description = own
 function side() {
   return lang === 'pl' ? 0 : 1;
 }
-/* The name of a page a task points to: a part, a task, a chapter with a section. */
 const links = (drill?.links ?? []).map((target) => {
   const [id = '', hash] = target.split('#');
   const type = PART_TYPES.find((item) => partPath(item) === id);
@@ -257,7 +258,6 @@ const bench = drill?.bench && solvedCircuit(lessonById(drill.bench.lesson)!);
     padding-block: 0.6rem;
     font-weight: 650;
   }
-  /* The tasks as modules on a rail: lit when done, raised for this one. */
   .progress {
     display: grid;
     gap: 0.35rem;

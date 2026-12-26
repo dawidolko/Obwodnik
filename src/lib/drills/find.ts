@@ -2,13 +2,13 @@
  * Cases for the tester: a circuit that looks right, a fault nobody can see and
  * a meter. Each fault is described once, with the reading that proves it, and
  * the cases pick their right and wrong answers from that list.
+ * proof: What the meter shows when this is the fault.
  */
 import type { Dial, HiddenFault } from '../meter.ts';
 import type { Both, Drill } from './types.ts';
 
 interface Fault {
   name: Both;
-  /* What the meter shows when this is the fault. */
   proof: Both;
   site: Both;
 }

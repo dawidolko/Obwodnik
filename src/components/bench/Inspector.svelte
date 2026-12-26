@@ -1,6 +1,7 @@
 <!--
   What is selected: the part with its state, settings and actions, or the wire
   with its ends. Colour and size of a wire are set in the toolbar above.
+  FREE_IN_TASK: In a task the ratings are part of the exercise; levels and faults stay free.
 -->
 <script lang="ts">
   import {
@@ -34,7 +35,6 @@
   const flow = $derived(wire && model.result.solution.wires[wire.id]);
   const reading = $derived(part && model.result.solution.readings[part.id]);
 
-  /* In a task the ratings are part of the exercise; levels and faults stay free. */
   const FREE_IN_TASK = new Set(['level', 'fault', 'device', 'hold', 'time']);
 
   const shown = (key: string, value: string | number, unit?: string): string => {

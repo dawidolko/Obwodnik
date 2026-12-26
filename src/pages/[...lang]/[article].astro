@@ -1,6 +1,8 @@
 ---
 /*
  * The chapters and the two long pages about the site, all from typed blocks.
+ * toc: Below the two columns the contents fold into one bar that stays at the top.
+ * @media (max-width: 63.99rem): A headed section is never left under the folded contents.
  */
 import PageHead from '../../components/PageHead.astro';
 import Photos from '../../components/Photos.astro';
@@ -44,7 +46,6 @@ const article = short
 const headings = article.blocks.flatMap((block) => ('h' in block ? [block] : []));
 const next = chapter ? ARTICLES[ARTICLES.indexOf(id as ArticleId) + 1] : undefined;
 const [cover, ...photos] = ARTICLE_PHOTOS[id] ?? [];
-/* The day the newest of its sources was read. */
 const read = sourcesIn(article.blocks).map(checkedOn).sort().at(-1) ?? CHECKED;
 const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   dateStyle: 'long',
@@ -157,7 +158,6 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
 </Layout>
 
 <script>
-  // Below the two columns the contents fold into one bar that stays at the top.
   const toc = document.querySelector<HTMLDetailsElement>('[data-toc]');
   if (toc) {
     const narrow = matchMedia('(max-width: 63.99rem)');
@@ -266,7 +266,6 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
       min-height: 2.2rem;
     }
   }
-  /* A headed section is never left under the folded contents. */
   @media (max-width: 63.99rem) {
     .layout :global(h2) {
       scroll-margin-top: 4.5rem;

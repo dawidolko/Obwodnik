@@ -11,7 +11,6 @@ export interface Source {
   gives: Record<Lang, string>;
 }
 
-/* Opened or read again for the chapters added after the review. */
 const LATER = '2026-12-23';
 const READ_LATER = new Set([
   'building',

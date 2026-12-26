@@ -1,6 +1,7 @@
 <!--
   The top of a part page: the device on its stage and, under it, the list of
   its terminals. Both share which terminal is pointed at.
+  On a phone the model stays in sight while the list of terminals is read.
 -->
 <script lang="ts">
   import type { Device } from '../../lib/device.ts';
@@ -37,7 +38,6 @@
     height: clamp(24rem, 62vh, 36rem);
     margin-inline: 1rem;
   }
-  /* On a phone the model stays in sight while the list of terminals is read. */
   @media (max-width: 63.99rem) and (min-height: 40rem) {
     .ground {
       position: sticky;

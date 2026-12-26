@@ -39,7 +39,6 @@ export function inline(value: string, context: InlineContext): string {
   return out + escapeText(value.slice(last));
 }
 
-/* The sources a chapter refers to, in the order they first appear. */
 export function sourcesIn(blocks: Block[]): string[] {
   const found = [...JSON.stringify(blocks).matchAll(/\[\^(\w+)\]/g)].map((match) => match[1]!);
   return [...new Set(found)];

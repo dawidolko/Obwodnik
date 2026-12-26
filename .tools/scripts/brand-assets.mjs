@@ -19,7 +19,6 @@ const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">${m
 const icon = (scale) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0H100V100H0z" fill="#00753a"/>${mark(50 - 20 * scale, 50 - 24 * scale, scale)}</svg>`;
 
-/* A Windows icon that wraps one 32 pixel PNG. */
 function ico(png) {
   const header = Buffer.alloc(22);
   header.writeUInt16LE(1, 2);

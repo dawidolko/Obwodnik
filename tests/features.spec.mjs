@@ -6,6 +6,8 @@
  * that opens its circuit, and the accessibility panel.
  *
  *   npm run build && npm run serve & npm run test:features
+ * The meter: every row measured, judged, corrected and right in the end.
+ * wrong: The first correction clears the marks, so the wrong rows are listed before.
  */
 import { readFileSync } from 'node:fs';
 import { specOf } from '../src/lib/sim/index.ts';
@@ -32,7 +34,6 @@ for (const viewport of SIZES) {
     await page.context().close();
   };
 
-  /* The flat in the hero. */
   {
     const page = await visit('/');
     const kitchen = page.getByRole('button', { name: 'Światło: Aneks' });
@@ -54,7 +55,6 @@ for (const viewport of SIZES) {
     await done(page, 'hero');
   }
 
-  /* The way through the site: menus, language, theme. */
   {
     const page = await visit('/meter/');
     if (phone) {
@@ -101,7 +101,6 @@ for (const viewport of SIZES) {
     await done(page, 'menus');
   }
 
-  /* The flat project: plan, undo, circuits, consumer unit, papers, trial, link, file. */
   {
     const page = await visit('/project/', { permissions: ['clipboard-read', 'clipboard-write'] });
     await page.waitForSelector('astro-island:not([ssr]) .project');
@@ -167,7 +166,6 @@ for (const viewport of SIZES) {
     await done(page, 'project');
   }
 
-  /* The meter: every row measured, judged, corrected and right in the end. */
   {
     const page = await visit('/meter/');
     await page.waitForSelector('astro-island:not([ssr]) .meter');
@@ -183,7 +181,6 @@ for (const viewport of SIZES) {
       await press(row.getByRole('button', { name: 'dobry' }));
     }
     await press(page.getByRole('button', { name: 'Sprawdź protokół' }));
-    /* The first correction clears the marks, so the wrong rows are listed before. */
     const wrong = [];
     for (const row of rows)
       if (((await row.getAttribute('class')) ?? '').split(' ').includes('no')) wrong.push(row);
@@ -197,7 +194,6 @@ for (const viewport of SIZES) {
     await done(page, 'meter');
   }
 
-  /* The exam: a sheet wired on the board, an honest card, full marks. */
   {
     const page = await visit('/exam/');
     await page.waitForSelector('astro-island:not([ssr]) .room');
@@ -233,7 +229,6 @@ for (const viewport of SIZES) {
     await done(page, 'exam');
   }
 
-  /* A task of one's own, made, sent and solved. */
   {
     const page = await visit('/bench/', { permissions: ['clipboard-read', 'clipboard-write'] });
     await press(page.locator('.starters button').first());
@@ -256,7 +251,6 @@ for (const viewport of SIZES) {
     await done(page, 'own task');
   }
 
-  /* A guide and its calculator, the accessibility panel. */
   {
     const page = await visit('/socket-wiring/');
     await press(page.getByRole('link', { name: 'Otwórz na stole' }).first());

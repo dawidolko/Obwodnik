@@ -27,7 +27,6 @@
     lang: Lang;
     t: Texts['meterUi'];
     onread?: (reading: MeterReading, a: string, b: string) => void;
-    /* What the page puts under the controls of the meter. */
     children?: Snippet;
   }
   let { circuit, fault, on, dials, lang, t, onread, children }: Props = $props();
@@ -80,7 +79,6 @@
 
 <div class="meter sheet">
   <div class="drawing">
-    <!-- The lists below do the same for the keyboard. -->
     <svg
       viewBox={`${scene.box.x} ${scene.box.y} ${scene.box.w} ${scene.box.h}`}
       role="img"

@@ -5,6 +5,8 @@
   decided by how it goes on. The keyboard walks the same parts and terminals.
   A page can still be scrolled with one finger on an empty place of the board
   until the board is zoomed in.
+  Stops the page from scrolling only when a finger lands on something.
+  reveal: Brings the keyboard position into view when the board is zoomed in.
 -->
 <script lang="ts">
   import { SvelteMap } from 'svelte/reactivity';
@@ -130,7 +132,6 @@
     fit();
   });
 
-  /* Stops the page from scrolling only when a finger lands on something. */
   $effect(() => {
     const target = svg;
     if (!target) return;
@@ -305,7 +306,6 @@
     }
   }
 
-  /* Ends whatever was going on: a held button springs back, a move is kept. */
   function release() {
     if (drag?.kind === 'act' && drag.name === 'press')
       model.do({ kind: 'press', part: drag.part, down: false });
@@ -355,7 +355,6 @@
     speak();
   }
 
-  /* Brings the keyboard position into view when the board is zoomed in. */
   function reveal() {
     const part = model.circuit.parts.find((item) => item.id === cursor?.part);
     if (!part) return;

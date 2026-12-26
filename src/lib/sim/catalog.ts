@@ -7,6 +7,8 @@
  * `role` says what the terminal is meant for and drives the automatic wire
  * colour and the diagnostics. Terminal marks are those printed on real parts
  * where makers agree; for timers and sensors marks differ between makers.
+ * JOINTS: The size and terminals of one part. All parts of a type are alike except the connector, whose width
+ * and terminals follow its number of ways.
  */
 import type { Params, Part, PartType } from './types.ts';
 
@@ -520,10 +522,6 @@ export const CATALOG: Record<PartType, PartSpec> = {
   },
 };
 
-/*
- * The size and terminals of one part. All parts of a type are alike except
- * the connector, whose width and terminals follow its number of ways.
- */
 const JOINTS = new Map<number, PartSpec>();
 export function specOf(part: Pick<Part, 'type' | 'params'>): PartSpec {
   const spec = CATALOG[part.type];
@@ -548,7 +546,6 @@ export const GROUPS: Group[] = [
 
 export const WIRE_SIZES = [1, 1.5, 2.5, 4, 6];
 
-/* The power a plugged-in device draws in the model, in watts. */
 export const DEVICE_WATTS: Record<string, number> = {
   none: 0,
   lamp: 40,

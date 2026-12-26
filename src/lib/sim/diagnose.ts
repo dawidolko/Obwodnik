@@ -7,6 +7,9 @@
  * could burn), warning (wrong or bad practice) and info (why nothing happens
  * yet). An empty list on a complete circuit means nothing was found, not that
  * a real installation would be safe.
+ * CAPACITY: Long-term current of copper conductors in a conduit on a wall, two loaded conductors, 30 degrees
+ * Celsius: from the cable maker Elpar's catalogue, see the sources page. It is the more cautious of its two
+ * on-wall columns.
  */
 import { specOf, numberParam, param, splitRef } from './catalog.ts';
 import { contactPairs, isOvercurrent, MODEL, overloads, polesOf } from './engine.ts';
@@ -23,11 +26,6 @@ import {
 import { size, subtract } from './solver.ts';
 import type { Circuit, Diagnosis, Part, SimEvent, SimResult } from './types.ts';
 
-/*
- * Long-term current of copper conductors in a conduit on a wall, two loaded
- * conductors, 30 degrees Celsius: from the cable maker Elpar's catalogue, see
- * the sources page. It is the more cautious of its two on-wall columns.
- */
 export const CAPACITY: Record<number, number> = { 1.5: 16.5, 2.5: 23, 4: 30, 6: 38, 10: 52 };
 export const SMALLEST_FIXED_MM2 = 1.5;
 

@@ -161,7 +161,6 @@
   li b {
     font-size: 1.15rem;
   }
-  /* The whole paper on the width of a sheet, nothing cut off at a scrollbar. */
   @media print {
     .paper {
       padding: 0;

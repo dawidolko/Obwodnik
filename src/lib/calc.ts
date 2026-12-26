@@ -1,6 +1,7 @@
 /*
  * The formulas behind the calculators. Tables and factors come from the
  * sources named on the sources page; nothing here rounds, the page does.
+ * dropOf: Voltage drop in percent for a load of the given power at the end of a copper cable.
  */
 export const COPPER = 56;
 export const U1 = 230;
@@ -11,7 +12,6 @@ export const DROP_LIMIT = 3;
 export type Phases = 1 | 3;
 export type Method = 'conduit' | 'wall' | 'insulated';
 
-/* Copper, PVC, two loaded cores, 30 degrees around: the Elpar catalogue. */
 export const CAPACITY_TABLE: Record<Method, [mm2: number, amps: number][]> = {
   insulated: [
     [1.5, 14],
@@ -51,7 +51,6 @@ export const currentOf = (watts: number, phases: Phases, cos: number): number =>
 export const ratingFor = (amps: number): number | undefined =>
   RATINGS.find((rating) => rating >= amps);
 
-/* Voltage drop in percent for a load of the given power at the end of a copper cable. */
 export const dropOf = (watts: number, metres: number, mm2: number, phases: Phases): number =>
   phases === 1
     ? (200 * watts * metres) / (COPPER * mm2 * U1 ** 2)
@@ -65,7 +64,6 @@ export interface Section {
   drop: number;
 }
 
-/* The smallest size where current, breaker and capacity stand in order and the drop fits. */
 export function sectionFor(
   watts: number,
   metres: number,

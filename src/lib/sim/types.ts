@@ -4,6 +4,7 @@
  * parameters, and wires between two terminals written as "partId.terminal".
  * What changes while the circuit runs (lever positions, tripped breakers,
  * timers) lives apart in SimState, so undo and sharing never carry it.
+ * wires: `back` when the current runs from the second end of the wire to the first.
  */
 export type PartType =
   | 'supply1'
@@ -94,7 +95,6 @@ export interface SimState {
   parts: Record<string, PartState>;
 }
 
-/* Real and imaginary part of the 50 Hz value, and the direct-current value beside it. */
 export type Phasor = [re: number, im: number, dc: number];
 
 export interface Reading {
@@ -107,7 +107,6 @@ export interface Reading {
 
 export interface Solution {
   volts: Record<string, Phasor>;
-  /* `back` when the current runs from the second end of the wire to the first. */
   wires: Record<string, { amps: number; live: boolean; back?: boolean }>;
   readings: Record<string, Reading>;
   currents: Record<string, number>;

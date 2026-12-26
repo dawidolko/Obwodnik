@@ -1,6 +1,9 @@
 /*
  * The papers of a project: the plan with symbols, the single-line diagram and
  * the board as clean SVG, the table of circuits and the list of materials.
+ * LETTER: The symbol of a point: from the printed ones, or a box with a letter for an appliance.
+ * letterOf: The letter as part of a spoken name, so that what is seen can also be said.
+ * mark: A socket hangs on its stem, a switch stands on its circle, signs with letters never turn.
  */
 import { SYMBOLS } from '../draw/standard.ts';
 import { escapeText as e } from '../draw/svg.ts';
@@ -8,7 +11,6 @@ import { ampsOf, type BoardDevice, boardOf, dropFor, ROW, wattsOf } from './circ
 import { inward, nameSpots, outline, routeOf } from './plan.ts';
 import { type Point, type Project, SPECS } from './types.ts';
 
-/* The symbol of a point: from the printed ones, or a box with a letter for an appliance. */
 const LETTER: Partial<Record<Point['type'], string>> = {
   hob: 'P',
   oven: 'PK',
@@ -17,7 +19,6 @@ const LETTER: Partial<Record<Point['type'], string>> = {
   boiler: 'B',
   board: 'R',
 };
-/* The letter as part of a spoken name, so that what is seen can also be said. */
 export const letterOf = ({ type }: Point): string =>
   type !== 'board' && LETTER[type] ? ` ${LETTER[type]}` : '';
 
@@ -43,7 +44,6 @@ export function pointMark(point: Point): string {
     `<g transform="translate(${dx * 5} ${dy * 5}) rotate(${turn}) scale(0.42) translate(-70 ${-anchor})">${inner}</g>`;
   if (point.type === 'lamp')
     return `<g class="pp-mark"><g transform="scale(0.44) translate(-70 -70)">${inner}</g></g>`;
-  /* A socket hangs on its stem, a switch stands on its circle, signs with letters never turn. */
   const mark =
     point.type === 'socket'
       ? drawn(22, point.turn)
@@ -64,7 +64,6 @@ export function planBox(project: Project, margin = 60) {
   };
 }
 
-/* Sizes in metres the way the language writes them. */
 export const metresText = (value: number, lang: string, digits = 2) =>
   value.toLocaleString(lang === 'pl' ? 'pl-PL' : 'en-GB', {
     minimumFractionDigits: digits,
@@ -98,7 +97,6 @@ export function planPaper(project: Project, lang: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.x} ${box.y} ${box.w} ${box.h}" class="paper-svg">${rooms}${gaps}${names}${points}</svg>`;
 }
 
-/* The single-line diagram: one stroke per cable, small slashes for the number of cores. */
 export function singleLine(project: Project, lang: string): string {
   const devices = boardOf(project);
   const lines = devices.filter((item) => item.line);
@@ -189,7 +187,6 @@ export function circuitTable(project: Project): CircuitRow[] {
     });
 }
 
-/* Quantities by key: `cable:3 × 2.5` in metres, `device:B16` and `point:socket` in pieces. */
 export function materials(project: Project): Map<string, number> {
   const out = new Map<string, number>();
   const add = (key: string, n: number) => out.set(key, (out.get(key) ?? 0) + n);

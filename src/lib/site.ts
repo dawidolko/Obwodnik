@@ -2,6 +2,8 @@
  * The map of the site: pages, their order in the navigation and the two
  * languages. Polish lives at the root, English under /en/, with the same
  * English slugs in both, so a language switch only changes the prefix.
+ * partPath: Every part of the bench has a page of its own under the atlas.
+ * pathOf: The path of a page without the base, as the sitemap and the tests need it.
  */
 export type Lang = 'pl' | 'en';
 export const LANGS: Lang[] = ['pl', 'en'];
@@ -11,10 +13,8 @@ export const AUTHOR = 'https://dawidolko.pl';
 
 export const NAV = ['project', 'bench', 'lessons', 'knowledge', 'symbols', 'calculators'] as const;
 
-/* Two practice pages of their own, reached from the tasks. */
 export const TOOLS = ['meter', 'exam'] as const;
 
-/* Guides: one question each, with a diagram that opens on the bench. */
 export const GUIDES = [
   'socket-wiring',
   'two-way-switch-diagram',
@@ -50,22 +50,18 @@ export type PageId =
 
 export const PAGES: PageId[] = ['home', ...NAV, ...TOOLS, ...GUIDES, ...ARTICLES, ...EXTRA];
 
-/* Every part of the bench has a page of its own under the atlas. */
 export const partPath = (type: string): string =>
   `symbols/${type.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/* Any file or path of the site with the deployment's base path in front. */
 export const at = (path: string): string => `${base}${path}`;
 
-/* The pictures of the devices: stills of the models and scaled photographs. */
 export const posterUrl = (type: string, side: 'front' | 'ends' = 'front'): string =>
   at(`/models/${type}-${side}.webp`);
 export const photoUrl = (id: string, small = false): string =>
   at(`/photos/${id}${small ? '-s' : ''}.webp`);
 
-/* Pages with a sharing picture of their own, drawn by standard/share in github.com/dawidolko/dawidolko. */
 export const CARDS: readonly string[] = [...ARTICLES, ...GUIDES, ...TOOLS, 'project'];
 export const cardOf = (lang: Lang, page: string): string =>
   page.startsWith('symbols/')
@@ -74,15 +70,12 @@ export const cardOf = (lang: Lang, page: string): string =>
       ? `/og/${lang}-${page}.jpg`
       : `/og-${lang}.jpg`;
 
-/* The path of a page without the base, as the sitemap and the tests need it. */
 export const pathOf = (lang: Lang, page: string): string =>
   `${lang === 'en' ? '/en' : ''}/${page === 'home' ? '' : `${page}/`}`;
 
 export const link = (lang: Lang, page: string): string => at(pathOf(lang, page));
 
-/* The two languages of a [...lang] route: the root for Polish, en for English. */
 export const langPaths = () =>
   LANGS.map((lang) => ({ params: { lang: lang === 'pl' ? undefined : lang }, props: { lang } }));
 
-/* Pages made of typed text blocks: chapters, guides and two pages about the site. */
 export const TEXT_PAGES = [...ARTICLES, ...GUIDES, 'about', 'accessibility'] as const;

@@ -2,6 +2,10 @@
   The plan of the flat on a sheet that can be moved and zoomed. It draws rooms
   with their sizes, openings, zones, cables and points, and reports what was
   touched or dragged; what that means is decided by the page around it.
+  ontrace: Called for every point a drawn route passes.
+  size: On a narrow sheet the letters grow, so they stay readable.
+  aside: Each circuit runs in a lane of its own, so cables along one wall stay apart.
+  placeAt: A place on the screen as a place on the plan, or nothing when it is beside the sheet.
 -->
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
@@ -36,7 +40,6 @@
     onpick?: (grab: Grab | null) => void;
     ondrag?: (grab: Grab, x: number, y: number) => void;
     ondrop?: () => void;
-    /* Called for every point a drawn route passes. */
     ontrace?: (id: string) => void;
   }
   let {
@@ -59,7 +62,6 @@
   }: Props = $props();
 
   let svg = $state<SVGSVGElement>();
-  /* On a narrow sheet the letters grow, so they stay readable. */
   let size = $state(1);
   onMount(() => {
     size = svg!.clientWidth < 560 ? 1.45 : 1;
@@ -85,7 +87,6 @@
       ? project.lines.map((item, lane) => {
           const { order, board } = routeOf(project, item.id);
           const stops = [board, ...order].filter((point) => point !== undefined).map(centreOf);
-          /* Each circuit runs in a lane of its own, so cables along one wall stay apart. */
           const aside = ((lane % 7) - 3) * 5;
           const d = stops.map((p, i) => {
             const before = stops[i - 1];
@@ -130,7 +131,6 @@
         : runs(project, trial, point)
       : false;
 
-  /* A place on the screen as a place on the plan, or nothing when it is beside the sheet. */
   export function placeAt(clientX: number, clientY: number) {
     const box = svg!.getBoundingClientRect();
     const inside =
@@ -150,7 +150,6 @@
     return { x: p.x, y: p.y };
   }
 
-  /* Fingers on the sheet: one drags what it holds or the sheet, two zoom. */
   // eslint-disable-next-line svelte/prefer-svelte-reactivity -- never read by the page
   const fingers = new Map<number, { clientX: number; clientY: number }>();
   let held: Grab | null = null;

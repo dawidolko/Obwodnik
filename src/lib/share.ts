@@ -2,17 +2,15 @@
  * A circuit as a short piece of text for links and storage. Reading is
  * strict: anything from a link is checked against the catalogue, so a made-up
  * link can only ever give a valid circuit or nothing.
+ * ORDER: A part travels as its place in this list, so the order never changes: new parts go to the end. Links
+ * made before the connectors became one part name the three-way and the five-way one apart, and still open.
+ * readLimited: Stops reading once the text grows past the limit, so a crafted link cannot fill memory.
  */
 import { LIMITS } from './edit.ts';
 import { CATALOG, specOf, WIRE_SIZES } from './sim/catalog.ts';
 import type { Circuit, Params, Part, PartType, Wire, WireColor } from './sim/types.ts';
 
 const COLOURS: WireColor[] = ['brown', 'black', 'grey', 'blue', 'gy', 'red'];
-/*
- * A part travels as its place in this list, so the order never changes: new
- * parts go to the end. Links made before the connectors became one part name
- * the three-way and the five-way one apart, and still open.
- */
 const ORDER = [
   'supply1 supply3 isolator mcb mcb3 fuse rcd2 rcd4 busN busPE rail joint3 joint5 switch1 switch2',
   'switchTwoWay switchInter push dimmer motion socket lamp chandelier heater motor relay stairTimer',
@@ -108,7 +106,6 @@ const fromBase64Url = (value: string): Uint8Array<ArrayBuffer> => {
   return bytes;
 };
 
-/* Any text as compressed letters that are safe in a link. */
 export async function encodeText(text: string): Promise<string> {
   const squeezed = new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'));
   return toBase64Url(new Uint8Array(await new Response(squeezed).arrayBuffer()));
@@ -116,7 +113,6 @@ export async function encodeText(text: string): Promise<string> {
 export const encodeCircuit = (circuit: Circuit): Promise<string> =>
   encodeText(JSON.stringify(pack(circuit)));
 
-/* Stops reading once the text grows past the limit, so a crafted link cannot fill memory. */
 async function readLimited(stream: ReadableStream<Uint8Array>): Promise<string> {
   const reader = stream.getReader();
   const decoder = new TextDecoder();

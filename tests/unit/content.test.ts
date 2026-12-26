@@ -2,6 +2,7 @@
  * The two languages stay in step: the same keys and placeholders, the same
  * blocks with the same ids and sources in every chapter, and no reference to
  * a source, lesson or drawing that does not exist. Every source is used.
+ * BY_TOOLS: Sources behind the calculators and the drawings rather than a sentence.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -96,7 +97,6 @@ for (const [id, pl, en] of pairs)
     }
   });
 
-/* Sources behind the calculators and the drawings rather than a sentence. */
 const BY_TOOLS = new Set(['resistors', 'eurostat']);
 const byParts = new Set<string>([
   ...Object.values(PART_GUIDES.pl).flatMap((guide) => [...(guide.sources ?? [])] as string[]),

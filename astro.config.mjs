@@ -3,6 +3,7 @@
  * obwodnik.dawidolko.pl, Svelte for the bench and the calculators,
  * directory-style URLs with a trailing slash. SITE_URL and BASE_PATH move the
  * whole site to another address.
+ * redirects: The two connectors became one part; links to their old pages still lead there.
  */
 import svelte from '@astrojs/svelte';
 import { defineConfig } from 'astro/config';
@@ -12,7 +13,6 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   output: 'static',
   trailingSlash: 'always',
-  /* The two connectors became one part; links to their old pages still lead there. */
   redirects: Object.fromEntries(
     ['', '/en'].flatMap((lang) =>
       ['joint3', 'joint5'].map((old) => [

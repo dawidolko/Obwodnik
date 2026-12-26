@@ -201,7 +201,6 @@
   pointer-events: none;
 }
 
-/* Drawings of installation work: materials, seals, and the printed symbols. */
 .f-black-line {
   stroke: var(--ink);
 }
@@ -321,7 +320,6 @@
   fill: var(--accent);
 }
 
-/* The printed symbols: one weight of line, one size of lettering. */
 .p-line,
 .p-link,
 .p-dash,

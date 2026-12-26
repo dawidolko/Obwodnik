@@ -4,6 +4,7 @@
  * a building and how it stands in a circuit diagram, with their numbers in
  * PN-EN 60617. `named` adds the name of the part and the way to its page, for
  * the tables in the chapters, the tasks and the atlas.
+ * whole: A number of the standard never breaks at its hyphens.
  */
 import { SYMBOLS } from '../lib/draw/standard';
 import { fill, texts } from '../lib/i18n';
@@ -17,7 +18,6 @@ interface Props {
 }
 const { lang, types, named = false } = Astro.props;
 const t = texts(lang);
-/* A number of the standard never breaks at its hyphens. */
 const whole = (code: string) => code.replaceAll('-', '\u2011');
 const rows = types.map((type) => {
   const { plan, circuit } = SYMBOLS[type];

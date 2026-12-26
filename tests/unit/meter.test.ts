@@ -29,7 +29,6 @@ const read = (
   return measure(circuit, stateWith(circuit, on), dial, a, b, fault);
 };
 
-/* Where each case shows itself. The last one is sound on purpose. */
 const SIGNS: Record<string, [Dial, string, string] | null> = {
   'dead-lamp': ['volts', 'E1.L', 'E1.N'],
   'no-voltage-at-switch': ['volts', 'S1.L', 'X1.N'],

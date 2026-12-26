@@ -7,6 +7,16 @@
  * the supply has a small internal resistance, every wire counts as a few
  * metres of copper, a breaker trips at the upper limit of its instantaneous
  * band, a residual-current device trips at its rated residual current.
+ * contactPairs: Every pair of terminals a part can ever connect, whatever its position.
+ * The drops of one bar share a tag, so each gets a number behind it.
+ * Every new pulse on the coil turns the contact over, and there it stays.
+ * against: On a battery the direction is plain. On the mains it is the one of the moment when the voltage of
+ * the wire is positive: out of the supply on the line, back to it on the neutral.
+ * soundCircuit: Keeps only wires whose both ends exist, so a stale wire can never break the solver.
+ * advance: Moves time forward. A breaker loaded above 1.45 of its rating trips here after a few seconds; a
+ * real one may take up to an hour, and the page says so.
+ * isWaiting: True while waiting would change something: a timer runs or a breaker heats up.
+ * act: What a visitor can do to a running circuit without changing its wiring.
  */
 import { specOf, DEVICE_WATTS, numberParam, param, splitRef } from './catalog.ts';
 import { add, type Branch, branchCurrent, GROUND, scale, size, solve, subtract } from './solver.ts';
@@ -101,7 +111,6 @@ export const isProtective = (type: PartType) =>
   isOvercurrent(type) || isResidual(type) || type === 'isolator';
 export const isSupply = (type: PartType) => type === 'supply1' || type === 'supply3';
 
-/* Every pair of terminals a part can ever connect, whatever its position. */
 export function contactPairs(type: PartType): [string, string][] {
   switch (type) {
     case 'switch1':
@@ -346,11 +355,9 @@ interface Run {
   current: (ref: string) => Phasor;
 }
 
-/* The whole circuit as resistors and sources, each with a name of its own. */
 export function network(circuit: Circuit, state: SimState): Map<string, Branch> {
   const tagged = new Map<string, Branch>();
   for (const part of circuit.parts)
-    /* The drops of one bar share a tag, so each gets a number behind it. */
     branchesOf(part, state.parts[part.id] ?? {}, state.now).forEach((branch, i) => {
       const name = `${part.id}:${branch.tag}`;
       tagged.set(tagged.has(name) ? `${name}:${i}` : name, branch);
@@ -395,7 +402,6 @@ function poleCurrents(r: Run, part: Part): Phasor[] {
 
 const worst = (list: Phasor[]) => Math.max(0, ...list.map(size));
 
-/* Where the fault current goes back: to the neutral, to earth or to another line. */
 function faultPath(circuit: Circuit, r: Run): FaultPath {
   let neutral = 0;
   let earth = 0;
@@ -486,7 +492,6 @@ function reactDevices(circuit: Circuit, state: SimState, r: Run, events: SimEven
       case 'contactor':
         set({ energised: size(voltsBetween(r, part, 'A1', 'A2')) > nominal * MODEL.coilPullIn });
         break;
-      /* Every new pulse on the coil turns the contact over, and there it stays. */
       case 'stepRelay': {
         const energised = size(voltsBetween(r, part, 'A1', 'A2')) > nominal * MODEL.coilPullIn;
         set(energised && !own.energised ? { energised, on: !own.on } : { energised });
@@ -587,7 +592,6 @@ function readingOf(part: Part, state: PartState, r: Run): Reading {
       const works = current > FLOW_AMPS && voltage > MODEL.volts * 0.5;
       return { voltage, current, power: voltage * current, works, level: works ? 1 : 0 };
     }
-    /* Which of the three lamps glow, as one bit each. */
     case 'phaseLamps': {
       const lit = ['L1', 'L2', 'L3'].map((line) => between(line, 'N') > MODEL.volts * 0.5);
       const level = lit.reduce((sum, on, i) => sum + (on ? 2 ** i : 0), 0);
@@ -643,11 +647,6 @@ function readingOf(part: Part, state: PartState, r: Run): Reading {
 }
 
 function solutionOf(circuit: Circuit, state: SimState, r: Run): Solution {
-  /*
-   * On a battery the direction is plain. On the mains it is the one of the
-   * moment when the voltage of the wire is positive: out of the supply on the
-   * line, back to it on the neutral.
-   */
   const against = (wire: Circuit['wires'][number]) => {
     const [a, b] = [r.volts.get(wire.a)!, r.volts.get(wire.b)!];
     const [re, im, direct] = r.current(`wire:${wire.id}`);
@@ -697,7 +696,6 @@ const cloneState = (circuit: Circuit, state: SimState): SimState => ({
   ),
 });
 
-/* Keeps only wires whose both ends exist, so a stale wire can never break the solver. */
 export function soundCircuit(circuit: Circuit): Circuit {
   const refs = new Set(
     circuit.parts.flatMap((part) =>
@@ -735,7 +733,6 @@ export function simulate(input: Circuit, previous?: SimState): SimResult {
   return { state, solution: solutionOf(circuit, state, r), events };
 }
 
-/* The breakers and fuses that carry more than their rating allows for long. */
 export function overloads(
   circuit: Circuit,
   result: SimResult,
@@ -750,10 +747,6 @@ export function overloads(
     .filter((item) => item.amps > item.rating * MODEL.noTripFactor);
 }
 
-/*
- * Moves time forward. A breaker loaded above 1.45 of its rating trips here
- * after a few seconds; a real one may take up to an hour, and the page says so.
- */
 export function advance(circuit: Circuit, previous: SimState, seconds: number): SimResult {
   const before = simulate(circuit, previous);
   const state = before.state;
@@ -782,7 +775,6 @@ export function advance(circuit: Circuit, previous: SimState, seconds: number): 
   return { ...after, events: [...events, ...after.events] };
 }
 
-/* True while waiting would change something: a timer runs or a breaker heats up. */
 export function isWaiting(circuit: Circuit, result: SimResult): boolean {
   const { state } = result;
   return (
@@ -804,7 +796,6 @@ export type Action =
   | { kind: 'touch'; part: string }
   | { kind: 'repair'; part: string };
 
-/* What a visitor can do to a running circuit without changing its wiring. */
 export function act(circuit: Circuit, previous: SimState, action: Action): SimResult {
   const state = cloneState(circuit, previous);
   const part = circuit.parts.find((item) => item.id === action.part);

@@ -2,6 +2,10 @@
  * Shows one model on a canvas: light, camera, turning by hand, and the places
  * of the terminal labels on the screen. It draws only when something changes,
  * so a still model costs nothing. The page around it draws the labels.
+ * put: A model made elsewhere. With `keep` the visitor's turn of the last one stays.
+ * reveal: Turns only when the terminal is not in sight already.
+ * passed: By time and not by frames, so a slow machine turns the model as fast as a quick one.
+ * The light turns with the viewer, so the side in front is never dark.
  */
 import {
   Box3,
@@ -75,7 +79,6 @@ export class Viewer {
   show(type: PartType) {
     this.put(buildModel(type));
   }
-  /* A model made elsewhere. With `keep` the visitor's turn of the last one stays. */
   put(model: Model, keep = false) {
     if (this.model) {
       this.scene.remove(this.model.root);
@@ -112,7 +115,6 @@ export class Viewer {
     this.wake();
   }
 
-  /* By how much the model is turned, for the buttons and the keys. */
   turn(yaw: number, pitch = 0) {
     this.aim.yaw += yaw;
     this.aim.pitch = Math.max(-LIMIT, Math.min(LIMIT, this.aim.pitch + pitch));
@@ -134,7 +136,6 @@ export class Viewer {
     this.aim = { yaw: yaw + Math.round((this.aim.yaw - yaw) / whole) * whole, pitch, zoom: 1 };
     this.wake();
   }
-  /* Turns only when the terminal is not in sight already. */
   reveal(id: string) {
     const anchor = this.model?.anchors.find((item) => item.id === id);
     if (anchor && !this.seen(anchor.out)) this.face('ends');
@@ -161,7 +162,6 @@ export class Viewer {
   draw(now = 0) {
     this.frame = 0;
     if (!this.model) return;
-    /* By time and not by frames, so a slow machine turns the model as fast as a quick one. */
     const passed = Math.min(120, Math.max(8, now - this.last));
     this.last = now;
     const pace = this.options.calm ? 1 : 1 - Math.exp(-passed / 170);
@@ -186,7 +186,6 @@ export class Viewer {
       .multiplyScalar(away)
       .add(this.centre);
     this.camera.lookAt(this.centre);
-    /* The light turns with the viewer, so the side in front is never dark. */
     this.sun.position
       .set(Math.sin(0.55 - this.yaw), 0.95, Math.cos(0.55 - this.yaw))
       .setLength(this.reach * 4)

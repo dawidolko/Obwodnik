@@ -7,6 +7,13 @@
  * meaning in the drawings. Mona Sans in its wide, heavy cut sets the headings
  * and Onest the rest. Every pair of text and ground has a contrast of at least
  * 4.5 to 1, every border of a control at least 3 to 1.
+ * .paper: The same parts on paper: the header, the head of a page and the stage of the models.
+ * .section-head: The head of a section: the title at the left, a short text at the right.
+ * @media (max-width: 34rem): On a phone: the words with the close button, then the action over the full
+ * width.
+ * @media (pointer: coarse): A finger needs 44 px: lists of links, contents and breadcrumbs grow on touch
+ * screens.
+ * body: The two floating buttons wait side by side at the end of the footer, so they cover nothing.
  */
 @font-face {
   font-family: 'Mona Sans';
@@ -299,7 +306,6 @@ abbr {
   top: 0.75rem;
 }
 
-/* The black ground of the footer and of a few sections. */
 .band {
   --focus: #ffffff;
   color: var(--on-band);
@@ -308,7 +314,6 @@ abbr {
 .band .soft {
   color: var(--on-band-soft);
 }
-/* The same parts on paper: the header, the head of a page and the stage of the models. */
 .paper {
   --focus: var(--ink);
   --band: var(--wall);
@@ -318,7 +323,6 @@ abbr {
   --on-band: var(--ink);
   --on-band-soft: var(--ink-soft);
 }
-/* Outlined numbers: the fill lies over the inner half of the line. */
 .outlined {
   color: var(--wall);
   font-family: var(--display);
@@ -328,7 +332,6 @@ abbr {
   paint-order: stroke fill;
   -webkit-text-stroke: 3px var(--ink);
 }
-/* The head of a section: the title at the left, a short text at the right. */
 .section-head {
   display: grid;
   gap: 0.7rem 3rem;
@@ -392,7 +395,6 @@ abbr {
   color: var(--on-main);
   font-weight: 650;
 }
-/* On a phone: the words with the close button, then the action over the full width. */
 @media (max-width: 34rem) {
   .pwa-toast {
     display: grid;
@@ -442,7 +444,6 @@ abbr {
   }
 }
 
-/* A finger needs 44 px: lists of links, contents and breadcrumbs grow on touch screens. */
 @media (pointer: coarse) {
   .site-foot li a,
   .site-foot .base a,
@@ -459,7 +460,6 @@ abbr {
     min-width: 0;
   }
 }
-/* The two floating buttons wait side by side at the end of the footer, so they cover nothing. */
 body {
   position: relative;
 }

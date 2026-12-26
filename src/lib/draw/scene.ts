@@ -3,6 +3,8 @@
  * names, in the pictorial or the schematic view. The static pages, the file
  * export and the brand images use sceneSvg; the bench draws the same pieces
  * one by one so it can keep the focus and move single parts.
+ * isMarked: Bars and connectors join all their terminals, so numbers would say nothing.
+ * sceneBox: The parts and every bend of the wires, with a margin.
  */
 import { specOf, type Terminal } from '../sim/catalog.ts';
 import type { Circuit, Part, SimResult, Wire } from '../sim/types.ts';
@@ -43,7 +45,6 @@ export function partMarkup(part: Part, result: SimResult | null, view: View): st
   return view === 'schematic' ? symbol(part, look) : picture(part, look);
 }
 
-/* Bars and connectors join all their terminals, so numbers would say nothing. */
 const isMarked = (part: Part) => !['busN', 'busPE', 'joint'].includes(part.type);
 
 export function terminalMarkup(part: Part, terminal: Terminal, view: View): string {
@@ -57,7 +58,6 @@ export function terminalMarkup(part: Part, terminal: Terminal, view: View): stri
   return dot + text(x + 11, side === 'up' ? y - 7 : y + 17, terminal.mark, 't-mark', 'start');
 }
 
-/* Where the name goes: clear of the side the wires leave from. */
 export function nameMarkup(part: Part, view: View): string {
   const { w, h, terminals, din } = specOf(part);
   if (part.type === 'rail') return '';
@@ -113,7 +113,6 @@ export function sceneMarkup(
   return { box: area, inner: group(inner, `class="${view}"`) };
 }
 
-/* The parts and every bend of the wires, with a margin. */
 export function sceneBox(circuit: Circuit, margin = 34): Box {
   const box = boundsOf(circuit.parts, 0);
   let left = box.x;

@@ -6,6 +6,11 @@
  * passes. The stored solution serves the "show me" button and the tests.
  *
  * Texts are in the language files under lessons.<id>.
+ * everyFlipCounts: Every flip of any switch, from any position, must change the lamp.
+ * thickEnough: Every wire of the loads' own circuit has the size. The walk starts at the loads and passes
+ * through sockets, lamps and connectors, and stops at breakers, bars and the supply, where other circuits
+ * begin.
+ * direction: Which way the field of a motor turns: the order of the phases on U and V.
  */
 import {
   act,
@@ -53,7 +58,6 @@ type PartRow = [id: string, type: PartType, x: number, y: number, params?: Param
 const place = (rows: PartRow[]): Part[] =>
   rows.map(([id, type, x, y, params = {}]) => ({ id, type, x, y, params }));
 
-/* "X.L F1.i1 brown 1.5; ..." becomes a list of wires. */
 export function wires(text: string, mm2 = 1.5): Wire[] {
   return text
     .split(';')
@@ -65,7 +69,6 @@ export function wires(text: string, mm2 = 1.5): Wire[] {
     });
 }
 
-/* Runs a list of actions from rest and returns the last result. */
 function play(circuit: Circuit, actions: Action[] = []) {
   let result = simulate(circuit, initialState(circuit));
   for (const action of actions) result = act(circuit, result.state, action);
@@ -79,7 +82,6 @@ const release = (part: string): Action => ({ kind: 'press', part, down: false })
 const lit = (circuit: Circuit, actions: Action[], load: string) =>
   play(circuit, actions).solution.readings[load]?.works === true;
 
-/* All on and off combinations of the given switches, as lists of toggles. */
 const combinations = (switches: string[]): string[][] =>
   switches.reduce<string[][]>((all, id) => all.concat(all.map((chosen) => [...chosen, id])), [[]]);
 
@@ -94,7 +96,6 @@ const follows = (id: string, control: string, load: string) =>
 const alwaysOn = (id: string, loads: string[]) =>
   check(id, (circuit) => loads.every((load) => lit(circuit, [], load)), loads);
 
-/* Every flip of any switch, from any position, must change the lamp. */
 const everyFlipCounts = (id: string, switches: string[], load: string) =>
   check(
     id,
@@ -148,7 +149,6 @@ const earthed = (ids: string[]) =>
     ids,
   );
 
-/* No dangers and no warnings in any listed position. */
 const clean = (positions: Action[][] = [[]], mute: string[] = []) =>
   check(
     'clean',
@@ -183,11 +183,6 @@ const leakTrips = (id: string, rcd: string, load: string) =>
     [rcd, load],
   );
 
-/*
- * Every wire of the loads' own circuit has the size. The walk starts at the
- * loads and passes through sockets, lamps and connectors, and stops at
- * breakers, bars and the supply, where other circuits begin.
- */
 const thickEnough = (id: string, loads: string[], mm2: number) =>
   check(
     id,
@@ -260,7 +255,6 @@ const later = (circuit: Circuit, state: SimState, seconds: number) =>
 
 const tap = (part: string): Action[] => [press(part), release(part)];
 
-/* Which way the field of a motor turns: the order of the phases on U and V. */
 function direction(circuit: Circuit, actions: Action[], motor: string): number {
   const { solution } = play(circuit, actions);
   const [u, v] = ['U', 'V'].map((id) => solution.volts[`${motor}.${id}`] ?? [0, 0, 0]);

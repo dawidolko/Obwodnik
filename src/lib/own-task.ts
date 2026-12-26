@@ -4,6 +4,10 @@
  * wiring passes when every load behaves as in the author's circuit in each
  * position of the switches, buttons and breakers, so there is no single right
  * answer. A link is read as strictly as a circuit is.
+ * KEYS: All positions of up to seven keys are tried; past that each key on its own.
+ * trouble: Why a circuit cannot be a task yet, or nothing when it can.
+ * ownLesson: The task in the shape of a lesson, so the bench needs nothing new to run it.
+ * plain: One line of plain text without control characters, no longer than allowed.
  */
 import type { Check, Lesson } from './lessons.ts';
 import { decodeText, encodeText, pack, unpack } from './share.ts';
@@ -37,7 +41,6 @@ const TOGGLED: PartType[] = [
   'dimmer',
   'isolator',
 ];
-/* All positions of up to seven keys are tried; past that each key on its own. */
 const KEYS = 7;
 
 const run = (circuit: Circuit, actions: Action[]): SimResult[] => {
@@ -57,7 +60,6 @@ const working = (result: SimResult) =>
     .sort()
     .join(' ');
 
-/* The lists of actions that show how a circuit is used. */
 function plays(circuit: Circuit): Action[][] {
   const of = (types: PartType[]) => circuit.parts.filter((part) => types.includes(part.type));
   const keys: Action[] = of(TOGGLED).flatMap((part): Action[] => [
@@ -82,7 +84,6 @@ function plays(circuit: Circuit): Action[][] {
       { kind: 'toggle', part: part.id },
       ...(part.type.startsWith('rcd') ? [{ kind: 'test', part: part.id } as Action] : []),
     ]);
-  /* A breaker is opened with everything else on, where it makes a difference. */
   const most = combos.toSorted(
     (a, b) =>
       working(run(circuit, b).at(-1)!).length - working(run(circuit, a).at(-1)!).length ||
@@ -105,7 +106,6 @@ const problems = (circuit: Circuit, list: Action[][]): Set<string> => {
 
 export type Trouble = 'wires' | 'idle' | 'danger';
 
-/* Why a circuit cannot be a task yet, or nothing when it can. */
 export function trouble(circuit: Circuit): Trouble | undefined {
   if (circuit.wires.length === 0) return 'wires';
   const list = plays(circuit);
@@ -114,7 +114,6 @@ export function trouble(circuit: Circuit): Trouble | undefined {
   return undefined;
 }
 
-/* The task in the shape of a lesson, so the bench needs nothing new to run it. */
 export function ownLesson(task: OwnTask): Lesson {
   const list = plays(task.circuit);
   const wanted = JSON.stringify(behaviour(task.circuit, list));
@@ -145,7 +144,6 @@ export function ownLesson(task: OwnTask): Lesson {
   };
 }
 
-/* One line of plain text without control characters, no longer than allowed. */
 export const plain = (value: unknown, max: number): string =>
   typeof value === 'string'
     ? value

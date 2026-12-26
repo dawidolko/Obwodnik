@@ -1,6 +1,8 @@
 <!--
   The box of parts, grouped, with a search field. A click puts a part on a free
   place of the board; with a mouse a part can be dragged straight to its place.
+  @media (max-width: 44.99rem): On a phone the parts are tiles, two or three to a row: drawing over name.
+  Beside a narrow bench there is room for the name only.
 -->
 <script lang="ts">
   import { type BenchTexts, put } from '../../lib/describe.ts';
@@ -198,7 +200,6 @@
     line-height: 1.4;
     color: var(--ink-soft);
   }
-  /* On a phone the parts are tiles, two or three to a row: drawing over name. */
   @media (max-width: 44.99rem) {
     ul {
       grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
@@ -219,7 +220,6 @@
       display: none;
     }
   }
-  /* Beside a narrow bench there is room for the name only. */
   @media (min-width: 64rem) and (max-width: 77.99rem) {
     button {
       grid-template-columns: 3.25rem 1fr;

@@ -4,6 +4,7 @@
  * control is black, and fields are plain boxes with a clear border.
  * Variants: btn (secondary), btn-main, btn-quiet, btn-icon, btn-large, btn-dark,
  * chip, and seg around a row of keys.
+ * @media (max-width: 40rem): On a phone a row of chips slides sideways instead of stacking up.
  */
 .btn {
   --key-face: var(--plate);
@@ -78,7 +79,6 @@
   white-space: nowrap;
 }
 
-/* On black: the footer and the dark sections. On paper the same keys turn light. */
 .band .btn,
 .btn-dark {
   --key-face: var(--band-high);
@@ -103,7 +103,6 @@
   border-color: transparent;
 }
 
-/* One track, the chosen side black. */
 .seg {
   display: inline-flex;
   border: 1.5px solid var(--edge);
@@ -128,7 +127,6 @@
   padding: 0;
   list-style: none;
 }
-/* On a phone a row of chips slides sideways instead of stacking up. */
 @media (max-width: 40rem) {
   .chips {
     flex-wrap: nowrap;

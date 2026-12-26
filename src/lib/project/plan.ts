@@ -1,6 +1,19 @@
 /*
  * Geometry of the plan: the room of a point, snapping to a wall, bathroom
  * zones, lengths of cable, and the four plans to start from.
+ * roomOf: The room a point belongs to. On a shared wall that is the room it faces.
+ * toWall: The nearest wall of the room, with the point moved onto it and turned into the room.
+ * centreOf: The middle of the drawn symbol: small points stand on the wall and reach into the room.
+ * nameSpots: Where the name of each room is read best: the place nearest to the middle that covers no symbol,
+ * no lamp and no appliance. `size` is how much larger than usual the letters are.
+ * reach: A room narrower than its name still gets the best height in the middle.
+ * covered: What it covers counts most, so where nothing is free the name covers the least.
+ * zoneOf: 0 or 1 inside the bath or shower, 2 up to 60 cm from it, nothing beyond.
+ * metres: Metres from one point to the next: along the walls and up to the ceiling and down.
+ * routeOf: The way of one circuit: from the board to the nearest point, then to the next one.
+ * heightFor: The usual height, which in a kitchen is above the worktop and in a bathroom higher as well.
+ * moveWall: Moves a wall. Rooms that share it move with it, and so does everything that hangs on it; a room
+ * never gets narrower than 90 cm.
  */
 import {
   type Point,
@@ -20,17 +33,14 @@ export const roomAt = (project: Project, x: number, y: number): Room | undefined
     (room) => x >= room.x && x <= room.x + room.w && y >= room.y && y <= room.y + room.h,
   );
 
-/* The way into the room from the wall a point stands on. */
 export const inward = (turn: number): [x: number, y: number] =>
   turn === 90 ? [-1, 0] : turn === 180 ? [0, -1] : turn === 270 ? [1, 0] : [0, 1];
 
-/* The room a point belongs to. On a shared wall that is the room it faces. */
 export function roomOf(project: Project, point: Pick<Point, 'type' | 'x' | 'y' | 'turn'>) {
   const [dx, dy] = SPECS[point.type].wall ? inward(point.turn) : [0, 0];
   return roomAt(project, point.x + dx * 3, point.y + dy * 3) ?? roomAt(project, point.x, point.y);
 }
 
-/* The nearest wall of the room, with the point moved onto it and turned into the room. */
 export function toWall(project: Project, type: PointType, x: number, y: number) {
   const room = roomAt(project, x, y);
   const [w, h] = SPECS[type].size;
@@ -51,7 +61,6 @@ export function toWall(project: Project, type: PointType, x: number, y: number) 
     : { x: near.x, y: snap(clamp(near.y, room.y, room.h)), turn: near.turn };
 }
 
-/* The middle of the drawn symbol: small points stand on the wall and reach into the room. */
 export function centreOf(point: Pick<Point, 'type' | 'x' | 'y' | 'turn'>) {
   const spec = SPECS[point.type];
   if (!spec.wall || Math.max(...spec.size) > 30) return { x: point.x, y: point.y };
@@ -59,18 +68,12 @@ export function centreOf(point: Pick<Point, 'type' | 'x' | 'y' | 'turn'>) {
   return { x: point.x + dx * 20, y: point.y + dy * 20 };
 }
 
-/* The outline of a bath or a shower on the plan. */
 export function outline(point: Point) {
   const [w, h] = SPECS[point.type].size;
   const [a, b] = point.turn % 180 === 0 ? [w, h] : [h, w];
   return { x: point.x - a / 2, y: point.y - b / 2, w: a, h: b };
 }
 
-/*
- * Where the name of each room is read best: the place nearest to the middle
- * that covers no symbol, no lamp and no appliance. `size` is how much larger
- * than usual the letters are.
- */
 export function nameSpots(project: Project, size = 1): Map<string, { x: number; y: number }> {
   const taken = project.points.map((point) => {
     const { x, y } = centreOf(point);
@@ -84,12 +87,10 @@ export function nameSpots(project: Project, size = 1): Map<string, { x: number; 
     const h = 20 * size;
     const middle = { x: room.x + room.w / 2, y: room.y + room.h / 2 };
     let best = { ...middle, cost: Infinity };
-    /* A room narrower than its name still gets the best height in the middle. */
     const reach = Math.max(room.w / 2 - w - 12, 0);
     const rise = Math.max(room.h / 2 - h - 10, 0);
     for (let x = middle.x - reach; x <= middle.x + reach; x += 10)
       for (let y = middle.y - rise; y <= middle.y + rise; y += 10) {
-        /* What it covers counts most, so where nothing is free the name covers the least. */
         const covered = taken.reduce((sum, item) => {
           const across = item.w + w - Math.abs(item.x - x);
           const down = item.h + h - Math.abs(item.y - y);
@@ -103,7 +104,6 @@ export function nameSpots(project: Project, size = 1): Map<string, { x: number; 
   return spots;
 }
 
-/* 0 or 1 inside the bath or shower, 2 up to 60 cm from it, nothing beyond. */
 export function zoneOf(project: Project, point: Point): 1 | 2 | undefined {
   if (point.z > 225) return undefined;
   const room = roomOf(project, point);
@@ -122,13 +122,11 @@ export function zoneOf(project: Project, point: Point): 1 | 2 | undefined {
   return zone;
 }
 
-/* Metres from one point to the next: along the walls and up to the ceiling and down. */
 export function metres(a: Pick<Point, 'x' | 'y' | 'z'>, b: Pick<Point, 'x' | 'y' | 'z'>): number {
   const flat = Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
   return (flat + (CEILING - a.z) + (CEILING - b.z)) / 100;
 }
 
-/* The way of one circuit: from the board to the nearest point, then to the next one. */
 export function routeOf(project: Project, line: string) {
   const board = project.points.find((item) => item.type === 'board');
   const left = project.points.filter((item) => item.circuit === line);
@@ -438,7 +436,6 @@ export function preset(id: string, lang: 'pl' | 'en'): Project {
   return project;
 }
 
-/* The usual height, which in a kitchen is above the worktop and in a bathroom higher as well. */
 export function heightFor(project: Project, type: PointType, x: number, y: number): number {
   const kind = roomAt(project, x, y)?.kind;
   if (type === 'socket' && (kind === 'kitchen' || kind === 'bathroom')) return 115;
@@ -446,10 +443,6 @@ export function heightFor(project: Project, type: PointType, x: number, y: numbe
 }
 
 export type Side = 'top' | 'right' | 'bottom' | 'left';
-/*
- * Moves a wall. Rooms that share it move with it, and so does everything that
- * hangs on it; a room never gets narrower than 90 cm.
- */
 export function moveWall(project: Project, id: string, side: Side, to: number): Project {
   const room = project.rooms.find((item) => item.id === id);
   if (!room) return project;

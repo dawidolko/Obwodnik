@@ -24,7 +24,6 @@ export const GUIDE_LINKS: Record<GuideId, Exclude<PageId, 'home'>[]> = {
   ],
 };
 
-/* The questions under a text, the way search engines read them. */
 export const faqOf = (article: Article): Record<string, unknown>[] =>
   article.blocks.flatMap((block) =>
     'faq' in block

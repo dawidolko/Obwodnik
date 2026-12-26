@@ -32,7 +32,6 @@ interface Props {
 const { lang, page, target } = Astro.props;
 const t = texts(lang);
 const isIn = (list: readonly string[]) => list.includes(page);
-/* The entry of the menu a page belongs to. */
 const place = page.startsWith('lessons')
   ? 'lessons'
   : page.startsWith('symbols')
@@ -273,7 +272,6 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
 <script>
   const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
   const opener = document.querySelector<HTMLAnchorElement>('[data-menu-open]');
-  /* The wide menus open right under the row, wherever the page is scrolled to. */
   const row = document.querySelector<HTMLElement>('[data-site-head]');
   document.querySelectorAll<HTMLElement>('[data-wide-menu]').forEach((panel) =>
     panel.addEventListener('beforetoggle', () => {

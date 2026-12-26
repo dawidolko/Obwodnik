@@ -6,6 +6,8 @@
  * pages. Passing is a floor, not a certificate.
  *
  *   npm run build && npm run serve & npm run test:a11y
+ * reducedMotion: Without fades, so no colour is measured half way.
+ * The four combinations share nothing, so they run side by side.
  */
 import { AxeBuilder } from '@axe-core/playwright';
 import { HOME, launch, open, pagePaths, reporter } from './pages.mjs';
@@ -30,7 +32,6 @@ async function walk(colorScheme, size, viewport) {
   const page = await open(browser, '/', {
     colorScheme,
     viewport,
-    /* Without fades, so no colour is measured half way. */
     reducedMotion: 'reduce',
   });
   for (const path of process.argv.includes('--states') ? [] : [...pagePaths(), '/404.html']) {
@@ -64,7 +65,6 @@ async function walk(colorScheme, size, viewport) {
   await page.context().close();
 }
 
-/* The four combinations share nothing, so they run side by side. */
 await Promise.all(
   ['light', 'dark'].flatMap((scheme) =>
     Object.entries(sizes).map(([size, viewport]) => walk(scheme, size, viewport)),

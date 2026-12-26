@@ -3,6 +3,7 @@
   in order, or a circuit with a hidden fault and a meter. It explains every
   answer, counts mistakes and hints for the stars and ends with the reason and
   the way it looks on site.
+  mixed: Mixed the same way on the server and in the browser, so nothing jumps.
 -->
 <script lang="ts">
   import type { Drill, Option } from '../../lib/drills/types.ts';
@@ -27,7 +28,6 @@
   let { drill, circuit, lang, t, meterTexts, links, next, all }: Props = $props();
   const say = (pair: readonly [string, string]) => pair[lang === 'pl' ? 0 : 1];
 
-  /* Mixed the same way on the server and in the browser, so nothing jumps. */
   function mixed<T>(list: readonly T[], seed: string): T[] {
     let n = [...seed].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) >>> 0, 7);
     const out = [...list];

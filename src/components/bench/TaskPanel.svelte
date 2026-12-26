@@ -1,6 +1,7 @@
 <!--
   The panel of a guided task: the goal, a checklist that follows the visitor's
   own wiring, hints one at a time, and the example solution.
+  helped: Set once the solution was shown, so that it does not count as solved.
 -->
 <script lang="ts">
   import { type BenchTexts, put } from '../../lib/describe.ts';
@@ -22,9 +23,7 @@
     lesson: Lesson;
     task: TaskTexts;
     passed: boolean[];
-    /* Set once the solution was shown, so that it does not count as solved. */
     helped: boolean;
-    /* How many hints are open. */
     open: number;
   }
   let {

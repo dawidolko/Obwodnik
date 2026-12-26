@@ -6,6 +6,8 @@
  * inline style or a comment, and no visible text contains an em dash.
  *
  *   npm run build && npm run test:crawl
+ * leadsOn: A page that only leads on to a new address stays out of the sitemap, but has to lead somewhere.
+ * Support and accessibility belong to the footer of every page.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -44,7 +46,6 @@ const built = readdirSync('dist', { recursive: true }).filter((file) => file.end
 const extra = built.filter(
   (file) => !pages.has(`${BASE}/${file.replace(/index\.html$/, '')}`) && file !== '404.html',
 );
-/* A page that only leads on to a new address stays out of the sitemap, but has to lead somewhere. */
 const leadsOn = (file) => {
   const to = readFileSync(join('dist', file), 'utf8').match(
     /http-equiv="refresh" content="0;url=([^"]+)"/,
@@ -65,7 +66,6 @@ const idsOf = (path) => {
 };
 
 let links = 0;
-/* Pages that the body of another page leads to, menus and the footer aside. */
 const reached = new Set();
 const seen = { title: new Map(), description: new Map() };
 for (const [path, html] of [...pages, ['/404', readFileSync('dist/404.html', 'utf8')]]) {
@@ -126,7 +126,6 @@ for (const [path, html] of [...pages, ['/404', readFileSync('dist/404.html', 'ut
   }
 }
 
-/* Support and accessibility belong to the footer of every page. */
 for (const path of pages.keys())
   if (!reached.has(path) && !/\/(support|accessibility)\/$/.test(path))
     fail(`${path} is linked from no page, only from the menus or not at all`);

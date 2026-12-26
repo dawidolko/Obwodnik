@@ -18,7 +18,6 @@ interface Shot {
   en: string;
 }
 
-/* `id` names the copies in public/photos, `width` and `height` are those of the large one. */
 export interface Photo extends Shot {
   id: string;
   width: number;

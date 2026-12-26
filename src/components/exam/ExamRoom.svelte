@@ -2,6 +2,8 @@
   The training for the practical exam: choose a sheet, read the documents,
   wire the board without hints, fill in the assessment card, hand the work in
   and see the points with a review of what was wrong. The clock can be off.
+  drawing: The diagram of the documentation, drawn when the page was built.
+  seen: Every new short counts once, also when the breaker is put back on later.
 -->
 <script lang="ts">
   import { type BenchTexts, put } from '../../lib/describe.ts';
@@ -25,7 +27,6 @@
     intro: string;
     real: string;
     href: string;
-    /* The diagram of the documentation, drawn when the page was built. */
     drawing: string;
     checks: Record<string, string>;
   }
@@ -60,7 +61,6 @@
   );
   const empty = $derived(sheet.card.filter((row) => answers[row.id] === undefined).length);
 
-  /* Every new short counts once, also when the breaker is put back on later. */
   const seen = new WeakSet<SimEvent>();
   $effect(() => {
     for (const event of model.remembered) {

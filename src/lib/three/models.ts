@@ -4,6 +4,12 @@
  * generic: no maker's model is copied and no maker's name is printed. Each
  * terminal of the catalogue gets an anchor for its label and a wire end in the
  * colour the wire usually has.
+ * out: The way the terminal looks: its label shows while this side is seen.
+ * railBody: A device for the TH 35 rail: the stepped side view drawn out to its width.
+ * plain: Set while a device is built for a whole board: no rail, no wire ends, its own rating.
+ * markAt: Below, the mark goes under the screw: above it the body would hide it.
+ * connectorBody: A lever connector of n ways, the last lever open; the three-way one carries the wires, with
+ * a two-way and a five-way one beside it to show the sizes.
  */
 import { Group, type Object3D, Vector3 } from 'three';
 import { closestBands } from '../resistor.ts';
@@ -42,16 +48,13 @@ export interface Anchor {
   id: string;
   mark: string;
   at: Vector3;
-  /* The way the terminal looks: its label shows while this side is seen. */
   out: Vector3;
 }
 export interface Model {
   root: Group;
   anchors: Anchor[];
-  /* The turn, in radians, that shows the front and the one that shows the terminals. */
   front: [yaw: number, pitch: number];
   ends: [yaw: number, pitch: number];
-  /* How much of the sphere around the model has to fit in the picture. */
   fit?: number;
 }
 
@@ -62,7 +65,6 @@ const MODULE = 1.8;
 const SHOULDER = 4.3;
 const NOSE = 6.1;
 
-/* A device for the TH 35 rail: the stepped side view drawn out to its width. */
 export function railBody(modules: number, material = MAT.body): Object3D {
   const side = new Shape();
   const outline: [number, number][] = [
@@ -124,10 +126,8 @@ export function railPiece(length: number): Object3D {
 const columnOf = (terminal: Terminal, modules: number) =>
   ((terminal.x - 30) / 60 - (modules - 1) / 2) * MODULE;
 
-/* Set while a device is built for a whole board: no rail, no wire ends, its own rating. */
 let plain: { mark?: string } | null = null;
 
-/* Screws, printed marks, wire ends and anchors of a device on the rail. */
 function railDevice(type: PartType, face: (root: Group, modules: number) => void): Model {
   const { terminals, w } = CATALOG[type];
   const modules = w / 60;
@@ -139,7 +139,6 @@ function railDevice(type: PartType, face: (root: Group, modules: number) => void
     const sign = terminal.side === 'up' ? 1 : -1;
     root.add(at(well(0.44), x, sign * 3.45, SHOULDER));
     root.add(at(screw(0.33), x, sign * 3.45, SHOULDER + 0.02));
-    /* Below, the mark goes under the screw: above it the body would hide it. */
     const markAt = sign > 0 ? 2.75 : -4.09;
     root.add(
       at(
@@ -230,7 +229,6 @@ const residual = (type: PartType) =>
     );
   });
 
-/* A device in the wall: frame, front, mounting ring, and terminals at the back. */
 function wallDevice(type: PartType, front: (root: Group) => void, face = -0.1): Model {
   const { terminals } = CATALOG[type];
   const root = new Group();
@@ -255,7 +253,6 @@ function wallDevice(type: PartType, front: (root: Group) => void, face = -0.1): 
   }
   const step = 4.3 / terminals.length;
   const anchors = terminals.map((terminal, i): Anchor => {
-    /* Seen from the back the order runs from left to right. */
     const x = -(i - (terminals.length - 1) / 2) * step;
     const y = -0.95;
     const hole = new Group();
@@ -328,7 +325,6 @@ const drawBell = (context: CanvasRenderingContext2D, px: number) => {
   context.fill();
 };
 
-/* A row of screw terminals in clear plastic with wires leaving upwards. */
 function terminalRow(
   root: Group,
   terminals: Terminal[],
@@ -414,8 +410,6 @@ function bar(type: PartType): Model {
   return { root, anchors, front: [-0.4, 0.42], ends: [-0.08, 0.5] };
 }
 
-/* A lever connector of n ways, the last lever open; the three-way one carries
-   the wires, with a two-way and a five-way one beside it to show the sizes. */
 function connectorBody(n: number, openLast: boolean): Group {
   const root = new Group();
   const w = n * 0.62 + 0.2;
@@ -494,7 +488,6 @@ function supply(type: PartType): Model {
   return { root, anchors, front: [-0.5, 0.16], ends: [-0.15, 0.05] };
 }
 
-/* Two wires that end at the legs of a small part of a battery circuit. */
 const legs = (
   root: Group,
   type: PartType,
@@ -1012,7 +1005,6 @@ const BUILD: Record<PartType, () => Model> = {
 
 export const buildModel = (type: PartType): Model => BUILD[type]();
 
-/* A device for a board drawn whole. */
 export function bareDevice(type: PartType, mark?: string): Model {
   plain = { mark };
   try {

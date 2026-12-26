@@ -1,6 +1,7 @@
 <!--
   The phone's bar at the thumb: history, delete and the view of the board,
   stuck to the bottom of the screen while the bench is on it.
+  show: The dock can be used from far down the parts list, so it brings the board back first.
 -->
 <script lang="ts">
   import type { BenchTexts } from '../../lib/describe.ts';
@@ -16,7 +17,6 @@
   let { model, t, zoom, fit }: Props = $props();
 
   let bar: HTMLDivElement;
-  /* The dock can be used from far down the parts list, so it brings the board back first. */
   function show() {
     const stage = bar.parentElement?.querySelector('.stage');
     if (!stage) return;

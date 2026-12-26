@@ -1,6 +1,7 @@
 <!--
   The first thing on the home page: a real circuit with one wire missing. It
   is the same board and the same simulation as the bench, without the panels.
+  PLACES: Laid out across, so the circuit fills the sheet; a phone gets it upright.
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
@@ -14,7 +15,6 @@
   let { lang, t }: { lang: Lang; t: BenchTexts } = $props();
 
   const MISSING = ['S1.1', 'E1.L'];
-  /* Laid out across, so the circuit fills the sheet; a phone gets it upright. */
   const PLACES: Record<string, [x: number, y: number]> = {
     X1: [40, 60],
     F1: [270, 40],

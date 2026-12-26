@@ -2,6 +2,8 @@
  * Tasks that are not wired on the board: choose, order, read a diagram, find
  * the fault with a tester, judge a measurement. Each text is a pair, Polish
  * and English, so neither language can be forgotten.
+ * Choice: One question. The first option of the data is the right one; the page mixes them.
+ * Bench: A circuit of a wiring task with a hidden fault and a meter to find it.
  */
 import type { Dial, HiddenFault } from '../meter.ts';
 
@@ -9,20 +11,16 @@ export type Both = readonly [pl: string, en: string];
 
 export interface Option {
   text: Both;
-  /* Why this answer is right or wrong, shown after it is chosen. */
   say: Both;
 }
-/* One question. The first option of the data is the right one; the page mixes them. */
 export interface Choice {
   ask: Both;
   options: [right: Option, ...wrong: Option[]];
 }
-/* Steps in the right order, each with the reason it stands where it stands. */
 export interface Order {
   ask: Both;
   steps: Option[];
 }
-/* A circuit of a wiring task with a hidden fault and a meter to find it. */
 export interface Bench {
   lesson: string;
   on: string[];
@@ -48,7 +46,6 @@ export interface Drill {
   choices?: Choice[];
   order?: Order;
   bench?: Bench;
-  /* A circuit of a wiring task shown as a diagram, for reading. */
   show?: { lesson: string; view: 'schematic' | 'picture' };
 }
 

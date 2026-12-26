@@ -7,6 +7,11 @@
  *
  * `code` is the number of the symbol in the standard, as listed in the INPE
  * table (source `symbols`). A part without a symbol of its own has no code.
+ * plan: `board`: the part sits in the consumer unit, and a plan shows only that.
+ * arm: An arm of a switch: from the rim of the circle, 60 degrees up, one hook to the right.
+ * contact: An open make contact: the blade turns on the lower end and falls to the left.
+ * breakAt: A break contact: the blade leans on a stop to the right until the coil pulls it off.
+ * automatic: A device with electronics: its own supply between L and N, and a contact it works.
  */
 import type { PartType } from '../sim/types.ts';
 import { circle, path, rect, text } from './svg.ts';
@@ -18,7 +23,6 @@ export interface Printed {
   code?: string;
 }
 export interface SymbolPair {
-  /* `board`: the part sits in the consumer unit, and a plan shows only that. */
   plan?: Printed & { kind: 'own' | 'board' | 'agreed' };
   circuit?: Printed;
 }
@@ -34,8 +38,6 @@ const mark = (x: number, y: number, value: string, anchor: 'start' | 'middle' | 
   text(x, y, value, 'p-text', anchor);
 const inside = (x: number, y: number, value: string) => text(x, y, value, 'p-text p-mid', 'middle');
 
-/* ---- installation symbols, on a square of 140 units ---- */
-
 const own = (inner: string, code?: string, kind: 'own' | 'agreed' = 'own') => ({
   viewBox: '0 0 140 140',
   width: 140,
@@ -44,7 +46,6 @@ const own = (inner: string, code?: string, kind: 'own' | 'agreed' = 'own') => ({
   kind,
 });
 
-/* An arm of a switch: from the rim of the circle, 60 degrees up, one hook to the right. */
 const arm = (degrees: number, hook: 1 | -1 = 1, reach = 62) => {
   const a = (degrees * Math.PI) / 180;
   const at = (r: number) => [70 + Math.cos(a) * r, 84 - Math.sin(a) * r] as const;
@@ -71,8 +72,6 @@ const board = {
   kind: 'board' as const,
 };
 
-/* ---- circuit symbols: conductors run from the top (y 6) to the bottom (y 194) ---- */
-
 const wide = (width: number, inner: string, code?: string): Printed => ({
   viewBox: `0 0 ${width} 200`,
   width,
@@ -82,7 +81,6 @@ const wide = (width: number, inner: string, code?: string): Printed => ({
 
 const TOP = 64;
 const PIVOT = 106;
-/* An open make contact: the blade turns on the lower end and falls to the left. */
 const contact = (x: number) => l(`M${x} 6V${TOP}M${x - 21} ${TOP + 2}L${x} ${PIVOT}V194`);
 const ends = (x: number, top: string, bottom: string) =>
   mark(x + 8, 20, top) + mark(x + 8, 192, bottom);
@@ -92,7 +90,6 @@ const finger = (x: number) => link(`M${x - 11} 85H${x - 40}`) + l(`M${x - 33} 76
 const earthAt = (x: number, y: number) =>
   l(`M${x} ${y - 10}V${y}M${x - 14} ${y}h28M${x - 9} ${y + 6}h18M${x - 4} ${y + 12}h8`);
 
-/* The releases of a breaker: heat bends a strip, I > is the magnetic trip. */
 const releases = (x: number) =>
   `<rect x="${x - 17}" y="122" width="34" height="24" class="p-line p-blank"/>` +
   `<rect x="${x - 17}" y="146" width="34" height="24" class="p-line p-blank"/>` +
@@ -116,7 +113,6 @@ function breaker(poles: number): Printed {
   );
 }
 
-/* Contacts, the summation transformer round all conductors, and the test circuit. */
 function residual(names: string[], outs: string[]): Printed {
   const xs = names.map((_, i) => 84 + i * 60);
   const first = xs[0]!;
@@ -139,11 +135,9 @@ function residual(names: string[], outs: string[]): Printed {
   );
 }
 
-/* A change-over contact: the common end at the bottom, resting on the left contact. */
 const change = (x: number, top = 6) =>
   l(`M${x} 194V${PIVOT}L${x - 23} 58M${x - 32} ${top}V${TOP}H${x - 20}M${x + 24} ${top}V${TOP}`);
 
-/* A break contact: the blade leans on a stop to the right until the coil pulls it off. */
 const breakAt = (x: number) => l(`M${x} 6V${TOP}H${x + 17}M${x + 20} ${TOP - 7}L${x} ${PIVOT}V194`);
 
 const coil = (x: number) => l(`M${x} 6V84M${x} 110V194`) + box(x - 22, 84, 44, 26);
@@ -168,7 +162,6 @@ const bars = (count: number, name: string) => {
 };
 const pushed = () => wide(120, contact(72) + finger(72) + ends(72, '1', '2'), '07-07-02');
 
-/* A device with electronics: its own supply between L and N, and a contact it works. */
 const automatic = (inner: string, more: string) =>
   wide(
     190,

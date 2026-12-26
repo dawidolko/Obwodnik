@@ -3,6 +3,7 @@
  * One part of the bench: a model to turn with its terminals named, photographs
  * of the real device, where it is met, how it is wired, the common mistake,
  * its symbol and the tasks that use it.
+ * sizes: The connector comes in several sizes; every one is drawn.
  */
 import Drawing from '../../../components/Drawing.astro';
 import PartSymbols from '../../../components/PartSymbols.astro';
@@ -51,7 +52,6 @@ const drawings = [
   { label: t.symbols.looks, view: 'picture', inner: picture(part) + ends('picture') },
   { label: t.symbols.symbol, view: 'schematic', inner: symbol(part) + ends('schematic') },
 ];
-/* The connector comes in several sizes; every one is drawn. */
 const sizes =
   type === 'joint'
     ? CATALOG.joint.params.ways!.options.map((ways) => {

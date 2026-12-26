@@ -3,6 +3,7 @@
  * models, the pages of the parts and the bench. The first text is the name,
  * the second says what to connect. Marks printed on the devices come from the
  * catalogue; here they get words.
+ * terminalTexts: The words of one language only, for the bench.
  */
 import type { PartType } from '../sim/index.ts';
 import type { Lang } from '../site.ts';
@@ -397,7 +398,6 @@ export const TERMINALS: Record<PartType, Record<string, Both>> = {
 export const terminalWords = (lang: Lang, type: PartType, id: string): TerminalWords =>
   TERMINALS[type][id]![lang];
 
-/* The words of one language only, for the bench. */
 export const terminalTexts = (lang: Lang) =>
   Object.fromEntries(
     Object.entries(TERMINALS).map(([type, ends]) => [

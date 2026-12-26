@@ -5,6 +5,7 @@
  * the imaginary part and the direct-current part of the sources at once.
  * A tiny conductance from every node to earth keeps unconnected islands
  * solvable; it is far too small to show in any reading.
+ * branchCurrent: Current from a to b through a branch, a source driving current out of a.
  */
 import type { Phasor } from './types.ts';
 
@@ -85,7 +86,6 @@ export const add = (a: Phasor, b: Phasor): Phasor => [a[0] + b[0], a[1] + b[1], 
 export const scale = (a: Phasor, by: number): Phasor => [a[0] * by, a[1] * by, a[2] * by];
 export const size = (a: Phasor): number => Math.hypot(a[0], a[1], a[2]);
 
-/* Current from a to b through a branch, a source driving current out of a. */
 export function branchCurrent(branch: Branch, volts: Map<string, Phasor>): Phasor {
   const drop = subtract(volts.get(branch.a)!, volts.get(branch.b)!);
   return scale(branch.emf ? subtract(drop, branch.emf) : drop, 1 / branch.ohms);

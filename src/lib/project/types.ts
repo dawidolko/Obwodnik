@@ -2,6 +2,9 @@
  * A flat with its installation, as plain data in centimetres: rooms are
  * rectangles, everything else stands at a point. It is what gets saved,
  * undone, shared and printed.
+ * Opening: A door or a window in a wall: its middle, its width and the way of the wall.
+ * turn: The wall it stands on: 0 at the top of the room, then clockwise in degrees.
+ * main: The protection before the meter, in amperes.
  */
 export const ROOM_KINDS = ['living', 'kitchen', 'bathroom', 'bedroom', 'hall', 'outside'] as const;
 export type RoomKind = (typeof ROOM_KINDS)[number];
@@ -15,7 +18,6 @@ export interface Room {
   w: number;
   h: number;
 }
-/* A door or a window in a wall: its middle, its width and the way of the wall. */
 export interface Opening {
   id: string;
   kind: 'door' | 'window';
@@ -49,9 +51,7 @@ export interface Point {
   type: PointType;
   x: number;
   y: number;
-  /* Height above the floor. */
   z: number;
-  /* The wall it stands on: 0 at the top of the room, then clockwise in degrees. */
   turn: number;
   circuit?: string;
 }
@@ -66,14 +66,12 @@ export interface Line {
   rating: number;
   mm2: number;
   phase: Phase;
-  /* The residual-current device it stands behind, 1 and up; 0 for none. */
   rcd: number;
 }
 
 export interface Project {
   name: string;
   phases: 1 | 3;
-  /* The protection before the meter, in amperes. */
   main: number;
   rooms: Room[];
   openings: Opening[];
@@ -82,11 +80,9 @@ export interface Project {
 }
 
 export interface Spec {
-  /* Power counted for the load of a circuit, in watts. */
   watts: number;
   z: number;
   size: [w: number, h: number];
-  /* Placed against a wall. */
   wall: boolean;
   wired: boolean;
 }

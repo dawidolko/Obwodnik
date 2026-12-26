@@ -5,6 +5,8 @@
  * already laid, so parallel wires end up side by side like in a real panel.
  * The result depends only on the input, so the server and the browser draw
  * the same picture.
+ * simplify: Drops points on a straight run, and the spur left when a path comes back on itself.
+ * quickRoute: A quick bent line with no search, used while a part is being dragged.
  */
 import { specOf, type Side, splitRef, terminalOf } from '../sim/catalog.ts';
 import type { Circuit, Part, Wire } from '../sim/types.ts';
@@ -95,7 +97,6 @@ class Heap {
   }
 }
 
-/* Drops points on a straight run, and the spur left when a path comes back on itself. */
 function simplify(points: Point[]): Point[] {
   const out: Point[] = [];
   for (const point of points) {
@@ -109,7 +110,6 @@ function simplify(points: Point[]): Point[] {
   return out;
 }
 
-/* A quick bent line with no search, used while a part is being dragged. */
 export function quickRoute(a: { at: Point; side: Side }, b: { at: Point; side: Side }): Point[] {
   const out = (end: { at: Point; side: Side }): Point => [
     end.at[0] + STEP[end.side][0] * STUB * CELL,
@@ -251,7 +251,6 @@ export function routeWires(circuit: Circuit, only?: Wire[]): Map<string, Point[]
   return routes;
 }
 
-/* The path as SVG data with softly rounded corners, like a bent conductor. */
 export function pathData(points: Point[], radius = 7): string {
   if (points.length < 2) return '';
   let d = `M${points[0]![0]} ${points[0]![1]}`;

@@ -35,7 +35,6 @@
     lang: Lang;
     t: Texts['calculators'];
     price: number;
-    /* One calculator alone, for a page about its question. */
     only?: 'section' | 'drop';
   }
   let { lang, t, price, only }: Props = $props();

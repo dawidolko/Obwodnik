@@ -34,9 +34,7 @@ export type Block =
   | { formula: string; where: string }
   | { symbols: PartType[] }
   | { lesson: string }
-  /* A finished task circuit twice, as a picture and as a diagram. */
   | { views: string; caption: string }
-  /* The button that opens that circuit on the bench, ready to use. */
   | { open: string }
   | { calc: 'section' | 'drop' }
   | { faq: { q: string; a: string }[] };

@@ -17,7 +17,6 @@ const typeOf = ({ kind, modules }: BoardDevice): PartType => {
   if (kind === 'rcd') return modules === 2 ? 'rcd2' : 'rcd4';
   return kind === 'mcb' || kind === 'mcb3' ? kind : kind === 'spd' ? 'spd' : 'isolator';
 };
-/* Three small lamps in one module. */
 function lamps(): Group {
   const group = new Group();
   group.add(railBody(1));
@@ -90,7 +89,6 @@ export function buildBoard(rows: BoardDevice[][], wires: BoardWire[], names: str
     const from = places.get(item.from);
     const cores = (item.cores.replace(/\(.*?\)/g, '').match(/L\d?|N|PE/g) ?? ['L']).slice(0, 5);
     cores.forEach((core, i) => {
-      /* The outgoing cable leaves downwards, its N and PE go to the bars. */
       const target =
         places.get(item.to) ??
         (item.from === 'WLZ' || !names.includes(item.to)

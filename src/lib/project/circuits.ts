@@ -2,6 +2,14 @@
  * Dividing the points of a flat into circuits, the load and the voltage drop
  * of each, sharing the phases, and the devices of the consumer unit that
  * follow from them.
+ * autoCircuits: All points divided anew: heavy appliances alone, wet rooms and the kitchen apart, the rest by
+ * number.
+ * balance: The largest load first, each to the phase that carries least so far.
+ * dropFor: Voltage drop to the furthest point at the rated current of the breaker or at its load, the
+ * smaller.
+ * boardOf: The devices in the order of the current: main switch, surge device, then each group behind its
+ * device.
+ * rowsOf: Rows of the rail; a group goes to a new row when it does not fit whole and would fit there.
  */
 import { dropOf } from '../calc.ts';
 import { metres, roomOf, routeOf } from './plan.ts';
@@ -47,7 +55,6 @@ const newLine = (id: string, kind: CircuitKind, name: string, phases: 1 | 3): Li
   };
 };
 
-/* All points divided anew: heavy appliances alone, wet rooms and the kitchen apart, the rest by number. */
 export function autoCircuits(project: Project, names: Names): Project {
   const lines: Line[] = [];
   const points = project.points.map((point) => ({
@@ -86,7 +93,6 @@ export function autoCircuits(project: Project, names: Names): Project {
   return shareRcds(balance(next));
 }
 
-/* The largest load first, each to the phase that carries least so far. */
 export function balance(project: Project): Project {
   if (project.phases === 1)
     return { ...project, lines: project.lines.map((line) => ({ ...line, phase: 'L1' as const })) };
@@ -111,7 +117,6 @@ export function balance(project: Project): Project {
   };
 }
 
-/* Groups of up to five circuits, the wet rooms in one of their own. */
 function shareRcds(project: Project): Project {
   let dry = 0;
   const wet = (line: Line) =>
@@ -150,7 +155,6 @@ export function phaseLoad(project: Project): Record<'L1' | 'L2' | 'L3', number> 
   return sum;
 }
 
-/* Voltage drop to the furthest point at the rated current of the breaker or at its load, the smaller. */
 export function dropFor(project: Project, line: Line): { metres: number; percent: number } {
   const { order, board } = routeOf(project, line.id);
   const far = board ? Math.max(0, ...order.map((point) => metres(board, point))) : 0;
@@ -176,7 +180,6 @@ export interface BoardDevice {
 }
 export const ROW = 12;
 
-/* The devices in the order of the current: main switch, surge device, then each group behind its device. */
 export function boardOf(project: Project): BoardDevice[] {
   const three = project.phases === 3;
   const list: BoardDevice[] = [
@@ -210,7 +213,6 @@ export function boardOf(project: Project): BoardDevice[] {
   return list;
 }
 
-/* Rows of the rail; a group goes to a new row when it does not fit whole and would fit there. */
 export function rowsOf(devices: BoardDevice[]): BoardDevice[][] {
   const rows: BoardDevice[][] = [[]];
   let used = 0;
@@ -238,7 +240,6 @@ export interface BoardWire {
   cores: string;
   mm2: number;
 }
-/* The wiring of the board, wire by wire, in the order of work. */
 export function boardWires(project: Project): BoardWire[] {
   const devices = boardOf(project);
   const three = project.phases === 3;

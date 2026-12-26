@@ -40,7 +40,6 @@ export function resistorValue(
   return Number(value.toPrecision(6));
 }
 
-/* The four bands that name a value; 5 percent gold is taken as the tolerance. */
 export function closestBands(ohms: number): BandColour[] {
   let exponent = 0;
   let digits = ohms;

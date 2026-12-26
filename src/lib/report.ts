@@ -3,6 +3,9 @@
  * report asks for, each with the requirement it is judged by, and the hidden
  * faults the station can come with. A row knows which terminals belong to it,
  * so a reading taken elsewhere is not written into the report by mistake.
+ * PASSES: A reading passes or not. The sources of the limits are listed on the page.
+ * rows: The rows that fail because of it.
+ * rowOf: The row a reading belongs to: the same dial and the same two points, either way round.
  */
 import type { Both } from './drills/types.ts';
 import { lessonById, solvedCircuit } from './lessons.ts';
@@ -11,7 +14,6 @@ import type { Circuit } from './sim/index.ts';
 
 export type LimitId = 'mains' | 'earth' | 'insulation' | 'loop10' | 'loop16' | 'residual';
 
-/* A reading passes or not. The sources of the limits are listed on the page. */
 export const PASSES: Record<LimitId, (reading: MeterReading) => boolean> = {
   mains: ({ value }) => value >= 207 && value <= 253,
   earth: ({ value, over }) => !over && value <= 1,
@@ -39,7 +41,6 @@ export interface ReportRow {
   what: Both;
 }
 export interface HiddenCase {
-  /* The rows that fail because of it. */
   rows: string[];
   fault: HiddenFault;
   name: Both;
@@ -354,13 +355,11 @@ export const STATIONS: Station[] = [
 export const stationCircuit = (station: Station): Circuit =>
   solvedCircuit(lessonById(station.lesson)!);
 
-/* What a sound meter shows for one row with the given hidden fault. */
 export const readRow = (station: Station, item: ReportRow, fault: HiddenFault): MeterReading => {
   const circuit = stationCircuit(station);
   return measure(circuit, stateWith(circuit, station.on), item.dial, item.a, item.b, fault);
 };
 
-/* The row a reading belongs to: the same dial and the same two points, either way round. */
 export const rowOf = (station: Station, dial: Dial, a: string, b: string): ReportRow | undefined =>
   station.rows.find(
     (item) =>

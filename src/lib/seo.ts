@@ -1,18 +1,18 @@
 /*
  * What search results show: titles and descriptions cut to the length a result
  * page keeps, and the plain text of the llms.txt file.
+ * searchTitle: The brand goes first when a title is too long: the words people search for stay.
+ * clip: Whole sentences where they are long enough, otherwise whole words.
  */
 export const TITLE_MAX = 60;
 export const DESCRIPTION_MAX = 155;
 
-/* The brand goes first when a title is too long: the words people search for stay. */
 export function searchTitle(title: string, max = TITLE_MAX): string {
   if (title.length <= max) return title;
   const bare = title.replace(/\s*\|\s*Obwodnik$/, '');
   return bare.length <= max ? bare : clip(bare, max);
 }
 
-/* Whole sentences where they are long enough, otherwise whole words. */
 export function clip(text: string, max = DESCRIPTION_MAX): string {
   if (text.length <= max) return text;
   const head = text.slice(0, max + 1);

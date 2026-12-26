@@ -2,6 +2,8 @@
   The flat project: one window with five steps (plan, circuits, consumer unit,
   papers, trial) around the same data. It keeps history, saves on the device,
   opens links and files, and shows the rules beside the work.
+  PRINTED: A paper as a file carries its own colours, since the page's styles stay behind.
+  trace: Drawing the route of a circuit: every point on the way joins it.
 -->
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
@@ -127,7 +129,6 @@
   const paperSvg = $derived(
     paper === 'plan' ? planPaper(project, lang) : paper === 'line' ? singleLine(project, lang) : '',
   );
-  /* A paper as a file carries its own colours, since the page's styles stay behind. */
   const PRINTED =
     '.pp-room,.pp-box,.pp-gap{fill:#fff;stroke:#15191c;stroke-width:2.5}.pp-room{stroke-width:9}.pp-room.outside{stroke-width:3;stroke-dasharray:12 8}.window{fill:#a9c8dc}.pp-line,.pp-thin,.pp-bus,.p-line,.p-thick{fill:none;stroke:#15191c;stroke-width:2}.pp-mark .p-line{stroke-width:5.5}.pp-bus{stroke-width:6}.p-thick{stroke-width:7}.p-dot,.pp-board{fill:#15191c}.pp-tub{fill:#f5f6f5;stroke:#15191c}text{font-family:sans-serif;font-size:14px;text-anchor:middle}.pp-name{font-size:19px;font-weight:bold}.p-text{font-size:27px}.start{text-anchor:start}';
   const saveSvg = () =>
@@ -135,7 +136,6 @@
   const saveFile = () =>
     download(new Blob([JSON.stringify(project)], { type: 'application/json' }), 'obwodnik.json');
 
-  /* One entry of history for each finished change; a drag counts as one. */
   let base: Project | null = null;
   function change(next: Project, live = false) {
     if (next === project) return;
@@ -392,7 +392,6 @@
   }
   const ruleCount = Object.keys(RULES).length;
 
-  /* With a mouse a symbol can also be carried from the palette onto the plan. */
   let carried = $state.raw<{ type: PointType; x: number; y: number } | null>(null);
   function take(event: PointerEvent, type: PointType) {
     if (event.pointerType !== 'mouse' || event.button > 0) return;
@@ -411,7 +410,6 @@
     carried = null;
   }
 
-  /* Drawing the route of a circuit: every point on the way joins it. */
   function trace(id: string) {
     const item = project.points.find((x) => x.id === id)!;
     if (SPECS[item.type].wired && item.circuit !== line && line)
