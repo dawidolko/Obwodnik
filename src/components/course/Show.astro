@@ -1,0 +1,110 @@
+---
+/*
+ * What stands beside the words of a step: a photograph with its author, a
+ * drawing, a circuit that is switched on, or a part of the bench in 3D.
+ */
+import type { Show } from '../../lib/content/course';
+import { SHOTS } from '../../lib/content/photos';
+import { texts } from '../../lib/i18n';
+import { lessonById, solvedCircuit } from '../../lib/lessons';
+import { type Lang, link, partPath, photoUrl, posterUrl } from '../../lib/site';
+import Credit from '../Credit.astro';
+import Drawing from '../Drawing.astro';
+import Scene from '../Scene.astro';
+
+interface Props {
+  lang: Lang;
+  show: Show;
+  label: string;
+}
+const { lang, show, label } = Astro.props;
+const t = texts(lang);
+const photo = 'photo' in show ? SHOTS[show.photo] : undefined;
+---
+
+{photo && (
+  <figure class="photo">
+    <img
+      src={photoUrl(photo.id)}
+      alt={photo[lang]}
+      width={photo.width}
+      height={photo.height}
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      <Credit lang={lang} photo={photo} />
+    </figcaption>
+  </figure>
+)}
+{'figure' in show && (
+  <div class="plate">
+    <Drawing lang={lang} id={show.figure} caption="" />
+  </div>
+)}
+{'scene' in show && (
+  <div class="plate scene" tabindex="0" role="group" aria-label={label}>
+    <Scene circuit={solvedCircuit(lessonById(show.scene)!)} on={show.on} label={label} />
+  </div>
+)}
+{'part' in show && (
+  <a class="plate part" href={link(lang, partPath(show.part))}>
+    <img
+      src={posterUrl(show.part)}
+      alt=""
+      width="640"
+      height="640"
+      loading="lazy"
+      decoding="async"
+    />
+    <span>{t.parts[show.part].name}</span>
+  </a>
+)}
+
+<style>
+  figure {
+    margin: 0;
+  }
+  .photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--stage);
+  }
+  figcaption {
+    margin-top: 0.35rem;
+  }
+  .plate {
+    display: block;
+    padding: 1.1rem;
+    border: 1px solid var(--line);
+    background: var(--board);
+  }
+  .plate :global(figcaption:empty) {
+    display: none;
+  }
+  .scene {
+    overflow-x: auto;
+  }
+  .scene :global(svg) {
+    width: 100%;
+    max-height: 26rem;
+  }
+  .part {
+    color: var(--ink);
+    text-align: center;
+    background: var(--stage);
+    border: 0;
+  }
+  .part img {
+    display: block;
+    width: min(100%, 22rem);
+    height: auto;
+    margin-inline: auto;
+  }
+  .part span {
+    font-weight: 650;
+  }
+</style>

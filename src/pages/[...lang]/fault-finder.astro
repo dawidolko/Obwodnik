@@ -1,0 +1,185 @@
+---
+/*
+ * The fault advisor and, under it, every cause it knows as a plain list
+ * grouped by how urgent it is, for reading, printing and pages without scripts.
+ */
+import Advisor from '../../components/advisor/Advisor.svelte';
+import PageHead from '../../components/PageHead.astro';
+import Safety from '../../components/Safety.astro';
+import Layout from '../../layouts/Layout.astro';
+import { CAUSES, SYMPTOMS, wayOf } from '../../lib/content/advisor';
+import { side } from '../../lib/content/course';
+import { SHOTS } from '../../lib/content/photos';
+import { nameOf } from '../../lib/content/names';
+import { fill, texts } from '../../lib/i18n';
+import { langPaths, link, photoUrl } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages['fault-finder'];
+const n = side(lang);
+const causes = Object.fromEntries(
+  Object.entries(CAUSES).map(([id, cause]) => [
+    id,
+    {
+      ...cause,
+      ways: cause.links.map(wayOf).map((path) => ({
+        name: nameOf(lang, path),
+        href: link(lang, path),
+      })),
+    },
+  ]),
+);
+const symptoms = SYMPTOMS.map((item) => ({ ...item, src: photoUrl(SHOTS[item.photo].id, true) }));
+const photos = [...new Set(SYMPTOMS.map((item) => SHOTS[item.photo]))];
+---
+
+<Layout
+  lang={lang}
+  page="fault-finder"
+  title={page.title}
+  description={page.description}
+  crumbs={[{ name: page.name, page: 'fault-finder' }]}
+  schema={[
+    {
+      '@type': 'FAQPage',
+      inLanguage: lang,
+      mainEntity: Object.values(CAUSES).map((cause) => ({
+        '@type': 'Question',
+        name: cause.name[n],
+        acceptedAnswer: { '@type': 'Answer', text: `${cause.why[n]} ${cause.you[n]}` },
+      })),
+    },
+  ]}
+>
+  <PageHead title={page.h1} lead={t.advisor.lead} />
+  <div class="shell">
+    <p class="alarm">
+      <strong>{t.advisor.fire}</strong> {t.advisor.fireText}
+    </p>
+    <div class="tool">
+      <Advisor client:load causes={causes} lang={lang} symptoms={symptoms} t={t.advisor} />
+    </div>
+    <p class="names">
+      {t.home.mapPhotos}{' '}
+      {photos.map((photo, i) => (
+        <>
+          <a href={photo.page}>{photo.author}</a>, <a href={photo.licenceUrl}>{photo.licence}</a>
+          {i < photos.length - 1 ? '; ' : '.'}
+        </>
+      ))}
+    </p>
+    <h2 class="all">{fill(t.advisor.all, { n: Object.keys(CAUSES).length })}</h2>
+    {(['now', 'soon', 'calm'] as const).map((urgency) => (
+      <section class={urgency} aria-labelledby={urgency}>
+        <h3 id={urgency}>{t.advisor.urgency[urgency]}</h3>
+        <div>
+          {Object.values(causes)
+            .filter((cause) => cause.urgency === urgency)
+            .map((cause) => (
+              <details name="cause">
+                <summary>{cause.name[n]}</summary>
+                <p>{cause.why[n]}</p>
+                <p>
+                  <strong>{t.advisor.you}:</strong> {cause.you[n]}
+                </p>
+                <p>
+                  <strong>{t.advisor.pro}:</strong> {cause.pro[n]}
+                </p>
+                <p>
+                  {t.advisor.more}{' '}
+                  {cause.ways.map((way, i) => (
+                    <>
+                      <a href={way.href}>{way.name}</a>
+                      {i < cause.ways.length - 1 && ', '}
+                    </>
+                  ))}
+                </p>
+              </details>
+            ))}
+        </div>
+      </section>
+    ))}
+    <Safety lang={lang} short />
+  </div>
+</Layout>
+
+<style>
+  .alarm {
+    max-width: none;
+    margin-bottom: 1.6rem;
+    padding: 0.8rem 1.1rem;
+    background: var(--danger-tint);
+  }
+  .alarm strong {
+    color: var(--danger);
+  }
+  .tool {
+    min-height: 22rem;
+  }
+  .names {
+    max-width: none;
+    margin-top: 0.8rem;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+  .all {
+    margin-top: 3.4rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.15rem);
+    font-weight: 850;
+  }
+  section {
+    display: grid;
+    gap: 0.8rem 2.4rem;
+    margin-block: 1.4rem 2.2rem;
+    border-top: 2px solid var(--ink);
+    padding-top: 1rem;
+  }
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 750;
+    line-height: 1.3;
+  }
+  .now h3 {
+    color: var(--danger);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.1rem;
+    gap: 1rem;
+    font-size: 1.08rem;
+    font-weight: 650;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+  [open] > summary::after {
+    content: '\2212';
+  }
+  summary:hover {
+    color: var(--link);
+  }
+  details p {
+    max-width: 68ch;
+    margin-bottom: 0.7rem;
+  }
+  @media (min-width: 64rem) {
+    section {
+      grid-template-columns: 19rem minmax(0, 1fr);
+    }
+  }
+</style>

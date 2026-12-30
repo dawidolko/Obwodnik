@@ -3,7 +3,8 @@
  * a visitor has there: the flat on the home page, the menus, the language and
  * the theme, the flat project from the plan to a trial, the meter with its
  * report, an exam sheet wired to the end, a task made from a circuit, a guide
- * that opens its circuit, and the accessibility panel.
+ * that opens its circuit, the accessibility panel, a step of the course, the
+ * fault finder, and a round of questions with the progress in a file.
  *
  *   npm run build && npm run serve & npm run test:features
  * The meter: every row measured, judged, corrected and right in the end.
@@ -265,6 +266,74 @@ for (const viewport of SIZES) {
     await press(page.locator('.a11yp__toggle'));
     check(await page.locator('#a11yp-panel').isVisible(), `${at} accessibility: the panel opens`);
     await done(page, 'guide');
+  }
+
+  {
+    const page = await visit('/course/current/');
+    const first = page.locator('fieldset').first();
+    await first.scrollIntoViewIfNeeded();
+    await page.waitForSelector('astro-island:not([ssr]) fieldset');
+    for (const option of await first.getByRole('button').all()) {
+      await press(option);
+      if (await first.locator('.right').count()) break;
+    }
+    check((await first.locator('.right').count()) === 1, `${at} course: a question is answered`);
+    await page.goto(`${HOME}/course/`, { waitUntil: 'networkidle' });
+    check((await page.locator('i.on').count()) === 1, `${at} course: the step is remembered`);
+    check(
+      /^\s*Dalej/.test(await page.locator('[data-course] a').innerText()),
+      `${at} course: the button leads on`,
+    );
+    await done(page, 'course');
+  }
+
+  {
+    const page = await visit('/fault-finder/');
+    await press(page.getByRole('button', { name: 'Coś wyłącza w rozdzielnicy' }));
+    await press(page.getByRole('button', { name: 'Szeroki, z przyciskiem TEST' }));
+    await press(page.getByRole('button', { name: 'Trzyma, a opada przy jednym urządzeniu' }));
+    check(
+      await page.getByRole('heading', { name: 'Upływ w urządzeniu' }).isVisible(),
+      `${at} fault finder: a symptom leads to its cause`,
+    );
+    await press(page.locator('.path').getByRole('button', { name: /^Szeroki/ }));
+    check(
+      (await page.locator('.answers button').count()) === 3,
+      `${at} fault finder: an answer can be taken back`,
+    );
+    await done(page, 'fault finder');
+  }
+
+  {
+    const page = await visit('/questions/');
+    await press(page.getByRole('button', { name: /^Bezpieczna praca/ }));
+    for (let i = 0; i < 40 && (await page.locator('.answers').count()); i += 1) {
+      const last = i % 3;
+      await press(page.locator('.answers button').nth(last));
+      await press(page.locator('.round > .btn'));
+    }
+    check(await page.locator('.result').isVisible(), `${at} questions: a round comes to its end`);
+    const cards = await page.evaluate(() => localStorage.getItem('obwodnik:cards'));
+    await page.locator('#file').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+    const saved = page.waitForEvent('download');
+    await press(page.getByRole('button', { name: 'Zapisz postępy do pliku' }));
+    const file = await (await saved).path();
+    await page.evaluate(() => localStorage.clear());
+    await page.locator('#file input').setInputFiles({
+      name: 'postepy.json',
+      mimeType: 'application/json',
+      buffer: readFileSync(file),
+    });
+    await Promise.all([
+      page.waitForEvent('load'),
+      press(page.getByRole('button', { name: 'Zastąp' })),
+    ]);
+    check(
+      (await page.evaluate(() => localStorage.getItem('obwodnik:cards'))) === cards,
+      `${at} questions: progress comes back from a file`,
+    );
+    await done(page, 'questions');
   }
 }
 

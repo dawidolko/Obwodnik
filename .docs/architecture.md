@@ -31,6 +31,10 @@ A task has parts, an example solution and checks. A check runs the simulation th
 
 A visitor's own task (`own-task.ts`) travels after `#z=`: the finished circuit, the goal and hints. The link leaves the wires out of the start. An answer passes when every load behaves as in the author's circuit in each position of the switches, buttons and breakers.
 
+## The course, the fault finder and the question bank (`src/lib/content/`)
+
+`course/` holds four stages of modules. A step has a picture (`Show`: a photograph, a figure of the chapters, a circuit of a task or a part in 3D), a text of at most 330 characters and one question. `advisor.ts` is a tree: a symptom, questions, and the id of a cause; the unit test walks every way to its end. `questions.ts` joins the questions of the course and of the tasks to choose into one list by subject, and `src/lib/repeat.ts` counts when each comes back. `storage.ts` keeps the answers and writes or opens the whole memory of the site as one file. `names.ts` turns a path kept in data into the name of the page and stops the build at one that does not exist.
+
 ## The flat project (`src/lib/project/`)
 
 A project is plain data in centimetres (`types.ts`): rectangular rooms and points. `plan.ts` has the geometry, `circuits.ts` divides points into circuits and derives the devices of the consumer unit, `rules.ts` gives remarks, each with a reason and a source from `sources.ts`, `papers.ts` draws the plan, the single-line diagram, the board, the table and the list of materials, and `live.ts` puts the flat under voltage. `store.ts` keeps a project in the browser and in a link after `#p=` and drops the whole of it if any field is wrong. `FlatHero.svelte` on the home page runs `live.ts` on a small flat.

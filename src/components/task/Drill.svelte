@@ -3,7 +3,6 @@
   in order, or a circuit with a hidden fault and a meter. It explains every
   answer, counts mistakes and hints for the stars and ends with the reason and
   the way it looks on site.
-  mixed: Mixed the same way on the server and in the browser, so nothing jumps.
 -->
 <script lang="ts">
   import type { Drill, Option } from '../../lib/drills/types.ts';
@@ -11,6 +10,7 @@
   import type { Circuit } from '../../lib/sim/index.ts';
   import type { Lang } from '../../lib/site.ts';
   import { put } from '../../lib/describe.ts';
+  import { mixed } from '../../lib/mix.ts';
   import { writeStars } from '../../lib/storage.ts';
   import Meter from './Meter.svelte';
   import Stars from './Stars.svelte';
@@ -28,16 +28,6 @@
   let { drill, circuit, lang, t, meterTexts, links, next, all }: Props = $props();
   const say = (pair: readonly [string, string]) => pair[lang === 'pl' ? 0 : 1];
 
-  function mixed<T>(list: readonly T[], seed: string): T[] {
-    let n = [...seed].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) >>> 0, 7);
-    const out = [...list];
-    for (let i = out.length - 1; i > 0; i -= 1) {
-      n = (n * 1103515245 + 12345) >>> 0;
-      const j = (n >>> 8) % (i + 1);
-      [out[i], out[j]] = [out[j]!, out[i]!];
-    }
-    return out;
-  }
   // svelte-ignore state_referenced_locally
   const questions = (drill.choices ?? []).map((item, i) => ({
     ...item,

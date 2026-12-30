@@ -1,0 +1,133 @@
+---
+/*
+ * The question bank with its repeats, and below it the visitor's progress in
+ * a file, as the site has no accounts.
+ */
+import PageHead from '../../components/PageHead.astro';
+import Backup from '../../components/questions/Backup.svelte';
+import Bank from '../../components/questions/Bank.svelte';
+import Layout from '../../layouts/Layout.astro';
+import { side } from '../../lib/content/course';
+import { nameOf } from '../../lib/content/names';
+import { SHOTS } from '../../lib/content/photos';
+import { QUESTIONS, type Subject, SUBJECTS } from '../../lib/content/questions';
+import { fill, texts } from '../../lib/i18n';
+import { langPaths, link, photoUrl } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.questions;
+const n = side(lang);
+const PICTURES: Record<Subject, keyof typeof SHOTS> = {
+  basics: 'wago3',
+  points: 'switchMulti',
+  board: 'rcdEaton',
+  control: 'contactorDin',
+  safety: 'plugBurnt',
+  measure: 'multimeter',
+};
+const items = QUESTIONS.map(({ id, subject, path, scene, ask }) => {
+  const [place = '', mark] = path.split('#');
+  return {
+    id,
+    subject,
+    scene: scene?.[n],
+    ask: ask.ask[n],
+    options: ask.options.map(({ text, say }) => ({ text: text[n], say: say[n] })),
+    href: `${link(lang, place)}${mark ? `#${mark}` : ''}`,
+    from: nameOf(lang, place),
+  };
+});
+const subjects = SUBJECTS.map((id) => ({
+  id,
+  name: t.questions.subjects[id],
+  src: photoUrl(SHOTS[PICTURES[id]].id, true),
+}));
+const photos = SUBJECTS.map((id) => SHOTS[PICTURES[id]]);
+---
+
+<Layout
+  lang={lang}
+  page="questions"
+  title={page.title}
+  description={page.description}
+  crumbs={[
+    { name: t.pages.lessons.name, page: 'lessons' },
+    { name: page.name, page: 'questions' },
+  ]}
+>
+  <PageHead title={page.h1} lead={fill(t.questions.lead, { n: items.length })} />
+  <div class="shell">
+    <div class="bank">
+      <Bank client:load items={items} subjects={subjects} t={t.questions} />
+    </div>
+    <p class="names">
+      {t.home.mapPhotos}{' '}
+      {photos.map((photo, i) => (
+        <>
+          <a href={photo.page}>{photo.author}</a>, <a href={photo.licenceUrl}>{photo.licence}</a>
+          {i < photos.length - 1 ? '; ' : '.'}
+        </>
+      ))}
+    </p>
+    <section class="how">
+      <div>
+        <h2>{t.questions.howTitle}</h2>
+        <p>{t.questions.how}</p>
+        <ol>
+          {t.questions.gaps.map((gap) => (
+            <li>{gap}</li>
+          ))}
+        </ol>
+      </div>
+      <div id="file">
+        <h2>{t.backup.title}</h2>
+        <p>{t.backup.text}</p>
+        <Backup client:visible t={t.backup} />
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .bank {
+    min-height: 24rem;
+  }
+  .names {
+    max-width: none;
+    margin-top: 1.4rem;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+  .how {
+    display: grid;
+    gap: 2.4rem 4rem;
+    margin-top: 3.2rem;
+    padding-top: 1.6rem;
+    border-top: 2px solid var(--ink);
+  }
+  h2 {
+    margin-bottom: 0.7rem;
+    font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
+    font-weight: 850;
+  }
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 0.45rem 0.8rem;
+    background: var(--plate-low);
+    font-weight: 650;
+  }
+  @media (min-width: 60rem) {
+    .how {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

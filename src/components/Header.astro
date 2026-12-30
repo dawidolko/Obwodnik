@@ -8,6 +8,7 @@
  * every line, with the current page switched on. Under the row runs a thin
  * protective conductor, the only place for its yellow.
  */
+import { SHOTS } from '../lib/content/photos';
 import { fill, texts } from '../lib/i18n';
 import { PART_TYPES } from '../lib/sim/catalog';
 import {
@@ -32,15 +33,17 @@ interface Props {
 const { lang, page, target } = Astro.props;
 const t = texts(lang);
 const isIn = (list: readonly string[]) => list.includes(page);
-const place = page.startsWith('lessons')
-  ? 'lessons'
-  : page.startsWith('symbols')
-    ? 'symbols'
-    : isIn(GUIDES)
-      ? 'guides'
-      : isIn(ARTICLES)
-        ? 'knowledge'
-        : page;
+const place = page.startsWith('course')
+  ? 'course'
+  : page.startsWith('lessons')
+    ? 'lessons'
+    : page.startsWith('symbols')
+      ? 'symbols'
+      : isIn(GUIDES)
+        ? 'guides'
+        : isIn(ARTICLES)
+          ? 'knowledge'
+          : page;
 
 interface Item {
   id: string;
@@ -69,6 +72,7 @@ const groups = [
         fill(blurbs.lessons, { n: TASKS.length }),
       ),
       item('meter', photoUrl('multimeter', true)),
+      item('questions', photoUrl(SHOTS.wago3.id, true)),
       item('exam', posterUrl('contactor')),
     ],
   },
@@ -90,6 +94,7 @@ const groups = [
     id: 'tools',
     name: t.nav.tools,
     items: [
+      item('fault-finder', photoUrl(SHOTS.plugBurnt.id, true)),
       item('symbols', posterUrl('mcb')),
       item('calculators', posterUrl('resistor')),
       item('bench', posterUrl('lamp'), undefined, fill(blurbs.bench, { n: PART_TYPES.length })),
@@ -103,6 +108,7 @@ const sheet = [
     name: t.site.name,
     items: [
       { id: 'home', name: t.site.home, href: link(lang, 'home') },
+      { id: 'course', name: t.nav.course, href: link(lang, 'course') },
       { id: 'project', name: t.nav.project, href: link(lang, 'project') },
       { id: 'bench', name: t.nav.bench, href: link(lang, 'bench') },
     ],
@@ -123,15 +129,17 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
     </a>
     <nav aria-label={t.site.nav}>
       <ul class="entries">
-        <li>
-          <a
-            href={link(lang, 'project')}
-            class:list={['section', { on: place === 'project' }]}
-            aria-current={current('project')}
-          >
-            {t.nav.project}
-          </a>
-        </li>
+        {(['course', 'project'] as const).map((id) => (
+          <li>
+            <a
+              href={link(lang, id)}
+              class:list={['section', { on: place === id }]}
+              aria-current={current(id)}
+            >
+              {t.nav[id]}
+            </a>
+          </li>
+        ))}
         {groups.map((group) => (
           <li>
             <button

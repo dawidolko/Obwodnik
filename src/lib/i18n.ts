@@ -3,8 +3,8 @@
  * same keys; a unit test keeps it that way.
  * set: Titles and descriptions for search engines stay as they are written.
  */
-import en from '../../lang/en.json';
-import pl from '../../lang/pl.json';
+import en from '../../lang/en.json' with { type: 'json' };
+import pl from '../../lang/pl.json' with { type: 'json' };
 import type { Lang } from './site.ts';
 import { tieAll } from './tie.ts';
 

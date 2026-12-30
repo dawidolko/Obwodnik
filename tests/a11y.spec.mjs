@@ -72,6 +72,15 @@ async function walk(colorScheme, size, viewport) {
     await answer.getByText('nie', { exact: true }).click();
   await page.getByRole('button', { name: 'Oddaj pracę' }).click();
   await audit(page, `${colorScheme} ${size} exam, the score`);
+  await page.goto(`${HOME}/fault-finder/`, { waitUntil: 'networkidle' });
+  await page.locator('.wall button').nth(3).click();
+  await audit(page, `${colorScheme} ${size} fault finder, a question`);
+  await page.locator('.answers button').first().click();
+  await audit(page, `${colorScheme} ${size} fault finder, a cause`);
+  await page.goto(`${HOME}/questions/`, { waitUntil: 'networkidle' });
+  await page.locator('.today .btn').click();
+  await page.locator('.answers button').first().click();
+  await audit(page, `${colorScheme} ${size} questions, answered`);
   await page.context().close();
 }
 

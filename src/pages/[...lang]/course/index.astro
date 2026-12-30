@@ -1,0 +1,249 @@
+---
+/*
+ * The way into the course: four stages, each a run of modules with a
+ * photograph, and the visitor's progress on top.
+ */
+import PageHead from '../../../components/PageHead.astro';
+import Safety from '../../../components/Safety.astro';
+import Layout from '../../../layouts/Layout.astro';
+import {
+  modulePath,
+  MODULES,
+  side,
+  STAGES,
+  STEP_COUNT,
+  stepKey,
+} from '../../../lib/content/course';
+import { SHOTS } from '../../../lib/content/photos';
+import { fill, texts } from '../../../lib/i18n';
+import { at, langPaths, link, pathOf, photoUrl } from '../../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.course;
+const n = side(lang);
+const counts = { m: MODULES.length, n: STEP_COUNT };
+const order = MODULES.map((module) => ({
+  name: module.title[n],
+  href: link(lang, modulePath(module)),
+  steps: module.steps.map((step) => stepKey(module, step)),
+}));
+---
+
+<Layout
+  lang={lang}
+  page="course"
+  title={page.title}
+  description={page.description}
+  crumbs={[{ name: page.name, page: 'course' }]}
+  schema={[
+    {
+      '@type': 'Course',
+      name: page.h1,
+      description: page.description,
+      inLanguage: lang,
+      isAccessibleForFree: true,
+      provider: { '@type': 'Person', name: 'Dawid Olko', url: 'https://dawidolko.pl' },
+      hasPart: MODULES.map((module) => ({
+        '@type': 'LearningResource',
+        name: module.title[n],
+        url: new URL(at(pathOf(lang, modulePath(module))), Astro.site).href,
+      })),
+    },
+  ]}
+>
+  <PageHead title={page.h1} lead={fill(t.course.lead, counts)}>
+    <p class="go" data-course={JSON.stringify(order)} data-continue={t.course.continue}>
+      <a class="btn btn-main btn-large" href={order[0]!.href}>
+        {t.course.start}
+      </a>
+      <span class="soft" data-finished={t.course.finished}>
+        {t.course.local}
+      </span>
+    </p>
+  </PageHead>
+  <div class="shell stages">
+    {STAGES.map((stage) => (
+      <section aria-labelledby={stage}>
+        <div class="words">
+          <h2 id={stage}>{t.course.stages[stage]}</h2>
+          <p>{t.course.stageText[stage]}</p>
+        </div>
+        <ol start={MODULES.findIndex((module) => module.stage === stage) + 1}>
+          {MODULES.filter((module) => module.stage === stage).map((module) => (
+            <li>
+              <img
+                src={photoUrl(module.cover, true)}
+                alt=""
+                width={SHOTS[module.cover].width}
+                height={SHOTS[module.cover].height}
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3>
+                  <a href={link(lang, modulePath(module))}>
+                    {MODULES.indexOf(module) + 1}. {module.title[n]}
+                  </a>
+                </h3>
+                <p>{module.lead[n]}</p>
+                <p class="count" data-count={t.course.done}>
+                  {fill(t.course.steps, { n: module.steps.length })}
+                </p>
+                <span class="bar" aria-hidden="true">
+                  {module.steps.map((step) => (
+                    <i data-step={stepKey(module, step)} />
+                  ))}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <Safety lang={lang} short />
+  </div>
+</Layout>
+
+<script>
+  import { readSteps } from '../../../lib/storage';
+  const done = readSteps();
+  const go = document.querySelector<HTMLElement>('[data-course]');
+  if (go && done.size > 0) {
+    const order = JSON.parse(go.dataset.course!) as {
+      name: string;
+      href: string;
+      steps: string[];
+    }[];
+    const next = order.find((module) => module.steps.some((step) => !done.has(step)));
+    const way = go.querySelector('a')!;
+    if (next) {
+      way.textContent = go.dataset.continue!.replace('{name}', next.name);
+      way.href = next.href;
+    } else {
+      const note = go.querySelector<HTMLElement>('[data-finished]')!;
+      note.textContent = note.dataset.finished!;
+    }
+  }
+  document.querySelectorAll<HTMLElement>('[data-count]').forEach((count) => {
+    const cells = [...count.parentElement!.querySelectorAll<HTMLElement>('[data-step]')];
+    const right = cells.filter((cell) => done.has(cell.dataset.step!));
+    right.forEach((cell) => cell.classList.add('on'));
+    if (right.length > 0)
+      count.textContent = count.dataset
+        .count!.replace('{done}', String(right.length))
+        .replace('{all}', String(cells.length));
+  });
+</script>
+
+<style>
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.2rem;
+    margin-top: 1.4rem;
+  }
+  .stages,
+  section {
+    display: grid;
+    gap: 1.4rem;
+  }
+  .stages {
+    gap: 3.6rem;
+  }
+  section h2 {
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.15rem);
+    font-weight: 850;
+    line-height: 1.02;
+  }
+  .words p {
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+  }
+  ol {
+    display: grid;
+    gap: 0 2rem;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--ink);
+  }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1.1rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: 6.5rem;
+    max-height: 9.5rem;
+    object-fit: cover;
+    background: var(--stage);
+  }
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 750;
+  }
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  li:is(:hover, :focus-within) h3 a {
+    color: var(--link);
+    text-decoration: underline;
+  }
+  li p {
+    margin-top: 0.3rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .count {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .bar {
+    display: flex;
+    gap: 3px;
+    max-width: 18rem;
+    margin-top: 0.5rem;
+  }
+  i {
+    flex: 1;
+    height: 0.45rem;
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  i.on {
+    background: var(--main);
+    box-shadow: none;
+  }
+  @media (min-width: 64rem) {
+    section {
+      grid-template-columns: 19rem minmax(0, 1fr);
+      gap: 2.4rem;
+    }
+    .words {
+      position: sticky;
+      top: 6.5rem;
+      align-self: start;
+    }
+    li {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: 1.6rem;
+    }
+    li p {
+      max-width: 60ch;
+    }
+  }
+</style>

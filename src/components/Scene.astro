@@ -1,7 +1,7 @@
 ---
 /*
  * A circuit drawn at build time, for pages where nothing has to be moved.
- * `on` lists the parts to switch on before drawing.
+ * `on` lists the parts to switch on, or the buttons to hold, before drawing.
  */
 import { act, type Circuit, simulate } from '../lib/sim';
 import { sceneMarkup, type View } from '../lib/draw/scene';
@@ -14,7 +14,14 @@ interface Props {
 }
 const { circuit, label, view = 'picture', on = [] } = Astro.props;
 let result = simulate(circuit);
-for (const part of on) result = act(circuit, result.state, { kind: 'toggle', part });
+for (const part of on) {
+  const held = ['button', 'push'].includes(circuit.parts.find(({ id }) => id === part)!.type);
+  result = act(
+    circuit,
+    result.state,
+    held ? { kind: 'press', part, down: true } : { kind: 'toggle', part },
+  );
+}
 const { box, inner } = sceneMarkup(circuit, result, { view, margin: 20 });
 ---
 

@@ -35,16 +35,26 @@
       "symbols": "Models, symbols and photographs of parts",
       "calculators": "Cable size, drop, power and cost",
       "project": "A plan, circuits and a consumer unit in 3D",
-      "bench": "A free board and {n} parts"
+      "bench": "A free board and {n} parts",
+      "course": "{n} short steps from zero",
+      "fault-finder": "From the symptom to the cause",
+      "questions": "Repeats spread over time"
     },
     "chapters": "Chapters",
-    "openBench": "Open the bench"
+    "openBench": "Open the bench",
+    "course": "Course"
   },
   "pages": {
     "home": {
       "name": "Start",
       "title": "Home wiring: diagrams and a simulator | Obwodnik",
       "description": "Wiring diagrams for a socket, an RCD and a two-way switch, the consumer unit step by step, and a simulator where you wire a circuit of your own. Free."
+    },
+    "course": {
+      "name": "Course",
+      "title": "Home electrics from zero, a free course | Obwodnik",
+      "h1": "The course, from zero, step by step",
+      "description": "A free course in home electrics made of short steps. Each has a photograph, a drawing or a working circuit and one question. No account needed."
     },
     "project": {
       "name": "Flat project",
@@ -216,6 +226,18 @@
       "title": "Cable size calculator and capacity table | Obwodnik",
       "description": "A cable size calculator: give the power, the length and the way of laying to get the size and the breaker. With a capacity table and a worked example.",
       "h1": "Cable size calculator"
+    },
+    "fault-finder": {
+      "name": "Fault finder",
+      "title": "Not working? Electrical fault finder | Obwodnik",
+      "h1": "What is wrong with the power?",
+      "description": "A breaker trips, a light flickers, a case tingles? Choose the symptom, answer two questions and see the likely cause, what to do and when to call for help."
+    },
+    "questions": {
+      "name": "Questions",
+      "title": "Electrical questions with answers and repeats | Obwodnik",
+      "h1": "Questions that come back on the right day",
+      "description": "Questions about home wiring with every answer explained. Hard ones come back at once, easy ones after some days. Free, no account."
     }
   },
   "footer": {
@@ -918,7 +940,8 @@
     "mapText": "Every part runs in the browser, with no account and no fee.",
     "mapPhotos": "Photographs in this part:",
     "flatTitle": "Design the wiring, then switch it on",
-    "flatText": "Place sockets and lamps on a plan, divide them into circuits and see the finished consumer unit."
+    "flatText": "Place sockets and lamps on a plan, divide them into circuits and see the finished consumer unit.",
+    "toCourse": "Start the course from zero"
   },
   "knowledge": {
     "intro": "Thirteen chapters, from voltage to measurements and faults. Each has drawings, symbols and sources.",
@@ -1535,5 +1558,106 @@
     "loaded": "A task from a link is open. Wire the parts.",
     "badLink": "This link cannot be opened as a task.",
     "leave": "Finish and go back to your bench"
+  },
+  "course": {
+    "lead": "{m} modules and {n} short steps. Each has one picture, a few sentences and a question you answer right away.",
+    "stages": {
+      "ground": "The basics",
+      "home": "The flat",
+      "board": "Board and protection",
+      "work": "The electrician’s work"
+    },
+    "stageText": {
+      "ground": "What flows in the wires and where it comes from.",
+      "home": "Light, sockets and the rooms with rules of their own.",
+      "board": "The devices that save lives and their order on the rail.",
+      "work": "Safety, measurements and finding faults."
+    },
+    "steps": "{n} steps",
+    "done": "{done} of {all}",
+    "start": "Start at the beginning",
+    "continue": "Go on: {name}",
+    "finished": "Course finished",
+    "local": "Your progress stays in this browser only.",
+    "rail": "Steps of the module",
+    "step": "Step {n}",
+    "watch": "Watch out",
+    "ask": "Check yourself",
+    "right": "Right",
+    "wrong": "Not yet",
+    "tasks": "Now wire it on the screen",
+    "tasksText": "The simulation checks every wire and says what to change.",
+    "tools": "At hand in this module",
+    "read": "More detail",
+    "next": "Next module",
+    "all": "All modules",
+    "answered": "answer saved",
+    "moduleTitle": "{name} | home electrics course | Obwodnik",
+    "about": "A free module of {n} steps with pictures and questions."
+  },
+  "advisor": {
+    "lead": "Choose a symptom and answer two or three questions. You learn what it may be, what you can do without opening anything and what an electrician will do.",
+    "fire": "Fire, smoke or an electric shock?",
+    "fireText": "Open the main switch if that is safe and call 112.",
+    "start": "Where do we start?",
+    "path": "Your answers. Press one to go back",
+    "likely": "The most likely cause",
+    "you": "What you can do",
+    "pro": "What an electrician will do",
+    "urgency": {
+      "now": "Switch it off now and call an electrician",
+      "soon": "Do not use it until someone has checked it",
+      "calm": "No hurry"
+    },
+    "more": "Read on:",
+    "again": "Another symptom",
+    "all": "All causes, {n} in one place"
+  },
+  "questions": {
+    "lead": "{n} questions from the course and the tasks. A good answer comes back after some days, a bad one today.",
+    "subjects": {
+      "basics": "Current and cables",
+      "points": "Lights, sockets, rooms",
+      "board": "Consumer unit and protection",
+      "control": "Control and motors",
+      "safety": "Safe work",
+      "measure": "Measurements and faults"
+    },
+    "due": "To repeat today: {n}",
+    "dueShort": "{n} today",
+    "nothingDue": "Nothing to repeat today",
+    "state": "You know {known} of {all} well. Not seen yet: {fresh}.",
+    "start": "Start, 10 questions",
+    "subject": "{known} of {all}",
+    "of": "Question {n} of {all}",
+    "progress": "Progress of the round",
+    "leave": "Stop",
+    "right": "Right",
+    "wrong": "Not this time",
+    "from": "This question comes from:",
+    "next": "Next question",
+    "finish": "Show the result",
+    "result": "of {all} at the first try",
+    "again": "These come back today:",
+    "clean": "No mistakes. These questions come back only after some days.",
+    "more": "Another round",
+    "back": "All subjects",
+    "howTitle": "How questions come back",
+    "how": "Every good answer in a row moves a question further away. After three it counts as known. A mistake takes it back to the start.",
+    "gaps": ["1 day", "3 days", "7 days", "21 days", "60 days"],
+    "good": "The right answer:"
+  },
+  "backup": {
+    "title": "Your progress in a file",
+    "text": "The site has no accounts. Only this browser remembers the course, tasks, questions and circuits. Save them to a file to move to another computer or to keep a copy.",
+    "save": "Save progress to a file",
+    "open": "Open a file",
+    "saved": "The file is saved.",
+    "foreign": "This is not a progress file from this site.",
+    "failed": "It could not be opened. The progress in this browser is unchanged.",
+    "inside": "File of {day}: course steps {steps}, tasks {tasks}, questions {cards}, saved circuits {saved}.",
+    "replaces": "It will replace what this browser remembers.",
+    "replace": "Replace",
+    "keep": "Leave it as it is"
   }
 }

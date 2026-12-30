@@ -1,8 +1,8 @@
 /*
  * The words of the tasks, joined with their data for one language.
  */
-import en from '../../lang/lessons.en.json';
-import pl from '../../lang/lessons.pl.json';
+import en from '../../lang/lessons.en.json' with { type: 'json' };
+import pl from '../../lang/lessons.pl.json' with { type: 'json' };
 import { type Lesson, LESSONS } from './lessons.ts';
 import type { Lang } from './site.ts';
 import { tieAll } from './tie.ts';

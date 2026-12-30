@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+Learning from zero, in short steps.
+
+- A course of 12 modules and 71 steps: current, the supply, cables, light, sockets, rooms, protection, the consumer unit, control, safe work, measurements and finding faults. A step is one picture, a few sentences and one question, and every answer is explained. The picture is a photograph, a drawing, a working circuit or a device to turn. The browser remembers where you stopped.
+- A fault finder. Choose a symptom, answer two or three questions and see the likely cause, how urgent it is, what a resident may do and what an electrician will do. All 25 causes also stand in one list.
+- A question bank with repeats. 112 questions by subject; a bad answer comes back in the same round, a good one after 1, 3, 7, 21 and 60 days.
+- Progress in a file: the course, tasks, questions and circuits can be saved and opened in another browser. The site still has no accounts.
+- The home page opens with the way to the course, and its wall of photographs leads to the new parts.
+
 Arranging the bench. Saved boards and links made earlier open exactly as they were.
 
 - A part can be turned by 90 degrees and mirrored, with a button or the R and M keys. Its wires stay on their terminals, the marks of the terminals go along and no text ends up mirrored or upside down. A rail takes the devices on it along, and a standing rail catches devices that stand.

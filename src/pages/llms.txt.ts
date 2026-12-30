@@ -3,6 +3,7 @@
  * subject lives, in Polish and English.
  */
 import type { APIRoute } from 'astro';
+import { modulePath, MODULES, side } from '../lib/content/course';
 import { texts } from '../lib/i18n';
 import { taskPath, TASKS } from '../lib/tasks';
 import { llmsText } from '../lib/seo';
@@ -21,6 +22,14 @@ export const GET: APIRoute = ({ site }) => {
           name: id === 'home' ? t.site.home : t.pages[id].name,
           url: url(id),
           note: t.pages[id].description,
+        })),
+      },
+      {
+        heading: `${t.pages.course.name} (${mark})`,
+        links: MODULES.map((module) => ({
+          name: module.title[side(lang)],
+          url: url(modulePath(module)),
+          note: module.lead[side(lang)],
         })),
       },
       {

@@ -4,6 +4,7 @@
  * tile and carries a white label like the marking strip of a device. The
  * authors of the pictures are named under the wall.
  */
+import { STEP_COUNT } from '../lib/content/course';
 import { SHOTS } from '../lib/content/photos';
 import { fill, texts } from '../lib/i18n';
 import { PART_TYPES } from '../lib/sim/catalog';
@@ -17,15 +18,22 @@ const { lang } = Astro.props;
 const t = texts(lang);
 const tiles = [
   { id: 'lessons', photo: SHOTS.wago3, name: t.nav.lessons },
+  { id: 'course', photo: SHOTS.cableColours, name: t.nav.course },
   { id: 'project', photo: SHOTS.switchSocket, name: t.nav.project },
   { id: 'meter', photo: SHOTS.continuity, name: t.pages.meter.name },
+  { id: 'questions', photo: SHOTS.switchMulti, name: t.pages.questions.name },
+  { id: 'fault-finder', photo: SHOTS.plugBurnt, name: t.pages['fault-finder'].name },
   { id: 'exam', photo: SHOTS.motor, name: t.pages.exam.name },
   { id: 'knowledge', photo: SHOTS.fuseLinks, name: t.nav.knowledge },
   { id: 'symbols', photo: SHOTS.rcdEaton, name: t.nav.symbols },
   { id: 'calculators', photo: SHOTS.ferrules, name: t.nav.calculators },
   { id: 'bench', photo: SHOTS.mcb3, name: t.nav.bench },
 ] as const;
-const counts: Record<string, number> = { lessons: TASKS.length, bench: PART_TYPES.length };
+const counts: Record<string, number> = {
+  lessons: TASKS.length,
+  bench: PART_TYPES.length,
+  course: STEP_COUNT,
+};
 ---
 
 <ul class="wall">
@@ -71,6 +79,7 @@ const counts: Record<string, number> = { lessons: TASKS.length, bench: PART_TYPE
     background: var(--tint);
     overflow: hidden;
   }
+  .course,
   .project,
   .lessons {
     grid-column: span 2;

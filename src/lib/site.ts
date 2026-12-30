@@ -11,7 +11,17 @@ export const LANGS: Lang[] = ['pl', 'en'];
 export const REPO = 'https://github.com/dawidolko/Obwodnik';
 export const AUTHOR = 'https://dawidolko.pl';
 
-export const NAV = ['project', 'bench', 'lessons', 'knowledge', 'symbols', 'calculators'] as const;
+export const NAV = [
+  'course',
+  'project',
+  'bench',
+  'lessons',
+  'knowledge',
+  'symbols',
+  'calculators',
+] as const;
+
+export const HELP = ['fault-finder', 'questions'] as const;
 
 export const TOOLS = ['meter', 'exam'] as const;
 
@@ -46,9 +56,22 @@ export type ArticleId = (typeof ARTICLES)[number];
 export const EXTRA = ['glossary', 'about', 'sources', 'support', 'accessibility'] as const;
 
 export type PageId =
-  'home' | (typeof NAV)[number] | GuideTextId | ArticleId | (typeof EXTRA)[number];
+  | 'home'
+  | (typeof NAV)[number]
+  | (typeof HELP)[number]
+  | GuideTextId
+  | ArticleId
+  | (typeof EXTRA)[number];
 
-export const PAGES: PageId[] = ['home', ...NAV, ...TOOLS, ...GUIDES, ...ARTICLES, ...EXTRA];
+export const PAGES: PageId[] = [
+  'home',
+  ...NAV,
+  ...HELP,
+  ...TOOLS,
+  ...GUIDES,
+  ...ARTICLES,
+  ...EXTRA,
+];
 
 export const partPath = (type: string): string =>
   `symbols/${type.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;

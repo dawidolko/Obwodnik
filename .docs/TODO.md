@@ -22,6 +22,12 @@
 
 ## Content
 
+- [x] A course in short steps, a fault finder and a question bank with repeats. Done 2026-12-30.
+- [ ] A read of the course and the fault finder by an electrician.
+- [ ] Safety page: five steps, signs, first aid, fire.
+- [ ] A shelf of official documents and data sheets with what to look for in each.
+- [ ] Sheets to print and a search over the whole site.
+- [ ] Modules: motors, solar panels and car charging, the trade.
 - [ ] Limits for touch currents, once a source that can be named is found. Left out for now.
 - [ ] Replace the guessed phrases in `docs/seo.md` once Search Console has data.
 

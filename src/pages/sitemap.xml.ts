@@ -3,6 +3,7 @@
  * BUILT: The day of this build: every page is written anew with it.
  */
 import type { APIRoute } from 'astro';
+import { modulePath, MODULES } from '../lib/content/course';
 import { CHECKED } from '../lib/content/sources';
 import { taskPath, TASKS } from '../lib/tasks';
 import { PART_TYPES } from '../lib/sim';
@@ -12,7 +13,12 @@ const BUILT = new Date().toISOString().slice(0, 10);
 
 export const GET: APIRoute = ({ site }) => {
   const url = (lang: Lang, page: string) => new URL(at(pathOf(lang, page)), site).href;
-  const pages = [...PAGES, ...TASKS.map(taskPath), ...PART_TYPES.map(partPath)];
+  const pages = [
+    ...PAGES,
+    ...MODULES.map(modulePath),
+    ...TASKS.map(taskPath),
+    ...PART_TYPES.map(partPath),
+  ];
   const rows = pages.flatMap((page) =>
     LANGS.map(
       (lang) =>

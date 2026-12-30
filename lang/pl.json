@@ -35,16 +35,26 @@
       "symbols": "Modele, symbole i zdjęcia części",
       "calculators": "Przekrój, spadek, moc i koszt",
       "project": "Plan, obwody i rozdzielnica w 3D",
-      "bench": "Wolna plansza i {n} części"
+      "bench": "Wolna plansza i {n} części",
+      "course": "{n} krótkich kroków od zera",
+      "fault-finder": "Od objawu do przyczyny",
+      "questions": "Powtórki rozłożone w czasie"
     },
     "chapters": "Rozdziały",
-    "openBench": "Otwórz stół"
+    "openBench": "Otwórz stół",
+    "course": "Kurs"
   },
   "pages": {
     "home": {
       "name": "Start",
       "title": "Instalacje elektryczne: schematy i symulator | Obwodnik",
       "description": "Schemat podłączenia gniazdka, różnicówki i włącznika schodowego, rozdzielnica krok po kroku i symulator, w którym połączysz własny obwód. Za darmo."
+    },
+    "course": {
+      "name": "Kurs",
+      "title": "Kurs elektryki od zera, za darmo | Obwodnik",
+      "h1": "Kurs od zera, krok po kroku",
+      "description": "Darmowy kurs elektryki domowej w krótkich krokach. W każdym zdjęcie, rysunek lub działający układ i jedno pytanie z wyjaśnieniem. Bez konta."
     },
     "project": {
       "name": "Projekt mieszkania",
@@ -216,6 +226,18 @@
       "title": "Przekrój przewodu: kalkulator i tabela | Obwodnik",
       "description": "Kalkulator przekroju przewodu: podaj moc, długość i sposób ułożenia, a dostaniesz przekrój i wyłącznik. Tabela obciążalności i przykład z rachunkiem.",
       "h1": "Przekrój przewodu: kalkulator"
+    },
+    "fault-finder": {
+      "name": "Doradca usterek",
+      "title": "Nie działa? Doradca usterek elektrycznych | Obwodnik",
+      "h1": "Co się dzieje z prądem?",
+      "description": "Wyłącza bezpiecznik, miga światło, mrowi obudowa? Wybierz objaw, odpowiedz na dwa pytania i sprawdź, co to może być, co zrobić i kiedy wezwać elektryka."
+    },
+    "questions": {
+      "name": "Pytania",
+      "title": "Pytania z elektryki z wyjaśnieniami i powtórkami | Obwodnik",
+      "h1": "Pytania, które wracają we właściwym dniu",
+      "description": "Pytania z instalacji elektrycznych z wyjaśnieniem każdej odpowiedzi. Trudne wracają od razu, łatwe po kilku dniach. Za darmo, bez konta."
     }
   },
   "footer": {
@@ -918,7 +940,8 @@
     "mapText": "Każdy dział działa w przeglądarce, bez konta i bez opłat.",
     "mapPhotos": "Zdjęcia w tej części:",
     "flatTitle": "Zaprojektuj instalację i włącz prąd",
-    "flatText": "Rozstaw gniazda i lampy na planie, podziel je na obwody i zobacz gotową rozdzielnicę."
+    "flatText": "Rozstaw gniazda i lampy na planie, podziel je na obwody i zobacz gotową rozdzielnicę.",
+    "toCourse": "Zacznij kurs od zera"
   },
   "knowledge": {
     "intro": "Trzynaście rozdziałów, od napięcia po pomiary i usterki. Każdy ma rysunki, symbole i źródła.",
@@ -1535,5 +1558,106 @@
     "loaded": "Otwarto zadanie z linku. Połącz części.",
     "badLink": "Tego linku nie da się otworzyć jako zadania.",
     "leave": "Zakończ i wróć na swój stół"
+  },
+  "course": {
+    "lead": "{m} modułów i {n} krótkich kroków. W każdym jest jeden obraz, kilka zdań i pytanie, na które odpowiadasz od razu.",
+    "stages": {
+      "ground": "Podstawy",
+      "home": "Mieszkanie",
+      "board": "Rozdzielnica i ochrona",
+      "work": "Praca elektryka"
+    },
+    "stageText": {
+      "ground": "Co płynie w przewodach i skąd się bierze.",
+      "home": "Światło, gniazda i pokoje, które mają własne reguły.",
+      "board": "Aparaty, które ratują życie, i ich kolejność na szynie.",
+      "work": "Bezpieczeństwo, pomiary i szukanie usterek."
+    },
+    "steps": "{n} kroków",
+    "done": "{done} z {all}",
+    "start": "Zacznij od początku",
+    "continue": "Dalej: {name}",
+    "finished": "Kurs ukończony",
+    "local": "Postęp zapisuje się tylko w tej przeglądarce.",
+    "rail": "Kroki modułu",
+    "step": "Krok {n}",
+    "watch": "Uważaj",
+    "ask": "Sprawdź się",
+    "right": "Dobrze",
+    "wrong": "Jeszcze nie",
+    "tasks": "Teraz połącz to na ekranie",
+    "tasksText": "Symulacja sprawdzi każdy przewód i powie, co poprawić.",
+    "tools": "Pod ręką w tym module",
+    "read": "Chcesz więcej szczegółów",
+    "next": "Następny moduł",
+    "all": "Wszystkie moduły",
+    "answered": "odpowiedź zapisana",
+    "moduleTitle": "{name} | kurs elektryki | Obwodnik",
+    "about": "Darmowy moduł: {n} kroków z obrazem i pytaniem."
+  },
+  "advisor": {
+    "lead": "Wybierz objaw i odpowiedz na dwa, trzy pytania. Dowiesz się, co to może być, co możesz zrobić bez otwierania czegokolwiek i czym zajmie się elektryk.",
+    "fire": "Pali się, dymi albo ktoś został porażony?",
+    "fireText": "Wyłącz prąd rozłącznikiem głównym, jeśli to bezpieczne, i dzwoń na 112.",
+    "start": "Od czego zaczynamy?",
+    "path": "Twoje odpowiedzi. Naciśnij, żeby wrócić",
+    "likely": "Najbardziej prawdopodobna przyczyna",
+    "you": "Co możesz zrobić",
+    "pro": "Co zrobi elektryk",
+    "urgency": {
+      "now": "Wyłącz teraz i wezwij elektryka",
+      "soon": "Nie używaj, dopóki ktoś tego nie sprawdzi",
+      "calm": "Bez pośpiechu"
+    },
+    "more": "Czytaj dalej:",
+    "again": "Inny objaw",
+    "all": "Wszystkie przyczyny, {n} w jednym miejscu"
+  },
+  "questions": {
+    "lead": "{n} pytań z kursu i zadań. Dobrą odpowiedź przypomnimy za kilka dni, złą jeszcze dziś.",
+    "subjects": {
+      "basics": "Prąd i przewody",
+      "points": "Światło, gniazda, pokoje",
+      "board": "Rozdzielnica i ochrona",
+      "control": "Sterowanie i silniki",
+      "safety": "Bezpieczna praca",
+      "measure": "Pomiary i usterki"
+    },
+    "due": "Do powtórki dziś: {n}",
+    "dueShort": "dziś {n}",
+    "nothingDue": "Na dziś nie ma powtórek",
+    "state": "Znasz dobrze {known} z {all}. Jeszcze nie widzianych: {fresh}.",
+    "start": "Zacznij, 10 pytań",
+    "subject": "{known} z {all}",
+    "of": "Pytanie {n} z {all}",
+    "progress": "Postęp rundy",
+    "leave": "Zakończ",
+    "right": "Dobrze",
+    "wrong": "Nie tym razem",
+    "from": "Skąd to pytanie:",
+    "next": "Następne pytanie",
+    "finish": "Pokaż wynik",
+    "result": "z {all} za pierwszym razem",
+    "again": "Te pytania wrócą jeszcze dziś:",
+    "clean": "Bez błędu. Te pytania wrócą dopiero za kilka dni.",
+    "more": "Kolejna runda",
+    "back": "Wszystkie działy",
+    "howTitle": "Jak wracają pytania",
+    "how": "Każda kolejna dobra odpowiedź odsuwa pytanie dalej. Po trzech z rzędu liczymy je jako znane. Błąd cofa je na początek.",
+    "gaps": ["1 dzień", "3 dni", "7 dni", "21 dni", "60 dni"],
+    "good": "Dobra odpowiedź:"
+  },
+  "backup": {
+    "title": "Twoje postępy w pliku",
+    "text": "Strona nie ma kont. Kurs, zadania, pytania i obwody pamięta tylko ta przeglądarka. Zapisz je do pliku, żeby przenieść na inny komputer albo mieć kopię.",
+    "save": "Zapisz postępy do pliku",
+    "open": "Wczytaj z pliku",
+    "saved": "Plik zapisany.",
+    "foreign": "To nie jest plik z postępami z tej strony.",
+    "failed": "Nie udało się wczytać. Postępy w tej przeglądarce zostały bez zmian.",
+    "inside": "Plik z dnia {day}: kroki kursu {steps}, zadania {tasks}, pytania {cards}, zapisane obwody {saved}.",
+    "replaces": "Zastąpi to, co pamięta ta przeglądarka.",
+    "replace": "Zastąp",
+    "keep": "Zostaw, jak jest"
   }
 }
