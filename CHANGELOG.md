@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The pictures under shared links show every page in its present, calmer look.
+
 ## 3.1.0 (2026-12-30)
 
 A calmer look, read like a textbook.
