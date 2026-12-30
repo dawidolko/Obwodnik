@@ -2,6 +2,7 @@
   The phone's bar at the thumb: history, delete and the view of the board,
   stuck to the bottom of the screen while the bench is on it.
   show: The dock can be used from far down the parts list, so it brings the board back first.
+  scroll-padding: Whatever takes the focus is scrolled clear of the bar, never half under it.
 -->
 <script lang="ts">
   import type { BenchTexts } from '../../lib/describe.ts';
@@ -72,6 +73,11 @@
 </div>
 
 <style>
+  @media (max-width: 63.99rem) {
+    :global(html:has(.dock)) {
+      scroll-padding-bottom: 5.5rem;
+    }
+  }
   .dock {
     position: sticky;
     z-index: 20;

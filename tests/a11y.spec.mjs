@@ -6,6 +6,8 @@
  * pages. Passing is a floor, not a certificate.
  *
  *   npm run build && npm run serve & npm run test:a11y
+ * clear: The bar at the thumb covers whatever lies under it, so the row is reached
+ * by focus first, which has to bring it out whole.
  * reducedMotion: Without fades, so no colour is measured half way.
  * The four combinations share nothing, so they run side by side.
  */
@@ -46,6 +48,13 @@ async function walk(colorScheme, size, viewport) {
   await page.locator('#bench-panel .line').first().click();
   await audit(page, `${colorScheme} ${size} bench with a wire selected, list`);
   await page.locator('.chosen').getByRole('button', { name: 'Dodaj zagięcie' }).click();
+  await page.locator('#bench-panel li.chosen .cut').focus();
+  const clear = await page.evaluate(() => {
+    const { top, bottom } = document.activeElement.getBoundingClientRect();
+    const bar = document.querySelector('.dock').getBoundingClientRect();
+    return top >= 0 && bottom <= (bar.height > 0 ? bar.top : window.innerHeight);
+  });
+  check(clear, `${colorScheme} ${size} a focused button of the list is clear of the bar`);
   await audit(page, `${colorScheme} ${size} bench with a corner on a wire`);
   await page.locator('.bench .board').focus();
   await page.keyboard.press('Control+a');

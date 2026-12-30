@@ -9,6 +9,7 @@ Motors in star and delta, and wires with a length.
 - Three new tasks, 72 in all: join two motors with different plates to one network, build a star-delta starter from three contactors whose interlock is put to the test, and choose the size of a 40 m cable to a garage.
 - The modules about motors and wires lead to these tasks.
 - The pictures under shared links show every page in its present, calmer look.
+- On a phone, a button reached from the keyboard is never left half under the bar at the bottom of the bench.
 
 ## 3.1.0 (2026-12-30)
 
