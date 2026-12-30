@@ -52,7 +52,9 @@
     "bothFull": "Both motors run at full power and neither burned out",
     "startsStar": "S1 starts the motor in star, at one third of the power",
     "runsDelta": "S2 changes the motor to delta and full power",
-    "neverBoth": "K2 and K3 are never closed together, even if S2 fails"
+    "neverBoth": "K2 and K3 are never closed together, even if S2 fails",
+    "stillLong": "The cable to the heater is 40 m long",
+    "smallDrop": "The voltage drop is at most 3%"
   },
   "lessons": {
     "led": {
@@ -486,6 +488,18 @@
       ],
       "why": "In star a winding gets 230 V in place of 400 V, so the current from the network and the torque fall to one third. If K2 and K3 closed together they would short the three lines. Contacts 21-22 do not let that happen.",
       "real": "A timer does the change, with a short pause between star and delta, and the contactors have a mechanical interlock as well. The motor needs motor protection. A machine that starts under a heavy load may not start in star."
+    },
+    "longRun": {
+      "title": "A long cable to the garage",
+      "goal": "The garage is 40 m from the consumer unit. Choose a size that keeps the voltage drop within 3%.",
+      "intro": "Everything works already, but 1.5 mm² wires are too thin for this distance. Select a wire and change its size in the bar above the bench. The length is among the settings of the wire.",
+      "hints": [
+        "Select the wire from the breaker to the heater and change its size. Do the same with N and PE.",
+        "The current goes there and back, so L and N count together: 80 m of copper.",
+        "The next size, 2.5 mm², is enough."
+      ],
+      "why": "A wire has resistance, and the longer and thinner it is, the more. Over 40 m at 2000 W a 1.5 mm² wire carries the current but takes more than 3% of the voltage. Here the drop decides the size, not the heating.",
+      "real": "A cable to a garage runs in the ground, so it has to be an underground one, for instance YKY. A long route also weakens the short-circuit current, so an electrician measures the loop impedance at its end."
     }
   }
 }

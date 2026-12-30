@@ -76,7 +76,7 @@
     "lessons": {
       "name": "Tasks",
       "title": "Electrical tasks: diagrams, faults, measurements | Obwodnik",
-      "description": "71 tasks on electrical installations: wiring, choosing protection, finding faults with a meter, measurements and the exam. With hints.",
+      "description": "72 tasks on electrical installations: wiring, choosing protection, finding faults with a meter, measurements and the exam. With hints.",
       "h1": "Tasks on electrical installations"
     },
     "knowledge": {
@@ -524,6 +524,7 @@
     "schematic": "Diagram",
     "wireColour": "Wire colour",
     "wireSize": "Size",
+    "wireLength": "Length",
     "tabs": "Circuit panel",
     "tabPalette": "Parts",
     "tabCheck": "What happens",
@@ -892,6 +893,11 @@
       "title": "The cable after {parts} is too thin",
       "why": "A {mm2} mm² cable in conduit on a wall carries about {capacity} A for long, and {rating} lets more through. The insulation overheats before the device acts.",
       "fix": "Use a thicker cable or a smaller breaker."
+    },
+    "voltageDrop": {
+      "title": "Too much voltage drop at {parts}",
+      "why": "{parts} gets {volts} V less, so {percent}% is lost in the wires. From the meter to a load the usual limit is {most}%.",
+      "fix": "Use a thicker wire or a shorter route."
     },
     "belowMinimum": {
       "title": "A wire below 1.5 mm²",

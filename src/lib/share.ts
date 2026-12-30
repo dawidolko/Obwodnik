@@ -4,13 +4,14 @@
  * link can only ever give a valid circuit or nothing.
  * ORDER: A part travels as its place in this list, so the order never changes: new parts go to the end. Links
  * made before the connectors became one part name the three-way and the five-way one apart, and still open.
- * Packed: A turned part carries one number more and a wire with hand-set corners a flat list of them. Both
+ * Packed: A turned part carries one number more and a wire with hand-set corners a flat list of them, one with
+ * a length of its own a plain number. All
  * come last and only when needed, so a circuit without them packs as it always did and older links stay valid.
  * readLimited: Stops reading once the text grows past the limit, so a crafted link cannot fill memory.
  */
 import { GRID, LIMITS } from './edit.ts';
 import { poseOf, withPose } from './pose.ts';
-import { CATALOG, specOf, WIRE_SIZES } from './sim/catalog.ts';
+import { CATALOG, specOf, WIRE_LENGTHS, WIRE_SIZES } from './sim/catalog.ts';
 import type { Circuit, Params, Part, PartType, Wire, WireColor } from './sim/types.ts';
 
 const COLOURS: WireColor[] = ['brown', 'black', 'grey', 'blue', 'gy', 'red'];
@@ -31,7 +32,7 @@ const MAX_JSON = 120_000;
 type Packed = {
   v: 1;
   p: [string, number, number, number, Params?, number?][];
-  w: [string, string, number, number, number[]?][];
+  w: [string, string, number, number, ...(number[] | number)[]][];
 };
 
 export function pack(circuit: Circuit): Packed {
@@ -52,6 +53,7 @@ export function pack(circuit: Circuit): Packed {
     w: circuit.wires.map((wire) => {
       const row: Packed['w'][number] = [wire.a, wire.b, COLOURS.indexOf(wire.color), wire.mm2];
       if (wire.via?.length) row.push(wire.via.flat());
+      if (wire.m) row.push(wire.m);
       return row;
     }),
   };
@@ -104,13 +106,24 @@ export function unpack(data: unknown): Circuit | null {
   const wires: Wire[] = [];
   for (const row of w) {
     if (!Array.isArray(row)) return null;
-    const [a, b, colour, mm2, corners] = row;
+    const [a, b, colour, mm2, ...more] = row;
+    const corners = Array.isArray(more[0]) ? more.shift() : undefined;
+    const m: unknown = more.shift();
     const color = COLOURS[colour as number];
     if (typeof a !== 'string' || typeof b !== 'string' || a === b) return null;
     if (!refs.has(a) || !refs.has(b) || !color || !WIRE_SIZES.includes(mm2 as number)) return null;
     const via = corners === undefined ? undefined : readCorners(corners);
-    if (via === null) return null;
-    wires.push({ id: `w${wires.length + 1}`, a, b, color, mm2, ...(via ? { via } : {}) });
+    if (via === null || more.length > 0) return null;
+    if (m !== undefined && !WIRE_LENGTHS.includes(m as number)) return null;
+    wires.push({
+      id: `w${wires.length + 1}`,
+      a,
+      b,
+      color,
+      mm2,
+      ...(m ? { m: m as number } : {}),
+      ...(via ? { via } : {}),
+    });
   }
   return { parts, wires };
 }

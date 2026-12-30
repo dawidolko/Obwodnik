@@ -5,6 +5,7 @@
  * What changes while the circuit runs (lever positions, tripped breakers,
  * timers) lives apart in SimState, so undo and sharing never carry it.
  * turn, flip: How the part lies, for the drawing only: quarter turns clockwise after an optional mirroring.
+ * m: The length in metres. Without it the wire has the usual one of the model.
  * via: Corners set by hand, from the end `a` to the end `b`. Without them the wire finds its own way.
  * wires: `back` when the current runs from the second end of the wire to the first.
  */
@@ -69,6 +70,7 @@ export interface Wire {
   b: string;
   color: WireColor;
   mm2: number;
+  m?: number;
   via?: [x: number, y: number][];
 }
 

@@ -354,6 +354,19 @@
   font-weight: 600;
 }
 
+.w-tag {
+  fill: var(--board);
+  stroke: var(--ink-soft);
+}
+.w-tag-text {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+.w-tag,
+.w-tag-text {
+  pointer-events: none;
+}
 .w-live {
   fill: none;
   stroke: var(--live);

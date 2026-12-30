@@ -76,7 +76,7 @@
     "lessons": {
       "name": "Zadania",
       "title": "Zadania z elektryki: schematy, usterki, pomiary | Obwodnik",
-      "description": "71 zadań z instalacji elektrycznych: łączenie obwodów, dobór zabezpieczeń, szukanie usterek miernikiem, pomiary i ELE.02. Ze wskazówkami.",
+      "description": "72 zadań z instalacji elektrycznych: łączenie obwodów, dobór zabezpieczeń, szukanie usterek miernikiem, pomiary i ELE.02. Ze wskazówkami.",
       "h1": "Zadania z instalacji elektrycznych"
     },
     "knowledge": {
@@ -524,6 +524,7 @@
     "schematic": "Schemat",
     "wireColour": "Kolor przewodu",
     "wireSize": "Przekrój",
+    "wireLength": "Długość",
     "tabs": "Panel obwodu",
     "tabPalette": "Części",
     "tabCheck": "Co się dzieje",
@@ -892,6 +893,11 @@
       "title": "Za cienki przewód za {parts}",
       "why": "Przewód {mm2} mm² w rurce na ścianie wytrzymuje długo około {capacity} A, a {rating} przepuści więcej. Izolacja przegrzeje się, zanim aparat zadziała.",
       "fix": "Daj grubszy przewód albo mniejszy wyłącznik."
+    },
+    "voltageDrop": {
+      "title": "Za duży spadek napięcia na {parts}",
+      "why": "Do {parts} dochodzi o {volts} V mniej, czyli {percent}% straty w przewodach. Od licznika do odbiornika przyjmuje się najwyżej {most}%.",
+      "fix": "Daj grubszy przewód albo skróć trasę."
     },
     "belowMinimum": {
       "title": "Przewód poniżej 1,5 mm²",

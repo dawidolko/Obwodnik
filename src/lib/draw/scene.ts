@@ -14,7 +14,7 @@ import { matrixOf, placed, poseOf } from '../pose.ts';
 import { specOf, type Terminal, terminalOf } from '../sim/catalog.ts';
 import type { Circuit, Part, SimResult, Wire } from '../sim/types.ts';
 import { picture } from './picture.ts';
-import { boundsOf, type Box, pathData, routeWires } from './router.ts';
+import { boundsOf, type Box, pathData, type Point, routeWires } from './router.ts';
 import { circle, group, path, rect, text } from './svg.ts';
 import { symbol } from './symbol.ts';
 
@@ -26,7 +26,22 @@ export interface Flow {
   back?: boolean;
 }
 
-export function wireMarkup(wire: Wire, d: string, flow: Flow, view: View): string {
+const PLACE: Partial<Record<Wire['color'], number>> = { blue: 0.5, grey: 0.5, gy: 0.75 };
+
+export function lengthMarkup(wire: Wire, points: Point[]): string {
+  if (!wire.m || points.length < 2) return '';
+  const parts = points.slice(1).map((end, i) => ({ start: points[i]!, end }));
+  const span = ({ start, end }: (typeof parts)[number]) =>
+    Math.abs(end[0] - start[0]) + Math.abs(end[1] - start[1]);
+  const { start, end } = parts.reduce((best, part) => (span(part) > span(best) ? part : best));
+  const along = PLACE[wire.color] ?? 0.25;
+  const x = Math.round(start[0] + (end[0] - start[0]) * along);
+  const y = Math.round(start[1] + (end[1] - start[1]) * along);
+  return rect(x - 23, y - 11, 46, 22, 'w-tag', 2) + text(x, y + 5, `${wire.m} m`, 'w-tag-text');
+}
+
+export function wireMarkup(wire: Wire, points: Point[], flow: Flow, view: View): string {
+  const d = pathData(points);
   const width = 3.6 + wire.mm2 * 0.55;
   const line = (cls: string, w: number) => `<path d="${d}" class="${cls}" stroke-width="${w}"/>`;
   const live = flow.live ? line('w-live', width + 9) : '';
@@ -138,9 +153,10 @@ export function sceneMarkup(
     circuit.wires
       .map((wire) => {
         const flow = result?.solution.wires[wire.id] ?? { amps: 0, live: false };
-        return group(wireMarkup(wire, pathData(routes.get(wire.id) ?? []), flow, view));
+        return group(wireMarkup(wire, routes.get(wire.id) ?? [], flow, view));
       })
       .join('') +
+    circuit.wires.map((wire) => lengthMarkup(wire, routes.get(wire.id) ?? [])).join('') +
     parts
       .map((part) =>
         place(

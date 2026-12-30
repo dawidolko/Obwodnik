@@ -52,7 +52,9 @@
     "bothFull": "Oba silniki pracują z pełną mocą i żaden się nie spalił",
     "startsStar": "S1 uruchamia silnik w gwieździe, na jednej trzeciej mocy",
     "runsDelta": "S2 przełącza silnik na trójkąt i pełną moc",
-    "neverBoth": "K2 i K3 nigdy nie są załączone razem, nawet gdy zawiedzie S2"
+    "neverBoth": "K2 i K3 nigdy nie są załączone razem, nawet gdy zawiedzie S2",
+    "stillLong": "Kabel do grzejnika ma 40 m",
+    "smallDrop": "Spadek napięcia nie przekracza 3%"
   },
   "lessons": {
     "led": {
@@ -486,6 +488,18 @@
       ],
       "why": "W gwieździe uzwojenie dostaje 230 V zamiast 400 V, więc prąd z sieci i moment spadają do jednej trzeciej. Gdyby K2 i K3 zadziałały razem, zwarłyby trzy fazy. Styki 21-22 na to nie pozwalają.",
       "real": "Przełącza przekaźnik czasowy z krótką przerwą między gwiazdą a trójkątem, a styczniki mają też blokadę mechaniczną. Silnik potrzebuje zabezpieczenia silnikowego. Maszyna, która rusza pod dużym obciążeniem, w gwieździe może nie wystartować."
+    },
+    "longRun": {
+      "title": "Długi kabel do garażu",
+      "goal": "Garaż stoi 40 m od rozdzielnicy. Dobierz przekrój tak, żeby spadek napięcia nie przekroczył 3%.",
+      "intro": "Wszystko już działa, ale przewody 1,5 mm² są za cienkie na taką odległość. Przekrój zmienisz na pasku nad stołem, gdy zaznaczysz przewód. Długość jest w ustawieniach przewodu.",
+      "hints": [
+        "Zaznacz przewód od wyłącznika do grzejnika i zmień mu przekrój. To samo zrób z N i PE.",
+        "Prąd płynie tam i z powrotem, więc L i N liczą się razem: 80 m miedzi.",
+        "Wystarczy następny przekrój, czyli 2,5 mm²."
+      ],
+      "why": "Przewód ma rezystancję, a im dłuższy i cieńszy, tym większą. Przy 40 m i 2000 W przewód 1,5 mm² wytrzymuje prąd, ale zabiera ponad 3% napięcia. Tutaj o przekroju decyduje spadek, a nie nagrzewanie.",
+      "real": "Kabel do garażu idzie w ziemi, więc potrzebny jest kabel ziemny, na przykład YKY. Długa trasa osłabia też prąd zwarcia, dlatego elektryk mierzy impedancję pętli na jej końcu."
     }
   }
 }

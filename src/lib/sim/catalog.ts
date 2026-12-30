@@ -565,6 +565,7 @@ export const GROUPS: Group[] = [
 ];
 
 export const WIRE_SIZES = [1, 1.5, 2.5, 4, 6];
+export const WIRE_LENGTHS = [1, 5, 10, 20, 30, 40, 60, 80, 100];
 
 export const DEVICE_WATTS: Record<string, number> = {
   none: 0,

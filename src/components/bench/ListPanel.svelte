@@ -79,7 +79,7 @@
         >
           <b>{a} – {b}</b>
           <span class="soft">
-            {t.colours[wire.color]}, {number(wire.mm2, lang)} mm², {flow?.live
+            {t.colours[wire.color]}, {number(wire.mm2, lang)} mm²{wire.m ? `, ${wire.m} m` : ''}, {flow?.live
               ? t.bench.live
               : t.bench.dead}{flow && flow.amps > 0
               ? `, ${put(t.bench.current, { amps: ampsText(flow.amps, lang) })}`

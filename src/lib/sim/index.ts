@@ -13,6 +13,7 @@ export {
   specOf,
   splitRef,
   terminalOf,
+  WIRE_LENGTHS,
   WIRE_SIZES,
 } from './catalog.ts';
 export type { Group, PartSpec, Side, Terminal, TerminalRole } from './catalog.ts';
@@ -22,6 +23,7 @@ export {
   initialState,
   isProtective,
   isWaiting,
+  metresOf,
   MODEL,
   network,
   overloads,

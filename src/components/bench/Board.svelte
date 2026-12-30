@@ -29,6 +29,7 @@
   import { pathData, type Point, terminalPoint } from '../../lib/draw/router.ts';
   import {
     byDepth,
+    lengthMarkup,
     nameMarkup,
     partMarkup,
     sceneBox,
@@ -634,13 +635,20 @@
       <!-- eslint-disable-next-line svelte/no-at-html-tags -->
       {@html wireMarkup(
         wire,
-        d,
+        model.routes.get(wire.id) ?? [],
         model.result.solution.wires[wire.id] ?? { amps: 0, live: false },
         model.view,
       )}
       <path {d} class="wire-hit" />
     </g>
   {/each}
+
+  <g class="lengths">
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+    {@html model.circuit.wires
+      .map((wire) => lengthMarkup(wire, model.routes.get(wire.id) ?? []))
+      .join('')}
+  </g>
 
   {#each parts as part (part.id)}
     <g

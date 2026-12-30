@@ -7,10 +7,13 @@
  * could burn), warning (wrong or bad practice) and info (why nothing happens
  * yet). An empty list on a complete circuit means nothing was found, not that
  * a real installation would be safe.
+ * DROP_LIMIT: The largest voltage drop from the meter to a load in percent, from the same catalogue. It is
+ * read only where both ends of a load lead to the supply through contacts, so loads in a row do not count.
  * CAPACITY: Long-term current of copper conductors in a conduit on a wall, two loaded conductors, 30 degrees
  * Celsius: from the cable maker Elpar's catalogue, see the sources page. It is the more cautious of its two
  * on-wall columns.
  */
+import { DROP_LIMIT } from '../calc.ts';
 import { specOf, numberParam, param, splitRef } from './catalog.ts';
 import { contactPairs, isOvercurrent, MODEL, overloads, polesOf } from './engine.ts';
 import {
@@ -173,6 +176,23 @@ export function diagnose(circuit: Circuit, result: SimResult): Diagnosis[] {
       const unprotected = buildNets(circuit, withoutOvercurrent);
       if (ends.some(([hot]) => unprotected.has(ref(part, hot), lines)))
         say('noBreaker', 'warning', [part.id]);
+    }
+
+    if (ends && mains && reading.works && !parts.some((other) => other.type === 'dimmer')) {
+      const [hot, back] = ends[0]!;
+      const line = lines.find((id) => any.same(ref(part, hot), id));
+      const neutral = neutrals.find((id) => any.same(ref(part, back), id));
+      if (line && neutral && reading.voltage > 0) {
+        const given = size(subtract(solution.volts[line]!, solution.volts[neutral]!));
+        const drop = given - reading.voltage;
+        const percent = (drop / MODEL.volts) * 100;
+        if (percent > DROP_LIMIT)
+          say('voltageDrop', 'warning', [part.id], {
+            percent: Math.round(percent * 10) / 10,
+            volts: Math.round(drop),
+            most: DROP_LIMIT,
+          });
+      }
     }
 
     if (part.type === 'socket' && mains) {

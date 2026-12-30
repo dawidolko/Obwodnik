@@ -782,7 +782,7 @@ export const GROUND: Module[] = [
         ),
       },
     ],
-    tasks: ['twoLamps', 'overload'],
+    tasks: ['longRun', 'twoLamps', 'overload'],
     tools: ['calculators', 'cable-size-calculator'],
     read: ['conductors', 'underground-cables'],
   },

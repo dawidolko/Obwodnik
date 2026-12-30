@@ -19,7 +19,7 @@
   } from '../../lib/describe.ts';
   import type { Lang } from '../../lib/site.ts';
   import { LIMITS } from '../../lib/edit.ts';
-  import { CATALOG, specOf, param } from '../../lib/sim/index.ts';
+  import { CATALOG, metresOf, param, specOf, WIRE_LENGTHS } from '../../lib/sim/index.ts';
   import Icon from './Icon.svelte';
   import type { BenchModel } from './model.svelte.ts';
   import Steps from './Steps.svelte';
@@ -153,13 +153,24 @@
       })}
     </p>
     <p class="does">
-      {t.colours[wire.color]}, {number(wire.mm2, lang)} mm², {flow?.live
+      {t.colours[wire.color]}, {number(wire.mm2, lang)} mm², {metresOf(wire)} m, {flow?.live
         ? t.bench.live
         : t.bench.dead}, {flow && flow.amps > 0
         ? put(t.bench.current, { amps: ampsText(flow.amps, lang) })
         : t.bench.noCurrent}
     </p>
     <div class="row">
+      <label class="field">
+        <span>{t.bench.wireLength}</span>
+        <select
+          value={String(metresOf(wire))}
+          onchange={(event) => model.setWire(wire.id, { m: Number(event.currentTarget.value) })}
+        >
+          {#each WIRE_LENGTHS as item (item)}
+            <option value={String(item)}>{item} m</option>
+          {/each}
+        </select>
+      </label>
       <button
         type="button"
         class="btn"

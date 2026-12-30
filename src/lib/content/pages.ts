@@ -28,7 +28,7 @@ export const ABOUT: Record<Lang, Article> = {
           rows: [
             ['Napięcie zasilania', `${MODEL.volts} V, w trzech fazach co 120 stopni`],
             ['Rezystancja zasilania', '0,3 Ω w fazie i 0,1 Ω w powrocie'],
-            ['Długość każdego przewodu', `${MODEL.wireMetres} m miedzi, bez względu na rysunek`],
+            ['Długość przewodu', `${MODEL.wireMetres} m miedzi, dopóki nie ustawisz innej`],
             [
               'Wyłącznik B i C przy zwarciu',
               'działa przy 5 i 10 razy In, czyli na górnej granicy pasma',
@@ -85,7 +85,7 @@ export const ABOUT: Record<Lang, Article> = {
           rows: [
             ['Supply voltage', `${MODEL.volts} V, in three phases 120 degrees apart`],
             ['Supply resistance', '0.3 Ω in the line and 0.1 Ω in the return'],
-            ['Length of every wire', `${MODEL.wireMetres} m of copper, whatever the drawing shows`],
+            ['Length of a wire', `${MODEL.wireMetres} m of copper until you set another`],
             [
               'B and C breakers on a short',
               'act at 5 and 10 times In, the upper limit of their band',

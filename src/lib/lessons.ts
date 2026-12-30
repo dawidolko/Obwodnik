@@ -12,6 +12,7 @@
  * begin.
  * settings: What the stored solution also changes in the parts, such as the links of a motor.
  * neverBoth: The two contactors stay apart in every position, also when both coils are called at once.
+ * runOf: The shortest wire that ends at a load, zero while one of its three is missing.
  * direction: Which way the field of a motor turns: the order of the phases on U and V.
  */
 import {
@@ -21,6 +22,8 @@ import {
   type Circuit,
   diagnose,
   initialState,
+  metresOf,
+  MODEL,
   type Params,
   type Part,
   type PartType,
@@ -30,6 +33,7 @@ import {
   type Wire,
   type WireColor,
 } from './sim/index.ts';
+import { DROP_LIMIT } from './calc.ts';
 import { type PathId, PATHS } from './drills/types.ts';
 import { buildNets, everyContact, supplyTerminals, withoutResidual } from './sim/nets.ts';
 
@@ -264,6 +268,13 @@ function direction(circuit: Circuit, actions: Action[], motor: string): number {
   if (!solution.readings[motor]?.works) return 0;
   return Math.sign(u![0] * v![1] - u![1] * v![0]);
 }
+
+const runOf = (circuit: Circuit, load: string): number => {
+  const ends = ['L', 'N', 'PE'].map((mark) =>
+    circuit.wires.filter((wire) => [wire.a, wire.b].includes(`${load}.${mark}`)),
+  );
+  return ends.some((list) => list.length === 0) ? 0 : Math.min(...ends.flat().map(metresOf));
+};
 
 const powerOf = (circuit: Circuit, actions: Action[], motor: string): number => {
   const reading = play(circuit, actions).solution.readings[motor];
@@ -1556,6 +1567,45 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
       ),
       earthed(['M1', 'H1']),
       clean([[], [toggle('S0'), ...tap('S1')]]),
+    ],
+  },
+  {
+    id: 'longRun',
+    slug: 'long-cable-to-the-garage',
+    group: 'sockets',
+    level: 2,
+    minutes: 5,
+    parts: place([
+      ['X1', 'supply1', 40, 20],
+      ['F1', 'mcb', 40, 170, { curve: 'B', rating: 16 }],
+      ['E1', 'heater', 420, 330, { watts: 2000 }],
+    ]),
+    start: wires('X1.L F1.i1 brown 2.5; F1.o1 E1.L brown; X1.N E1.N blue; X1.PE E1.PE gy').map(
+      (wire, i) => (i > 0 ? { ...wire, m: 40 } : wire),
+    ),
+    solution: wires('X1.L F1.i1 brown; F1.o1 E1.L brown; X1.N E1.N blue; X1.PE E1.PE gy', 2.5).map(
+      (wire, i) => (i > 0 ? { ...wire, m: 40 } : wire),
+    ),
+    checks: [
+      check('stillLong', (c) => runOf(c, 'E1') >= 40, ['E1']),
+      alwaysOn('heats', ['E1']),
+      check(
+        'smallDrop',
+        (c) => {
+          const { solution } = play(c);
+          const [line, neutral] = ['X1.L', 'X1.N'].map((ref) => solution.volts[ref]!);
+          const given = Math.hypot(line![0] - neutral![0], line![1] - neutral![1]);
+          const reading = solution.readings.E1!;
+          return (
+            reading.works &&
+            runOf(c, 'E1') >= 40 &&
+            ((given - reading.voltage) / MODEL.volts) * 100 <= DROP_LIMIT
+          );
+        },
+        ['E1'],
+      ),
+      earthed(['E1']),
+      clean(),
     ],
   },
   {

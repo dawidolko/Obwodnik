@@ -5,7 +5,7 @@
  *
  * What the model assumes is written out in MODEL and repeated on the site:
  * the supply has a small internal resistance, every wire counts as a few
- * metres of copper, a breaker trips at the upper limit of its instantaneous
+ * metres of copper unless a length is set, a breaker trips at the upper limit of its instantaneous
  * band, a residual-current device trips at its rated residual current.
  * contactPairs: Every pair of terminals a part can ever connect, whatever its position.
  * The drops of one bar share a tag, so each gets a number behind it.
@@ -35,6 +35,7 @@ import type {
   SimState,
   Solution,
   TripCause,
+  Wire,
 } from './types.ts';
 
 export const MODEL = {
@@ -379,7 +380,8 @@ function branchesOf(part: Part, state: PartState, now: number): Branch[] {
   return list;
 }
 
-export const wireOhms = (mm2: number) => (MODEL.copperOhmMm2PerM * MODEL.wireMetres) / mm2;
+export const metresOf = (wire: Wire) => wire.m ?? MODEL.wireMetres;
+const wireOhms = (wire: Wire) => (MODEL.copperOhmMm2PerM * metresOf(wire)) / wire.mm2;
 
 interface Run {
   volts: Map<string, Phasor>;
@@ -394,7 +396,7 @@ export function network(circuit: Circuit, state: SimState): Map<string, Branch> 
       tagged.set(tagged.has(name) ? `${name}:${i}` : name, branch);
     });
   for (const wire of circuit.wires)
-    tagged.set(`wire:${wire.id}`, { a: wire.a, b: wire.b, ohms: wireOhms(wire.mm2) });
+    tagged.set(`wire:${wire.id}`, { a: wire.a, b: wire.b, ohms: wireOhms(wire) });
   return tagged;
 }
 
@@ -410,7 +412,7 @@ function run(circuit: Circuit, state: SimState): Run {
     }
   }
   for (const wire of circuit.wires) {
-    const branch = { a: wire.a, b: wire.b, ohms: wireOhms(wire.mm2) };
+    const branch = { a: wire.a, b: wire.b, ohms: wireOhms(wire) };
     branches.push(branch);
     tagged.set(`wire:${wire.id}`, branch);
   }
