@@ -1,5 +1,6 @@
 /*
- * Takes the README pictures from the served build: the home page, the project
+ * Takes the README pictures from the served build: the home page, a step of the
+ * course, the fault finder, the safety page and a cheat sheet, the project
  * of a flat with its consumer unit, the meter, a part in 3D, a solved task, a small consumer unit as devices and as a diagram, and
  * the phone views.
  *
@@ -16,6 +17,20 @@ for (const colorScheme of ['light', 'dark']) {
   await home.waitForTimeout(600);
   await home.screenshot(file(`home-${colorScheme}`));
   await home.context().close();
+
+  if (colorScheme === 'light') {
+    for (const [name, path] of [
+      ['course', '/en/course/'],
+      ['fault-finder', '/en/fault-finder/'],
+      ['safety', '/en/safety/'],
+      ['documents', '/en/documents/'],
+    ]) {
+      const page = await open(browser, path, { colorScheme });
+      await page.waitForTimeout(600);
+      await page.screenshot(file(name));
+      await page.context().close();
+    }
+  }
 
   const flat = await open(browser, '/en/project/', { colorScheme });
   await flat.waitForSelector('astro-island:not([ssr]) .project');

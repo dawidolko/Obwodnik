@@ -50,6 +50,14 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 | ----------------------------------------------------- | --------------------------------------------------- |
 | ![Home page, light theme](docs/readme/home-light.png) | ![Home page, dark theme](docs/readme/home-dark.png) |
 
+| The course from zero                            | The fault finder                                         |
+| ----------------------------------------------- | -------------------------------------------------------- |
+| ![The course by stages](docs/readme/course.png) | ![Symptoms to choose from](docs/readme/fault-finder.png) |
+
+| Safety first                                        | Reading the original documents                        |
+| --------------------------------------------------- | ----------------------------------------------------- |
+| ![What to do after a shock](docs/readme/safety.png) | ![A data sheet row by row](docs/readme/documents.png) |
+
 | The project of a flat, light                          | The project of a flat, dark                         |
 | ----------------------------------------------------- | --------------------------------------------------- |
 | ![A flat, light theme](docs/readme/project-light.png) | ![A flat, dark theme](docs/readme/project-dark.png) |

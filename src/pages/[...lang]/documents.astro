@@ -245,6 +245,9 @@ const day = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   .device figcaption {
     margin-top: 0.3rem;
   }
+  .device figcaption :global(.credit) {
+    color: var(--on-band-soft);
+  }
   dl > div {
     display: grid;
     gap: 0.3rem 1.6rem;

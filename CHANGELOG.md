@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.0.0 (2026-12-30)
 
 Learning from zero, in short steps.
 
