@@ -1,0 +1,65 @@
+---
+/*
+ * The sources of a page as a short list with their publishers and the day
+ * they were read.
+ */
+import { checkedOn, type SourceId, SOURCES } from '../lib/content/sources';
+import { texts } from '../lib/i18n';
+import type { Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  ids: SourceId[];
+}
+const { lang, ids } = Astro.props;
+const t = texts(lang);
+const day = (id: SourceId) =>
+  new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', { dateStyle: 'medium' }).format(
+    new Date(checkedOn(id)),
+  );
+---
+
+<section aria-labelledby="sources-title">
+  <h2 id="sources-title">{t.pages.sources.name}</h2>
+  <ul>
+    {ids.map((id) => (
+      <li>
+        <a href={SOURCES[id].url}>{SOURCES[id].title[lang]}</a>
+        <span class="soft">
+          {SOURCES[id].publisher}, {day(id)}
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section {
+    margin-top: 3.4rem;
+    padding-top: 1.4rem;
+    border-top: 2px solid var(--ink);
+  }
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+  ul {
+    display: grid;
+    gap: 0.8rem 2.4rem;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    font-weight: 600;
+  }
+  span {
+    display: block;
+    font-size: 0.92rem;
+  }
+  @media (min-width: 48rem) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

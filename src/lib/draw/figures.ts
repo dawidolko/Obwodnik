@@ -23,6 +23,16 @@ import {
   spdPlaces,
   trench,
 } from './figures-install.ts';
+import {
+  carCharger,
+  inverterPlace,
+  nameplate,
+  rcdTypes,
+  relayPlace,
+  solarChain,
+  starDelta,
+  starStart,
+} from './figures-more.ts';
 import { SYMBOLS } from './standard.ts';
 import { circle, group, path, rect, text } from './svg.ts';
 
@@ -415,6 +425,14 @@ const FIGURES: Record<FigureId, (pl: boolean, lang: Lang) => Figure> = {
   mounting,
   trench,
   phaseLamps,
+  starDelta,
+  nameplate,
+  starStart,
+  relayPlace,
+  inverterPlace,
+  rcdTypes,
+  solarChain,
+  carCharger,
   plan: (_, lang) => flat(lang),
 };
 

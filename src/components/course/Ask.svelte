@@ -1,21 +1,23 @@
 <!--
   The question at the end of a step. It explains every answer, a wrong one
-  too, and marks the step as done once the right one is found.
+  too, and marks the step as done once the right one is found. Outside the
+  course (step off) only the first answer counts, for the question bank.
 -->
 <script lang="ts">
   import type { Choice, Option } from '../../lib/drills/types.ts';
   import type { Texts } from '../../lib/i18n.ts';
   import type { Lang } from '../../lib/site.ts';
   import { mixed } from '../../lib/mix.ts';
-  import { writeStep } from '../../lib/storage.ts';
+  import { writeCard, writeStep } from '../../lib/storage.ts';
 
   interface Props {
     ask: Choice;
     id: string;
     lang: Lang;
     t: Texts['course'];
+    step?: boolean;
   }
-  let { ask, id, lang, t }: Props = $props();
+  let { ask, id, lang, t, step = true }: Props = $props();
   const say = (pair: readonly [string, string]) => pair[lang === 'pl' ? 0 : 1];
   // svelte-ignore state_referenced_locally
   const options = mixed(ask.options, id);
@@ -24,8 +26,12 @@
 
   function answer(option: Option) {
     if (right) return;
+    const first = !chosen;
     chosen = option;
-    if (option === ask.options[0]) writeStep(id);
+    const good = option === ask.options[0];
+    if (!step) {
+      if (first) writeCard(id, good);
+    } else if (good) writeStep(id);
   }
 </script>
 

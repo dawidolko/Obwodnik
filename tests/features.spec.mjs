@@ -4,7 +4,8 @@
  * the theme, the flat project from the plan to a trial, the meter with its
  * report, an exam sheet wired to the end, a task made from a circuit, a guide
  * that opens its circuit, the accessibility panel, a step of the course, the
- * fault finder, and a round of questions with the progress in a file.
+ * fault finder, a round of questions with the progress in a file, the search,
+ * one cheat sheet sent to print, and the way from a photograph to an answer.
  *
  *   npm run build && npm run serve & npm run test:features
  * The meter: every row measured, judged, corrected and right in the end.
@@ -288,6 +289,55 @@ for (const viewport of SIZES) {
   }
 
   {
+    const page = await visit('/search/');
+    await page.getByRole('searchbox').fill('roznicowka');
+    await page.waitForSelector('.found a');
+    check(
+      (await page.locator('.found a').allInnerTexts()).some((name) => /różnicow/i.test(name)),
+      `${at} search: a word without Polish letters finds the device`,
+    );
+    check(/q=roznicowka/.test(page.url()), `${at} search: the address keeps the question`);
+    await page.getByRole('searchbox').fill('qqzzxx');
+    await page.waitForFunction(() => !document.querySelector('.found a'));
+    check(
+      await page.locator('.state[role=status]').isVisible(),
+      `${at} search: nothing found is said aloud`,
+    );
+    await done(page, 'search');
+  }
+
+  {
+    const page = await visit('/cheat-sheets/');
+    await page.evaluate(() => {
+      window.print = () => {
+        window.printed = [...document.querySelectorAll('.card')].filter((card) =>
+          card.hasAttribute('data-chosen'),
+        ).length;
+      };
+    });
+    await press(page.locator('.card [data-print]').nth(2));
+    check(
+      (await page.evaluate(() => window.printed)) === 1,
+      `${at} cheat sheets: one sheet goes to print`,
+    );
+    await done(page, 'cheat sheets');
+  }
+
+  {
+    const page = await visit('/safety/');
+    const first = page.locator('.hazards li').first();
+    await first.scrollIntoViewIfNeeded();
+    await page.waitForSelector('.hazards li:first-child astro-island:not([ssr])');
+    await press(first.getByRole('button', { name: 'Słaby styk, który się grzał' }));
+    check(
+      /Tak/.test(await first.innerText()),
+      `${at} safety: a photograph is judged and explained`,
+      await first.innerText(),
+    );
+    await done(page, 'safety');
+  }
+
+  {
     const page = await visit('/fault-finder/');
     await press(page.getByRole('button', { name: 'Coś wyłącza w rozdzielnicy' }));
     await press(page.getByRole('button', { name: 'Szeroki, z przyciskiem TEST' }));
@@ -307,8 +357,8 @@ for (const viewport of SIZES) {
   {
     const page = await visit('/questions/');
     await press(page.getByRole('button', { name: /^Bezpieczna praca/ }));
-    for (let i = 0; i < 40 && (await page.locator('.answers').count()); i += 1) {
-      const last = i % 3;
+    for (let i = 0; i < 90 && (await page.locator('.answers').count()); i += 1) {
+      const last = (i + Math.floor(i / 7)) % 3;
       await press(page.locator('.answers button').nth(last));
       await press(page.locator('.round > .btn'));
     }

@@ -1,0 +1,270 @@
+---
+/*
+ * Cheat sheets for the wall of a workshop. Each one is a page of paper: the
+ * button prints it alone, and the button at the top prints the whole set.
+ */
+import Drawing from '../../components/Drawing.astro';
+import PageHead from '../../components/PageHead.astro';
+import SourceList from '../../components/SourceList.astro';
+import Layout from '../../layouts/Layout.astro';
+import { side } from '../../lib/content/course';
+import { SHEETS } from '../../lib/content/cheat-sheets';
+import { nameOf } from '../../lib/content/names';
+import { fill, texts } from '../../lib/i18n';
+import { langPaths, link } from '../../lib/site';
+import { tieAll } from '../../lib/tie';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages['cheat-sheets'];
+const s = t.sheetsPage;
+const n = side(lang);
+const sheets = tieAll(SHEETS);
+const glue = (cell: string) => cell.replace(/(\d|x) (?=\d|x|mm|cm|A\b|V\b|ms\b|Ω)/g, '$1\u00a0');
+const ids = [...new Set(SHEETS.flatMap(({ sources }) => sources))];
+---
+
+<Layout
+  lang={lang}
+  page="cheat-sheets"
+  title={page.title}
+  description={page.description}
+  crumbs={[
+    { name: t.pages.knowledge.name, page: 'knowledge' },
+    { name: page.name, page: 'cheat-sheets' },
+  ]}
+>
+  <div class="no-print">
+    <PageHead title={page.h1} lead={fill(s.lead, { n: SHEETS.length })}>
+      <p>
+        <button type="button" class="btn btn-main" data-print="">
+          {s.all}
+        </button>
+      </p>
+    </PageHead>
+    <nav class="shell jump" aria-label={s.jump}>
+      <ul>
+        {SHEETS.map((sheet) => (
+          <li>
+            <a class="btn" href={`#${sheet.id}`}>
+              {sheet.title[n]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <div class="shell sheets">
+    {sheets.map((sheet) => (
+      <section
+        class:list={['card', { wide: sheet.figure || sheet.id === 'formulas' }]}
+        id={sheet.id}
+        aria-labelledby={`${sheet.id}-title`}
+      >
+        <header>
+          <h2 id={`${sheet.id}-title`}>{sheet.title[n]}</h2>
+          <button type="button" class="btn no-print" data-print={sheet.id}>
+            {s.print}
+            <span class="hidden-text">: {sheet.title[n]}</span>
+          </button>
+        </header>
+        <div class:list={['inside', { pictured: sheet.figure }]}>
+          <div>
+            <table data-columns={sheet.head.length}>
+              <thead>
+                <tr>
+                  {sheet.head.map((cell) => (
+                    <th scope="col">{cell[n]}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {sheet.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, i) =>
+                      i === 0 ? <th scope="row">{cell[n]}</th> : <td>{glue(cell[n])}</td>,
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <ul>
+              {sheet.notes.map((note) => (
+                <li>{note[n]}</li>
+              ))}
+            </ul>
+          </div>
+          {sheet.figure && <Drawing lang={lang} id={sheet.figure} caption="" />}
+        </div>
+        <p class="more no-print">
+          {s.more} <a href={link(lang, sheet.read)}>{nameOf(lang, sheet.read)}</a>
+        </p>
+        <p class="stamp">{s.stamp}</p>
+      </section>
+    ))}
+  </div>
+  <div class="shell no-print">
+    <SourceList lang={lang} ids={ids} />
+  </div>
+</Layout>
+
+<script>
+  const root = document.documentElement;
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-print]');
+    if (!button) return;
+    const id = button.dataset.print;
+    if (id) {
+      root.dataset.printing = id;
+      document.getElementById(id)?.setAttribute('data-chosen', '');
+    }
+    window.print();
+  });
+  window.addEventListener('afterprint', () => {
+    delete root.dataset.printing;
+    for (const card of document.querySelectorAll('[data-chosen]'))
+      card.removeAttribute('data-chosen');
+  });
+</script>
+
+<style>
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sheets {
+    display: grid;
+    gap: 1.6rem;
+    margin-top: 2rem;
+  }
+  .card {
+    min-width: 0;
+    border: 2px solid var(--ink);
+    background: var(--plate);
+    scroll-margin-top: 5.5rem;
+  }
+  .card > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  h2 {
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+    font-weight: 850;
+    line-height: 1.1;
+  }
+  .inside {
+    display: grid;
+    gap: 1.4rem 2.4rem;
+    padding: 1.1rem;
+  }
+  .inside > * {
+    min-width: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: 0.55rem 0.7rem 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.35;
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    font-weight: 650;
+    vertical-align: bottom;
+  }
+  tbody th {
+    font-weight: 800;
+  }
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+  .inside ul {
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .inside li {
+    max-width: 64ch;
+    padding-top: 0.35rem;
+    line-height: 1.45;
+  }
+  .inside :global(figure) {
+    margin: 0;
+  }
+  .inside :global(figcaption) {
+    display: none;
+  }
+  .more {
+    padding: 0 1.1rem 1.1rem;
+  }
+  .stamp {
+    display: none;
+  }
+  @media (max-width: 30rem) {
+    table[data-columns='4'] {
+      font-size: 0.86rem;
+    }
+    table[data-columns='4'] :is(th, td) {
+      padding-right: 0.45rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .sheets {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wide {
+      grid-column: 1 / -1;
+    }
+    .pictured {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+  @media print {
+    @page {
+      margin: 14mm;
+    }
+    .sheets {
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+    .card {
+      break-after: page;
+      break-inside: avoid;
+      border-color: #000000;
+    }
+    .card:last-child {
+      break-after: auto;
+    }
+    .stamp {
+      display: block;
+      padding: 0 1.1rem 1rem;
+      font-size: 0.8rem;
+    }
+    :global([data-printing]) .card:not([data-chosen]) {
+      display: none;
+    }
+    :global([data-printing]) .card[data-chosen] {
+      break-after: auto;
+    }
+    .pictured {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

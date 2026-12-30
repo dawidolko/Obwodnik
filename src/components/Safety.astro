@@ -20,7 +20,7 @@ const t = texts(lang).safety;
     <p>{text}</p>
   ) : short ? (
     <p>
-      {t.short} <a href={link(lang, 'measurements')}>{t.more}</a>
+      {t.short} <a href={link(lang, 'safety')}>{t.help}</a>
     </p>
   ) : (
     <>
@@ -28,6 +28,9 @@ const t = texts(lang).safety;
       <p>{t.body}</p>
       <p>
         <a href={link(lang, 'measurements')}>{t.more}</a>
+      </p>
+      <p>
+        <a href={link(lang, 'safety')}>{t.help}</a>
       </p>
     </>
   )}

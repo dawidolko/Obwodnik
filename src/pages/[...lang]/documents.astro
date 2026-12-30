@@ -1,0 +1,416 @@
+---
+/*
+ * The shelf of original documents: one data sheet read line by line, then
+ * data sheets with pictures, acts, exam guides, papers of the operators and a
+ * table of standards. Every row says what to open the document for.
+ */
+import Credit from '../../components/Credit.astro';
+import PageHead from '../../components/PageHead.astro';
+import Layout from '../../layouts/Layout.astro';
+import { side } from '../../lib/content/course';
+import {
+  CATALOGUE,
+  type Doc,
+  DOCS,
+  READ_WITH_US,
+  SHELVES,
+  STANDARDS,
+} from '../../lib/content/documents';
+import { SHOTS } from '../../lib/content/photos';
+import { LATEST } from '../../lib/content/sources';
+import { fill, texts } from '../../lib/i18n';
+import { langPaths, link, photoUrl } from '../../lib/site';
+import { tieAll } from '../../lib/tie';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.documents;
+const s = t.documentsPage;
+const n = side(lang);
+const docs = tieAll(DOCS);
+const rows = tieAll(READ_WITH_US);
+const sheet = DOCS.find(({ id }) => id === 'mcb')!;
+const shelves = SHELVES.map((id) => ({ id, docs: docs.filter(({ shelf }) => shelf === id) }));
+const kindOf = (doc: Doc) =>
+  [
+    doc.url.includes('.pdf') || doc.url.includes('datasheet') ? 'PDF' : s.web,
+    s.codes[doc.code],
+    doc.pages && fill(s.pages, { n: doc.pages }),
+    doc.copy && s.copy,
+  ]
+    .filter(Boolean)
+    .join(', ');
+const day = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
+  dateStyle: 'long',
+}).format(new Date(LATEST));
+---
+
+<Layout
+  lang={lang}
+  page="documents"
+  title={page.title}
+  description={page.description}
+  crumbs={[
+    { name: t.pages.knowledge.name, page: 'knowledge' },
+    { name: page.name, page: 'documents' },
+  ]}
+>
+  <PageHead title={page.h1} lead={fill(s.lead, { n: DOCS.length, date: day })} />
+
+  <nav class="shell jump" aria-label={s.jump}>
+    <ul>
+      <li>
+        <a class="btn" href="#read">
+          {s.read}
+        </a>
+      </li>
+      {SHELVES.map((id) => (
+        <li>
+          <a class="btn" href={`#${id}`}>
+            {s.shelves[id]}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a class="btn" href="#standards">
+          {s.standards}
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="band read" aria-labelledby="read">
+    <div class="shell">
+      <div class="device">
+        <h2 id="read">{s.readTitle}</h2>
+        <p>{s.readText}</p>
+        <figure>
+          <img
+            src={photoUrl('mcbHager')}
+            alt={SHOTS.mcbHager[lang]}
+            width={SHOTS.mcbHager.width}
+            height={SHOTS.mcbHager.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <Credit lang={lang} photo={SHOTS.mcbHager} />
+          </figcaption>
+        </figure>
+        <a class="btn btn-main" href={sheet.url}>
+          {s.openSheet}
+        </a>
+      </div>
+      <dl>
+        {rows.map((row) => (
+          <div>
+            <dt>
+              <b>{row.value[n]}</b>
+              <span>{row.name[n]}</span>
+            </dt>
+            <dd>{row.means[n]}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  {shelves.map(({ id, docs: list }) => (
+    <section class="shell" aria-labelledby={id}>
+      <h2 id={id}>{s.shelves[id]}</h2>
+      <p class="intro">{s.shelfText[id]}</p>
+      <ul class:list={[id === 'sheets' || id === 'start' ? 'cards' : 'rows', id]}>
+        {list.map((doc) => (
+          <li id={doc.id}>
+            {(id === 'sheets' || id === 'start') &&
+              (doc.photo ? (
+                <img
+                  src={photoUrl(doc.photo, true)}
+                  alt=""
+                  width="320"
+                  height="240"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span class="plate" aria-hidden="true">
+                  {doc.publisher}
+                </span>
+              ))}
+            <div>
+              <h3>
+                <a href={doc.url}>{doc.title[n]}</a>
+              </h3>
+              <p class="kind">
+                {doc.publisher}. {kindOf(doc)}
+              </p>
+            </div>
+            <ul class="look">
+              {doc.look.map((item) => (
+                <li>{item[n]}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="shell" aria-labelledby="standards">
+    <h2 id="standards">{s.standards}</h2>
+    <p class="intro">
+      {s.standardsText} <a href={CATALOGUE}>{s.catalogue}</a>
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{s.number}</th>
+          <th scope="col">{s.about}</th>
+          <th scope="col">{s.language}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {STANDARDS.map((item) => (
+          <tr>
+            <th scope="row">{item.number}</th>
+            <td>{item.about[n]}</td>
+            <td>{s.codes[item.code]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <div class="shell end">
+    <p>{s.law}</p>
+    <p>
+      {s.numbers} <a href={link(lang, 'sources')}>{t.pages.sources.name}</a>
+    </p>
+  </div>
+</Layout>
+
+<style>
+  h2 {
+    font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.6rem);
+    font-weight: 850;
+    line-height: 1.05;
+    scroll-margin-top: 5.5rem;
+  }
+  h3 {
+    font-size: 1.12rem;
+    font-weight: 750;
+    line-height: 1.3;
+  }
+  ul,
+  dl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  dd {
+    margin: 0;
+  }
+  section.shell {
+    margin-top: clamp(2.8rem, 5vw, 4.6rem);
+  }
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .read {
+    margin-top: 2rem;
+    padding-block: clamp(2.2rem, 4vw, 3.6rem);
+    background: var(--band);
+    color: var(--on-band);
+  }
+  .read .shell {
+    display: grid;
+    gap: 2rem;
+  }
+  .device p {
+    margin-top: 0.8rem;
+    color: var(--on-band-soft);
+  }
+  .device figure {
+    margin: 1.3rem 0;
+  }
+  .device img {
+    display: block;
+    width: 100%;
+    height: clamp(14rem, 30vw, 22rem);
+    object-fit: cover;
+  }
+  .device figcaption {
+    margin-top: 0.3rem;
+  }
+  dl > div {
+    display: grid;
+    gap: 0.3rem 1.6rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--on-band-soft);
+  }
+  dl > div:first-child {
+    border-top: 5px solid var(--earth-stripe);
+  }
+  dt b {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.6rem;
+    font-stretch: 114%;
+    font-weight: 850;
+    line-height: 1.1;
+  }
+  dt span {
+    color: var(--on-band-soft);
+    font-size: 0.95rem;
+  }
+  dd {
+    line-height: 1.5;
+  }
+  .intro {
+    max-width: 66ch;
+    margin-top: 0.6rem;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 2rem 1.4rem;
+    margin-top: 1.4rem;
+  }
+  @media (min-width: 60rem) {
+    .start {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .start img {
+      height: 15rem;
+    }
+  }
+  .cards > li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    scroll-margin-top: 5.5rem;
+  }
+  .cards img,
+  .plate {
+    display: block;
+    width: 100%;
+    height: 11rem;
+    object-fit: cover;
+    background: var(--tint);
+  }
+  .plate {
+    display: grid;
+    place-items: center;
+    color: var(--ink-soft);
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-stretch: 114%;
+    font-weight: 850;
+  }
+  .kind {
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+  .rows {
+    margin-top: 1.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .rows > li {
+    display: grid;
+    gap: 0.6rem 2.4rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 5.5rem;
+  }
+  .rows > li:first-child {
+    border-top: 2px solid var(--ink);
+  }
+  .look li {
+    position: relative;
+    padding: 0.15rem 0 0.15rem 1.2rem;
+    line-height: 1.45;
+  }
+  .look li::before {
+    content: '';
+    position: absolute;
+    top: 0.72rem;
+    left: 0;
+    width: 0.6rem;
+    height: 3px;
+    background: var(--main);
+  }
+  :target {
+    background: var(--tint);
+  }
+  h2:target {
+    background: none;
+  }
+  table {
+    width: 100%;
+    margin-top: 1.4rem;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: 0.7rem 0.8rem 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    border-bottom: 2px solid var(--ink);
+  }
+  tbody th {
+    font-weight: 750;
+  }
+  .end {
+    margin-top: 2.4rem;
+    padding-top: 1.2rem;
+    border-top: 2px solid var(--ink);
+  }
+  .end p + p {
+    margin-top: 0.5rem;
+  }
+  @media (min-width: 48rem) {
+    .rows > li {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+    dl > div {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .read .shell {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 3.4rem;
+    }
+  }
+  @media (max-width: 30rem) {
+    table,
+    tbody,
+    tr {
+      display: block;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tr {
+      padding-block: 0.7rem;
+      border-bottom: 1px solid var(--line);
+    }
+    th,
+    td {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+  }
+</style>

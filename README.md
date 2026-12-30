@@ -6,7 +6,7 @@
 
 > Electrical devices to turn in 3D, and circuits you wire on the screen
 
-Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Next to the bench you can plan the installation of a whole flat, measure with a virtual meter and sit a practice exam. A course of 71 short steps starts from zero, a fault finder goes from a symptom to its cause, and a question bank brings hard questions back on the right day. Around it there are 69 tasks, thirteen chapters, six guides, an atlas of 38 parts with a 3D model, both symbols, named terminals and real photographs, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
+Obwodnik is a learning site about home electrical installations. You put breakers, switches, sockets and lamps on a board, pull wires between their terminals, and a small simulation works out every voltage and current. If the lamp stays dark, the breaker trips or the circuit works but is dangerous, the site says what is wrong and why. Next to the bench you can plan the installation of a whole flat, measure with a virtual meter and sit a practice exam. A course of 102 short steps starts from zero and goes on to motors, solar panels and car charging, a fault finder goes from a symptom to its cause, and a question bank brings hard questions back on the right day. A safety page, a shelf of official documents and ten sheets to print are at hand, and a search covers all of it. Around it there are 69 tasks, thirteen chapters, six guides, an atlas of 38 parts with a 3D model, both symbols, named terminals and real photographs, six calculators and a glossary. It is free, has no ads, accounts or tracking, and is published in Polish and English.
 
 [![Deploy](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Obwodnik/actions/workflows/deploy.yml)
 ![Astro 7](https://img.shields.io/badge/Astro-7-2f3b52) ![Svelte 5](https://img.shields.io/badge/Svelte-5-2f3b52) ![TypeScript](https://img.shields.io/badge/TypeScript-5-2f3b52) ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA_target-16A34A) ![Version](https://img.shields.io/github/v/release/dawidolko/Obwodnik?label=version&color=blue) ![License](https://img.shields.io/badge/License-MIT-green)
@@ -15,9 +15,13 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 
 ## Features
 
-- **A course from zero**: 12 modules in four stages. Each step is one photograph, drawing, working circuit or 3D part, a few sentences and one question with every answer explained.
+- **A course from zero**: 17 modules in five stages, from a battery and a diode to a three-phase motor, solar panels, a car charger and the way to the certificate. Each step is one photograph, drawing, working circuit or 3D part, a few sentences and one question with every answer explained.
 - **A fault finder**: seven symptoms, two or three questions, 25 causes. Each says how urgent it is, what you can do without opening anything and what an electrician will do.
-- **Questions that come back**: 112 questions from the course and the tasks, repeated after 1, 3, 7, 21 and 60 days, and your progress in a file to carry to another browser.
+- **Safety first**: what to do when somebody gets a shock or a device burns, the five steps before work, eight ISO 7010 signs, and six real photographs with something wrong in them.
+- **Official documents, sorted**: 24 acts, guides, data sheets and exam papers on five shelves, each with what to look for in it, eleven standards with their status, and one data sheet of a breaker read line by line.
+- **Ten cheat sheets**: circuits of a flat, colours, current-carrying capacity, results of measurements, bathroom zones, a cable trench and more. Print one or all.
+- **A search over the whole site**: chapters, steps, parts, tasks, questions, terms and documents, with or without Polish letters.
+- **Questions that come back**: 149 questions from the course, the photographs and the tasks, repeated after 1, 3, 7, 21 and 60 days, and your progress in a file to carry to another browser.
 - **A flat to plan**: draw rooms, place sockets, switches, lamps and appliances, divide them into circuits. The site draws the consumer unit flat and in 3D, a single-line diagram, a table of circuits and a list of materials, and its remarks name the reason and the source. Then put the flat under voltage and look for a hidden fault.
 - **The bench**: 38 parts, from a supply, an energy meter, B and C breakers, fuses, residual-current and surge protective devices and phase lamps to two-way and intermediate switches, a motion sensor, relay, impulse relay, stairwell timer, contactor, bell with transformer and a low-voltage set. Drag them, or tap one terminal and then another.
 - **A simulation, not an answer key**: nodal analysis of the whole circuit, devices that react to current, leakage and coil voltage, and a separate check for faults that work, such as a switch in the neutral or a missing earth.
@@ -34,7 +38,7 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 - **Mouse, touch, keyboard, text**: the same circuit can be built and arranged with any of them, and a list of connections says the same as the drawing.
 - **Keep and share**: undo, saving in the browser, a link that carries the whole circuit, SVG, PNG and print.
 - **Every part in 3D**: a model to turn by hand, with the buttons or the arrow keys. Each terminal has its name and the wire that belongs in it, on the model and in a list beside it.
-- **Real photographs**: 81 pictures of real devices with author and licence, and a real consumer unit on the home page with every device named.
+- **Real photographs**: 93 pictures of real devices with author and licence, and a real consumer unit on the home page with every device named.
 - **A page for every part**: what it is for, how it is wired, how to check it, the usual mistake, how to recognise the real device and its symbols.
 - **Reviewed by an engineer**: remarks of Łukasz Karpiński, BEng, from December 2026 are worked into the site. They are not an approval of the whole site.
 - **Knowledge with sources**: every number names a source that was opened and the day it was checked.

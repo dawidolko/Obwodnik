@@ -12,7 +12,8 @@
     "languages": "Language",
     "menu": "Menu",
     "closeMenu": "Close menu",
-    "more": "More"
+    "more": "More",
+    "search": "Search the site"
   },
   "nav": {
     "project": "Flat project",
@@ -38,7 +39,11 @@
       "bench": "A free board and {n} parts",
       "course": "{n} short steps from zero",
       "fault-finder": "From the symptom to the cause",
-      "questions": "Repeats spread over time"
+      "questions": "Repeats spread over time",
+      "safety": "First aid, signs, five steps",
+      "documents": "Acts, standards, data sheets",
+      "cheat-sheets": "One page per subject, to print",
+      "search": "Everything on the site"
     },
     "chapters": "Chapters",
     "openBench": "Open the bench",
@@ -238,6 +243,30 @@
       "title": "Electrical questions with answers and repeats | Obwodnik",
       "h1": "Questions that come back on the right day",
       "description": "Questions about home wiring with every answer explained. Hard ones come back at once, easy ones after some days. Free, no account."
+    },
+    "safety": {
+      "name": "Safety",
+      "title": "Electric shock first aid and safe work | Obwodnik",
+      "h1": "Safety comes first",
+      "description": "What to do after an electric shock and when a device burns, five steps before work, ISO 7010 signs, and photographs in which you look for the hazard."
+    },
+    "documents": {
+      "name": "Documents",
+      "title": "Acts, standards and data sheets for electricians | Obwodnik",
+      "h1": "Read the original",
+      "description": "Polish acts, a list of standards, data sheets, exam guides and papers of network operators. Each says what to look for and on which page."
+    },
+    "cheat-sheets": {
+      "name": "Cheat sheets",
+      "title": "Free cheat sheets for electricians to print | Obwodnik",
+      "h1": "Cheat sheets for the workshop wall",
+      "description": "Core colours, typical circuits, cable capacity, curves B, C and D, bathroom zones, measurement results and formulas. Each fits one page."
+    },
+    "search": {
+      "name": "Search",
+      "title": "Search the site about wiring | Obwodnik",
+      "h1": "What are you looking for?",
+      "description": "Search the whole site: chapters, course steps, tasks, parts, terms, faults, cheat sheets and documents. It works in the browser and sends nothing."
     }
   },
   "footer": {
@@ -255,7 +284,8 @@
     "title": "A real installation is not repaired by trial and error",
     "body": "Work on an installation is done by a person with a qualification certificate. Before touching anything they switch the supply off, secure it against being switched on again and check that there is no voltage. After the work the installation has to be measured and the result written down in a report.",
     "more": "What has to happen before switching on",
-    "short": "This is a site for learning, not instructions for doing the work. Work on an installation is for a qualified person, with the supply off and checked for no voltage, and the installation has to be measured before use."
+    "short": "This is a site for learning, not instructions for doing the work. Work on an installation is for a qualified person, with the supply off and checked for no voltage, and the installation has to be measured before use.",
+    "help": "Shock, fire, signs"
   },
   "groups": {
     "supply": "Supply",
@@ -1565,13 +1595,15 @@
       "ground": "The basics",
       "home": "The flat",
       "board": "Board and protection",
-      "work": "The electrician’s work"
+      "work": "The electrician’s work",
+      "more": "Beyond sockets"
     },
     "stageText": {
       "ground": "What flows in the wires and where it comes from.",
       "home": "Light, sockets and the rooms with rules of their own.",
       "board": "The devices that save lives and their order on the rail.",
-      "work": "Safety, measurements and finding faults."
+      "work": "Safety, measurements and finding faults.",
+      "more": "Motors, solar panels, a car charger and the devices behind them."
     },
     "steps": "{n} steps",
     "done": "{done} of {all}",
@@ -1621,7 +1653,8 @@
       "board": "Consumer unit and protection",
       "control": "Control and motors",
       "safety": "Safe work",
-      "measure": "Measurements and faults"
+      "measure": "Measurements and faults",
+      "new": "Solar and charging"
     },
     "due": "To repeat today: {n}",
     "dueShort": "{n} today",
@@ -1659,5 +1692,106 @@
     "replaces": "It will replace what this browser remembers.",
     "replace": "Replace",
     "keep": "Leave it as it is"
+  },
+  "safetyPage": {
+    "lead": "What to do when somebody gets a shock or something burns, and how to keep both from happening.",
+    "shock": "Somebody got an electric shock",
+    "call": "Call",
+    "fire": "A device is on fire",
+    "do": "Do",
+    "dont": "Do not",
+    "five": "Five steps before work",
+    "fiveText": "Always all of them and in this order. This work is for a qualified person.",
+    "scale": "How much current a person can take",
+    "scaleText": "Approximate values, as the sources use different scales. The path of the current, the time and damp count too. These are not safe limits.",
+    "signs": "Signs worth knowing",
+    "signsText": "Numbers from ISO 7010, meanings in our own words. The drawings of the signs are in the public domain.",
+    "hazards": "What is wrong here?",
+    "hazardsText": "Real photographs of real faults. Answer before you read the caption.",
+    "mine": "What you may do yourself",
+    "mineText": "Without a certificate you may work devices as their manual says. Leave installing, repairs and measurements to somebody who has one.",
+    "may": [
+      "Switch on a tripped device, once",
+      "Press TEST on a residual-current device",
+      "Change a bulb with the circuit off",
+      "Pull a plug and put a damaged device aside"
+    ],
+    "leave": [
+      "Opening the consumer unit",
+      "Replacing sockets, switches and breakers",
+      "New circuits and longer old ones",
+      "Measurements and the report"
+    ],
+    "leaveTitle": "Leave to an electrician",
+    "mineLink": "Course module: before you touch",
+    "extinguisher": "A CO2 extinguisher: carbon dioxide does not conduct.",
+    "aed": "Look for a defibrillator under this sign."
+  },
+  "documentsPage": {
+    "lead": "{n} documents worth being able to open yourself. Each says what for and on which page. All addresses were opened on {date}.",
+    "jump": "Sections of this page",
+    "read": "Read with us",
+    "readTitle": "The sheet of a B16 breaker, row by row",
+    "readText": "A data sheet has two pages and dozens of numbers. These five decide whether the device fits.",
+    "openSheet": "Open the sheet (PDF)",
+    "web": "web page",
+    "pages": "pages: {n}",
+    "copy": "distributor's copy",
+    "codes": {
+      "PL": "in Polish",
+      "EN": "in English",
+      "DE": "in German"
+    },
+    "shelves": {
+      "start": "Start here",
+      "sheets": "Data sheets",
+      "law": "Acts and regulations",
+      "exam": "Vocational exam",
+      "grid": "Network operator"
+    },
+    "shelfText": {
+      "start": "Three free papers we used most.",
+      "sheets": "The photographs show a device of the same kind, not always this model.",
+      "law": "Free texts from the Polish Journal of Laws. Look for the paragraph, do not read from cover to cover.",
+      "exam": "Guides of the Polish Central Examination Board, 2019 formula.",
+      "grid": "What operators say about the connection box, the meter and solar panels. Your operator may have other rules."
+    },
+    "standards": "Standards",
+    "standardsText": "A standard costs money, so its text is not here. The number is enough to check in the PKN catalogue whether it is still current. These were current on the day of checking.",
+    "catalogue": "PKN search of standards",
+    "number": "Number",
+    "about": "What it covers",
+    "language": "Language",
+    "law": "The Polish building and energy laws have been changed since these texts were published. Before an important decision check that the paragraph still reads the same.",
+    "numbers": "Where every number on this site comes from has a page of its own:"
+  },
+  "sheetsPage": {
+    "lead": "{n} pages with what is looked up most. Print one or all of them.",
+    "all": "Print all",
+    "print": "Print",
+    "jump": "List of cheat sheets",
+    "more": "More on this:",
+    "stamp": "obwodnik.dawidolko.pl. For learning, it replaces neither a design nor measurements."
+  },
+  "searchPage": {
+    "label": "Type a word or two",
+    "hint": "Endings and accents do not matter. You can start with one of these:",
+    "count": "Found: {n}",
+    "none": "There is nothing like that here. Try a shorter question, a single word.",
+    "failed": "The list of contents did not load. Refresh the page.",
+    "noScript": "Search needs JavaScript. Without it use the glossary:",
+    "try": "Example questions",
+    "examples": ["socket dead", "RCD", "2.5 mm²", "two-way", "bathroom", "exam"],
+    "kinds": {
+      "page": "Pages",
+      "chapter": "Chapters",
+      "step": "Course",
+      "task": "Tasks",
+      "part": "Parts",
+      "term": "Glossary",
+      "fault": "Faults",
+      "sheet": "Cheat sheets",
+      "document": "Documents"
+    }
   }
 }

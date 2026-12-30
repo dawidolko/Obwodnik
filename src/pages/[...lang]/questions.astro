@@ -24,15 +24,17 @@ const PICTURES: Record<Subject, keyof typeof SHOTS> = {
   points: 'switchMulti',
   board: 'rcdEaton',
   control: 'contactorDin',
+  new: 'evPlugs',
   safety: 'plugBurnt',
   measure: 'multimeter',
 };
-const items = QUESTIONS.map(({ id, subject, path, scene, ask }) => {
+const items = QUESTIONS.map(({ id, subject, path, scene, photo, ask }) => {
   const [place = '', mark] = path.split('#');
   return {
     id,
     subject,
     scene: scene?.[n],
+    photo: photo && { src: photoUrl(photo), alt: '' },
     ask: ask.ask[n],
     options: ask.options.map(({ text, say }) => ({ text: text[n], say: say[n] })),
     href: `${link(lang, place)}${mark ? `#${mark}` : ''}`,

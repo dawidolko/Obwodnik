@@ -19,6 +19,7 @@
     id: string;
     subject: string;
     scene?: string | undefined;
+    photo?: { src: string; alt: string } | undefined;
     ask: string;
     options: Option[];
     href: string;
@@ -134,6 +135,7 @@
       <button type="button" class="leave" onclick={leave}>{t.leave}</button>
     </div>
     <progress max={queue.length} value={at} aria-label={t.progress}></progress>
+    {#if now.photo}<img class="evidence" src={now.photo.src} alt={now.photo.alt} />{/if}
     {#if now.scene}<p class="scene">{now.scene}</p>{/if}
     <h2 bind:this={title} tabindex="-1">{now.ask}</h2>
     <div class="answers">
@@ -292,6 +294,10 @@
   }
   progress::-moz-progress-bar {
     background: var(--main);
+  }
+  .evidence {
+    height: clamp(12rem, 40vw, 20rem);
+    object-fit: contain;
   }
   .scene {
     max-width: none;

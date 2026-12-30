@@ -1,6 +1,6 @@
 /*
- * The last stage of the course: safe work, measurements, finding faults and
- * the way into the trade.
+ * The last stage of the course: safe work, measurements and finding
+ * faults. The way into the trade closes it in trade.ts.
  */
 import { both, type Module, q } from './types.ts';
 
@@ -43,8 +43,8 @@ export const WORK: Module[] = [
           [
             'Nic, od razu pracuję',
             'Nothing, I start work',
-            'Pominięcie sprawdzenia to najczęstsza droga do wypadku.',
-            'Leaving out the test is the usual road to an accident.',
+            'Bez sprawdzenia nie wiesz, czy wyłączono właściwy obwód.',
+            'Without the test you do not know that the right circuit is off.',
           ],
         ),
       },

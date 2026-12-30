@@ -75,12 +75,12 @@ const photos = [...new Set(SYMPTOMS.map((item) => SHOTS[item.photo]))];
       <section class={urgency} aria-labelledby={urgency}>
         <h3 id={urgency}>{t.advisor.urgency[urgency]}</h3>
         <div>
-          {Object.values(causes)
-            .filter((cause) => cause.urgency === urgency)
-            .map((cause) => (
+          {Object.entries(causes)
+            .filter(([, cause]) => cause.urgency === urgency)
+            .map(([id, cause]) => (
               <details name="cause">
                 <summary>{cause.name[n]}</summary>
-                <p>{cause.why[n]}</p>
+                <p id={id}>{cause.why[n]}</p>
                 <p>
                   <strong>{t.advisor.you}:</strong> {cause.you[n]}
                 </p>

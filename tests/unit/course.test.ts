@@ -45,7 +45,15 @@ for (const module of MODULES)
       }
       const cites = (text: string) => [...text.matchAll(/\[\^(\w+)\]/g)].map((m) => m[1]);
       assert.deepEqual(cites(step.text[0]), cites(step.text[1]), step.id);
-      if ('scene' in step.show) assert.ok(lessonById(step.show.scene), step.show.scene);
+      if ('scene' in step.show) {
+        const lesson = lessonById(step.show.scene);
+        assert.ok(lesson, step.show.scene);
+        for (const id of step.show.on ?? [])
+          assert.ok(
+            lesson.parts.some((part) => part.id === id),
+            `${step.id}: no part ${id}`,
+          );
+      }
       if ('photo' in step.show) assert.ok(step.show.photo in SHOTS, step.show.photo);
     }
   });

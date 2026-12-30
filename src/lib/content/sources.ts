@@ -33,7 +33,38 @@ const READ_LATER = new Set([
   'examSheet',
   'examGuide',
 ]);
-export const checkedOn = (id: string): string => (READ_LATER.has(id) ? LATER : CHECKED);
+export const LATEST = '2026-12-30';
+const READ_LATEST = new Set([
+  'aid',
+  'aidPatient',
+  'rescue',
+  'fire',
+  'fireKinds',
+  'fireLabel',
+  'strip',
+  'body',
+  'hagerBasics',
+  'rcd30',
+  'signs',
+  'signsWork',
+  'buildingLaw',
+  'energyLaw',
+  'renewables',
+  'fronius',
+  'charger',
+  'chargerCable',
+  'chargerGuide',
+  'motorSwitch',
+  'sew',
+  'starDelta',
+  'arc',
+  'examRules',
+  'wage',
+  'mcbSheet',
+  'contactorSheet',
+]);
+export const checkedOn = (id: string): string =>
+  READ_LATEST.has(id) ? LATEST : READ_LATER.has(id) ? LATER : CHECKED;
 
 export const CHECKED = '2026-12-21';
 
@@ -426,6 +457,321 @@ export const SOURCES = {
     [
       'Eurostat nrg_pc_204, electricity prices for households',
       'The price in Poland in the first half of 2026: 1.2724 PLN/kWh with taxes, provisional, published 2026-10-19.',
+    ],
+  ),
+  aid: source(
+    'gov.pl',
+    'https://www.gov.pl/attachment/7e2e1f2f-2140-4b9d-8a80-67f68ce184a1',
+    [
+      'Sposób udzielania pierwszej pomocy w wybranych nagłych wypadkach',
+      'Porażenie prądem: odłączenie źródła, wezwanie pomocy, 30 uciśnięć i 2 oddechy, 100 do 120 uciśnięć na minutę.',
+    ],
+    [
+      'First aid in selected emergencies (Poland)',
+      'Electric shock: cutting off the source, calling for help, 30 compressions and 2 breaths, 100 to 120 compressions a minute.',
+    ],
+  ),
+  aidPatient: source(
+    'pacjent.gov.pl',
+    'https://pacjent.gov.pl/print/pdf/node/3631',
+    [
+      'Pierwsza pomoc, poradnik dla pacjenta',
+      'Użycie defibrylatora i bezpłatne numery 112, 999, 998 i 997.',
+    ],
+    [
+      'First aid, a guide for patients (Poland)',
+      'Using a defibrillator and the free numbers 112, 999, 998 and 997.',
+    ],
+  ),
+  rescue: source(
+    'Państwowa Straż Pożarna, 2023',
+    'https://www.gov.pl/attachment/b6c345fb-a1d0-4cc3-a25f-595dc538f33b',
+    [
+      'Ratownictwo medyczne w krajowym systemie ratowniczo-gaśniczym',
+      'Konsultacja w szpitalu po każdym porażeniu; mały ślad oparzenia nie mówi o obrażeniach wewnętrznych (tab. 12.2).',
+    ],
+    [
+      'Medical rescue in the national rescue and firefighting system (Poland)',
+      'A hospital consultation after every shock; a small burn mark says nothing about injuries inside (table 12.2).',
+    ],
+  ),
+  fire: source(
+    'KM PSP Szczecin',
+    'https://www.gov.pl/web/kmpsp-szczecin/jak-gasic-gasnica',
+    [
+      'Jak gasić gaśnicą?',
+      'Czym i kiedy gasić samemu, odległość 1 m, kierunek strumienia, zakaz użycia wody.',
+    ],
+    [
+      'How to use a fire extinguisher (Poland)',
+      'When to fight a fire yourself and with what, the distance of 1 m, where to aim, no water.',
+    ],
+  ),
+  fireKinds: source(
+    'KP PSP Tczew',
+    'https://www.gov.pl/web/kppsp-tczew/zasady-uzycia-podrecznego-sprzetu-gasniczego',
+    [
+      'Zasady użycia podręcznego sprzętu gaśniczego',
+      'Gaśnice do urządzeń pod napięciem: proszkowe i śniegowe.',
+    ],
+    [
+      'Using portable fire equipment (Poland)',
+      'Extinguishers for live equipment: powder and carbon dioxide.',
+    ],
+  ),
+  fireLabel: source(
+    'Instytut Energetyki, projekt CIOP',
+    'https://ien.com.pl/images/projekty/CIOP-etap-3---Zalecenia-v1.pdf',
+    [
+      'Zalecenia: gaszenie urządzeń elektrycznych',
+      'Dopuszczenie na etykiecie gaśnicy, zwykle do 1000 V z odległości 1 m; strona DC fotowoltaiki po odłączeniu domu.',
+    ],
+    [
+      'Recommendations: extinguishing electrical equipment (Poland)',
+      'The approval on the label, usually up to 1000 V from 1 m; the DC side of a PV system after the house is cut off.',
+    ],
+  ),
+  strip: source(
+    'Komenda Główna PSP',
+    'https://www.gov.pl/web/kgpsp/bezpieczne-obchodzenie-sie-z-pradem',
+    [
+      'Bezpieczne obchodzenie się z prądem',
+      'Urządzenia dużej mocy poza listwą zasilającą; 16 A przy 230 V to 3680 W.',
+    ],
+    [
+      'Handling electricity safely (Poland)',
+      'High-power devices off the power strip; 16 A at 230 V is 3680 W.',
+    ],
+  ),
+  body: source(
+    'Instytut Energetyki, program CIOP',
+    'https://ien.com.pl/images/projekty/Prezentacja-CIOP---szkolenia.pdf',
+    [
+      'Prezentacja szkoleniowa: skutki przepływu prądu przez ciało',
+      'Strefy od AC-1 do AC-4 i prąd, przy którym trudno puścić przewód, około 10 mA.',
+    ],
+    [
+      'Training slides: effects of current through the body (Poland)',
+      'Zones AC-1 to AC-4 and the current from which it is hard to let go, about 10 mA.',
+    ],
+  ),
+  hagerBasics: source(
+    'Hager',
+    'https://assets1.sc.hager.com/poland/pdf/25PL025_Podstawy%20zabezpiecze%C5%84%20w%20instalacjach%20elektrycznych%20-%20instrukcja%20techniczna.pdf',
+    [
+      'Podstawy zabezpieczeń w instalacjach elektrycznych (25PL025)',
+      'Oznaczenia i typy AC, A, F i B wyłączników różnicowoprądowych, skala skutków prądu, dobór aparatu.',
+    ],
+    [
+      'Basics of protection in electrical installations (25PL025, in Polish)',
+      'Markings and types AC, A, F and B of residual-current devices, a scale of the effects of current, choice of the device.',
+    ],
+  ),
+  rcd30: source(
+    'Politechnika Łódzka',
+    'https://imsi.p.lodz.pl/sites/i25/files/2023-12/ins%20BHP%20A4.pdf',
+    [
+      'Instrukcja laboratoryjna BHP A4',
+      '30 mA jako granica, która przez najwyżej kilka sekund nie zagraża życiu.',
+    ],
+    [
+      'Laboratory manual on safety, A4 (Poland)',
+      '30 mA as the limit that for a few seconds at most does not threaten life.',
+    ],
+  ),
+  signs: source(
+    'EPFL',
+    'https://www.epfl.ch/campus/security-safety/en/lab-safety/useful-documents/pictograms/',
+    ['Piktogramy bezpieczeństwa z numerami ISO 7010', 'Znaczenie znaków W012, M021, E003 i F001.'],
+    [
+      'Safety pictograms with their ISO 7010 numbers',
+      'The meaning of signs W012, M021, E003 and F001.',
+    ],
+  ),
+  signsWork: source(
+    'SPF Emploi, Belgia',
+    'https://emploi.belgique.be/fr/themes/bien-etre-au-travail/lieux-de-travail/signalisation-de-securite-et-de-sante/application-de',
+    [
+      'Zastosowanie normy ISO 7010 w miejscu pracy',
+      'Znaczenie znaku P031: nie zmieniać położenia łącznika.',
+    ],
+    [
+      'Applying ISO 7010 at the workplace (Belgium, in French)',
+      'The meaning of sign P031: do not change the position of the switch.',
+    ],
+  ),
+  buildingLaw: source(
+    'Dziennik Ustaw 2026 poz. 524',
+    'https://api.sejm.gov.pl/eli/acts/DU/2026/524/text.pdf',
+    [
+      'Prawo budowlane, tekst jednolity',
+      'Kontrola instalacji co 5 lat i protokół (art. 62 i 62a), fotowoltaika bez pozwolenia i uzgodnienia powyżej 6,5 kW (art. 29).',
+    ],
+    [
+      'Construction Law, consolidated text (Poland)',
+      'A check of the installation every 5 years and its report (art. 62 and 62a), solar panels without a permit and the duties above 6.5 kW (art. 29).',
+    ],
+  ),
+  energyLaw: source(
+    'Dziennik Ustaw 2026 poz. 43',
+    'https://api.sejm.gov.pl/eli/acts/DU/2026/43/text.pdf',
+    [
+      'Prawo energetyczne, tekst jednolity',
+      'Zgłoszenie mikroinstalacji i 30 dni operatora (art. 7), świadectwa kwalifikacyjne (art. 54).',
+    ],
+    [
+      'Energy Law, consolidated text (Poland)',
+      'Notifying a micro-installation and the 30 days of the operator (art. 7), qualification certificates (art. 54).',
+    ],
+  ),
+  renewables: source(
+    'Dziennik Ustaw 2026 poz. 68',
+    'https://api.sejm.gov.pl/eli/acts/DU/2026/68/text.pdf',
+    [
+      'Ustawa o odnawialnych źródłach energii',
+      'Mikroinstalacja: do 50 kW, sieć poniżej 110 kV (art. 2 pkt 19).',
+    ],
+    [
+      'Act on renewable energy sources (Poland)',
+      'A micro-installation: up to 50 kW on a network below 110 kV (art. 2 item 19).',
+    ],
+  ),
+  fronius: source(
+    'Fronius',
+    'https://manuals.fronius.com/html/4204260302/pl.html',
+    [
+      'Primo GEN24, instrukcja obsługi',
+      'Napięcie na panelach przy każdym świetle; typ i prąd różnicówki dla tego falownika.',
+    ],
+    [
+      'Primo GEN24, operating instructions (in Polish)',
+      'Voltage on the panels in any light; the type and current of the residual-current device for this inverter.',
+    ],
+  ),
+  charger: source(
+    'go-e',
+    'https://go-e.com/fileadmin/Support/Anleitungen/Polisch/instrukcja-montazu-i-obslugi-go-e-charger-core.pdf',
+    [
+      'go-e Charger CORE, instrukcja montażu i obsługi',
+      'Moce 3,7, 7,4, 11 i 22 kW, wykrywanie 6 mA prądu stałego i zabezpieczenia w rozdzielnicy.',
+    ],
+    [
+      'go-e Charger CORE, installation manual (in Polish)',
+      'Powers of 3.7, 7.4, 11 and 22 kW, detection of 6 mA DC and the devices needed in the board.',
+    ],
+  ),
+  chargerCable: source(
+    'go-e',
+    'https://go-e.com/fileadmin/Support/Anleitungen/Polisch/instrukcja-montazu-i-obslugi-go-e-ladowarka-gemini-11-22-kw.pdf',
+    [
+      'go-e Gemini 11/22 kW, instrukcja',
+      'Przykładowe przekroje: 5 x 2,5 mm² dla 11 kW i 5 x 6 mm² dla 22 kW.',
+    ],
+    [
+      'go-e Gemini 11/22 kW, manual (in Polish)',
+      'Example cables: 5 x 2.5 mm² for 11 kW and 5 x 6 mm² for 22 kW.',
+    ],
+  ),
+  chargerGuide: source(
+    'Urząd Dozoru Technicznego, 2023',
+    'https://nowahuta.sep.com.pl/wydarzenia/Materialy/20231212/20231212_dok1.pdf',
+    [
+      'Stacje i punkty ładowania pojazdów elektrycznych. Przewodnik',
+      'Wydzielony obwód (s. 9), kiedy ładowarka jest punktem, a kiedy stacją badaną przez UDT (s. 17 i 31). Kopia na serwerze SEP.',
+    ],
+    [
+      'Charging stations and points for electric vehicles. A guide (Poland)',
+      'A circuit of its own (p. 9), when a charger is a point and when a station tested by the inspectorate (p. 17 and 31). A copy on a SEP server.',
+    ],
+  ),
+  motorSwitch: source(
+    'ETI Polam',
+    'https://www.etipolam.com.pl/images/userfiles/pl-PL/ETI%20POLAM/Wsparcie%20Techniczne/Artykuly/Artykuly2/64_03_2012_MS_18.pdf',
+    [
+      'Wyłączniki silnikowe MS18',
+      'Nastawiany człon przeciążeniowy, człon zwarciowy od 11-krotności nastawy, reakcja na zanik fazy.',
+    ],
+    [
+      'MS18 motor protection switches (in Polish)',
+      'An adjustable overload release, a short-circuit release from 11 times the setting, the reaction to a lost phase.',
+    ],
+  ),
+  sew: source(
+    'SEW-EURODRIVE, 2025',
+    'https://download.sew-eurodrive.com/download/pdf/33091099.pdf',
+    [
+      'Silniki trójfazowe, instrukcja',
+      'Układ zacisków U, V, W na płytce, zwory gwiazdy i trójkąta (s. 269).',
+    ],
+    [
+      'Three-phase motors, operating instructions (in Polish)',
+      'The terminals U, V, W on the board, the links of star and delta (p. 269).',
+    ],
+  ),
+  starDelta: source(
+    'ETI Polam',
+    'https://www.etipolam.com.pl/images/userfiles/pl-PL/ETI%20POLAM/Wsparcie%20Techniczne/Instrukcje/SZR/DTR_gwiazda_trojkat.pdf',
+    [
+      'Rozrusznik gwiazda-trójkąt, dokumentacja',
+      'Prąd i moment trzy razy mniejsze w gwieździe; nastawa przekaźnika 0,58 prądu silnika.',
+    ],
+    [
+      'Star-delta starter, documentation (in Polish)',
+      'Current and torque three times lower in star; a relay set to 0.58 of the motor current.',
+    ],
+  ),
+  arc: source(
+    'Siemens',
+    'https://cache.industry.siemens.com/dl/files/288/109482288/att_870494/v1/5SM6-AFD-units---Primer_4882_201603081324574123.pdf',
+    [
+      '5SM6, podręcznik o detektorach iskrzenia',
+      'Dlaczego łuku szeregowego nie widzi ani wyłącznik nadprądowy, ani różnicowoprądowy (s. 15 i 18).',
+    ],
+    [
+      '5SM6 AFD units, primer',
+      'Why neither a breaker nor a residual-current device sees a series arc (p. 15 and 18).',
+    ],
+  ),
+  examRules: source(
+    'CKE, 2025',
+    'https://cke.gov.pl/images/_EGZAMIN_ZAWODOWY/Formula_2019/Informatory/Informatory_Cz%C4%99%C5%9B%C4%87%20og%C3%B3lna__Formu%C5%82a%202019_akt.28%20VIII%202025.pdf',
+    [
+      'Informator o egzaminie zawodowym, część ogólna',
+      'Część pisemna: 60 minut i 40 zadań (s. 11). Progi 50% i 75% (s. 16).',
+    ],
+    [
+      'Guide to the vocational exam, general part (Poland)',
+      'Written part: 60 minutes and 40 questions (p. 11). Pass marks of 50% and 75% (p. 16).',
+    ],
+  ),
+  wage: source(
+    'Dziennik Ustaw 2026 poz. 1213',
+    'https://api.sejm.gov.pl/eli/acts/DU/2026/1213/text.pdf',
+    ['Minimalne wynagrodzenie w 2027 r.', '4950 zł, z czego liczy się opłata za egzamin: 10%.'],
+    ['Minimum wage for 2027 (Poland)', 'PLN 4950, the base of the exam fee, which is 10% of it.'],
+  ),
+  contactorSheet: source(
+    'Hager',
+    'https://assets.hager.com/step-content/P/PDS_159055343301PL/Document/std.lang.all/ESC225_3301_pl-PL.pdf',
+    [
+      'ESC225, karta katalogowa stycznika 25 A',
+      'Prąd 25 A w kategorii AC-1 i 8,5 A w AC-3 dla silników.',
+    ],
+    [
+      'ESC225, data sheet of a 25 A contactor (in Polish)',
+      '25 A in category AC-1 and 8.5 A in AC-3, for motors.',
+    ],
+  ),
+  mcbSheet: source(
+    'Hager',
+    'https://assets.hager.com/step-content/P/PDS_397598653301PL/Document/std.lang.all/MBN116E_3301_pl-PL.pdf',
+    [
+      'MBN116E, karta wyłącznika B16',
+      'Zdolność 6 kA, prąd przy temperaturach od -15 do 70 °C, moment 2,8 Nm, zaciski 1 do 35 mm².',
+    ],
+    [
+      'MBN116E, data sheet of a B16 breaker (in Polish)',
+      'Breaking capacity 6 kA, current at -15 to 70 °C, torque 2.8 Nm, terminals 1 to 35 mm².',
     ],
   ),
 } satisfies Record<string, Source>;

@@ -81,6 +81,9 @@ async function walk(colorScheme, size, viewport) {
   await page.locator('.today .btn').click();
   await page.locator('.answers button').first().click();
   await audit(page, `${colorScheme} ${size} questions, answered`);
+  await page.goto(`${HOME}/search/?q=gniazdo`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('.found a');
+  await audit(page, `${colorScheme} ${size} search, with results`);
   await page.context().close();
 }
 

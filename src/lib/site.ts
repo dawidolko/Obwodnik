@@ -21,7 +21,14 @@ export const NAV = [
   'calculators',
 ] as const;
 
-export const HELP = ['fault-finder', 'questions'] as const;
+export const HELP = [
+  'fault-finder',
+  'questions',
+  'safety',
+  'documents',
+  'cheat-sheets',
+  'search',
+] as const;
 
 export const TOOLS = ['meter', 'exam'] as const;
 

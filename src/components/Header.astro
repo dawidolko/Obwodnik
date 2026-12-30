@@ -86,8 +86,10 @@ const groups = [
         id: 'guides',
         href: `${link(lang, 'knowledge')}#guides`,
       },
+      item('safety', photoUrl(SHOTS.clampMeter.id, true)),
+      item('documents', photoUrl(SHOTS.mcbHager.id, true)),
+      item('cheat-sheets', photoUrl(SHOTS.cableColours.id, true)),
       item('glossary', posterUrl('relay')),
-      item('sources', posterUrl('meter')),
     ],
   },
   {
@@ -111,6 +113,7 @@ const sheet = [
       { id: 'course', name: t.nav.course, href: link(lang, 'course') },
       { id: 'project', name: t.nav.project, href: link(lang, 'project') },
       { id: 'bench', name: t.nav.bench, href: link(lang, 'bench') },
+      { id: 'search', name: t.pages.search.name, href: link(lang, 'search') },
     ],
   },
   ...groups.map((group) => ({
@@ -177,6 +180,17 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
     <div class="tools">
       <a class="btn bench-link" href={link(lang, 'bench')} aria-current={current('bench')}>
         {t.nav.openBench}
+      </a>
+      <a
+        class="btn btn-icon find"
+        href={link(lang, 'search')}
+        aria-current={current('search')}
+        title={t.site.search}
+      >
+        <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">
+          <path d="M9.5 3a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M14.2 14.2l5 5"></path>
+        </svg>
+        <span class="hidden-text">{t.site.search}</span>
       </a>
       <div class="languages seg" role="group" aria-label={t.site.languages}>
         {LANGS.map((code) => (
@@ -311,6 +325,11 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
 </script>
 
 <style>
+  @media (max-width: 27rem) {
+    .find {
+      display: none;
+    }
+  }
   .site-head {
     position: sticky;
     z-index: 30;

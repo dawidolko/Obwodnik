@@ -1,0 +1,554 @@
+---
+/*
+ * Safety on one page: help first, then fire, the five steps, a scale of
+ * current, the signs, photographs with a hazard to find, and the line between
+ * what anybody may do and what needs a qualification.
+ */
+import Ask from '../../components/course/Ask.svelte';
+import Credit from '../../components/Credit.astro';
+import PageHead from '../../components/PageHead.astro';
+import SourceList from '../../components/SourceList.astro';
+import Layout from '../../layouts/Layout.astro';
+import { side } from '../../lib/content/course';
+import { SHOTS } from '../../lib/content/photos';
+import { FIRE, FIVE, HAZARDS, SAFETY_SOURCES, SCALE, SHOCK, SIGNS } from '../../lib/content/safety';
+import { texts } from '../../lib/i18n';
+import { at, langPaths, link, photoUrl } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.safety;
+const s = t.safetyPage;
+const n = side(lang);
+---
+
+<Layout
+  lang={lang}
+  page="safety"
+  title={page.title}
+  description={page.description}
+  crumbs={[
+    { name: t.pages.knowledge.name, page: 'knowledge' },
+    { name: page.name, page: 'safety' },
+  ]}
+  schema={[
+    {
+      '@type': 'HowTo',
+      name: s.shock,
+      inLanguage: lang,
+      step: SHOCK.map((item) => ({
+        '@type': 'HowToStep',
+        name: item.title[n],
+        text: item.text[n],
+      })),
+    },
+  ]}
+>
+  <PageHead title={page.h1} lead={s.lead} />
+
+  <section class="shell shock" aria-labelledby="shock">
+    <div class="call">
+      <h2 id="shock">{s.shock}</h2>
+      <p>
+        {s.call} <a href="tel:112">112</a>
+      </p>
+    </div>
+    <ol>
+      {SHOCK.map((item, i) => (
+        <li>
+          <b aria-hidden="true">{i + 1}</b>
+          <div>
+            <h3>{item.title[n]}</h3>
+            <p>{item.text[n]}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="shell fire" aria-labelledby="fire">
+    <h2 id="fire">{s.fire}</h2>
+    <div class="beside">
+      <figure>
+        <img
+          src={photoUrl('extCo2')}
+          alt={SHOTS.extCo2[lang]}
+          width={SHOTS.extCo2.width}
+          height={SHOTS.extCo2.height}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          {s.extinguisher} <Credit lang={lang} photo={SHOTS.extCo2} />
+        </figcaption>
+      </figure>
+      <div class="pair">
+        <div class="yes">
+          <h3>{s.do}</h3>
+          <ul>
+            {FIRE.yes.map((row) => (
+              <li>{row[n]}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="no">
+          <h3>{s.dont}</h3>
+          <ul>
+            {FIRE.no.map((row) => (
+              <li>{row[n]}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band steps" aria-labelledby="five">
+    <div class="shell">
+      <h2 id="five">{s.five}</h2>
+      <p>{s.fiveText}</p>
+      <ol>
+        {FIVE.map((item, i) => (
+          <li>
+            <b aria-hidden="true">{i + 1}</b>
+            <h3>{item.title[n]}</h3>
+            <p>{item.text[n]}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="shell body" aria-labelledby="scale">
+    <h2 id="scale">{s.scale}</h2>
+    <ol>
+      {SCALE.map((row) => (
+        <li>
+          <strong>{row.mA[n]}</strong>
+          <progress max="100" value={row.share} aria-hidden="true" />
+          <span>{row.text[n]}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="soft">{s.scaleText}</p>
+  </section>
+
+  <section class="shell" aria-labelledby="signs">
+    <h2 id="signs">{s.signs}</h2>
+    <div class="beside late">
+      <ul class="signs">
+        {SIGNS.map((sign) => (
+          <li>
+            <img
+              src={at(`/signs/${sign.id.toLowerCase()}.svg`)}
+              alt=""
+              width="120"
+              height="120"
+              loading="lazy"
+            />
+            <h3>{sign.means[n]}</h3>
+            <p>{sign.where[n]}</p>
+            <span class="soft">{sign.id}</span>
+          </li>
+        ))}
+      </ul>
+      <figure>
+        <img
+          src={photoUrl('aed')}
+          alt={SHOTS.aed[lang]}
+          width={SHOTS.aed.width}
+          height={SHOTS.aed.height}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          {s.aed} <Credit lang={lang} photo={SHOTS.aed} />
+        </figcaption>
+      </figure>
+    </div>
+    <p class="soft">{s.signsText}</p>
+  </section>
+
+  <section class="shell" aria-labelledby="hazards">
+    <h2 id="hazards">{s.hazards}</h2>
+    <p>{s.hazardsText}</p>
+    <ul class="hazards">
+      {HAZARDS.map((item) => {
+        const photo = SHOTS[item.photo];
+        return (
+          <li id={item.id.split('/')[1]}>
+            <figure>
+              <img
+                src={photoUrl(photo.id)}
+                alt={s.hazards}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <Credit lang={lang} photo={photo} />
+              </figcaption>
+            </figure>
+            <Ask
+              client:visible={{ rootMargin: '300px' }}
+              ask={item.ask}
+              id={item.id}
+              lang={lang}
+              step={false}
+              t={t.course}
+            />
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="shell mine" aria-labelledby="mine">
+    <h2 id="mine">{s.mine}</h2>
+    <p>
+      {s.mineText} <a href={link(lang, 'course/safe-work')}>{s.mineLink}</a>
+    </p>
+    <div class="pair">
+      <div class="yes">
+        <h3>{s.mine}</h3>
+        <ul>
+          {s.may.map((row) => (
+            <li>{row}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="no">
+        <h3>{s.leaveTitle}</h3>
+        <ul>
+          {s.leave.map((row) => (
+            <li>{row}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell">
+    <SourceList lang={lang} ids={SAFETY_SOURCES} />
+  </div>
+</Layout>
+
+<style>
+  h2 {
+    font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.6rem);
+    font-weight: 850;
+    line-height: 1.05;
+  }
+  h3 {
+    font-size: 1.18rem;
+    font-weight: 750;
+    line-height: 1.25;
+  }
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  section {
+    margin-top: clamp(2.8rem, 5vw, 4.6rem);
+  }
+  .shock {
+    display: grid;
+    margin-top: 0;
+    padding: 0;
+    border: 3px solid var(--danger);
+    background: var(--plate);
+  }
+  .call {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 2rem;
+    padding: 1.2rem 1.3rem;
+    background: var(--danger-tint);
+  }
+  .call p {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  .call a {
+    color: var(--danger);
+    font-family: var(--display);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-stretch: 116%;
+    font-weight: 850;
+    line-height: 1;
+    vertical-align: -0.12em;
+  }
+  .shock ol {
+    display: grid;
+  }
+  .shock li {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 1rem 1.3rem;
+    border-top: 1px solid var(--line);
+  }
+  b {
+    font-family: var(--display);
+    font-size: 2rem;
+    font-stretch: 116%;
+    font-weight: 850;
+    line-height: 1;
+  }
+  .shock b {
+    color: var(--danger);
+  }
+  li p {
+    margin-top: 0.3rem;
+    line-height: 1.5;
+  }
+  .beside {
+    display: grid;
+    gap: 1.4rem;
+    margin-top: 1.3rem;
+  }
+  .beside > :global(:not(figure)) {
+    margin-block: 0;
+  }
+  .beside figure {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  .beside img {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    height: 20rem;
+    object-fit: cover;
+  }
+  .beside figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+  }
+  .pair {
+    display: grid;
+    gap: 6px;
+    margin-top: 1.3rem;
+  }
+  .pair > div {
+    padding: 1.3rem 1.4rem 1.5rem;
+    background: var(--good-tint);
+  }
+  .pair > .no {
+    background: var(--danger-tint);
+  }
+  .yes h3 {
+    color: var(--good);
+  }
+  .no h3 {
+    color: var(--danger);
+  }
+  .pair li {
+    position: relative;
+    margin-top: 0.7rem;
+    padding-left: 1.8rem;
+    line-height: 1.5;
+  }
+  .pair li::before {
+    content: '\2713';
+    position: absolute;
+    left: 0;
+    color: var(--good);
+    font-weight: 800;
+  }
+  .no li::before {
+    content: '\00d7';
+    color: var(--danger);
+    font-size: 1.4rem;
+    line-height: 1.1;
+  }
+  .steps {
+    padding-block: clamp(2.2rem, 4vw, 3.4rem);
+    background: var(--band);
+    color: var(--on-band);
+  }
+  .steps .shell > p {
+    max-width: 62ch;
+    margin-top: 0.7rem;
+    color: var(--on-band-soft);
+  }
+  .steps ol {
+    display: grid;
+    gap: 1.6rem 1.8rem;
+    margin-top: 1.8rem;
+  }
+  .steps li {
+    padding-top: 1rem;
+    border-top: 5px solid var(--earth-stripe);
+  }
+  .steps b {
+    display: block;
+    margin-bottom: 0.7rem;
+    font-size: 2.6rem;
+  }
+  .steps li p {
+    color: var(--on-band-soft);
+  }
+  .body ol {
+    display: grid;
+    gap: 0.9rem;
+    margin-block: 1.4rem 1rem;
+  }
+  .body li {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 0.2rem 1.2rem;
+    align-items: center;
+  }
+  .body strong {
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-stretch: 112%;
+    font-weight: 850;
+  }
+  .body span {
+    grid-column: 2;
+    line-height: 1.4;
+  }
+  progress {
+    appearance: none;
+    width: 100%;
+    height: 1.1rem;
+    border: 0;
+    background: var(--tint);
+  }
+  progress::-webkit-progress-bar {
+    background: var(--tint);
+  }
+  progress::-webkit-progress-value {
+    background: var(--ink);
+  }
+  progress::-moz-progress-bar {
+    background: var(--ink);
+  }
+  .body li:nth-child(3) progress::-webkit-progress-value {
+    background: var(--main);
+  }
+  .body li:nth-child(3) progress::-moz-progress-bar {
+    background: var(--main);
+  }
+  .body li:nth-child(4) progress::-webkit-progress-value {
+    background: var(--danger);
+  }
+  .body li:nth-child(4) progress::-moz-progress-bar {
+    background: var(--danger);
+  }
+  .signs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-block: 1.4rem 1rem;
+  }
+  .signs li {
+    display: flex;
+    flex-direction: column;
+    padding: 1.2rem 1.1rem;
+    background: var(--plate-low);
+  }
+  .signs img {
+    width: 6.6rem;
+    height: 6.6rem;
+    margin-bottom: 1rem;
+    object-fit: contain;
+  }
+  .signs p {
+    flex: 1;
+    margin-bottom: 0.5rem;
+    font-size: 0.98rem;
+  }
+  .hazards {
+    display: grid;
+    margin-top: 1.4rem;
+  }
+  .hazards li {
+    display: grid;
+    gap: 1.3rem;
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 6rem;
+  }
+  figure {
+    margin: 0;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--stage);
+  }
+  figcaption {
+    margin-top: 0.35rem;
+  }
+  .hazards :global(astro-island) {
+    display: block;
+    align-self: center;
+  }
+  .mine > p {
+    margin-top: 0.7rem;
+  }
+  @media (min-width: 48rem) {
+    .pair {
+      grid-template-columns: 1fr 1fr;
+    }
+    .signs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .hazards li {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 2.4rem;
+    }
+    .hazards li:nth-child(even) figure {
+      order: 2;
+    }
+    .hazards li:nth-child(even) {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+    .body li {
+      grid-template-columns: 7rem minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+    .body span {
+      grid-column: 3;
+    }
+  }
+  @media (min-width: 64rem) {
+    .beside {
+      grid-template-columns: 17rem minmax(0, 1fr);
+    }
+    .late {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+    }
+    .beside figure img {
+      height: 0;
+      min-height: 16rem;
+      aspect-ratio: auto;
+    }
+    .shock ol {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .shock li {
+      grid-template-columns: none;
+      align-content: start;
+    }
+    .shock li + li {
+      border-left: 1px solid var(--line);
+    }
+    .steps ol {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+</style>

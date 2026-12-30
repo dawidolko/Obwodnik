@@ -20,7 +20,15 @@ export type FigureId =
   | 'spdLeads'
   | 'mounting'
   | 'trench'
-  | 'phaseLamps';
+  | 'phaseLamps'
+  | 'starDelta'
+  | 'nameplate'
+  | 'starStart'
+  | 'relayPlace'
+  | 'inverterPlace'
+  | 'rcdTypes'
+  | 'solarChain'
+  | 'carCharger';
 
 export type Block =
   | { p: string }

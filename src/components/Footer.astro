@@ -13,6 +13,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = texts(lang);
+const SHELF = ['safety', 'documents', 'cheat-sheets', 'search'] as const;
 ---
 
 <footer class="site-foot band" id="site-foot">
@@ -52,7 +53,7 @@ const t = texts(lang);
     <nav aria-label={t.footer.site}>
       <h2>{t.footer.site}</h2>
       <ul>
-        {EXTRA.map((id) => (
+        {[...SHELF, ...EXTRA].map((id) => (
           <li>
             <a href={link(lang, id)}>{t.pages[id].name}</a>
           </li>

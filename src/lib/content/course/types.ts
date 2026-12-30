@@ -28,8 +28,8 @@ export interface Step {
   ask: Choice;
 }
 
-export type Stage = 'ground' | 'home' | 'board' | 'work';
-export const STAGES: Stage[] = ['ground', 'home', 'board', 'work'];
+export type Stage = 'ground' | 'home' | 'board' | 'more' | 'work';
+export const STAGES: Stage[] = ['ground', 'home', 'board', 'more', 'work'];
 
 export interface Module {
   id: string;

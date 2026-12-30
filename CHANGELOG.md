@@ -4,9 +4,15 @@
 
 Learning from zero, in short steps.
 
-- A course of 12 modules and 71 steps: current, the supply, cables, light, sockets, rooms, protection, the consumer unit, control, safe work, measurements and finding faults. A step is one picture, a few sentences and one question, and every answer is explained. The picture is a photograph, a drawing, a working circuit or a device to turn. The browser remembers where you stopped.
+- A course of 17 modules and 102 steps: current, the supply, cables, light, sockets, rooms, protection, the consumer unit, control, special devices, the three-phase motor, solar panels, car charging, safe work, measurements, finding faults and the way into the trade. A step is one picture, a few sentences and one question, and every answer is explained. The picture is a photograph, a drawing, a working circuit or a device to turn. The browser remembers where you stopped.
 - A fault finder. Choose a symptom, answer two or three questions and see the likely cause, how urgent it is, what a resident may do and what an electrician will do. All 25 causes also stand in one list.
-- A question bank with repeats. 112 questions by subject; a bad answer comes back in the same round, a good one after 1, 3, 7, 21 and 60 days.
+- A question bank with repeats. 149 questions by subject; a bad answer comes back in the same round, a good one after 1, 3, 7, 21 and 60 days.
+- A safety page: a shock and a fire step by step, the five steps before work, what current does to a body, eight signs, and six photographs of real faults to judge.
+- A page of documents: 24 acts, guides, data sheets and exam papers on five shelves with what to look for in each, eleven standards with their status, and one data sheet read line by line.
+- Ten cheat sheets to print, one at a time or all together.
+- A search over chapters, steps, parts, tasks, questions, terms and documents. It forgives missing Polish letters and works offline.
+- Eight new drawings: star and delta on a motor, its nameplate, a star start, the place of a thermal relay, types of residual current, a solar installation, the place of an inverter and the circuit of a car charger.
+- Eleven new photographs, ten of them in the public domain or CC0.
 - Progress in a file: the course, tasks, questions and circuits can be saved and opened in another browser. The site still has no accounts.
 - The home page opens with the way to the course, and its wall of photographs leads to the new parts.
 

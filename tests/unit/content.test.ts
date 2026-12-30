@@ -11,6 +11,10 @@ import { ARTICLES_EN } from '../../src/lib/content/articles.en.ts';
 import { ARTICLES_PL } from '../../src/lib/content/articles.pl.ts';
 import { GUIDES_EN } from '../../src/lib/content/guides.en.ts';
 import { GUIDES_PL } from '../../src/lib/content/guides.pl.ts';
+import { SHEETS } from '../../src/lib/content/cheat-sheets.ts';
+import { MODULES } from '../../src/lib/content/course/index.ts';
+import { DOCS } from '../../src/lib/content/documents.ts';
+import { SAFETY_SOURCES } from '../../src/lib/content/safety.ts';
 import { TERMS } from '../../src/lib/content/glossary.ts';
 import { ABOUT, ACCESSIBILITY } from '../../src/lib/content/pages.ts';
 import { PART_GUIDES } from '../../src/lib/content/parts.ts';
@@ -101,14 +105,20 @@ const BY_TOOLS = new Set(['resistors', 'eurostat']);
 const byParts = new Set<string>([
   ...Object.values(PART_GUIDES.pl).flatMap((guide) => [...(guide.sources ?? [])] as string[]),
   ...Object.values(RULES).map((rule) => rule.source),
+  ...SAFETY_SOURCES,
+  ...SHEETS.flatMap((sheet) => sheet.sources),
 ]);
 
 test('every source is an https address with its facts, and is used somewhere', () => {
-  const all = JSON.stringify([pairs.map(([, pl]) => pl)]);
+  const all = JSON.stringify([pairs.map(([, pl]) => pl), MODULES]);
+  const onShelf = new Set(DOCS.map((doc) => doc.url));
   for (const [id, source] of Object.entries(SOURCES)) {
     assert.match(source.url, /^https:\/\//, id);
     assert.ok(source.gives.pl && source.gives.en, id);
-    assert.ok(all.includes(`[^${id}]`) || BY_TOOLS.has(id) || byParts.has(id), `${id} is not used`);
+    assert.ok(
+      all.includes(`[^${id}]`) || BY_TOOLS.has(id) || byParts.has(id) || onShelf.has(source.url),
+      `${id} is not used`,
+    );
   }
 });
 

@@ -12,7 +12,8 @@
     "languages": "Język",
     "menu": "Menu",
     "closeMenu": "Zamknij menu",
-    "more": "Więcej"
+    "more": "Więcej",
+    "search": "Szukaj na stronie"
   },
   "nav": {
     "project": "Projekt mieszkania",
@@ -38,7 +39,11 @@
       "bench": "Wolna plansza i {n} części",
       "course": "{n} krótkich kroków od zera",
       "fault-finder": "Od objawu do przyczyny",
-      "questions": "Powtórki rozłożone w czasie"
+      "questions": "Powtórki rozłożone w czasie",
+      "safety": "Pierwsza pomoc, znaki, pięć kroków",
+      "documents": "Ustawy, normy, karty katalogowe",
+      "cheat-sheets": "Jedna kartka na temat, do druku",
+      "search": "Wszystko, co jest na stronie"
     },
     "chapters": "Rozdziały",
     "openBench": "Otwórz stół",
@@ -238,6 +243,30 @@
       "title": "Pytania z elektryki z wyjaśnieniami i powtórkami | Obwodnik",
       "h1": "Pytania, które wracają we właściwym dniu",
       "description": "Pytania z instalacji elektrycznych z wyjaśnieniem każdej odpowiedzi. Trudne wracają od razu, łatwe po kilku dniach. Za darmo, bez konta."
+    },
+    "safety": {
+      "name": "Bezpieczeństwo",
+      "title": "Porażenie prądem i bezpieczna praca | Obwodnik",
+      "h1": "Najpierw bezpiecznie",
+      "description": "Co robić po porażeniu prądem i gdy pali się urządzenie, pięć kroków przed pracą, znaki ISO 7010 i zdjęcia, na których trzeba znaleźć zagrożenie."
+    },
+    "documents": {
+      "name": "Dokumenty",
+      "title": "Dokumenty elektryka: ustawy, normy, karty | Obwodnik",
+      "h1": "Czytaj u źródła",
+      "description": "Ustawy, spis norm, karty katalogowe, informatory CKE i dokumenty operatorów sieci. Przy każdym: co w nim znaleźć i na której stronie."
+    },
+    "cheat-sheets": {
+      "name": "Ściągi",
+      "title": "Ściągi elektryka do druku za darmo | Obwodnik",
+      "h1": "Ściągi na ścianę warsztatu",
+      "description": "Kolory żył, typowe obwody, obciążalność przewodów, charakterystyki B, C i D, strefy w łazience, wyniki pomiarów i wzory. Każda na jednej kartce."
+    },
+    "search": {
+      "name": "Szukaj",
+      "title": "Szukaj na stronie o elektryce | Obwodnik",
+      "h1": "Czego szukasz?",
+      "description": "Wyszukiwarka całej strony: rozdziały, kroki kursu, zadania, części, pojęcia, usterki, ściągi i dokumenty. Działa w przeglądarce, niczego nie wysyła."
     }
   },
   "footer": {
@@ -255,7 +284,8 @@
     "title": "Prawdziwej instalacji nie naprawia się metodą prób",
     "body": "Prace przy instalacji wykonuje osoba ze świadectwem kwalifikacyjnym. Zanim cokolwiek dotknie: wyłącza zasilanie, zabezpiecza je przed ponownym włączeniem i sprawdza, że napięcia nie ma. Po montażu instalację trzeba zmierzyć, a wynik zapisać w protokole.",
     "more": "Co musi się wydarzyć przed włączeniem",
-    "short": "To strona do nauki, nie instrukcja robót. Pracę przy instalacji wykonuje osoba z uprawnieniami, przy wyłączonym zasilaniu i po sprawdzeniu braku napięcia, a przed użyciem instalację trzeba zmierzyć."
+    "short": "To strona do nauki, nie instrukcja robót. Pracę przy instalacji wykonuje osoba z uprawnieniami, przy wyłączonym zasilaniu i po sprawdzeniu braku napięcia, a przed użyciem instalację trzeba zmierzyć.",
+    "help": "Porażenie, pożar, znaki"
   },
   "groups": {
     "supply": "Zasilanie",
@@ -1565,13 +1595,15 @@
       "ground": "Podstawy",
       "home": "Mieszkanie",
       "board": "Rozdzielnica i ochrona",
-      "work": "Praca elektryka"
+      "work": "Praca elektryka",
+      "more": "Dalej niż gniazdka"
     },
     "stageText": {
       "ground": "Co płynie w przewodach i skąd się bierze.",
       "home": "Światło, gniazda i pokoje, które mają własne reguły.",
       "board": "Aparaty, które ratują życie, i ich kolejność na szynie.",
-      "work": "Bezpieczeństwo, pomiary i szukanie usterek."
+      "work": "Bezpieczeństwo, pomiary i szukanie usterek.",
+      "more": "Silniki, panele na dachu, ładowarka do auta i aparaty, które za nimi stoją."
     },
     "steps": "{n} kroków",
     "done": "{done} z {all}",
@@ -1621,7 +1653,8 @@
       "board": "Rozdzielnica i ochrona",
       "control": "Sterowanie i silniki",
       "safety": "Bezpieczna praca",
-      "measure": "Pomiary i usterki"
+      "measure": "Pomiary i usterki",
+      "new": "Panele i ładowarki"
     },
     "due": "Do powtórki dziś: {n}",
     "dueShort": "dziś {n}",
@@ -1659,5 +1692,106 @@
     "replaces": "Zastąpi to, co pamięta ta przeglądarka.",
     "replace": "Zastąp",
     "keep": "Zostaw, jak jest"
+  },
+  "safetyPage": {
+    "lead": "Co zrobić, gdy ktoś został porażony albo coś się pali, i jak nie dopuścić do jednego i drugiego.",
+    "shock": "Ktoś został porażony",
+    "call": "Dzwoń",
+    "fire": "Pali się urządzenie",
+    "do": "Tak",
+    "dont": "Nie",
+    "five": "Pięć kroków przed pracą",
+    "fiveText": "Zawsze wszystkie i w tej kolejności. Tę pracę wykonuje osoba z uprawnieniami.",
+    "scale": "Ile prądu wytrzyma człowiek",
+    "scaleText": "Wartości przybliżone, źródła podają różne skale. Liczy się też droga prądu, czas i wilgoć. To nie są bezpieczne granice.",
+    "signs": "Znaki, które warto znać",
+    "signsText": "Numery według ISO 7010, objaśnienia własne. Rysunki znaków są w domenie publicznej.",
+    "hazards": "Co tu jest nie tak?",
+    "hazardsText": "Prawdziwe zdjęcia prawdziwych usterek. Odpowiedz, zanim przeczytasz podpis.",
+    "mine": "Co wolno Ci zrobić",
+    "mineText": "Bez świadectwa możesz obsługiwać urządzenia zgodnie z instrukcją. Montaż, naprawy i pomiary zostaw komuś, kto je ma.",
+    "may": [
+      "Załączyć aparat, który opadł, jeden raz",
+      "Nacisnąć TEST na różnicówce",
+      "Wymienić żarówkę przy wyłączonym obwodzie",
+      "Wyjąć wtyczkę i odstawić uszkodzone urządzenie"
+    ],
+    "leave": [
+      "Otwieranie rozdzielnicy",
+      "Wymiana gniazd, łączników i aparatów",
+      "Nowe obwody i przedłużanie starych",
+      "Pomiary i protokół"
+    ],
+    "leaveTitle": "Zostaw elektrykowi",
+    "mineLink": "Moduł kursu: zanim dotkniesz",
+    "extinguisher": "Gaśnica śniegowa: dwutlenek węgla nie przewodzi prądu.",
+    "aed": "Defibrylator szukaj pod tym znakiem."
+  },
+  "documentsPage": {
+    "lead": "{n} dokumentów, które warto umieć otworzyć samodzielnie. Przy każdym piszemy, po co i na której stronie. Wszystkie adresy otwarte {date}.",
+    "jump": "Działy tej strony",
+    "read": "Czytamy razem",
+    "readTitle": "Karta wyłącznika B16, wiersz po wierszu",
+    "readText": "Karta katalogowa ma dwie strony i kilkadziesiąt liczb. Te pięć decyduje o tym, czy aparat pasuje.",
+    "openSheet": "Otwórz kartę (PDF)",
+    "web": "strona internetowa",
+    "pages": "stron: {n}",
+    "copy": "kopia u dystrybutora",
+    "codes": {
+      "PL": "po polsku",
+      "EN": "po angielsku",
+      "DE": "po niemiecku"
+    },
+    "shelves": {
+      "start": "Na początek",
+      "sheets": "Karty katalogowe",
+      "law": "Ustawy i rozporządzenia",
+      "exam": "Egzamin zawodowy",
+      "grid": "Operator sieci"
+    },
+    "shelfText": {
+      "start": "Trzy darmowe opracowania, z których korzystaliśmy najczęściej.",
+      "sheets": "Zdjęcia pokazują aparat tego samego rodzaju, nie zawsze ten model.",
+      "law": "Bezpłatne teksty z Dziennika Ustaw. Szukaj paragrafu, nie czytaj od deski do deski.",
+      "exam": "Informatory Centralnej Komisji Egzaminacyjnej, formuła 2019.",
+      "grid": "Co operator mówi o złączu, liczniku i panelach. Zasady Twojego operatora mogą być inne."
+    },
+    "standards": "Normy",
+    "standardsText": "Norma kosztuje, więc jej treści tu nie ma. Numer wystarczy, żeby sprawdzić w katalogu PKN, czy nadal jest aktualna. Te były aktualne w dniu sprawdzenia.",
+    "catalogue": "Wyszukiwarka norm PKN",
+    "number": "Numer",
+    "about": "O czym jest",
+    "language": "Język",
+    "law": "Prawo budowlane i energetyczne zmieniano już po ogłoszeniu tych tekstów. Przed ważną decyzją sprawdź, czy paragraf nadal brzmi tak samo.",
+    "numbers": "Skąd wzięła się każda liczba na tej stronie, piszemy osobno:"
+  },
+  "sheetsPage": {
+    "lead": "{n} kartek z tym, co sprawdza się najczęściej. Drukuj jedną albo wszystkie.",
+    "all": "Drukuj wszystkie",
+    "print": "Drukuj",
+    "jump": "Lista ściąg",
+    "more": "Więcej na ten temat:",
+    "stamp": "obwodnik.dawidolko.pl. Do nauki, nie zastępuje projektu ani pomiarów."
+  },
+  "searchPage": {
+    "label": "Wpisz słowo albo dwa",
+    "hint": "Końcówki i polskie znaki nie mają znaczenia. Możesz zacząć od tego:",
+    "count": "Znaleziono: {n}",
+    "none": "Nic takiego tu nie ma. Spróbuj krócej, jednym słowem.",
+    "failed": "Nie udało się wczytać spisu treści. Odśwież stronę.",
+    "noScript": "Wyszukiwarka potrzebuje JavaScriptu. Bez niego skorzystaj ze słowniczka:",
+    "try": "Przykładowe pytania",
+    "examples": ["gniazdko nie działa", "różnicówka", "2,5 mm²", "schodowy", "łazienka", "egzamin"],
+    "kinds": {
+      "page": "Strony",
+      "chapter": "Rozdziały",
+      "step": "Kurs",
+      "task": "Zadania",
+      "part": "Części",
+      "term": "Słowniczek",
+      "fault": "Usterki",
+      "sheet": "Ściągi",
+      "document": "Dokumenty"
+    }
   }
 }

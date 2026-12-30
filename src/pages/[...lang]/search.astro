@@ -1,0 +1,35 @@
+---
+/*
+ * The search page. The list of what can be found is a file of its own, read
+ * only here, and the search itself runs in the browser.
+ */
+import PageHead from '../../components/PageHead.astro';
+import Search from '../../components/Search.svelte';
+import Layout from '../../layouts/Layout.astro';
+import { texts } from '../../lib/i18n';
+import { at, langPaths, link } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = texts(lang);
+const page = t.pages.search;
+---
+
+<Layout
+  lang={lang}
+  page="search"
+  title={page.title}
+  description={page.description}
+  crumbs={[{ name: page.name, page: 'search' }]}
+>
+  <PageHead title={page.h1} />
+  <div class="shell">
+    <Search client:load index={at(`/search-${lang}.json`)} t={t.searchPage} />
+    <noscript>
+      <p>
+        {t.searchPage.noScript}
+        <a href={link(lang, 'glossary')}>{t.pages.glossary.name}</a>
+      </p>
+    </noscript>
+  </div>
+</Layout>
