@@ -4,9 +4,14 @@
  * export and the brand images use sceneSvg; the bench draws the same pieces
  * one by one so it can keep the focus and move single parts.
  * isMarked: Bars and connectors join all their terminals, so numbers would say nothing.
+ * partMarkup: A part that lies as drawn comes out as it always did; a turned one goes into a group of its own.
+ * readable: Letters are never mirrored or upside down. On a part turned by a quarter longer words run along it,
+ * as on a real device, and a mark of one or two signs stands upright, so N is not taken for Z.
+ * terminalMarkup: The resistor has no marks at its leads; a terminal that a turn put on the side keeps its own.
  * sceneBox: The parts and every bend of the wires, with a margin.
  */
-import { specOf, type Terminal } from '../sim/catalog.ts';
+import { matrixOf, placed, poseOf } from '../pose.ts';
+import { specOf, type Terminal, terminalOf } from '../sim/catalog.ts';
 import type { Circuit, Part, SimResult, Wire } from '../sim/types.ts';
 import { picture } from './picture.ts';
 import { boundsOf, type Box, pathData, routeWires } from './router.ts';
@@ -37,12 +42,40 @@ export function wireMarkup(wire: Wire, d: string, flow: Flow, view: View): strin
   );
 }
 
+const TEXT = /<text x="([^"]+)" y="([^"]+)" class="([^"]*)" text-anchor="(\w+)">([^<]*)<\/text>/g;
+const LIFT = 5;
+const LETTER = 9;
+const OTHER_END: Record<string, string> = { start: 'end', end: 'start', middle: 'middle' };
+
+function readable(inner: string, pose: number): string {
+  return inner.replace(TEXT, (_, left: string, base: string, cls: string, from: string, words) => {
+    const sideways = pose % 2 === 1;
+    const length = String(words).replace(/&#\d+;/g, '_').length;
+    const upright = !sideways || (length <= 2 && !/^(M|3~)$/.test(words));
+    const [a, b, c, d] = upright ? matrixOf(pose, 0, 0) : pose > 3 ? [-1, 0, 0, 1] : [1, 0, 0, 1];
+    const middled = sideways && upright;
+    const shift = middled ? { start: LETTER / 2, end: -LETTER / 2, middle: 0 }[from]! * length : 0;
+    const x = Number(left) + shift;
+    const y = Number(base) - LIFT;
+    const anchor = middled ? 'middle' : a === -1 ? OTHER_END[from]! : from;
+    const back = [a, c, b, d, x - a * x - b * y, y - c * x - d * y].join(' ');
+    return `<text x="${x}" y="${base}" class="${cls}" text-anchor="${anchor}" transform="matrix(${back})">${words}</text>`;
+  });
+}
+
+function lying(part: Part, inner: string): string {
+  const pose = poseOf(part);
+  if (pose === 0) return inner;
+  const { w, h } = specOf(part);
+  return group(readable(inner, pose), `transform="matrix(${matrixOf(pose, w, h).join(' ')})"`);
+}
+
 export function partMarkup(part: Part, result: SimResult | null, view: View): string {
   const look = {
     state: result?.state.parts[part.id] ?? {},
     reading: result?.solution.readings[part.id],
   };
-  return view === 'schematic' ? symbol(part, look) : picture(part, look);
+  return lying(part, view === 'schematic' ? symbol(part, look) : picture(part, look));
 }
 
 const isMarked = (part: Part) => !['busN', 'busPE', 'joint'].includes(part.type);
@@ -54,17 +87,25 @@ export function terminalMarkup(part: Part, terminal: Terminal, view: View): stri
       ? circle(x, y, 5, 't-open')
       : circle(x, y, 8, 't-clamp') + `<path d="M${x - 4} ${y - 4}l8 8" class="t-slot"/>`;
   if (!isMarked(part)) return dot;
-  if (side === 'left' || side === 'right') return dot;
+  if (side === 'left' || side === 'right') {
+    const own = terminalOf(part, terminal.id)?.side;
+    if (own === 'left' || own === 'right') return dot;
+    return side === 'left'
+      ? dot + text(x - 12, y - 8, terminal.mark, 't-mark', 'end')
+      : dot + text(x + 12, y - 8, terminal.mark, 't-mark', 'start');
+  }
   return dot + text(x + 11, side === 'up' ? y - 7 : y + 17, terminal.mark, 't-mark', 'start');
 }
 
 export function nameMarkup(part: Part, view: View): string {
-  const { w, h, terminals, din } = specOf(part);
+  const { w, h, terminals, din } = placed(part);
   if (part.type === 'rail') return '';
-  if (din && view === 'picture') return text(w / 2, 27, part.id, 'b-name b-name-in');
+  if (din && view === 'picture')
+    return lying(part, text(specOf(part).w / 2, 27, part.id, 'b-name b-name-in'));
+  if (din) return lying(part, text(38, 26, part.id, 'b-name', 'start'));
   const up = terminals.some((terminal) => terminal.side === 'up');
   const down = terminals.some((terminal) => terminal.side === 'down');
-  if (up && down) return text(38, 26, part.id, 'b-name', 'start');
+  if (up && down) return text(w + 8, h / 2 + 5, part.id, 'b-name', 'start');
   if (up) return text(w / 2, h + 19, part.id, 'b-name');
   return text(2, -9, part.id, 'b-name', 'start');
 }
@@ -104,7 +145,7 @@ export function sceneMarkup(
       .map((part) =>
         place(
           part,
-          specOf(part)
+          placed(part)
             .terminals.map((item) => terminalMarkup(part, item, view))
             .join('') + nameMarkup(part, view),
         ),

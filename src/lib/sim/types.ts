@@ -4,6 +4,8 @@
  * parameters, and wires between two terminals written as "partId.terminal".
  * What changes while the circuit runs (lever positions, tripped breakers,
  * timers) lives apart in SimState, so undo and sharing never carry it.
+ * turn, flip: How the part lies, for the drawing only: quarter turns clockwise after an optional mirroring.
+ * via: Corners set by hand, from the end `a` to the end `b`. Without them the wire finds its own way.
  * wires: `back` when the current runs from the second end of the wire to the first.
  */
 export type PartType =
@@ -56,6 +58,8 @@ export interface Part {
   x: number;
   y: number;
   params: Params;
+  turn?: 1 | 2 | 3;
+  flip?: true;
 }
 
 export interface Wire {
@@ -64,6 +68,7 @@ export interface Wire {
   b: string;
   color: WireColor;
   mm2: number;
+  via?: [x: number, y: number][];
 }
 
 export interface Circuit {

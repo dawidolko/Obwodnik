@@ -41,7 +41,7 @@ A project is plain data in centimetres (`types.ts`): rectangular rooms and point
 
 ## Drawings (`src/lib/draw/`)
 
-`picture.ts` and `symbol.ts` return SVG markup for a part; `router.ts` finds right-angled paths on a 10 unit grid with A* and prices for bends, crossings and shared runs; `scene.ts` puts a circuit together. The bench, the static pictures on the pages and the exported files all use the same functions. `figures.ts` and `figures-install.ts` hold the explanatory drawings of the chapters. A drawing with `panels` lays them side by side or, on a phone, one under another; no panel is wider than 440 units, which a test checks.
+`picture.ts` and `symbol.ts` return SVG markup for a part; `router.ts` finds right-angled paths on a 10 unit grid with A* and prices for bends, crossings and shared runs; `scene.ts` puts a circuit together and keeps the letters readable on a part that is turned or mirrored. The bench, the static pictures on the pages and the exported files all use the same functions. `figures.ts` and `figures-install.ts` hold the explanatory drawings of the chapters. A drawing with `panels` lays them side by side or, on a phone, one under another; no panel is wider than 440 units, which a test checks.
 
 `standard.ts` holds the printed symbols: for each part the installation symbol of a plan and the circuit symbol of a diagram, at rest, on one scale, with their numbers in PN-EN 60617. `PartSymbols.astro` shows them. They are apart from `symbol.ts`, which has to keep to the outline and terminals of the bench.
 
@@ -59,7 +59,13 @@ A project is plain data in centimetres (`types.ts`): rectangular rooms and point
 
 `model.svelte.ts` holds the circuit, history, result, findings and the last sentence said aloud. `Board.svelte` handles pointers and keys: a press goes to the nearest terminal within reach, then a lever, a part, a wire or the background. `ListPanel.svelte` is the text equivalent. `Hero.svelte` on the home page is the same board with one wire missing.
 
-The connector is the one part whose terminals depend on a setting, so anything that needs the terminals or the size of a placed part asks `specOf(part)`, not `CATALOG[type]`. A shared circuit travels in the address after `#c=` as compressed JSON. `share.ts` keeps its own fixed order of parts, so links made earlier stay valid, and checks every field on the way in and drops the whole link if anything is unknown, too large or malformed.
+With Shift, or while "Select several" is on, a press looks at whole parts only: a tap adds or takes away, a selected part drags the group and anything else draws a frame. One selected thing lives in `selected`, a group in `several`, and `chosen` gives the parts in both cases. A finger has to tap a wire before it can bend it, so that scrolling over a full board changes nothing. Everything a drag does has a button too (WCAG 2.5.7): `Steps.svelte` moves a part, a group or a corner by one step.
+
+The connector is the one part whose terminals depend on a setting, so anything that needs the terminals of a part asks `specOf(part)`, not `CATALOG[type]`. Whatever draws or measures a part on the board asks `placed(part)` from `src/lib/pose.ts`, which gives the size and the terminals as the part lies: mirrored left to right first (`flip`), then turned clockwise by quarters (`turn`). The simulation never sees either. `edit.ts` changes several parts as one body, and four turns of a group end exactly where they began.
+
+A wire may carry `via`, up to six corners on the grid from its first end to its second. The router then searches leg by leg, so the wire passes each corner and still goes round the parts between them. Corners go along when both ends of the wire move and stay when only one does.
+
+A shared circuit travels in the address after `#c=` as compressed JSON. `share.ts` keeps its own fixed order of parts, so links made earlier stay valid. A turn and the corners are an extra number and an extra list at the end of a row, left out when not used, so a circuit without them packs as before; `tests/unit/links-2.3.1.json` holds links of version 2.3.1 with the circuits and wire paths they gave, and the tests compare. Reading checks every field on the way in and drops the whole link if anything is unknown, too large or malformed.
 
 ## Pages
 
@@ -75,4 +81,4 @@ The site is published at `https://obwodnik.dawidolko.pl/`, the custom domain of 
 
 ## Tests in a browser
 
-`tests/crawl.spec.mjs` follows every link, checks titles and descriptions and fails on a page that no other page links to. `bench.spec.mjs` builds circuits by mouse, touch and keyboard. `features.spec.mjs` goes through every main feature at 1440 and 390 pixels. `a11y.spec.mjs` runs axe on every page of the site map.
+`tests/crawl.spec.mjs` follows every link, checks titles and descriptions and fails on a page that no other page links to. `bench.spec.mjs` builds and arranges circuits by mouse, touch and keyboard. `features.spec.mjs` goes through every main feature at 1440 and 390 pixels. `a11y.spec.mjs` runs axe on every page of the site map.
