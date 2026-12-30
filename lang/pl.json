@@ -37,7 +37,7 @@
       "calculators": "Przekrój, spadek, moc i koszt",
       "project": "Plan, obwody i rozdzielnica w 3D",
       "bench": "Wolna plansza i {n} części",
-      "course": "{n} krótkich kroków od zera",
+      "course": "{n} krótkie kroki od zera",
       "fault-finder": "Od objawu do przyczyny",
       "questions": "Powtórki rozłożone w czasie",
       "safety": "Pierwsza pomoc, znaki, pięć kroków",
@@ -927,7 +927,7 @@
     "solved": "Świeci. Płynie {amps} A i tak samo działa każdy obwód na tej stronie.",
     "wrong": "Ten przewód nie prowadzi fazy do lampy. {title}.",
     "again": "Od początku",
-    "toLessons": "Przejdź do zadań",
+    "toLessons": "Zobacz zadania",
     "lessonsTitle": "zadań w jedenastu ścieżkach",
     "lessonsText": "Od baterii i diody do nawrotu silnika i oceny protokołu. Gwiazdki zapisują się w Twojej przeglądarce.",
     "lessonsAll": "Zobacz wszystkie zadania",
@@ -939,8 +939,8 @@
     "partsAll": "Zobacz wszystkie części ({n})",
     "puzzleTitle": "Brakuje jednego przewodu",
     "puzzleText": "Dotknij zacisku ↓ przy łączniku S1, potem zacisku L przy lampie E1. Jeśli dobrze połączysz, lampa zaświeci.",
-    "h1": "Połącz obwód i włącz prąd",
-    "lead": "Gniazda, oświetlenie i rozdzielnica na wirtualnym stole. Od razu widać, co działa, a co wyłącza zabezpieczenie.",
+    "h1": "Elektryka domowa od pierwszego obwodu do rozdzielnicy",
+    "lead": "Kurs w krótkich krokach, wirtualny stół do łączenia przewodów i projekt instalacji w mieszkaniu. Łączysz, włączasz prąd i od razu widzisz, co działa, a co jest niebezpieczne.",
     "devices": "Wybierz aparat",
     "devicePage": "Opis i podłączenie",
     "boardTitle": "Tak wygląda prawdziwa rozdzielnica",
@@ -964,14 +964,16 @@
       "off": "światło zgaszone",
       "total": "Razem"
     },
-    "toBenchMain": "Połącz swój obwód",
     "heroAlt": "Elektryk w okularach mierzy napięcie dwiema sondami w szafie sterowniczej pełnej przekaźników, zacisków i niebieskich przewodów, niżej leży multimetr.",
     "mapTitle": "Ćwicz, licz, sprawdzaj",
-    "mapText": "Każdy dział działa w przeglądarce, bez konta i bez opłat.",
+    "mapText": "Każdy dział działa w przeglądarce, na komputerze i na telefonie.",
     "mapPhotos": "Zdjęcia w tej części:",
     "flatTitle": "Zaprojektuj instalację i włącz prąd",
     "flatText": "Rozstaw gniazda i lampy na planie, podziel je na obwody i zobacz gotową rozdzielnicę.",
-    "toCourse": "Zacznij kurs od zera"
+    "toCourse": "Zacznij kurs od zera",
+    "terms": "Za darmo, bez konta i bez reklam. Postęp zostaje w tej przeglądarce.",
+    "courseTitle": "Program kursu",
+    "courseAll": "Zobacz cały kurs"
   },
   "knowledge": {
     "intro": "Trzynaście rozdziałów, od napięcia po pomiary i usterki. Każdy ma rysunki, symbole i źródła.",
@@ -1592,7 +1594,7 @@
     "leave": "Zakończ i wróć na swój stół"
   },
   "course": {
-    "lead": "{m} modułów i {n} krótkich kroków. W każdym jest jeden obraz, kilka zdań i pytanie, na które odpowiadasz od razu.",
+    "lead": "{m} modułów i {n} krótkie kroki. W każdym jest jeden obraz, kilka zdań i pytanie, na które odpowiadasz od razu.",
     "stages": {
       "ground": "Podstawy",
       "home": "Mieszkanie",

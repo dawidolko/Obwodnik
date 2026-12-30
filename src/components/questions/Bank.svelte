@@ -172,7 +172,7 @@
 {:else}
   <div class="result">
     <h2 bind:this={title} tabindex="-1">
-      <span class="outlined">{size - bad.length}</span>
+      <span class="figure">{size - bad.length}</span>
       {fill(t.result, { all: size })}
     </h2>
     <p>{bad.length > 0 ? t.again : t.clean}</p>
@@ -195,7 +195,7 @@
 <style>
   h2 {
     font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem);
-    font-weight: 850;
+    font-weight: 700;
     line-height: 1.12;
     text-wrap: balance;
   }
@@ -354,9 +354,9 @@
     align-items: baseline;
     gap: 0.2em 0.5em;
   }
-  .outlined {
+  .figure {
     font-size: clamp(4rem, 9vw, 7rem);
-    line-height: 0.9;
+    line-height: 1;
   }
   .result ul {
     display: grid;

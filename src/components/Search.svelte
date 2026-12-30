@@ -140,7 +140,7 @@
   }
   h2 {
     font-size: 1.25rem;
-    font-weight: 800;
+    font-weight: 700;
   }
   .found li {
     padding-block: 0.7rem;

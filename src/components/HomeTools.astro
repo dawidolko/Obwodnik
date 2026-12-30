@@ -1,0 +1,141 @@
+---
+/*
+ * Everything that is not the course, in three lists: what to practise on, what
+ * to work with and what to look up. Every line says in a few words what waits
+ * behind it. Beside them an electrician at a control cabinet.
+ */
+import Credit from './Credit.astro';
+import { SHOTS } from '../lib/content/photos';
+import { fill, texts } from '../lib/i18n';
+import { PART_TYPES } from '../lib/sim/catalog';
+import { type Lang, link, photoUrl } from '../lib/site';
+import { TASKS } from '../lib/tasks';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = texts(lang);
+const groups = [
+  { title: t.nav.learn, pages: ['lessons', 'bench', 'meter', 'questions', 'exam'] },
+  {
+    title: t.nav.tools,
+    pages: ['project', 'calculators', 'fault-finder', 'symbols', 'cheat-sheets'],
+  },
+  { title: t.nav.know, pages: ['knowledge', 'documents', 'safety', 'glossary', 'sources'] },
+] as const;
+const counts: Record<string, number> = { lessons: TASKS.length, bench: PART_TYPES.length };
+const photo = SHOTS.controlCabinet;
+---
+
+<div class="tools">
+  <figure>
+    <img
+      src={photoUrl(photo.id)}
+      alt={t.home.heroAlt}
+      width={photo.width}
+      height={photo.height}
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      <Credit lang={lang} photo={photo} />
+    </figcaption>
+  </figure>
+  {groups.map(({ title, pages }) => (
+    <div class="group">
+      <h3>{title}</h3>
+      <ul>
+        {pages.map((id) => (
+          <li>
+            <a href={link(lang, id)}>{id === 'knowledge' ? t.nav.chapters : t.pages[id].name}</a>
+            <span>{fill(t.nav.blurbs[id], { n: counts[id] ?? 0 })}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<style>
+  .tools {
+    display: grid;
+    gap: 2rem 1.6rem;
+  }
+  figure {
+    margin: 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: 0 60%;
+  }
+  figcaption {
+    margin-top: 0.3rem;
+  }
+  h3 {
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--ink);
+    font-family: var(--display);
+    font-size: 1.15rem;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.4;
+  }
+  a {
+    color: var(--ink);
+    font-weight: 640;
+    text-decoration: none;
+  }
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  li:is(:hover, :focus-within) a {
+    color: var(--link);
+    text-decoration: underline;
+  }
+  li span {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  @media (min-width: 48rem) {
+    .tools {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    figure {
+      grid-column: 1 / -1;
+    }
+    img {
+      aspect-ratio: 5 / 2;
+    }
+  }
+  @media (min-width: 76rem) {
+    .tools {
+      grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr));
+    }
+    figure {
+      display: flex;
+      flex-direction: column;
+      grid-column: auto;
+    }
+    img {
+      flex: 1;
+      height: 0;
+      aspect-ratio: auto;
+    }
+  }
+</style>

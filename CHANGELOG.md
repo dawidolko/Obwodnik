@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.1.0 (2026-12-30)
+
+A calmer look, read like a textbook.
+
+- The home page opens with a plain title and a circuit that works, instead of a photograph under a heavy headline: one wire is missing, and putting it in lights the lamp.
+- Under it the syllabus of the whole course: five stages with a photograph each and all 17 modules by name.
+- Exercises, tools and knowledge stand in three lists, each line with a few words on what waits there, instead of a wall of photographs.
+- The planner of a flat has a section of its own, and the 69 tasks fill the width in three columns.
+- Headings on every page are smaller and set in the normal width of Mona Sans; the wide, heavy cut is left to the logo. Numbers of chapters and steps are plain, not outlined.
+- On the narrowest phones three pages no longer scroll sideways: one cheat sheet and two tasks about the right order.
+
 ## 3.0.0 (2026-12-30)
 
 Learning from zero, in short steps.

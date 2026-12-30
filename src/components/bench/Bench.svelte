@@ -468,7 +468,7 @@
     background: var(--live-ink);
     color: var(--plate);
     font-size: 0.85rem;
-    font-weight: 800;
+    font-weight: 700;
   }
   .flag.danger {
     background: var(--danger);

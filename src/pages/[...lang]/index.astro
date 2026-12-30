@@ -1,23 +1,23 @@
 ---
 /*
- * The home page: a marked five-core cable next to the title, the parts of the
- * site as a wall of photographs, a modern consumer unit with every device
- * named, a circuit and a flat to play with, the electrician who corrected the
- * site, the tasks, the devices to turn, the chapters and a plain word about
- * real installations.
+ * The home page, read like the first pages of a textbook: a calm title with a
+ * working circuit beside it, the syllabus of the course, the tools in three
+ * lists, a flat to play with, a real consumer unit with every device named,
+ * the tasks, the devices to turn, the chapters and a plain word about real
+ * installations.
  */
-import CabinetHero from '../../components/CabinetHero.astro';
 import Chapters from '../../components/Chapters.astro';
-import Hero from '../../components/bench/Hero.svelte';
+import HomeCourse from '../../components/HomeCourse.astro';
+import HomeHero from '../../components/HomeHero.astro';
+import HomeTools from '../../components/HomeTools.astro';
 import Showcase from '../../components/model/Showcase.svelte';
 import FlatHero from '../../components/project/FlatHero.svelte';
-import Mosaic from '../../components/Mosaic.astro';
 import RealBoard from '../../components/RealBoard.astro';
 import Safety from '../../components/Safety.astro';
 import Schedule from '../../components/Schedule.astro';
 import Layout from '../../layouts/Layout.astro';
+import { MODULES, STEP_COUNT } from '../../lib/content/course';
 import { SHOTS } from '../../lib/content/photos';
-import { benchTexts } from '../../lib/describe';
 import { deviceOf } from '../../lib/device';
 import { fill, texts } from '../../lib/i18n';
 import { TASKS } from '../../lib/tasks';
@@ -70,50 +70,56 @@ const exhibits = (
     },
   ]}
 >
-  <CabinetHero lang={lang} />
+  <HomeHero lang={lang} />
 
-  <section class="part">
-    <div class="shell section-head">
+  <section class="shell part">
+    <div class="section-head">
+      <h2>{t.home.courseTitle}</h2>
+      <p>
+        {fill(t.course.lead, { m: MODULES.length, n: STEP_COUNT })}{' '}
+        <a href={link(lang, 'course')}>{t.home.courseAll}</a>
+      </p>
+    </div>
+    <HomeCourse lang={lang} />
+  </section>
+
+  <section class="shell part">
+    <div class="section-head">
       <h2>{t.home.mapTitle}</h2>
       <p>{t.home.mapText}</p>
     </div>
-    <Mosaic lang={lang} />
+    <HomeTools lang={lang} />
+  </section>
+
+  <section class="plan">
+    <div class="shell">
+      <div class="words">
+        <h2>{t.home.flatTitle}</h2>
+        <p>{t.home.flatText}</p>
+        <p>
+          <a class="btn btn-main btn-large" href={link(lang, 'project')}>
+            {t.home.toProject}
+          </a>
+        </p>
+      </div>
+      <FlatHero
+        client:visible={{ rootMargin: '500px' }}
+        lang={lang}
+        names={t.project.names}
+        t={t.home.flat}
+      />
+    </div>
   </section>
 
   <RealBoard lang={lang} />
 
-  <section class="try">
-    <div class="shell">
-      <div class="wire">
-        <h2>{t.home.puzzleTitle}</h2>
-        <p id="hero-lead">{t.home.puzzleText}</p>
-        <Hero client:visible={{ rootMargin: '500px' }} lang={lang} t={benchTexts(t, lang)} />
-      </div>
-      <div class="plan">
-        <h2>{t.home.flatTitle}</h2>
-        <p>
-          {t.home.flatText} <a href={link(lang, 'project')}>{t.home.toProject}</a>
-        </p>
-        <FlatHero
-          client:visible={{ rootMargin: '500px' }}
-          lang={lang}
-          names={t.project.names}
-          t={t.home.flat}
-        />
-      </div>
-    </div>
-  </section>
-
-  <section class="shell part tasks">
-    <div>
+  <section class="shell part">
+    <div class="section-head">
       <h2>
-        <span class="outlined">{TASKS.length}</span> {t.home.lessonsTitle}
+        {TASKS.length} {t.home.lessonsTitle}
       </h2>
-      <p>{t.home.lessonsText}</p>
       <p>
-        <a class="btn btn-main btn-large" href={link(lang, 'lessons')}>
-          {t.home.lessonsAll}
-        </a>
+        {t.home.lessonsText} <a href={link(lang, 'lessons')}>{t.home.lessonsAll}</a>
       </p>
     </div>
     <Schedule lang={lang} brief />
@@ -167,49 +173,18 @@ const exhibits = (
   .part > .section-head {
     margin-bottom: clamp(1.1rem, 2vw, 1.7rem);
   }
-  .try {
-    padding-block: clamp(2.4rem, 4vw, 3.6rem);
+  .plan {
+    margin-block: clamp(2.6rem, 4.6vw, 4.2rem);
+    padding-block: clamp(2.2rem, 4vw, 3.4rem);
     background: var(--plate-low);
   }
-  .try > .shell,
-  .tasks,
+  .plan > .shell,
   .last {
     display: grid;
-    gap: 2.4rem 1.6rem;
+    gap: 1.8rem 3rem;
   }
-  .try > .shell > div {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .try h2 {
-    font-size: clamp(1.45rem, 1.1rem + 1.35vw, 2.2rem);
-    font-weight: 850;
-    line-height: 1.05;
-  }
-  .try p {
-    max-width: 58ch;
-    margin: 0.6rem 0 1.1rem;
-    color: var(--ink-soft);
-  }
-  .try :global(astro-island) {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-  }
-  .tasks h2 {
-    font-size: var(--step-section);
-    font-weight: 850;
-    line-height: 1.02;
-  }
-  .tasks h2 span {
-    display: block;
-    font-size: clamp(6rem, 13vw, 12rem);
-    letter-spacing: -0.02em;
-  }
-  .tasks p {
-    margin-top: 1.1rem;
-    max-width: 42ch;
+  .plan .words p {
+    max-width: 46ch;
     color: var(--ink-soft);
   }
   .turn {
@@ -221,10 +196,9 @@ const exhibits = (
     display: grid;
     gap: 0.6rem 2rem;
   }
+  .plan h2,
   .turn h2 {
     font-size: var(--step-section);
-    font-weight: 850;
-    line-height: 1.02;
   }
   .words p {
     max-width: 40ch;
@@ -238,12 +212,9 @@ const exhibits = (
     margin-top: 0.7rem;
   }
   @media (min-width: 64rem) {
-    .try > .shell {
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    }
-    .tasks {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
-      gap: 3rem;
+    .plan > .shell {
+      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+      align-items: center;
     }
     .turn > .shell {
       grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);

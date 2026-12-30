@@ -291,6 +291,9 @@
   }
   .order li > span {
     flex: 1;
+    min-width: 0;
+    hyphens: auto;
+    overflow-wrap: anywhere;
     line-height: 1.4;
   }
   small {

@@ -93,7 +93,7 @@ const nameOf = (id: PageId) => (id === 'home' ? t.site.home : t.pages[id].name);
         <section aria-labelledby={step.id} class:list={{ broad: broad(step.show) }}>
           <div class="words">
             <h2 id={step.id}>
-              <span class="outlined" aria-hidden="true">
+              <span class="figure" aria-hidden="true">
                 {i + 1}
               </span>
               {step.title[n]}
@@ -258,7 +258,7 @@ const nameOf = (id: PageId) => (id === 'home' ? t.site.home : t.pages[id].name);
     font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.15rem);
     line-height: 1.08;
   }
-  .outlined {
+  .figure {
     flex: none;
     font-size: 1.55em;
   }
@@ -287,9 +287,8 @@ const nameOf = (id: PageId) => (id === 'home' ? t.site.home : t.pages[id].name);
     margin: 0;
     font-family: var(--display);
     font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-    font-stretch: 112%;
-    font-weight: 850;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    letter-spacing: -0.015em;
     line-height: 1.15;
     white-space: nowrap;
   }

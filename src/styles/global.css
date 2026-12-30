@@ -4,8 +4,8 @@
  * conductor under the header and beside a warning. Photographs fill their
  * places edge to edge and carry white labels, like the marking strips of a
  * consumer unit; every corner is square. Colours of cables keep their usual
- * meaning in the drawings. Mona Sans in its wide, heavy cut sets the headings
- * and Onest the rest. Every pair of text and ground has a contrast of at least
+ * meaning in the drawings. Mona Sans in its normal width sets the headings, as
+ * calm as in a textbook, and Onest the rest; the wide cut is the logo alone. Every pair of text and ground has a contrast of at least
  * 4.5 to 1, every border of a control at least 3 to 1.
  * .paper: The same parts on paper: the header, the head of a page and the stage of the models.
  * .section-head: The head of a section: the title at the left, a short text at the right.
@@ -47,8 +47,8 @@
 }
 @font-face {
   font-family: 'Mona Sans Fallback';
-  src: local('Arial Black'), local('Arial Bold');
-  size-adjust: 104%;
+  src: local('Arial Bold'), local('Arial');
+  size-adjust: 98%;
 }
 @font-face {
   font-family: 'Onest Fallback';
@@ -60,7 +60,7 @@
   color-scheme: light;
   --chevron: url('/icons/chevron-ink.svg');
   --text: 'Onest', 'Onest Fallback', Arial, sans-serif;
-  --display: 'Mona Sans', 'Mona Sans Fallback', 'Arial Black', sans-serif;
+  --display: 'Mona Sans', 'Mona Sans Fallback', Arial, sans-serif;
   --wall: #ffffff;
   --plate: #ffffff;
   --plate-low: #f3f5f4;
@@ -116,8 +116,8 @@
   --step-lead: clamp(1.06rem, 1rem + 0.35vw, 1.28rem);
   --step-h3: clamp(1.08rem, 1.04rem + 0.2vw, 1.18rem);
   --step-h2: clamp(1.35rem, 1.1rem + 1vw, 1.95rem);
-  --step-h1: clamp(2.05rem, 1.1rem + 3.9vw, 4.25rem);
-  --step-section: clamp(1.8rem, 1.1rem + 2.7vw, 3.4rem);
+  --step-h1: clamp(1.9rem, 1.35rem + 2vw, 3.1rem);
+  --step-section: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
   --shell: 84rem;
   --link: #00753a;
   --stripe: repeating-linear-gradient(115deg, #00853f 0 22px, #f5cf00 22px 30px);
@@ -201,18 +201,23 @@ h3 {
 h1,
 h2 {
   font-family: var(--display);
-  font-stretch: 116%;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   overflow-wrap: break-word;
 }
 h1 {
   font-size: var(--step-h1);
-  font-weight: 850;
-  line-height: 1.02;
+  font-weight: 700;
+  line-height: 1.12;
+}
+@media (max-width: 22.5rem) {
+  h1 {
+    font-size: 1.7rem;
+    hyphens: auto;
+  }
 }
 h2 {
   font-size: var(--step-h2);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.12;
 }
 h3 {
@@ -323,14 +328,11 @@ abbr {
   --on-band: var(--ink);
   --on-band-soft: var(--ink-soft);
 }
-.outlined {
-  color: var(--wall);
+.figure {
+  color: var(--main);
   font-family: var(--display);
-  font-stretch: 125%;
-  font-weight: 900;
-  line-height: 0.9;
-  paint-order: stroke fill;
-  -webkit-text-stroke: 3px var(--ink);
+  font-weight: 700;
+  line-height: 1;
 }
 .section-head {
   display: grid;
@@ -338,8 +340,8 @@ abbr {
 }
 .section-head h2 {
   font-size: var(--step-section);
-  font-weight: 850;
-  line-height: 1.02;
+  font-weight: 700;
+  line-height: 1.12;
 }
 .section-head p {
   max-width: 52ch;

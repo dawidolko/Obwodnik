@@ -82,9 +82,8 @@
   .now strong {
     font-family: var(--display);
     font-size: 1.3rem;
-    font-stretch: 112%;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    letter-spacing: -0.015em;
   }
   a {
     color: inherit;

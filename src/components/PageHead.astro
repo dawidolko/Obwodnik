@@ -97,7 +97,7 @@ const { title, lead, low = false, photo, lang = 'pl' } = Astro.props;
       padding-block: 2rem;
     }
     .pictured h1 {
-      font-size: clamp(2.05rem, 0.9rem + 2.9vw, 3.6rem);
+      font-size: var(--step-h1);
     }
     figure {
       margin-inline: 0 calc((100vw - min(100vw - 2rem, var(--shell))) / -2);

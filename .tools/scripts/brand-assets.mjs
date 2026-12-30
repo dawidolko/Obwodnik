@@ -1,7 +1,7 @@
 /*
  * Makes the brand files: favicon.svg and .ico, the app icons and the README
- * banner. The icons are the mark of the header; the banner is the photograph of
- * the home page with its title and the name of the photographer. CHROME may
+ * banner. The icons are the mark of the header; the banner is the title of the
+ * home page beside its photograph, with the name of the photographer. CHROME may
  * name a browser other than Playwright's own. The pictures of shared links
  * (public/og, public/og-pl.jpg, public/og-en.jpg) are not drawn here:
  * standard/share in github.com/dawidolko/dawidolko photographs the pages and
@@ -52,17 +52,16 @@ const stripe = 'repeating-linear-gradient(115deg,#00853f 0 22px,#f5cf00 22px 30p
 const card = (width, height, title, text, credit) =>
   `<!doctype html><meta charset="utf-8"><style>${fonts}
 *{box-sizing:border-box;margin:0}
-body{position:relative;width:${width}px;height:${height}px;background:#000;color:#fff;font-family:Onest;overflow:hidden}
-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 62%}
-.shade{position:absolute;inset:0;background:radial-gradient(90% 105% at 0 100%,rgb(0 0 0/.88) 0,rgb(0 0 0/.58) 46%,transparent 78%),linear-gradient(to top,rgb(0 0 0/.5) 0,transparent 30%)}
-.stripe{position:absolute;inset:auto 0 0;height:12px;background:${stripe}}
-.words{position:absolute;left:40px;bottom:52px;width:${Math.round(width * 0.62)}px}
-.name{position:absolute;right:0;top:0;padding:14px 28px 14px 22px;background:#fff;color:#0a0a0a;display:flex;align-items:center;gap:14px;font:800 34px 'Mona Sans';font-stretch:112%;letter-spacing:-.03em}
+body{position:relative;width:${width}px;height:${height}px;background:#f3f5f4;color:#0a0a0a;font-family:Onest;overflow:hidden}
+img{position:absolute;right:0;top:0;width:46%;height:100%;object-fit:cover;object-position:0 62%}
+.stripe{position:absolute;inset:auto 0 0;height:10px;background:${stripe}}
+.words{position:absolute;left:56px;top:0;bottom:10px;width:${Math.round(width * 0.47)}px;display:flex;flex-direction:column;justify-content:center}
+.name{display:flex;align-items:center;gap:14px;margin-bottom:44px;font:900 34px 'Mona Sans';font-stretch:125%;letter-spacing:-.03em}
 .name svg{height:50px}
-h1{font:900 ${Math.round(width * 0.062)}px/.98 'Mona Sans';font-stretch:125%;letter-spacing:-.028em;text-wrap:balance}
-p{max-width:30em;margin-top:16px;font-size:24px;line-height:1.35}
-.by{position:absolute;right:0;bottom:12px;padding:4px 16px;background:#000;font-size:15px}
-</style><img src="data:image/webp;base64,${photo}"><div class="shade"></div><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><div class="words"><h1>${title}</h1><p>${text}</p></div><div class="by">${credit}</div><div class="stripe"></div>`;
+h1{font:700 ${Math.round(width * 0.036)}px/1.1 'Mona Sans';letter-spacing:-.02em;text-wrap:balance}
+p{margin-top:22px;color:#474d4a;font-size:24px;line-height:1.5}
+.by{position:absolute;right:0;bottom:10px;padding:4px 16px;background:#fff;font-size:15px}
+</style><img src="data:image/webp;base64,${photo}"><div class="words"><div class="name"><svg viewBox="0 0 40 48">${mark(0, 0, 1)}</svg>Obwodnik</div><h1>${title}</h1><p>${text}</p></div><div class="by">${credit}</div><div class="stripe"></div>`;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
 async function shot(html, width, height, options = {}) {

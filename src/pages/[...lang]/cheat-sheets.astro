@@ -158,7 +158,7 @@ const ids = [...new Set(SHEETS.flatMap(({ sources }) => sources))];
   }
   h2 {
     font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
-    font-weight: 850;
+    font-weight: 700;
     line-height: 1.1;
   }
   .inside {
@@ -188,7 +188,7 @@ const ids = [...new Set(SHEETS.flatMap(({ sources }) => sources))];
     vertical-align: bottom;
   }
   tbody th {
-    font-weight: 800;
+    font-weight: 700;
   }
   td {
     font-variant-numeric: tabular-nums;
@@ -221,6 +221,16 @@ const ids = [...new Set(SHEETS.flatMap(({ sources }) => sources))];
     }
     table[data-columns='4'] :is(th, td) {
       padding-right: 0.45rem;
+    }
+  }
+  @media (max-width: 22.5rem) {
+    table {
+      font-size: 0.86rem;
+    }
+    table :is(th, td) {
+      padding-right: 0.4rem;
+      hyphens: auto;
+      overflow-wrap: anywhere;
     }
   }
   @media (min-width: 60rem) {

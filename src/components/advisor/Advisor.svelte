@@ -123,7 +123,7 @@
 <style>
   h2 {
     font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.3rem);
-    font-weight: 850;
+    font-weight: 700;
     line-height: 1.08;
     text-wrap: balance;
   }

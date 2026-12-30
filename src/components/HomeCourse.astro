@@ -1,0 +1,146 @@
+---
+/*
+ * The syllabus of the course on the home page: five stages side by side, each
+ * under one photograph, with every module named like in a table of contents.
+ */
+import { MODULES, modulePath, side, STAGES } from '../lib/content/course';
+import { SHOTS } from '../lib/content/photos';
+import { texts } from '../lib/i18n';
+import { type Lang, link, photoUrl } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = texts(lang);
+const n = side(lang);
+const pictures = [
+  SHOTS.cableColours,
+  SHOTS.switchSocket,
+  SHOTS.railBoard,
+  SHOTS.solarRoof,
+  SHOTS.continuity,
+];
+const stages = STAGES.map((stage, i) => ({
+  stage,
+  modules: MODULES.filter((module) => module.stage === stage),
+  photo: pictures[i]!,
+}));
+---
+
+<div class="stages">
+  {stages.map(({ stage, modules, photo }) => (
+    <section aria-labelledby={`home-${stage}`}>
+      <img
+        src={photoUrl(photo.id, true)}
+        alt=""
+        width={photo.width}
+        height={photo.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <h3 id={`home-${stage}`}>{t.course.stages[stage]}</h3>
+      <ol>
+        {modules.map((module) => (
+          <li>
+            <span aria-hidden="true">{MODULES.indexOf(module) + 1}</span>
+            <a href={link(lang, modulePath(module))}>{module.title[n]}</a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>
+<p class="names">
+  {t.home.mapPhotos}{' '}
+  {stages.map(({ photo }, i) => (
+    <>
+      <a href={photo.page}>{photo.author}</a>, <a href={photo.licenceUrl}>{photo.licence}</a>
+      {i < stages.length - 1 ? '; ' : '.'}
+    </>
+  ))}
+</p>
+
+<style>
+  .stages {
+    display: grid;
+    gap: 1.8rem 1.6rem;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border: 1px solid var(--line);
+    object-fit: cover;
+  }
+  h3 {
+    margin-top: 0.8rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--ink);
+    font-family: var(--display);
+    font-size: 1.15rem;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    display: flex;
+    gap: 0.7rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.4;
+  }
+  li span {
+    flex: none;
+    width: 1.35rem;
+    color: var(--main);
+    font-weight: 700;
+  }
+  li a {
+    color: var(--ink);
+    font-weight: 560;
+    text-decoration: none;
+  }
+  li a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  li:is(:hover, :focus-within) a {
+    color: var(--link);
+    text-decoration: underline;
+  }
+  .names {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .names a {
+    color: inherit;
+  }
+  @media (max-width: 37.99rem) {
+    img {
+      aspect-ratio: 5 / 2;
+    }
+  }
+  @media (min-width: 38rem) {
+    .stages {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 56rem) {
+    .stages {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 76rem) {
+    .stages {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+</style>

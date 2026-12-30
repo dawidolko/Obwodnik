@@ -117,9 +117,8 @@ const Heading = brief ? 'h3' : 'h2';
   h3 {
     font-family: var(--display);
     font-size: 1.3rem;
-    font-stretch: 112%;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    letter-spacing: -0.015em;
   }
   header > p {
     color: var(--ink-soft);
@@ -271,6 +270,7 @@ const Heading = brief ? 'h3' : 'h2';
     }
     .schedule.brief {
       display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .schedule.brief > section {
       margin: 0;
