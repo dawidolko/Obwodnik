@@ -3,6 +3,7 @@
 1. **1.0**: the bench, eighteen tasks, atlas, calculators, glossary, both languages.
 2. **1.1**: the project of a flat, 69 tasks, the virtual meter, the ELE.02 practice room, own tasks in a link, six guides, the impulse relay and the remarks of the December 2026 review.
 3. **1.2**: corrections from readers who work as electricians, more kinds of rooms and appliances in the project.
-4. **Later**: cable lengths on the bench, a motor with six terminals for star-delta starting, turning and mirroring parts.
+4. **Next**: turning and mirroring parts, several parts at once and hand-set corners of a wire, built in December 2026.
+5. **Later**: cable lengths on the bench, a motor with six terminals for star-delta starting.
 
 Not planned: accounts, a server, advertising, instructions for work on live parts.

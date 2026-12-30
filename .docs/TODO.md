@@ -16,9 +16,9 @@
 
 ## Bench
 
-- [ ] Turning a part by 90 degrees and mirroring it.
-- [ ] Choosing several parts at once and moving them together.
-- [ ] A hand-set corner on a wire when the automatic path is not the wanted one.
+- [x] Turning a part by 90 degrees and mirroring it. Done 2026-12-30.
+- [x] Choosing several parts at once and moving them together. Done 2026-12-30.
+- [x] A hand-set corner on a wire when the automatic path is not the wanted one. Done 2026-12-30.
 
 ## Content
 

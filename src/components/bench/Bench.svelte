@@ -6,10 +6,12 @@
   parts become one more tab.
   The lesson and the texts belong to the page and never change on it.
   wide: On a wide screen the parts have a column of their own, so their tab is not shown.
-  wiring: The checks look at wiring and settings only, so moving a part costs nothing.
+  wiring: The checks look at wiring and settings only, so moving a part or a corner costs nothing.
   kept: Work kept from last time counts only if the task still has the same parts.
   leave: Back to the visitor's own bench, which the task has not touched.
   .stage::after: Power on: once current flows, the enclosure lights up and so does the pilot lamp.
+  overflow-anchor: The panel of a chosen part opens under the board; without this the browser would keep the
+  tabs in place and push the board off a phone's screen.
   A tablet on its side or a small laptop: the board keeps half of the width.
 -->
 <script lang="ts">
@@ -25,6 +27,7 @@
   import Board from './Board.svelte';
   import CheckPanel from './CheckPanel.svelte';
   import FilePanel from './FilePanel.svelte';
+  import Gather from './Gather.svelte';
   import Inspector from './Inspector.svelte';
   import ListPanel from './ListPanel.svelte';
   import { BenchModel } from './model.svelte.ts';
@@ -96,7 +99,7 @@
 
   const wiring = $derived(
     JSON.stringify([
-      model.circuit.wires,
+      model.circuit.wires.map((wire) => [wire.id, wire.a, wire.b, wire.color, wire.mm2]),
       model.circuit.parts.map((part) => [part.id, part.params]),
     ]),
   );
@@ -258,6 +261,7 @@
       <span class="pilot" aria-hidden="true"></span>
       <p class="said" aria-live="polite">{model.said}</p>
       {#if !model.said}<p>{tip}</p>{/if}
+      {#if model.circuit.parts.length > 0}<Gather {model} {t} />{/if}
       <Quick {model} {t} {atlasUrl} />
     </div>
   </div>
@@ -321,6 +325,7 @@
 <style>
   .bench {
     display: grid;
+    overflow-anchor: none;
     border: 1px solid var(--edge);
     border-radius: var(--radius);
     overflow: clip;
@@ -492,6 +497,9 @@
   }
 
   @media (max-width: 63.99rem) {
+    .line p {
+      flex-basis: 7rem;
+    }
     .palette {
       order: 3;
       max-height: min(26rem, 55svh);

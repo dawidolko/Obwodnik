@@ -1,6 +1,7 @@
 <!--
   The controls above the board: history, view, colour and size of the next
-  wire, zoom. When a wire is selected, colour and size change that wire.
+  wire, zoom, and the switch for choosing several parts, which a phone has
+  under the board. When a wire is selected, colour and size change that wire.
 -->
 <script lang="ts">
   import type { BenchTexts } from '../../lib/describe.ts';
@@ -57,6 +58,15 @@
       disabled={model.future.length === 0}
     >
       <Icon name="redo" /><span class="hidden-text">{t.bench.redo}</span>
+    </button>
+    <button
+      type="button"
+      class="btn btn-icon several"
+      title={t.bench.several}
+      aria-pressed={model.gathering}
+      onclick={() => model.setGathering(!model.gathering)}
+    >
+      <Icon name="several" /><span class="hidden-text">{t.bench.several}</span>
     </button>
   </div>
   <div class="seg" role="group" aria-label={t.bench.view}>
@@ -145,6 +155,11 @@
     border-color: var(--band-edge);
     background-color: var(--band-high);
     color: var(--on-band);
+  }
+  .several[aria-pressed='true'] {
+    --key-face: var(--main);
+    border-color: var(--main);
+    color: var(--on-main);
   }
   .set {
     display: flex;
@@ -240,6 +255,14 @@
       order: 0;
       flex: 0 1 auto;
       gap: 0.25rem;
+    }
+  }
+  @media (min-width: 64rem) and (max-width: 77.99rem) {
+    .bar {
+      column-gap: 0.5rem;
+    }
+    .seg .btn {
+      padding-inline: 0.8rem;
     }
   }
   @media (pointer: coarse) {

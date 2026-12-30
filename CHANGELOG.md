@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Arranging the bench. Saved boards and links made earlier open exactly as they were.
+
+- A part can be turned by 90 degrees and mirrored, with a button or the R and M keys. Its wires stay on their terminals, the marks of the terminals go along and no text ends up mirrored or upside down. A rail takes the devices on it along, and a standing rail catches devices that stand.
+- Several parts can be selected at once and moved, turned, mirrored or removed together, as one step of undo: Shift and a click, or Shift and a frame drawn with the mouse; "Select several" for a finger, which then taps parts or draws the frame; Shift with Enter and Ctrl+A on the keyboard.
+- A wire can be led by hand. Drag it and a corner appears, up to six on one wire; on a phone tap the wire first. The panel of the wire adds, moves and removes corners and brings the automatic path back; on the keyboard W picks a wire, C adds a corner and Shift with the arrows moves it.
+- Arrow buttons move the selected part, group or corner without dragging.
+- Shift with an arrow can lift a device off its rail. Before, the rail pulled it back at every step.
+- Delete acts on the part that was clicked last, not on the first one on the board.
+- On a phone the board stays in place when a part is selected. Before, the page jumped down by the height of the panel that opened.
+
 ## 2.3.1 (2026-12-26)
 
 New pictures for shared links.

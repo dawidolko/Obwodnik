@@ -1,6 +1,7 @@
 <!--
   What one does most often to the chosen part, in the line under the board:
-  work its lever, read about it, take it away. It never covers the circuit.
+  work its lever, turn it, read about it, take it away. With several parts
+  chosen, what can be done to all of them. It never covers the circuit.
 -->
 <script lang="ts">
   import { actionsOf, actionText, type BenchTexts, partName } from '../../lib/describe.ts';
@@ -23,7 +24,45 @@
   const name = $derived(part ? actionsOf(part, model.result)[0] : undefined);
 </script>
 
-{#if part}
+{#snippet arrange()}
+  <button
+    type="button"
+    class="btn btn-dark btn-quiet"
+    title="{t.bench.turn} (R)"
+    onclick={() => model.turn()}
+  >
+    <Icon name="turn" /><span class="hidden-text">{t.bench.turn}</span>
+  </button>
+  <button
+    type="button"
+    class="btn btn-dark btn-quiet"
+    title="{t.bench.mirror} (M)"
+    onclick={() => model.mirror()}
+  >
+    <Icon name="mirror" /><span class="hidden-text">{t.bench.mirror}</span>
+  </button>
+{/snippet}
+
+{#snippet bin()}
+  {#if !model.locked}
+    <button
+      type="button"
+      class="btn btn-dark btn-quiet"
+      title={t.bench.remove}
+      onclick={() => model.removeChosen()}
+    >
+      <Icon name="bin" /><span class="hidden-text">{t.bench.remove}</span>
+    </button>
+  {/if}
+{/snippet}
+
+{#if model.several.length > 0}
+  <div class="quick" role="group" aria-label="{t.bench.quick}: {model.several.join(', ')}">
+    <b aria-hidden="true">{model.several.length}</b>
+    {@render arrange()}
+    {@render bin()}
+  </div>
+{:else if part}
   <div class="quick" role="group" aria-label="{t.bench.quick}: {part.id}">
     <b aria-hidden="true">{part.id}</b>
     {#if name}
@@ -44,16 +83,8 @@
         {t.bench.aboutPart}: {partName(part, t)}
       </span>
     </a>
-    {#if !model.locked}
-      <button
-        type="button"
-        class="btn btn-dark btn-quiet"
-        title={t.bench.remove}
-        onclick={() => model.remove({ kind: 'part', id: part.id })}
-      >
-        <Icon name="bin" /><span class="hidden-text">{t.bench.remove}</span>
-      </button>
-    {/if}
+    {@render arrange()}
+    {@render bin()}
   </div>
 {/if}
 
@@ -71,6 +102,9 @@
   }
   b {
     padding-inline: 0.7rem 0.3rem;
+  }
+  .btn {
+    padding-inline: 0.75rem;
   }
   :is(button, a):focus-visible {
     outline-offset: -3px;

@@ -18,6 +18,7 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 - **A flat to plan**: draw rooms, place sockets, switches, lamps and appliances, divide them into circuits. The site draws the consumer unit flat and in 3D, a single-line diagram, a table of circuits and a list of materials, and its remarks name the reason and the source. Then put the flat under voltage and look for a hidden fault.
 - **The bench**: 38 parts, from a supply, an energy meter, B and C breakers, fuses, residual-current and surge protective devices and phase lamps to two-way and intermediate switches, a motion sensor, relay, impulse relay, stairwell timer, contactor, bell with transformer and a low-voltage set. Drag them, or tap one terminal and then another.
 - **A simulation, not an answer key**: nodal analysis of the whole circuit, devices that react to current, leakage and coil voltage, and a separate check for faults that work, such as a switch in the neutral or a missing earth.
+- **A board to arrange**: turn a part by 90 degrees or mirror it, select several parts and move, turn or remove them in one step, and lead a wire by hand with corners of your own. The letters stay readable and the wires stay on their terminals.
 - **Two drawings of one circuit**: the devices as they look and a diagram.
 - **Both symbols of every part**: the installation symbol from a building plan and the circuit symbol from a diagram, drawn to PN-EN 60617 on one scale, with their numbers. They stand on the page of the part, in a table in the atlas, in the chapters and under every task.
 - **Drawings that explain**: earthing systems with the earth right at the PEN split, a cable trench to scale, the way from the service connection to the consumer unit, short leads of a surge device, a socket from the front and its terminals in TN-C and TN-S. On a phone their panels stand one under another.
@@ -27,7 +28,7 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 - **Your own task**: turn a circuit into a task with a goal and hints and send it as a link. Nothing is stored on a server.
 - **Six guides**: one question each, with its sources; five have a circuit that opens on the bench, the sixth a calculator.
 - **Wires as in Poland**: line brown, black or grey, neutral blue, protective green and yellow, in five sizes, routed at right angles.
-- **Mouse, touch, keyboard, text**: the same circuit can be built with any of them, and a list of connections says the same as the drawing.
+- **Mouse, touch, keyboard, text**: the same circuit can be built and arranged with any of them, and a list of connections says the same as the drawing.
 - **Keep and share**: undo, saving in the browser, a link that carries the whole circuit, SVG, PNG and print.
 - **Every part in 3D**: a model to turn by hand, with the buttons or the arrow keys. Each terminal has its name and the wire that belongs in it, on the model and in a list beside it.
 - **Real photographs**: 81 pictures of real devices with author and licence, and a real consumer unit on the home page with every device named.

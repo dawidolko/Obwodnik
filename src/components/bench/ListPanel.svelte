@@ -1,6 +1,7 @@
 <!--
   The circuit as text: every part with its state and controls, every wire with
-  its ends, and a form that adds a wire without touching the drawing.
+  its ends, and a form that adds a wire without touching the drawing. While
+  several parts are being chosen, a part in the list joins them or leaves.
 -->
 <script lang="ts">
   import {
@@ -101,11 +102,15 @@
 <h3>{t.bench.partsList}</h3>
 <ul>
   {#each model.reading as part (part.id)}
-    <li class={{ chosen: model.selected?.id === part.id }}>
+    <li class={{ chosen: model.chosen.includes(part.id) }}>
       <button
         type="button"
         class="line"
-        onclick={() => (model.selected = { kind: 'part', id: part.id })}
+        aria-pressed={model.gathering ? model.chosen.includes(part.id) : undefined}
+        onclick={() =>
+          model.gathering
+            ? model.toggle(part.id)
+            : (model.selected = { kind: 'part', id: part.id })}
       >
         <b>{part.id} {partName(part, t)}</b>
         <span class="soft">{stateText(part, model.result, t)}</span>

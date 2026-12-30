@@ -24,10 +24,6 @@
     if (Math.min(bottom, bar.getBoundingClientRect().top) - Math.max(top, 0) < height / 2)
       stage.scrollIntoView({ block: 'start' });
   }
-
-  const removable = $derived(
-    model.selected !== null && !(model.selected.kind === 'part' && model.locked),
-  );
 </script>
 
 <div bind:this={bar} class="dock band" role="group" aria-label={t.bench.dock} onclickcapture={show}>
@@ -53,8 +49,8 @@
     type="button"
     class="btn btn-icon delete"
     aria-label={t.bench.remove}
-    onclick={() => model.remove(model.selected)}
-    disabled={!removable}
+    onclick={() => model.removeChosen()}
+    disabled={!model.removable}
   >
     <Icon name="bin" />
   </button>

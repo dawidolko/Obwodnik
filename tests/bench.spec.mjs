@@ -3,16 +3,21 @@
  * the text list each wire a real circuit in the built site, and the lamp has
  * to answer. Also undo, moving, panning, the schematic view, sharing by link,
  * saving, the files, faults and their explanation, progress of the tasks and
- * work without a network. And the models: the names on the stage, the choice
+ * work without a network. Turning, mirroring, several parts at once and the
+ * corners of a wire, each by mouse, finger and keyboard, and a link made by
+ * version 2.3.1. And the models: the names on the stage, the choice
  * by photograph, and the still picture where the browser has no WebGL.
  *
  *   npm run build && npm run serve & npm run test:bench
  * Showing the solution is help, not a solved task.
  * A finger on a phone: parts from the palette, tap and tap, no page scroll lost.
  * Keyboard only: walk to the terminals on the drawing.
+ * swipe: A finger that moves, which Playwright's own touchscreen cannot do.
+ * tied: Every wire starts and ends in the middle of a terminal.
  * Without a network the bench works after one visit to the home page.
  */
 import { readFileSync } from 'node:fs';
+import { pathData } from '../src/lib/draw/router.ts';
 import { CATALOG } from '../src/lib/sim/index.ts';
 import { lessonById } from '../src/lib/lessons.ts';
 import { HOME, launch, open, reporter } from './pages.mjs';
@@ -293,6 +298,312 @@ const tab = (page, name) => page.getByRole('tab', { name }).click();
   const words = await page.locator('#bench-panel').innerText();
   check(/zwarci/i.test(words), 'bench: a short circuit trips and is explained', words.slice(0, 90));
   check(page.errors.length === 0, 'bench: no errors in the console', page.errors.join('; '));
+  await page.context().close();
+}
+
+const place = (page, id) =>
+  page.locator(`[data-part="${id}"]`).evaluate((part) => {
+    const [x, y] = part.getAttribute('transform').match(/-?\d+/g);
+    return [Number(x), Number(y)];
+  });
+const middle = async (page, id) => {
+  const box = await page.locator(`[data-part="${id}"] > .a-hit`).first().boundingBox();
+  return [box.x + box.width / 2, box.y + box.height / 2];
+};
+const paths = (page) =>
+  page.locator('[data-wire] .wire-hit').evaluateAll((all) => all.map((d) => d.getAttribute('d')));
+const onWire = (page, index, share) =>
+  page
+    .locator('[data-wire] .wire-hit')
+    .nth(index)
+    .evaluate((path, at) => {
+      const point = path.getPointAtLength(path.getTotalLength() * at);
+      const { x, y } = point.matrixTransform(path.getScreenCTM());
+      return [x, y];
+    }, share);
+const tied = (page) =>
+  page.evaluate(() => {
+    const ends = [...document.querySelectorAll('.t-clamp, .t-open')].map((end) => {
+      const box = end.getBoundingClientRect();
+      return [box.x + box.width / 2, box.y + box.height / 2];
+    });
+    return [...document.querySelectorAll('.wire-hit')].every((path) =>
+      [0, path.getTotalLength()].every((at) => {
+        const { x, y } = path.getPointAtLength(at).matrixTransform(path.getScreenCTM());
+        return ends.some((end) => Math.hypot(end[0] - x, end[1] - y) < 1.5);
+      }),
+    );
+  });
+const chosen = (page) => page.locator('.part > .chosen').count();
+const drag = async (page, from, to) => {
+  await page.mouse.move(...from);
+  await page.mouse.down();
+  await page.mouse.move((from[0] + to[0]) / 2, (from[1] + to[1]) / 2, { steps: 3 });
+  await page.mouse.move(...to, { steps: 3 });
+  await page.mouse.up();
+};
+const swipe = async (page, from, to) => {
+  const client = await page.context().newCDPSession(page);
+  const send = (type, points) =>
+    client.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: points.map(([x, y]) => ({ x, y })),
+    });
+  await send('touchStart', [from]);
+  for (let i = 1; i <= 6; i += 1)
+    await send('touchMove', [from.map((value, axis) => value + ((to[axis] - value) * i) / 6)]);
+  await send('touchEnd', []);
+  await client.detach();
+};
+const shifted = (a, b) => [b[0] - a[0], b[1] - a[1]].join();
+
+{
+  const page = await open(browser, '/bench/', { permissions: ['clipboard-write'] });
+  await page.locator('.starters .btn').first().click();
+  const start = await paths(page);
+  await page.mouse.click(...(await middle(page, 'E1')));
+  const before = await place(page, 'E1');
+  await page.keyboard.press('r');
+  check(
+    shifted(before, await place(page, 'E1')) !== '0,0' ||
+      (await paths(page)).join() !== start.join(),
+    'turn: the R key turns the chosen part',
+  );
+  check(await tied(page), 'turn: every wire stays on its terminal');
+  const side = page.locator('.chosen');
+  await side.getByRole('button', { name: 'Odbij lustrzanie' }).click();
+  check(await tied(page), 'mirror: every wire stays on its terminal');
+  await page.locator('[data-part="S1"] [data-act="toggle"]').first().click();
+  check((await page.locator('.w-flow').count()) > 0, 'turn: the turned lamp still lights');
+  await page.keyboard.press('Control+z');
+  await page.keyboard.press('Control+z');
+  check((await paths(page)).join() === start.join(), 'turn: two steps back undo both');
+
+  await page.keyboard.press('Escape');
+  const lamp = await place(page, 'E1');
+  const breaker = await place(page, 'F1');
+  await page.keyboard.down('Shift');
+  await page.mouse.click(...(await middle(page, 'F1')));
+  await page.mouse.click(...(await middle(page, 'E1')));
+  await page.keyboard.up('Shift');
+  check((await chosen(page)) === 2, 'several: Shift and a click choose two parts');
+  const grip = await middle(page, 'E1');
+  await drag(page, grip, [grip[0] + 60, grip[1] + 45]);
+  const went = shifted(lamp, await place(page, 'E1'));
+  check(
+    went !== '0,0' && went === shifted(breaker, await place(page, 'F1')),
+    'several: dragging one moves both alike',
+    went,
+  );
+  await page.keyboard.press('Control+z');
+  check(
+    (await paths(page)).join() === start.join() &&
+      (await place(page, 'F1')).join() === breaker.join(),
+    'several: one step back returns both',
+  );
+  const stage = await page.locator('.stage').boundingBox();
+  await page.keyboard.down('Shift');
+  await drag(
+    page,
+    [stage.x + 5, stage.y + 5],
+    [stage.x + stage.width - 5, stage.y + stage.height - 5],
+  );
+  await page.keyboard.up('Shift');
+  check((await chosen(page)) === 4, 'several: a frame takes all four parts');
+  await page.getByRole('button', { name: 'Obróć' }).first().click();
+  check(await tied(page), 'several: a turned group keeps its wires');
+  await page.getByRole('button', { name: 'Cofnij' }).click();
+  await page.getByRole('button', { name: 'Zaznacz kilka' }).click();
+  await page.mouse.click(...(await middle(page, 'S1')));
+  await page.mouse.click(...(await middle(page, 'E1')));
+  await page
+    .getByRole('group', { name: /Szybkie działania/ })
+    .getByRole('button', { name: 'Usuń' })
+    .click();
+  check((await page.locator('[data-part]').count()) === 2, 'several: both are taken away');
+  await page.keyboard.press('Control+z');
+  check(
+    (await page.locator('[data-part]').count()) === 4 &&
+      (await paths(page)).join() === start.join(),
+    'several: one step back brings parts and wires',
+  );
+  await page.getByRole('button', { name: 'Zaznacz kilka' }).click();
+
+  const from = await onWire(page, 4, 0.5);
+  await drag(page, from, [from[0] + 30, from[1] + 70]);
+  check((await page.locator('.corner').count()) === 1, 'corner: dragging a wire sets one');
+  const bent = await paths(page);
+  check(bent[4] !== start[4] && (await tied(page)), 'corner: the wire goes another way');
+  await tab(page, 'Zapis');
+  await page.getByRole('button', { name: 'Kopiuj link do obwodu' }).click();
+  const url = await page.locator('input[readonly]').inputValue();
+  const other = await open(browser, url.slice(HOME.length));
+  check((await paths(other)).join() === bent.join(), 'corner: it travels in a link');
+  await other.context().close();
+  await page.waitForTimeout(400);
+  await page.reload({ waitUntil: 'networkidle' });
+  check((await paths(page)).join() === bent.join(), 'corner: it is kept after a reload');
+  await page.mouse.click(...(await onWire(page, 4, 0.3)));
+  await side.getByRole('button', { name: 'Zagięcie 1' }).click();
+  await side.getByRole('button', { name: 'Przesuń w lewo' }).click();
+  await side.getByRole('button', { name: 'Przesuń w dół' }).click();
+  check((await paths(page)).join() !== bent.join(), 'corner: the arrow buttons move it');
+  await side.getByRole('button', { name: 'Przywróć automatyczny przebieg' }).click();
+  check((await paths(page)).join() === start.join(), 'corner: back to the automatic path');
+  check(page.errors.length === 0, 'arrange: no errors in the console', page.errors.join('; '));
+  await page.context().close();
+}
+
+for (const width of [390, 320]) {
+  const page = await open(browser, '/bench/', {
+    viewport: { width, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  const at = `finger ${width}:`;
+  const tap = async (point) => page.touchscreen.tap(...(await point));
+  const top = () =>
+    page.locator('.stage').evaluate((stage) => {
+      window.scrollTo(0, stage.getBoundingClientRect().top + window.scrollY - 80);
+    });
+  await page.locator('.starters .btn').first().tap();
+  await top();
+  const start = await paths(page);
+  const breaker = await place(page, 'F1');
+  const lamp = await place(page, 'S1');
+  const gather = page.locator('.gather');
+  await gather.tap();
+  await top();
+  const scrolled = () => page.evaluate(() => window.scrollY);
+  const held = await scrolled();
+  await tap(middle(page, 'F1'));
+  check((await scrolled()) === held, `${at} the board stays in place when a part is chosen`);
+  await tap(middle(page, 'S1'));
+  check((await chosen(page)) === 2, `${at} two taps choose two parts`);
+  const grip = await middle(page, 'S1');
+  await swipe(page, grip, [grip[0] + 30, grip[1] + 40]);
+  const went = shifted(lamp, await place(page, 'S1'));
+  check(
+    went !== '0,0' && went === shifted(breaker, await place(page, 'F1')),
+    `${at} a drag moves both`,
+    went,
+  );
+  await page.getByRole('button', { name: 'Cofnij' }).tap();
+  await top();
+  check((await paths(page)).join() === start.join(), `${at} one step back`);
+  const stage = await page.locator('.stage').boundingBox();
+  await swipe(
+    page,
+    [stage.x + 4, stage.y + 8],
+    [stage.x + stage.width - 4, stage.y + stage.height - 8],
+  );
+  check((await chosen(page)) === 4, `${at} a frame takes all four parts`);
+  await page.locator('.chosen').getByRole('button', { name: 'Obróć' }).tap();
+  check(await tied(page), `${at} a turned group keeps its wires`);
+  const wide = () => page.evaluate(() => document.documentElement.scrollWidth);
+  check((await wide()) <= width, `${at} no sideways scroll with a group`, String(await wide()));
+  await page.getByRole('button', { name: 'Cofnij' }).tap();
+  await gather.tap();
+  await top();
+  const from = await onWire(page, 4, 0.5);
+  await swipe(page, from, [from[0] + 10, from[1] + 50]);
+  await top();
+  check((await paths(page)).join() === start.join(), `${at} a passing finger bends nothing`);
+  const wire = await onWire(page, 4, 0.5);
+  await page.touchscreen.tap(...wire);
+  await swipe(page, wire, [wire[0] + 10, wire[1] + 50]);
+  check(
+    (await page.locator('.corner').count()) === 1 && (await paths(page))[4] !== start[4],
+    `${at} a chosen wire gets a corner`,
+  );
+  check((await wide()) <= width, `${at} no sideways scroll with a corner`, String(await wide()));
+  await page.locator('.chosen').getByRole('button', { name: 'Usuń zagięcie' }).tap();
+  check((await paths(page)).join() === start.join(), `${at} the corner can be taken away`);
+  check(page.errors.length === 0, `${at} no errors in the console`, page.errors.join('; '));
+  await page.context().close();
+}
+
+{
+  const page = await open(browser, '/bench/');
+  await page.locator('.starters .btn').first().click();
+  const start = await paths(page);
+  const said = page.locator('.said');
+  const keys = async (...all) => {
+    for (const key of all) await page.keyboard.press(key);
+  };
+  const walk = async (id) => {
+    await keys('ArrowDown');
+    for (let i = 0; i < 6 && !(await said.innerText()).startsWith(`${id},`); i += 1)
+      await keys('ArrowDown');
+  };
+  await page.locator('.bench .board').focus();
+  await walk('F1');
+  await keys('Shift+Enter');
+  await walk('E1');
+  const [breaker, lamp] = [await place(page, 'F1'), await place(page, 'E1')];
+  await keys('Shift+Enter', 'Shift+ArrowRight');
+  check(
+    shifted(breaker, await place(page, 'F1')) === '20,0' &&
+      shifted(lamp, await place(page, 'E1')) === '20,0',
+    'keyboard: Shift with Enter chooses, Shift with an arrow moves both',
+  );
+  await keys('Control+z', 'Control+a');
+  check((await chosen(page)) === 4, 'keyboard: Ctrl+A chooses all');
+  await keys('r', 'm');
+  check(await tied(page), 'keyboard: R and M arrange the group');
+  await keys('Control+z', 'Control+z', 'Control+a', 'Delete');
+  check((await page.locator('[data-part]').count()) === 0, 'keyboard: Delete takes the group away');
+  await keys('Control+z');
+  check((await paths(page)).join() === start.join(), 'keyboard: one step back brings it');
+  await walk('E1');
+  await keys('w', 'c', 'Shift+ArrowDown', 'Shift+ArrowDown', 'Shift+ArrowRight');
+  check(
+    (await page.locator('.corner.active').count()) === 1 &&
+      (await paths(page)).join() !== start.join(),
+    'keyboard: W and C set a corner, Shift with arrows moves it',
+    await said.innerText(),
+  );
+  await keys('Delete');
+  check(
+    (await paths(page)).join() === start.join(),
+    'keyboard: Delete takes the corner, not the wire',
+  );
+  check(page.errors.length === 0, 'keyboard: no errors in the console', page.errors.join('; '));
+  await page.context().close();
+}
+
+{
+  const page = await open(browser, '/bench/');
+  await tab(page, 'Zapis');
+  await page.getByLabel('Przykłady').selectOption('smallBoard');
+  await page.mouse.click(...(await middle(page, 'F3')));
+  const [, high] = await place(page, 'F3');
+  await page.keyboard.press('Shift+ArrowDown');
+  check((await place(page, 'F3'))[1] > high, 'rail: Shift with an arrow lifts a device off it');
+  await page.keyboard.press('Delete');
+  check(
+    (await page.locator('[data-part="F3"]').count()) === 0 &&
+      (await page.locator('[data-part="X1"]').count()) === 1,
+    'keyboard: Delete takes the part that was clicked',
+  );
+  await page.context().close();
+}
+
+for (const old of JSON.parse(
+  readFileSync(new URL('unit/links-2.3.1.json', import.meta.url), 'utf8'),
+)) {
+  const page = await open(browser, `/bench/#c=${old.code}`);
+  const drawn = old.circuit.wires.map(({ id }) => {
+    const flat = old.routes[id].split(' ').map(Number);
+    return pathData(flat.flatMap((x, i) => (i % 2 ? [] : [[x, flat[i + 1]]])));
+  });
+  const parts = await Promise.all(old.circuit.parts.map((part) => place(page, part.id)));
+  check(
+    (await paths(page)).join() === drawn.join() &&
+      parts.join() === old.circuit.parts.map((part) => [part.x, part.y]).join() &&
+      (await page.locator('[data-part] > g[transform]').count()) === 0,
+    `old link: ${old.name} from 2.3.1 opens as it was`,
+  );
   await page.context().close();
 }
 

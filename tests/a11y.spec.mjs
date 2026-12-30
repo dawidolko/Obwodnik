@@ -1,7 +1,7 @@
 /*
  * axe-core (WCAG 2.0, 2.1 and 2.2, levels A and AA) on every page in light
  * and dark, on a desktop and a phone, and on the bench with a circuit, an
- * open list, the schematic view and a fault, on the steps of the flat project
+ * open list, several parts chosen, a wire with a corner, the schematic view and a fault, on the steps of the flat project
  * and in the exam. With --states only these, without the walk through the
  * pages. Passing is a floor, not a certificate.
  *
@@ -45,6 +45,16 @@ async function walk(colorScheme, size, viewport) {
   await page.getByRole('tab', { name: 'Połączenia' }).click();
   await page.locator('#bench-panel .line').first().click();
   await audit(page, `${colorScheme} ${size} bench with a wire selected, list`);
+  await page.locator('.chosen').getByRole('button', { name: 'Dodaj zagięcie' }).click();
+  await audit(page, `${colorScheme} ${size} bench with a corner on a wire`);
+  await page.locator('.bench .board').focus();
+  await page.keyboard.press('Control+a');
+  await page
+    .locator(size === 'phone' ? '.gather' : '.several')
+    .first()
+    .click();
+  await audit(page, `${colorScheme} ${size} bench with several parts chosen`);
+  await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Schemat', exact: true }).click();
   await page.getByRole('tab', { name: /Co się dzieje/ }).click();
   await audit(page, `${colorScheme} ${size} bench as a schematic, findings`);

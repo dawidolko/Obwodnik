@@ -1,6 +1,7 @@
 <!--
-  What is selected: the part with its state, settings and actions, or the wire
-  with its ends. Colour and size of a wire are set in the toolbar above.
+  What is selected: the part with its state, settings and actions, several
+  parts to move together, or the wire with its ends and hand-set corners.
+  Colour and size of a wire are set in the toolbar above.
   FREE_IN_TASK: In a task the ratings are part of the exercise; levels and faults stay free.
 -->
 <script lang="ts">
@@ -17,8 +18,11 @@
     stateText,
   } from '../../lib/describe.ts';
   import type { Lang } from '../../lib/site.ts';
+  import { LIMITS } from '../../lib/edit.ts';
   import { CATALOG, specOf, param } from '../../lib/sim/index.ts';
+  import Icon from './Icon.svelte';
   import type { BenchModel } from './model.svelte.ts';
+  import Steps from './Steps.svelte';
 
   let { model, t, lang }: { model: BenchModel; t: BenchTexts; lang: Lang } = $props();
 
@@ -35,6 +39,8 @@
   const flow = $derived(wire && model.result.solution.wires[wire.id]);
   const reading = $derived(part && model.result.solution.readings[part.id]);
 
+  const corners = $derived(wire?.via ?? []);
+
   const FREE_IN_TASK = new Set(['level', 'fault', 'device', 'hold', 'time']);
 
   const shown = (key: string, value: string | number, unit?: string): string => {
@@ -45,7 +51,31 @@
   };
 </script>
 
-{#if part}
+{#snippet arrange()}
+  <button type="button" class="btn" title="{t.bench.turn} (R)" onclick={() => model.turn()}>
+    <Icon name="turn" />{t.bench.turn}
+  </button>
+  <button type="button" class="btn" title="{t.bench.mirror} (M)" onclick={() => model.mirror()}>
+    <Icon name="mirror" />{t.bench.mirror}
+  </button>
+  <Steps {t} move={(dx, dy) => model.push(model.chosen, dx, dy)} />
+{/snippet}
+
+{#if model.several.length > 0}
+  <div class="box">
+    <p class="head"><b>{put(t.bench.severalNow, { n: model.several.length })}</b></p>
+    <p class="does">{model.several.join(', ')}</p>
+    <div class="row">
+      {@render arrange()}
+      {#if !model.locked}
+        <button type="button" class="btn" onclick={() => model.removeChosen()}>
+          {t.bench.remove}
+        </button>
+      {/if}
+      <button type="button" class="btn" onclick={() => model.cancel()}>{t.bench.letGo}</button>
+    </div>
+  </div>
+{:else if part}
   <div class="box">
     <p class="head">
       <b>{part.id}</b>
@@ -92,15 +122,12 @@
         </button>
       {/each}
       {#if !model.locked}
-        <button
-          type="button"
-          class="btn"
-          onclick={() => model.remove({ kind: 'part', id: part.id })}
-        >
+        <button type="button" class="btn" onclick={() => model.removeChosen()}>
           {t.bench.remove}
         </button>
       {/if}
     </div>
+    <div class="row">{@render arrange()}</div>
     {#if specOf(part).terminals.length > 0}
       <details class="ends">
         <summary>{t.bench.endsOf}</summary>
@@ -133,10 +160,53 @@
         : t.bench.noCurrent}
     </p>
     <div class="row">
-      <button type="button" class="btn" onclick={() => model.remove({ kind: 'wire', id: wire.id })}>
+      <button
+        type="button"
+        class="btn"
+        onclick={() => {
+          model.corner = null;
+          model.removeChosen();
+        }}
+      >
         {t.bench.remove}
       </button>
+      <button
+        type="button"
+        class="btn"
+        disabled={corners.length >= LIMITS.corners}
+        onclick={() => model.addCorner(wire.id)}
+      >
+        {t.bench.cornerAdd}
+      </button>
+      {#if corners.length > 0}
+        <button type="button" class="btn" onclick={() => model.straighten(wire.id)}>
+          {t.bench.pathReset}
+        </button>
+      {/if}
     </div>
+    {#if corners.length > 0}
+      <div class="row" role="group" aria-label={t.bench.corners}>
+        {#each corners as _, i (i)}
+          <button
+            type="button"
+            class="btn pick"
+            aria-pressed={model.corner === i}
+            onclick={() => (model.corner = i)}
+          >
+            {put(t.bench.corner, { n: i + 1 })}
+          </button>
+        {/each}
+      </div>
+    {/if}
+    {#if model.bent}
+      <div class="row">
+        <Steps {t} move={(dx, dy) => model.pushCorner(dx, dy)} />
+        <button type="button" class="btn" onclick={() => model.removeCorner()}>
+          {t.bench.cornerRemove}
+        </button>
+      </div>
+    {/if}
+    {#if corners.length === 0}<p class="does tip">{t.bench.cornerTip}</p>{/if}
   </div>
 {/if}
 
@@ -184,6 +254,14 @@
   }
   .row:empty {
     display: none;
+  }
+  .pick[aria-pressed='true'] {
+    --key-face: var(--ink);
+    border-color: var(--ink);
+    color: var(--wall);
+  }
+  .tip {
+    margin-top: 0.6rem;
   }
   .ends {
     margin-top: 0.7rem;

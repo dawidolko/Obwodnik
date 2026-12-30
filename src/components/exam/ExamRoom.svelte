@@ -16,6 +16,7 @@
   import { writeStars } from '../../lib/storage.ts';
   import Board from '../bench/Board.svelte';
   import Dock from '../bench/Dock.svelte';
+  import Gather from '../bench/Gather.svelte';
   import Inspector from '../bench/Inspector.svelte';
   import { BenchModel } from '../bench/model.svelte.ts';
   import Quick from '../bench/Quick.svelte';
@@ -228,6 +229,7 @@
         <div class="line">
           <p class="said" aria-live="polite">{model.said}</p>
           <p>{put(t.wiresCount, { n: model.circuit.wires.length })}</p>
+          <Gather {model} t={bench} />
           <Quick {model} t={bench} {atlasUrl} />
         </div>
         <div class="chosen"><Inspector {model} t={bench} {lang} /></div>
@@ -268,6 +270,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.2rem;
+    overflow-anchor: none;
     scroll-margin-top: 5rem;
   }
   .room:focus {
