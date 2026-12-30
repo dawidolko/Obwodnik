@@ -328,6 +328,17 @@ export const PARTS_EN: Record<PartType, PartGuide> = {
       'Only a circuit breaker and no motor protection. With one line missing the motor hums and heats up, and the breaker may not notice.',
     look: 'A finned body, a box with six terminals and a plate: power, voltages, current, speed, cos φ.',
   },
+  motor6: {
+    uses: 'Drives machines that are joined to suit the network or started with a star-delta starter.',
+    wiring:
+      'The lines to U1, V1, W1 and PE to the case. In star the links join W2, U2 and V2. In delta they join U1 with W2, V1 with U2 and W1 with V2. With three contactors the links are taken off.',
+    check:
+      'Compare the plate with the network. At 400 V a 230/400 V motor goes in star and a 400/690 V motor in delta. The currents in the three lines should be alike.',
+    mistake:
+      'A 230/400 V motor in delta on a 400 V network. The windings get 400 V in place of 230 V and burn out.',
+    look: 'Under the lid of the box are two rows of studs, W2, U2, V2 and U1, V1, W1, with three links on them.',
+    sources: ['sew'],
+  },
   relay: {
     uses: 'A small signal switches a separate circuit: control of a gate, a boiler, lights from a central unit.',
     wiring:

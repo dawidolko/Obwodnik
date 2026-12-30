@@ -285,6 +285,39 @@ export const TERMINALS: Record<PartType, Record<string, Both>> = {
     ),
     PE: EARTH,
   },
+  motor6: {
+    ...Object.fromEntries(
+      (
+        [
+          ['U', '1', 'W2'],
+          ['V', '2', 'U2'],
+          ['W', '3', 'V2'],
+        ] as const
+      ).flatMap(([mark, n, partner]) => [
+        [
+          `${mark}1`,
+          both(
+            [
+              `Początek uzwojenia ${mark}`,
+              `Tu wchodzi faza L${n}. W trójkącie łączy się z ${partner}`,
+            ],
+            [
+              `Start of winding ${mark}`,
+              `Line L${n} enters here. In delta it is joined to ${partner}`,
+            ],
+          ),
+        ],
+        [
+          `${mark}2`,
+          both(
+            [`Koniec uzwojenia ${mark}`, 'W gwieździe trzy końce W2, U2 i V2 są zwarte razem'],
+            [`End of winding ${mark}`, 'In star the three ends W2, U2 and V2 are joined together'],
+          ),
+        ],
+      ]),
+    ),
+    PE: EARTH,
+  },
   relay: {
     A1: COIL(1),
     A2: COIL(2),

@@ -15,6 +15,8 @@
  * soundCircuit: Keeps only wires whose both ends exist, so a stale wire can never break the solver.
  * advance: Moves time forward. A breaker loaded above 1.45 of its rating trips here after a few seconds; a
  * real one may take up to an hour, and the page says so.
+ * PLATES: The brass plates in the terminal box of a motor, in the two ways they are fitted.
+ * windingVolts: What one winding is made for: the lower voltage of the nameplate, the one written for delta.
  * isWaiting: True while waiting would change something: a timer runs or a breaker heats up.
  * act: What a visitor can do to a running circuit without changing its wiring.
  */
@@ -78,6 +80,27 @@ const PHASES: Record<string, Phasor> = {
 };
 
 const ohmsFor = (watts: number) => MODEL.volts ** 2 / watts;
+
+type Pair = [string, string];
+const PLATES: Record<string, Pair[]> = {
+  none: [],
+  star: [
+    ['W2', 'U2'],
+    ['U2', 'V2'],
+  ],
+  delta: [
+    ['U1', 'W2'],
+    ['V1', 'U2'],
+    ['W1', 'V2'],
+  ],
+};
+const WINDINGS = ['U', 'V', 'W'];
+
+export const platesOf = (part: Part): Pair[] =>
+  part.type === 'motor6' ? PLATES[String(param(part, 'links'))]! : [];
+
+const windingVolts = (part: Part) =>
+  param(part, 'plate') === '400/690' ? MODEL.volts * Math.sqrt(3) : MODEL.volts;
 
 const POLES: Partial<Record<PartType, [string, string][]>> = {
   isolator: [
@@ -213,6 +236,8 @@ function contactsOf(part: Part, state: PartState, now: number): [string, string]
       return contactPairs('contactor').filter(([a]) => (a === '21') !== (state.energised === true));
     case 'stepRelay':
       return state.on ? [['1', '2']] : [];
+    case 'motor6':
+      return platesOf(part);
     default:
       return isProtective(part.type) && closedNow(state) ? polesOf(part.type) : [];
   }
@@ -290,6 +315,12 @@ function branchesOf(part: Part, state: PartState, now: number): Branch[] {
       const ohms = ohmsFor(numberParam(part, 'watts') / 3);
       for (const phase of ['U', 'V', 'W'])
         list.push({ a: node(phase), b: node('#star'), ohms, tag: phase });
+      break;
+    }
+    case 'motor6': {
+      const ohms = (3 * windingVolts(part) ** 2) / numberParam(part, 'watts');
+      if (!state.damaged)
+        for (const name of WINDINGS) list.push(load(`${name}1`, `${name}2`, ohms, name));
       break;
     }
     case 'phaseLamps':
@@ -553,6 +584,10 @@ function reactDevices(circuit: Circuit, state: SimState, r: Run, events: SimEven
         over('L1', 'N', nominal * MODEL.overvoltage);
         over('L2', 'N', nominal * MODEL.overvoltage);
         break;
+      case 'motor6':
+        for (const name of WINDINGS)
+          over(`${name}1`, `${name}2`, windingVolts(part) * MODEL.overvoltage);
+        break;
       default:
     }
   }
@@ -618,6 +653,30 @@ function readingOf(part: Part, state: PartState, r: Run): Reading {
           ohmsFor(numberParam(part, 'watts') / 3),
         works: balanced,
         level: balanced ? 1 : strongest > 0.05 ? 0.3 : 0,
+      };
+    }
+    case 'motor6': {
+      const windings = WINDINGS.map((name) => r.current(`${part.id}:${name}`));
+      const phases = windings.map(size);
+      const strongest = Math.max(...phases);
+      const balanced = strongest > 0.05 && Math.min(...phases) > strongest * 0.8;
+      const turning = balanced && size(windings.reduce(add)) < strongest * 0.3;
+      const entering = new Map<string, Phasor>();
+      const pass = (from: string, to: string, value: Phasor) => {
+        entering.set(from, add(entering.get(from) ?? [0, 0, 0], value));
+        entering.set(to, subtract(entering.get(to) ?? [0, 0, 0], value));
+      };
+      WINDINGS.forEach((name, i) => pass(`${name}1`, `${name}2`, windings[i]!));
+      for (const [a, b] of platesOf(part)) pass(a, b, r.current(`${part.id}:${a}-${b}`));
+      const nominal = windingVolts(part);
+      const voltage = Math.max(...WINDINGS.map((name) => between(`${name}1`, `${name}2`)));
+      const ohms = (3 * nominal ** 2) / numberParam(part, 'watts');
+      return {
+        voltage,
+        current: worst([...entering.values()]),
+        power: phases.reduce((sum, value) => sum + value * value, 0) * ohms,
+        works: turning,
+        level: turning ? Math.min(1.2, (voltage / nominal) ** 2) : 0,
       };
     }
     case 'bell':

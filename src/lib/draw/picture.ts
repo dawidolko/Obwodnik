@@ -335,6 +335,34 @@ const PICTURES: Record<Part['type'], Drawing> = {
       (turning ? path('M160 46a24 24 0 0 1 24 24l-6-5M184 70l5-6', 'a-ray') : '')
     );
   },
+  motor6: (part, { state, reading }) => {
+    const turning = Boolean(reading?.works);
+    const links = param(part, 'links');
+    const columns = [30, 80, 130];
+    const plate = (x: number, y: number, w: number, h: number) => rect(x, y, w, h, 'a-copper', 6);
+    const stud = (x: number, y: number) =>
+      circle(x, y, 7, 'a-metal') + path(`M${x - 4} ${y}h8`, 'a-line');
+    return (
+      columns.map((x) => path(`M${x} 0V40M${x} 150V108`, 'a-lead')).join('') +
+      path('M200 150V100', 'a-lead') +
+      rect(8, 14, 144, 122, 'a-metal-body', 8) +
+      rect(16, 22, 128, 106, 'a-recess', 4) +
+      (links === 'star' ? plate(20, 34, 120, 16) : '') +
+      (links === 'delta' ? columns.map((x) => plate(x - 8, 34, 16, 82)).join('') : '') +
+      columns.map((x) => stud(x, 42) + stud(x, 108)).join('') +
+      circle(198, 56, 32, 'a-metal-body') +
+      path(
+        'M198 24v11M198 77v11M166 56h11M219 56h11M175 33l8 8M213 71l8 8M175 79l8-8M213 41l8-8',
+        'a-line',
+      ) +
+      circle(198, 56, 9, 'a-metal') +
+      rect(158, 98, 80, 34, 'a-raised', 2) +
+      text(198, 112, `${numberParam(part, 'watts')} W`, 'a-small') +
+      text(198, 126, `${param(part, 'plate')} V`, 'a-small') +
+      (turning ? path('M172 24a42 42 0 0 1 58 6M230 30l-9 0M230 30l1-9', 'a-ray') : '') +
+      (state.damaged ? cross(80, 75, 24) : '')
+    );
+  },
   relay: (_, { state }) =>
     module(
       180,

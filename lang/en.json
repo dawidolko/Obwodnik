@@ -76,7 +76,7 @@
     "lessons": {
       "name": "Tasks",
       "title": "Electrical tasks: diagrams, faults, measurements | Obwodnik",
-      "description": "69 tasks on electrical installations: wiring, choosing protection, finding faults with a meter, measurements and the exam. With hints.",
+      "description": "71 tasks on electrical installations: wiring, choosing protection, finding faults with a meter, measurements and the exam. With hints.",
       "h1": "Tasks on electrical installations"
     },
     "knowledge": {
@@ -405,6 +405,10 @@
       "name": "Three-phase motor",
       "does": "Starts when U, V and W get three different lines. Its case is joined to PE."
     },
+    "motor6": {
+      "name": "Motor with six terminals",
+      "does": "Both ends of every winding are brought out. You make a star or a delta with the links or with contactors."
+    },
     "relay": {
       "name": "Relay",
       "does": "The coil A1–A2 moves the contact: 11 leaves 12 and joins 14."
@@ -462,7 +466,9 @@
     "volts": "Voltage",
     "ohms": "Resistance",
     "colour": "Colour",
-    "ways": "Number of ways"
+    "ways": "Number of ways",
+    "plate": "Voltage on the plate",
+    "links": "Links in the terminal box"
   },
   "values": {
     "device": {
@@ -481,6 +487,11 @@
       "red": "red",
       "green": "green",
       "yellow": "yellow"
+    },
+    "links": {
+      "none": "taken off",
+      "star": "star",
+      "delta": "delta"
     }
   },
   "colours": {
@@ -786,6 +797,26 @@
       "title": "Motor {parts} does not have three lines",
       "why": "Without one line the motor hums, does not start and heats up.",
       "fix": "Join U, V and W to three different lines."
+    },
+    "motorBurnt": {
+      "title": "The windings of {parts} burned out",
+      "why": "Each winding got more than the lower voltage on the plate. That is the end of a 230/400 V motor joined in delta on a 400 V network.",
+      "fix": "Repair the motor and join it in star, or take a 400/690 V motor."
+    },
+    "motorOpen": {
+      "title": "The windings of {parts} are not joined",
+      "why": "The lines reach the motor, but some end of a winding hangs in the air. The current has no path.",
+      "fix": "Join the ends with the links, in star or in delta."
+    },
+    "motorWindings": {
+      "title": "Motor {parts} hums and does not start",
+      "why": "The windings carry current but make no turning field. One is reversed, or two sit on the same line.",
+      "fix": "Check the pairs: in star W2, U2 and V2 together, in delta U1 with W2, V1 with U2, W1 with V2."
+    },
+    "motorStarred": {
+      "title": "Motor {parts} runs at one third of its power",
+      "why": "In star a 400 V winding gets 230 V. That is right for starting and too little for steady work.",
+      "fix": "For full power join a 400/690 V motor in delta."
     },
     "switchShorts": {
       "title": "Switch {parts} shorts L and N",

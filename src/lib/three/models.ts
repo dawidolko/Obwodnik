@@ -508,6 +508,34 @@ const legs = (
     return { id: terminal.id, mark: terminal.mark, at: point(...place), out: FRONT };
   });
 
+function motorBody(plate: string): Group {
+  const root = new Group();
+  const lie = (item: Object3D) => {
+    item.rotation.z = Math.PI / 2;
+    return item;
+  };
+  root.add(lie(rod(3.2, 8, MAT.cast)));
+  for (let i = 0; i < 28; i++) {
+    const angle = (i / 28) * Math.PI * 2;
+    if (Math.sin(angle) > 0.75) continue;
+    const fin = box(7.4, 0.55, 0.16, MAT.cast, 0.04);
+    fin.rotation.x = -angle + Math.PI / 2 + Math.PI / 2;
+    root.add(at(fin, 0, Math.sin(angle) * 3.35, Math.cos(angle) * 3.35));
+  }
+  for (const sign of [-1, 1]) {
+    const bell = rod(3.35, 0.9, MAT.cast, 2.7, 48);
+    bell.rotation.z = -sign * (Math.PI / 2);
+    root.add(at(bell, sign * 4.4, 0, 0));
+  }
+  root.add(at(lie(rod(0.55, 3.2, MAT.steel)), 6.4, 0, 0));
+  root.add(at(box(1.4, 0.2, 0.3, MAT.steel, 0.04), 7.1, 0.52, 0));
+  for (const x of [-2.6, 2.6]) root.add(at(box(1.5, 0.7, 6.6, MAT.cast, 0.15), x, -3.5, 0));
+  root.add(at(box(6, 1.4, 4, MAT.cast, 0.25), 0, 3.7, 0));
+  root.add(at(box(5.4, 0.2, 3.4, MAT.dark, 0.05), 0, 4.42, 0));
+  root.add(at(print(2.8, 1.3, plate, { size: 0.42, background: '#d8dcdd' }), -1.4, 0.2, 3.72));
+  return root;
+}
+
 const BUILD: Record<PartType, () => Model> = {
   supply1: () => supply('supply1'),
   supply3: () => supply('supply3'),
@@ -677,37 +705,7 @@ const BUILD: Record<PartType, () => Model> = {
     return { root, anchors, front: [-0.5, 0.14], ends: [-0.1, 0.02] };
   },
   motor: () => {
-    const root = new Group();
-    const lie = (item: Object3D) => {
-      item.rotation.z = Math.PI / 2;
-      return item;
-    };
-    root.add(lie(rod(3.2, 8, MAT.cast)));
-    for (let i = 0; i < 28; i++) {
-      const angle = (i / 28) * Math.PI * 2;
-      if (Math.sin(angle) > 0.75) continue;
-      const fin = box(7.4, 0.55, 0.16, MAT.cast, 0.04);
-      fin.rotation.x = -angle + Math.PI / 2 + Math.PI / 2;
-      root.add(at(fin, 0, Math.sin(angle) * 3.35, Math.cos(angle) * 3.35));
-    }
-    for (const sign of [-1, 1]) {
-      const bell = rod(3.35, 0.9, MAT.cast, 2.7, 48);
-      bell.rotation.z = -sign * (Math.PI / 2);
-      root.add(at(bell, sign * 4.4, 0, 0));
-    }
-    root.add(at(lie(rod(0.55, 3.2, MAT.steel)), 6.4, 0, 0));
-    root.add(at(box(1.4, 0.2, 0.3, MAT.steel, 0.04), 7.1, 0.52, 0));
-    for (const x of [-2.6, 2.6]) root.add(at(box(1.5, 0.7, 6.6, MAT.cast, 0.15), x, -3.5, 0));
-    root.add(at(box(6, 1.4, 4, MAT.cast, 0.25), 0, 3.7, 0));
-    root.add(at(box(5.4, 0.2, 3.4, MAT.dark, 0.05), 0, 4.42, 0));
-    root.add(
-      at(
-        print(2.8, 1.3, '1500 W\n400 V 3~', { size: 0.42, background: '#d8dcdd' }),
-        -1.4,
-        0.2,
-        3.72,
-      ),
-    );
+    const root = motorBody('1500 W\n400 V 3~');
     const anchors = CATALOG.motor.terminals.map((terminal, i): Anchor => {
       const x = (i - 1.5) * 1.3;
       root.add(at(rod(0.3, 0.3, MAT.brass, 0.3, 6), x, 4.65, 0.5));
@@ -731,6 +729,41 @@ const BUILD: Record<PartType, () => Model> = {
       };
     });
     return { root, anchors, front: [-0.6, 0.3], ends: [-0.12, 0.62] };
+  },
+  motor6: () => {
+    const root = motorBody('1500 W\n400/690 V');
+    const [column, row] = [1.45, 0.95];
+    const top = 4.52;
+    root.add(at(box(4.6, 0.07, 0.42, MAT.copper, 0.03), -0.45, top + 0.12, -row));
+    const anchors = CATALOG.motor6.terminals.map((terminal, i): Anchor => {
+      const earth = terminal.id === 'PE';
+      const x = earth ? 2.35 : ((i % 3) - 1) * column - 0.45;
+      const z = i < 3 ? -row : row;
+      const wired = i > 2;
+      root.add(at(rod(0.28, 0.24, MAT.brass, 0.28, 6), x, top + 0.24, z));
+      root.add(at(rod(0.13, 0.7, MAT.brass), x, top + 0.4, z));
+      if (wired)
+        root.add(
+          wire(
+            point(x, top + 0.14, z),
+            [point(x, top + 0.8, z + 1), point(x * 1.05, top + 1.1, 3), point(x * 1.1, 2.6, 4.6)],
+            jacketOf(terminal.role, terminal.id[0]!),
+            0.18,
+          ),
+        );
+      const mark = print(0.75, 0.42, terminal.mark, { size: 0.4, color: '#ffffff' });
+      mark.rotation.x = -Math.PI / 2;
+      root.add(
+        at(mark, x + (earth ? 0 : 0.62), top + 0.015, z + (earth ? -0.7 : i < 3 ? 0.55 : -0.55)),
+      );
+      return {
+        id: terminal.id,
+        mark: terminal.mark,
+        at: point(x, top + 0.75, z),
+        out: point(0, 0.8, i < 3 ? -0.6 : 0.6),
+      };
+    });
+    return { root, anchors, front: [-0.4, 0.62], ends: [-0.08, 1.05] };
   },
   relay: () =>
     railDevice('relay', (root) => {

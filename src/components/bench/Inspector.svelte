@@ -2,7 +2,7 @@
   What is selected: the part with its state, settings and actions, several
   parts to move together, or the wire with its ends and hand-set corners.
   Colour and size of a wire are set in the toolbar above.
-  FREE_IN_TASK: In a task the ratings are part of the exercise; levels and faults stay free.
+  FREE_IN_TASK: In a task the ratings are part of the exercise; levels, faults and motor plates stay free.
 -->
 <script lang="ts">
   import {
@@ -41,7 +41,7 @@
 
   const corners = $derived(wire?.via ?? []);
 
-  const FREE_IN_TASK = new Set(['level', 'fault', 'device', 'hold', 'time']);
+  const FREE_IN_TASK = new Set(['level', 'fault', 'device', 'hold', 'time', 'links']);
 
   const shown = (key: string, value: string | number, unit?: string): string => {
     const words = (t.values as Record<string, Record<string, string>>)[key]?.[String(value)];

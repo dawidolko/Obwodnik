@@ -315,8 +315,8 @@ export function connect(
   return { circuit: { ...circuit, wires: [...circuit.wires, { id, a, b, color, mm2 }] }, id };
 }
 
-const SECOND_PHASE = /\.(L2|i2|o2|V)$/;
-const THIRD_PHASE = /\.(L3|i3|o3|W)$/;
+const SECOND_PHASE = /\.(L2|i2|o2|V|V1|U2)$/;
+const THIRD_PHASE = /\.(L3|i3|o3|W|W1|V2)$/;
 
 export function autoColour(circuit: Circuit, a: string, b: string): WireColor {
   const ends = [a, b].map((ref) => {

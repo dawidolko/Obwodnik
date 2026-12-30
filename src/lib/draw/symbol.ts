@@ -249,6 +249,23 @@ const SYMBOLS: Record<Part['type'], Symbol> = {
     text(85, 64, 'M', reading?.works ? 's-text s-on-lit' : 's-text') +
     text(85, 82, '3~', reading?.works ? 's-text s-on-lit' : 's-text') +
     line('M170 0V66H119'),
+  motor6: (part, { reading }) => {
+    const on = reading?.works;
+    const links = param(part, 'links');
+    const columns = [30, 80, 130];
+    return (
+      columns.map((x) => line(`M${x} 0V44M${x} 106V150`)).join('') +
+      rect(14, 44, 132, 62, on ? 's-box s-lit' : 's-box') +
+      text(55, 82, 'M', on ? 's-text s-on-lit' : 's-text') +
+      text(105, 82, '3~', on ? 's-text s-on-lit' : 's-text') +
+      (links === 'star' ? line('M30 24H130') + columns.map((x) => dot(x, 24)).join('') : '') +
+      (links === 'delta'
+        ? columns.map((x) => dashed(`M${x} 44V106`) + dot(x, 34) + dot(x, 116)).join('')
+        : '') +
+      line('M200 150V75H146') +
+      label(196, 60, `${param(part, 'plate')} V`)
+    );
+  },
   relay: (_, { state }) => {
     const on = Boolean(state.energised);
     return (

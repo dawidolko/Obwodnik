@@ -48,7 +48,11 @@
     "bothWays": "S1 i S2 uruchamiają silnik w przeciwnych kierunkach",
     "interlock": "Podczas pracy drugi kierunek jest zablokowany i nic nie wyłącza",
     "signalRuns": "Lampka H1 świeci tylko wtedy, gdy stycznik jest załączony",
-    "signalOwn": "Sygnalizacja ma własny wyłącznik F3 i nie zatrzymuje silnika"
+    "signalOwn": "Sygnalizacja ma własny wyłącznik F3 i nie zatrzymuje silnika",
+    "bothFull": "Oba silniki pracują z pełną mocą i żaden się nie spalił",
+    "startsStar": "S1 uruchamia silnik w gwieździe, na jednej trzeciej mocy",
+    "runsDelta": "S2 przełącza silnik na trójkąt i pełną moc",
+    "neverBoth": "K2 i K3 nigdy nie są załączone razem, nawet gdy zawiedzie S2"
   },
   "lessons": {
     "led": {
@@ -458,6 +462,30 @@
       ],
       "why": "Przekaźnik powtarza stan cewki stycznika, więc lampka mówi, czy stycznik dostał napięcie. Osobny wyłącznik sprawia, że zwarcie w lampce nie zatrzymuje silnika.",
       "real": "W szafie lampkę zasila się zwykle ze styku pomocniczego samego stycznika. Lampka na przekaźniku nie powie, że styki główne się nie zwarły: to sprawdza się pomiarem."
+    },
+    "starOrDelta": {
+      "title": "Gwiazda czy trójkąt",
+      "goal": "Podłącz dwa silniki do sieci 400 V i ustaw blaszki tak, żeby oba miały pełną moc.",
+      "intro": "M1 ma na tabliczce 400/690 V, a M2 230/400 V. Fazy wchodzą na dolny rząd: U1, V1, W1. Blaszki ustawisz po kliknięciu silnika.",
+      "hints": [
+        "Każdy silnik ma swój wyłącznik trójfazowy. Z niego idą trzy fazy na U1, V1 i W1, a PE na obudowę.",
+        "Niższe napięcie z tabliczki to napięcie jednego uzwojenia. W trójkącie uzwojenie dostaje 400 V, w gwieździe 230 V.",
+        "M1 wytrzymuje 400 V na uzwojeniu, więc trójkąt. M2 tylko 230 V, więc gwiazda."
+      ],
+      "why": "W trójkącie uzwojenie leży między dwiema fazami i dostaje 400 V. W gwieździe leży między fazą a wspólnym punktem i dostaje 230 V. Połączenie dobierasz tak, żeby uzwojenie dostało niższe napięcie z tabliczki.",
+      "real": "Schemat połączeń jest na wieku puszki albo w instrukcji i to on jest wiążący. Prąd z tabliczki też czytasz dla wybranego połączenia: na niego nastawia się zabezpieczenie silnika."
+    },
+    "starDeltaStart": {
+      "title": "Rozruch gwiazda-trójkąt",
+      "goal": "Uruchom silnik w gwieździe, a potem przełącz go na trójkąt trzema stycznikami.",
+      "intro": "K1 podaje fazy na dolny rząd zacisków. K2 robi gwiazdę, K3 trójkąt. S1 to start, a S2 udaje przekaźnik czasowy, który po rozpędzeniu przełącza układ.",
+      "hints": [
+        "Moc: K1 zasila U1, V1, W1. K2 zwiera ze sobą W2, U2, V2. K3 łączy U1 z W2, V1 z U2, W1 z V2.",
+        "Sterowanie: za S1 zasil cewkę K1 i zacisk P łącznika S2. Z S2 jedno wyjście idzie do cewki K2, drugie do cewki K3.",
+        "Blokada: cewkę K2 prowadź przez styk 21-22 stycznika K3, a cewkę K3 przez styk 21-22 stycznika K2."
+      ],
+      "why": "W gwieździe uzwojenie dostaje 230 V zamiast 400 V, więc prąd z sieci i moment spadają do jednej trzeciej. Gdyby K2 i K3 zadziałały razem, zwarłyby trzy fazy. Styki 21-22 na to nie pozwalają.",
+      "real": "Przełącza przekaźnik czasowy z krótką przerwą między gwiazdą a trójkątem, a styczniki mają też blokadę mechaniczną. Silnik potrzebuje zabezpieczenia silnikowego. Maszyna, która rusza pod dużym obciążeniem, w gwieździe może nie wystartować."
     }
   }
 }

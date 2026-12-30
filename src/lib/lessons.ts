@@ -10,6 +10,8 @@
  * thickEnough: Every wire of the loads' own circuit has the size. The walk starts at the loads and passes
  * through sockets, lamps and connectors, and stops at breakers, bars and the supply, where other circuits
  * begin.
+ * settings: What the stored solution also changes in the parts, such as the links of a motor.
+ * neverBoth: The two contactors stay apart in every position, also when both coils are called at once.
  * direction: Which way the field of a motor turns: the order of the phases on U and V.
  */
 import {
@@ -48,6 +50,7 @@ export interface Lesson {
   parts: Part[];
   start: Wire[];
   solution: Wire[];
+  settings?: Record<string, Params>;
   checks: Check[];
   mute: string[];
   mm2: number;
@@ -261,6 +264,34 @@ function direction(circuit: Circuit, actions: Action[], motor: string): number {
   if (!solution.readings[motor]?.works) return 0;
   return Math.sign(u![0] * v![1] - u![1] * v![0]);
 }
+
+const powerOf = (circuit: Circuit, actions: Action[], motor: string): number => {
+  const reading = play(circuit, actions).solution.readings[motor];
+  return reading?.works ? reading.level : 0;
+};
+
+const neverBoth = (star: string, delta: string, start: Action, change: Action) =>
+  check(
+    'neverBoth',
+    (circuit) => {
+      const alone = (result: ReturnType<typeof play>, id: string) =>
+        [star, delta].every(
+          (item) => (result.state.parts[item]?.energised === true) === (item === id),
+        ) && !circuit.parts.some((part) => result.state.parts[part.id]?.tripped);
+      const forced: Circuit = {
+        ...circuit,
+        wires: [...circuit.wires, ...wires('S2.1 S2.2 black').map((w) => ({ ...w, id: 'forced' }))],
+      };
+      return [
+        { actions: [start], id: star },
+        { actions: [start, change], id: delta },
+      ].every(({ actions, id }) => {
+        const before = play(circuit, actions);
+        return alone(before, id) && alone(simulate(forced, before.state), id);
+      });
+    },
+    [star, delta],
+  );
 
 const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
   {
@@ -1527,6 +1558,78 @@ const LESSON_ROWS: (Omit<Lesson, 'mute' | 'mm2'> & Partial<Lesson>)[] = [
       clean([[], [toggle('S0'), ...tap('S1')]]),
     ],
   },
+  {
+    id: 'starOrDelta',
+    slug: 'star-or-delta',
+    group: 'control',
+    level: 2,
+    minutes: 10,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply3', 40, 20],
+      ['F1', 'mcb3', 40, 200, { curve: 'C', rating: 10 }],
+      ['F2', 'mcb3', 380, 200, { curve: 'C', rating: 10 }],
+      ['M1', 'motor6', 40, 420, { watts: 1500, plate: '400/690', links: 'none' }],
+      ['M2', 'motor6', 380, 420, { watts: 1500, plate: '230/400', links: 'none' }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L1 F1.i1 brown; X1.L2 F1.i2 black; X1.L3 F1.i3 grey; F1.i1 F2.i1 brown; F1.i2 F2.i2 black; F1.i3 F2.i3 grey; F1.o1 M1.U1 brown; F1.o2 M1.V1 black; F1.o3 M1.W1 grey; F2.o1 M2.U1 brown; F2.o2 M2.V1 black; F2.o3 M2.W1 grey; X1.PE M1.PE gy; X1.PE M2.PE gy',
+      2.5,
+    ),
+    settings: { M1: { links: 'delta' }, M2: { links: 'star' } },
+    checks: [
+      check('bothFull', (c) => ['M1', 'M2'].every((id) => powerOf(c, [], id) > 0.8), ['M1', 'M2']),
+      separateCircuits('ownBreakers', [
+        ['F1', 'M1', []],
+        ['F2', 'M2', []],
+      ]),
+      earthed(['M1', 'M2']),
+      clean(),
+    ],
+  },
+  {
+    id: 'starDeltaStart',
+    slug: 'star-delta-starter',
+    group: 'control',
+    level: 3,
+    minutes: 25,
+    mm2: 2.5,
+    parts: place([
+      ['X1', 'supply3', 40, 20],
+      ['F1', 'mcb3', 40, 170, { curve: 'C', rating: 10 }],
+      ['F2', 'mcb', 280, 170, { curve: 'B', rating: 6 }],
+      ['S1', 'switch1', 440, 20],
+      ['S2', 'switchTwoWay', 620, 20],
+      ['K1', 'contactor', 40, 400],
+      ['K3', 'contactor', 480, 400],
+      ['K2', 'contactor', 480, 720],
+      ['M1', 'motor6', 100, 720, { watts: 3000, plate: '400/690', links: 'none' }],
+    ]),
+    start: [],
+    solution: wires(
+      'X1.L1 F1.i1 brown; X1.L2 F1.i2 black; X1.L3 F1.i3 grey; F1.o1 K1.1 brown; F1.o2 K1.3 black; F1.o3 K1.5 grey; K1.2 M1.U1 brown; K1.4 M1.V1 black; K1.6 M1.W1 grey; K1.2 K3.1 brown; K1.4 K3.3 black; K1.6 K3.5 grey; K3.2 M1.W2 brown; K3.4 M1.U2 black; K3.6 M1.V2 grey; M1.W2 K2.1 brown; M1.U2 K2.3 black; M1.V2 K2.5 grey; K2.2 K2.4 black; K2.4 K2.6 black; X1.PE M1.PE gy; F1.i1 F2.i1 brown; F2.o1 S1.L brown 1.5; S1.1 K1.A1 black 1.5; S1.1 S2.P black 1.5; S2.1 K3.21 black 1.5; K3.22 K2.A1 black 1.5; S2.2 K2.21 black 1.5; K2.22 K3.A1 black 1.5; X1.N K1.A2 blue 1.5; K1.A2 K3.A2 blue 1.5; K3.A2 K2.A2 blue 1.5',
+      2.5,
+    ),
+    checks: [
+      check(
+        'startsStar',
+        (c) => {
+          const level = powerOf(c, [toggle('S1')], 'M1');
+          return level > 0.2 && level < 0.5 && !lit(c, [], 'M1');
+        },
+        ['S1', 'K2', 'M1'],
+      ),
+      check('runsDelta', (c) => powerOf(c, [toggle('S1'), toggle('S2')], 'M1') > 0.8, [
+        'S2',
+        'K3',
+        'M1',
+      ]),
+      neverBoth('K2', 'K3', toggle('S1'), toggle('S2')),
+      earthed(['M1']),
+      clean([[], [toggle('S1')], [toggle('S1'), toggle('S2')]]),
+    ],
+  },
 ];
 
 export const LESSONS: Lesson[] = LESSON_ROWS.map((row) => ({
@@ -1546,7 +1649,10 @@ export const startCircuit = (lesson: Lesson): Circuit => ({
 });
 
 export const solvedCircuit = (lesson: Lesson): Circuit => ({
-  parts: lesson.parts.map((part) => ({ ...part, params: { ...part.params } })),
+  parts: lesson.parts.map((part) => ({
+    ...part,
+    params: { ...part.params, ...lesson.settings?.[part.id] },
+  })),
   wires: lesson.solution.map((wire) => ({ ...wire })),
 });
 

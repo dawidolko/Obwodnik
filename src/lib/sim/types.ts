@@ -36,6 +36,7 @@ export type PartType =
   | 'chandelier'
   | 'heater'
   | 'motor'
+  | 'motor6'
   | 'relay'
   | 'stairTimer'
   | 'stepRelay'

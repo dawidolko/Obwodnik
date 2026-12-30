@@ -45,7 +45,7 @@ const LOAD_ENDS: Partial<Record<Part['type'], [string, string][]>> = {
   bellTransformer: [['L', 'N']],
 };
 
-const EARTHED = new Set(['lamp', 'chandelier', 'socket', 'heater', 'motor']);
+const EARTHED = new Set(['lamp', 'chandelier', 'socket', 'heater', 'motor', 'motor6']);
 const HARMFUL_VOLTS = 50;
 
 const order = { danger: 0, warning: 1, info: 2, ok: 3 };
@@ -70,7 +70,9 @@ function describeEvents(circuit: Circuit, events: SimEvent[]): Diagnosis[] {
           ? 'ledNoResistor'
           : type === 'led' || type === 'bell' || type === 'buzzer'
             ? 'lowVoltageOnMains'
-            : 'overvoltage';
+            : type === 'motor6'
+              ? 'motorBurnt'
+              : 'overvoltage';
       out.push({ code, severity: 'danger', parts: [event.part] });
     }
     if (event.kind === 'trip') {
@@ -183,6 +185,17 @@ export function diagnose(circuit: Circuit, result: SimResult): Diagnosis[] {
       if (connected.length > 0 && connected.length < 3)
         say('motorPhases', 'warning', [part.id], { count: connected.length });
       else if (reading.current > 0.05 && !reading.works) say('motorPhases', 'warning', [part.id]);
+    }
+
+    if (part.type === 'motor6' && !own.damaged) {
+      const ends = ['U1', 'V1', 'W1', 'U2', 'V2', 'W2'];
+      const reached = lines.filter((line) => ends.some((id) => any.same(ref(part, id), line)));
+      const loose = ends.some((id) => any.members(ref(part, id)).length === 1);
+      if (reached.length > 0 && reached.length < 3)
+        say('motorPhases', 'warning', [part.id], { count: reached.length });
+      else if (reached.length === 3 && loose) say('motorOpen', 'info', [part.id]);
+      else if (reading.current > 0.05 && !reading.works) say('motorWindings', 'warning', [part.id]);
+      else if (reading.works && reading.level < 0.5) say('motorStarred', 'info', [part.id]);
     }
 
     const pairs = ['switch1', 'switch2', 'switchTwoWay', 'push', 'dimmer'].includes(part.type)

@@ -9,7 +9,8 @@
 
 ## Simulation
 
-- [ ] Motor protection switch, and a motor with six terminals for star-delta starting.
+- [x] A motor with six terminals, links in star or delta, and a star-delta starter. Done 2026-12-30.
+- [ ] Motor protection switch.
 - [ ] A PEN split drawn as its own part, and surges that make a surge device act.
 - [ ] Types AC, A and B of residual-current devices with a direct-current leak.
 - [ ] A cable length for each wire, so voltage drop shows on the board.

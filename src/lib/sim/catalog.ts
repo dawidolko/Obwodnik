@@ -393,6 +393,26 @@ export const CATALOG: Record<PartType, PartSpec> = {
     ],
     params: { watts: { default: 1500, options: [750, 1500, 3000], unit: 'W' } },
   },
+  motor6: {
+    group: 'loads',
+    prefix: 'M',
+    w: 240,
+    h: 150,
+    terminals: [
+      up('W2', 'W2', 30, 'line'),
+      up('U2', 'U2', 80, 'line'),
+      up('V2', 'V2', 130, 'line'),
+      t('U1', 'U1', 30, 150, 'down', 'line'),
+      t('V1', 'V1', 80, 150, 'down', 'line'),
+      t('W1', 'W1', 130, 150, 'down', 'line'),
+      t('PE', 'PE', 200, 150, 'down', 'earth'),
+    ],
+    params: {
+      watts: { default: 1500, options: [750, 1500, 3000], unit: 'W' },
+      plate: { default: '400/690', options: ['400/690', '230/400'], unit: 'V' },
+      links: { default: 'none', options: ['none', 'star', 'delta'] },
+    },
+  },
   relay: {
     group: 'automation',
     prefix: 'K',

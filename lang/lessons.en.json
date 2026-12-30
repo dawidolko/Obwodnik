@@ -48,7 +48,11 @@
     "bothWays": "S1 and S2 run the motor in opposite directions",
     "interlock": "While it runs the other direction is locked out and nothing trips",
     "signalRuns": "Lamp H1 is lit only while the contactor is on",
-    "signalOwn": "The signal lamp has its own breaker F3 and does not stop the motor"
+    "signalOwn": "The signal lamp has its own breaker F3 and does not stop the motor",
+    "bothFull": "Both motors run at full power and neither burned out",
+    "startsStar": "S1 starts the motor in star, at one third of the power",
+    "runsDelta": "S2 changes the motor to delta and full power",
+    "neverBoth": "K2 and K3 are never closed together, even if S2 fails"
   },
   "lessons": {
     "led": {
@@ -458,6 +462,30 @@
       ],
       "why": "The relay repeats the state of the contactor coil, so the lamp tells whether the contactor has voltage. With its own breaker a short in the lamp does not stop the motor.",
       "real": "In a cabinet the lamp is usually fed from an auxiliary contact of the contactor itself. A lamp on a relay cannot tell that the main contacts failed to close: that takes a measurement."
+    },
+    "starOrDelta": {
+      "title": "Star or delta",
+      "goal": "Connect two motors to a 400 V network and set the links so that both have full power.",
+      "intro": "The plate of M1 says 400/690 V and the plate of M2 says 230/400 V. The lines enter the lower row: U1, V1, W1. Select a motor to set its links.",
+      "hints": [
+        "Each motor has a three-pole breaker of its own. Three lines go from it to U1, V1 and W1, and PE goes to the case.",
+        "The lower voltage on the plate is the voltage of one winding. In delta a winding gets 400 V, in star 230 V.",
+        "M1 takes 400 V on a winding, so delta. M2 takes only 230 V, so star."
+      ],
+      "why": "In delta a winding lies between two lines and gets 400 V. In star it lies between a line and the common point and gets 230 V. You choose the connection that gives the winding the lower voltage on the plate.",
+      "real": "The wiring diagram is on the lid of the terminal box or in the manual, and that one counts. Read the current on the plate for the chosen connection too: the motor protection is set to it."
+    },
+    "starDeltaStart": {
+      "title": "A star-delta starter",
+      "goal": "Start the motor in star, then change it to delta with three contactors.",
+      "intro": "K1 feeds the lower row of terminals. K2 makes the star, K3 the delta. S1 is the start, and S2 stands in for the timer that changes over once the motor is up to speed.",
+      "hints": [
+        "Power: K1 feeds U1, V1, W1. K2 joins W2, U2, V2 together. K3 joins U1 with W2, V1 with U2, W1 with V2.",
+        "Control: behind S1 feed the coil of K1 and terminal P of S2. One output of S2 goes to the coil of K2, the other to the coil of K3.",
+        "Interlock: lead the coil of K2 through contact 21-22 of K3, and the coil of K3 through contact 21-22 of K2."
+      ],
+      "why": "In star a winding gets 230 V in place of 400 V, so the current from the network and the torque fall to one third. If K2 and K3 closed together they would short the three lines. Contacts 21-22 do not let that happen.",
+      "real": "A timer does the change, with a short pause between star and delta, and the contactors have a mechanical interlock as well. The motor needs motor protection. A machine that starts under a heavy load may not start in star."
     }
   }
 }

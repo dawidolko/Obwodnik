@@ -76,7 +76,7 @@
     "lessons": {
       "name": "Zadania",
       "title": "Zadania z elektryki: schematy, usterki, pomiary | Obwodnik",
-      "description": "69 zadań z instalacji elektrycznych: łączenie obwodów, dobór zabezpieczeń, szukanie usterek miernikiem, pomiary i ELE.02. Ze wskazówkami.",
+      "description": "71 zadań z instalacji elektrycznych: łączenie obwodów, dobór zabezpieczeń, szukanie usterek miernikiem, pomiary i ELE.02. Ze wskazówkami.",
       "h1": "Zadania z instalacji elektrycznych"
     },
     "knowledge": {
@@ -405,6 +405,10 @@
       "name": "Silnik 3-fazowy",
       "does": "Rusza, gdy na U, V i W są trzy różne fazy. Obudowa łączy się z PE."
     },
+    "motor6": {
+      "name": "Silnik z sześcioma zaciskami",
+      "does": "Ma wyprowadzone oba końce każdego uzwojenia. Gwiazdę albo trójkąt robisz blaszkami lub stycznikami."
+    },
     "relay": {
       "name": "Przekaźnik",
       "does": "Cewka A1–A2 przestawia styk: 11 odłącza się od 12 i łączy z 14."
@@ -462,7 +466,9 @@
     "volts": "Napięcie",
     "ohms": "Rezystancja",
     "colour": "Kolor",
-    "ways": "Liczba torów"
+    "ways": "Liczba torów",
+    "plate": "Napięcie z tabliczki",
+    "links": "Blaszki w puszce"
   },
   "values": {
     "device": {
@@ -481,6 +487,11 @@
       "red": "czerwony",
       "green": "zielony",
       "yellow": "żółty"
+    },
+    "links": {
+      "none": "zdjęte",
+      "star": "gwiazda",
+      "delta": "trójkąt"
     }
   },
   "colours": {
@@ -786,6 +797,26 @@
       "title": "Silnik {parts} nie ma trzech faz",
       "why": "Bez jednej fazy silnik buczy, nie rusza i się grzeje.",
       "fix": "Podłącz U, V i W do trzech różnych faz."
+    },
+    "motorBurnt": {
+      "title": "Uzwojenia {parts} się spaliły",
+      "why": "Każde uzwojenie dostało więcej, niż podaje niższe napięcie z tabliczki. Tak kończy silnik 230/400 V połączony w trójkąt na sieci 400 V.",
+      "fix": "Napraw silnik i połącz go w gwiazdę albo weź silnik 400/690 V."
+    },
+    "motorOpen": {
+      "title": "Uzwojenia {parts} nie są połączone",
+      "why": "Fazy dochodzą do silnika, ale któryś koniec uzwojenia wisi w powietrzu. Prąd nie ma drogi.",
+      "fix": "Połącz końce blaszkami w gwiazdę albo trójkąt."
+    },
+    "motorWindings": {
+      "title": "Silnik {parts} buczy i nie rusza",
+      "why": "Uzwojenia dostają prąd, ale nie tworzą wirującego pola. Jedno jest odwrócone albo dwa siedzą na tej samej fazie.",
+      "fix": "Sprawdź pary: w gwieździe W2, U2 i V2 razem, w trójkącie U1 z W2, V1 z U2, W1 z V2."
+    },
+    "motorStarred": {
+      "title": "Silnik {parts} pracuje z jedną trzecią mocy",
+      "why": "W gwieździe uzwojenie na 400 V dostaje 230 V. Przy rozruchu tak ma być, do stałej pracy to za mało.",
+      "fix": "Do pełnej mocy połącz silnik 400/690 V w trójkąt."
     },
     "switchShorts": {
       "title": "Łącznik {parts} zwiera L z N",

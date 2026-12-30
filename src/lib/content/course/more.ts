@@ -423,7 +423,7 @@ export const MORE: Module[] = [
         ),
       },
     ],
-    tasks: ['contactor', 'reverse', 'threePhases'],
+    tasks: ['starOrDelta', 'starDeltaStart', 'reverse', 'contactor'],
     tools: ['fault-finder', 'documents'],
     read: ['phase-lamps'],
   },

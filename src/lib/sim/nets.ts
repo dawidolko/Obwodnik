@@ -1,12 +1,20 @@
 /*
  * Which terminals are joined, looked at without running the circuit. Three
- * depths are used: "wired" follows wires, connectors and bars only; "fed"
+ * depths are used: "wired" follows wires, connectors, bars and the brass plates
+ * of a motor; "fed"
  * also passes through protective devices; "any" also passes through every
  * switch contact in whatever position. The diagnostics compare the depths to
  * tell a missing wire from an open switch.
  */
 import { specOf, splitRef } from './catalog.ts';
-import { contactPairs, isOvercurrent, isProtective, isResidual, polesOf } from './engine.ts';
+import {
+  contactPairs,
+  isOvercurrent,
+  isProtective,
+  isResidual,
+  platesOf,
+  polesOf,
+} from './engine.ts';
 import type { Circuit, Part } from './types.ts';
 
 export interface Nets {
@@ -36,6 +44,7 @@ export function buildNets(circuit: Circuit, through: Through = () => []): Nets {
     if (joints.has(part.type))
       for (const terminal of terminals)
         join(`${part.id}.${terminals[0]!.id}`, `${part.id}.${terminal.id}`);
+    for (const [a, b] of platesOf(part)) join(`${part.id}.${a}`, `${part.id}.${b}`);
   }
   for (const wire of circuit.wires)
     if (parent.has(wire.a) && parent.has(wire.b)) join(wire.a, wire.b);

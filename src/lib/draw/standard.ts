@@ -451,6 +451,25 @@ export const SYMBOLS: Record<PartType, SymbolPair> = {
       '06-08-01',
     ),
   },
+  motor6: {
+    plan: own(
+      ring(70, 70, 40) +
+        text(70, 70, 'M', 'p-text p-mid p-large', 'middle') +
+        text(70, 91, '3 ~', 'p-text p-mid', 'middle'),
+      '06-08-01',
+    ),
+    circuit: wide(
+      200,
+      ring(80, 100, 46) +
+        l('M44 6V71M80 6V54M116 6V71M44 194V129M80 194V146M116 194V129M126 100H172V112') +
+        earthAt(172, 122) +
+        text(80, 100, 'M', 'p-text p-mid p-large', 'middle') +
+        text(80, 122, '3 ~', 'p-text p-mid', 'middle') +
+        ['W2', 'U2', 'V2'].map((name, i) => mark(51 + i * 36, 20, name)).join('') +
+        ['U1', 'V1', 'W1'].map((name, i) => mark(51 + i * 36, 190, name)).join('') +
+        mark(168, 90, 'PE', 'middle'),
+    ),
+  },
   relay: {
     plan: board,
     circuit: wide(

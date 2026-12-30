@@ -95,6 +95,7 @@ export const LOADS = new Set([
   'socket',
   'heater',
   'motor',
+  'motor6',
   'bell',
   'led',
   'buzzer',

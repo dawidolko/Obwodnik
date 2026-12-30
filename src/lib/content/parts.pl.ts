@@ -327,6 +327,17 @@ export const PARTS_PL: Record<PartType, PartGuide> = {
       'Sam wyłącznik nadprądowy bez zabezpieczenia silnikowego. Przy braku fazy silnik buczy i grzeje się, a wyłącznik może tego nie zauważyć.',
     look: 'Żebrowany korpus, puszka z sześcioma zaciskami i tabliczka: moc, napięcia, prąd, obroty, cos φ.',
   },
+  motor6: {
+    uses: 'Napędza maszyny, które łączy się zależnie od napięcia sieci albo uruchamia przełącznikiem gwiazda-trójkąt.',
+    wiring:
+      'Fazy na U1, V1, W1, PE do obudowy. W gwieździe blaszki łączą W2, U2 i V2. W trójkącie łączą U1 z W2, V1 z U2 i W1 z V2. Przy trzech stycznikach blaszki się zdejmuje.',
+    check:
+      'Porównaj tabliczkę z siecią. Na sieci 400 V silnik 230/400 V łączysz w gwiazdę, a 400/690 V w trójkąt. Prądy w trzech fazach mają być podobne.',
+    mistake:
+      'Silnik 230/400 V w trójkącie na sieci 400 V. Uzwojenia dostają 400 V zamiast 230 V i się palą.',
+    look: 'Pod wiekiem puszki dwa rzędy śrub: W2, U2, V2 i U1, V1, W1, a na nich trzy blaszki.',
+    sources: ['sew'],
+  },
   relay: {
     uses: 'Mały sygnał przełącza osobny obwód: sterowanie bramą, piecem, światłem z centrali.',
     wiring:

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- A motor with six terminals: both ends of every winding are on the board, the links go in star or in delta, and the plate says 400/690 V or 230/400 V. The wrong pair burns the windings or leaves a third of the power, and the bench says which.
+- Two new tasks, 71 in all: join two motors with different plates to one network, and build a star-delta starter from three contactors whose interlock is put to the test.
+- The module about motors leads to both tasks.
 - The pictures under shared links show every page in its present, calmer look.
 
 ## 3.1.0 (2026-12-30)
