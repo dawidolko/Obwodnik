@@ -1,0 +1,68 @@
+---
+/*
+ * The first task on the home page: a lamp circuit with one wire missing on the
+ * same board as the bench. Whoever puts the wire in has already used the site.
+ */
+import Hero from './bench/Hero.svelte';
+import { benchTexts } from '../lib/describe';
+import { texts } from '../lib/i18n';
+import { type Lang, link } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const all = texts(lang);
+const t = all.home;
+---
+
+<section class="puzzle">
+  <div class="shell">
+    <div class="task">
+      <h2>{t.puzzleTitle}</h2>
+      <p id="hero-lead">{t.puzzleText}</p>
+      <p>
+        <a class="btn btn-large" href={link(lang, 'lessons')}>
+          {t.toLessons}
+        </a>
+      </p>
+    </div>
+    <Hero client:visible={{ rootMargin: '500px' }} lang={lang} t={benchTexts(all, lang)} />
+  </div>
+</section>
+
+<style>
+  .puzzle {
+    padding-block: clamp(2rem, 4vw, 3.4rem);
+    border-bottom: 1px solid var(--line);
+    background: var(--plate-low);
+  }
+  .shell {
+    display: grid;
+    gap: 1.5rem 3.4rem;
+  }
+  .shell > :global(*) {
+    min-width: 0;
+  }
+  h2 {
+    font-size: var(--step-section);
+  }
+  p {
+    max-width: 44ch;
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .btn {
+    margin-top: 0.4rem;
+  }
+  .puzzle :global(.stage) {
+    height: clamp(20rem, 30vw, 24rem);
+  }
+  @media (min-width: 64rem) {
+    .shell {
+      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+</style>

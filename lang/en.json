@@ -1010,7 +1010,40 @@
     "toCourse": "Start the course from zero",
     "terms": "Free, with no account and no ads. Your progress stays in this browser.",
     "courseTitle": "What the course covers",
-    "courseAll": "See the whole course"
+    "courseAll": "See the whole course",
+    "house": {
+      "scene": "A house cut open",
+      "board": "Consumer unit",
+      "main": "Main",
+      "circuits": {
+        "down": "Lights, ground floor",
+        "up": "Lights, upstairs",
+        "sockets": "Sockets",
+        "kitchen": "Kitchen",
+        "bath": "Bathroom"
+      },
+      "rooms": {
+        "bath": "Bathroom",
+        "landing": "Landing",
+        "bed": "Bedroom",
+        "kitchen": "Kitchen",
+        "hall": "Hall",
+        "living": "Living room"
+      },
+      "light": "Light: {name}",
+      "start": "Flip a breaker or tap a room.",
+      "circuitOn": "{name}: the circuit is on.",
+      "circuitOff": "{name}: the circuit is off.",
+      "roomOn": "{name}: the light is on.",
+      "roomOff": "{name}: the light is off.",
+      "roomDead": "{name}: the lamp has no supply, because the circuit “{circuit}” is off.",
+      "dark": "The main switch has cut off the whole house.",
+      "power": "The house has power.",
+      "noMain": "Switch the main switch on first.",
+      "note": "This is simplified. A real consumer unit also holds RCDs and a surge protective device.",
+      "noteLink": "See what is inside"
+    },
+    "toBench": "Open the wiring bench"
   },
   "knowledge": {
     "intro": "Thirteen chapters, from voltage to measurements and faults. Each has drawings, symbols and sources.",
@@ -1231,7 +1264,11 @@
   },
   "photoCredits": {
     "title": "Authors of the photographs",
-    "text": "All photographs of devices come from Wikimedia Commons. They were scaled down and saved as WebP, and are otherwise unchanged. One, at the top of the home page, also has a copy enlarged to 2000 pixels and lightly sharpened. The MIT licence of the site’s code does not cover them: each has its own."
+    "text": "All photographs of devices come from Wikimedia Commons. They were scaled down and saved as WebP, and are otherwise unchanged. One, at the top of the home page, also has a copy enlarged to 2000 pixels and lightly sharpened. The MIT licence of the site’s code does not cover them: each has its own.",
+    "house": {
+      "title": "The house on the home page",
+      "text": "The house cut open at the top of the home page is a 3D scene of our own, rendered in Blender. Its furniture and textures come from the Poly Haven library under CC0, and the rest was modelled for Obwodnik."
+    }
   },
   "credit": {
     "line": "Technical review notes: Łukasz Karpiński, BEng",

@@ -1,7 +1,7 @@
 ---
 /*
- * The home page, read like the first pages of a textbook: a calm title with a
- * working circuit beside it, the syllabus of the course, the tools in three
+ * The home page: a house at dusk whose breakers light its rooms, a circuit
+ * with one wire missing, then calm like a textbook: the syllabus of the course, the tools in three
  * lists, a flat to play with, a real consumer unit with every device named,
  * the tasks, the devices to turn, the chapters and a plain word about real
  * installations.
@@ -9,6 +9,7 @@
 import Chapters from '../../components/Chapters.astro';
 import HomeCourse from '../../components/HomeCourse.astro';
 import HomeHero from '../../components/HomeHero.astro';
+import HomePuzzle from '../../components/HomePuzzle.astro';
 import HomeTools from '../../components/HomeTools.astro';
 import Showcase from '../../components/model/Showcase.svelte';
 import FlatHero from '../../components/project/FlatHero.svelte';
@@ -71,6 +72,7 @@ const exhibits = (
   ]}
 >
   <HomeHero lang={lang} />
+  <HomePuzzle lang={lang} />
 
   <section class="shell part">
     <div class="section-head">

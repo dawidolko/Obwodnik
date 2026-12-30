@@ -1,11 +1,10 @@
 ---
 /*
- * The opening of the home page: what the site is in one calm title, two ways
- * in, and beside them a circuit that works. One wire is missing; whoever puts
- * it in has already used the site.
+ * The opening of the home page: a house cut open at dusk. Beside the title
+ * stands its consumer unit, and every breaker in it lights a real part of the
+ * house. The picture is there before any script runs.
  */
-import Hero from './bench/Hero.svelte';
-import { benchTexts } from '../lib/describe';
+import House from './House.svelte';
 import { texts } from '../lib/i18n';
 import { type Lang, link } from '../lib/site';
 
@@ -13,99 +12,61 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const all = texts(lang);
-const t = all.home;
+const t = texts(lang).home;
 ---
 
 <section class="opening">
-  <div class="shell">
-    <div class="words">
-      <h1>{t.h1}</h1>
-      <p class="lead">{t.lead}</p>
-      <p class="go">
-        <a class="btn btn-main btn-large" href={link(lang, 'course')}>
-          {t.toCourse}
-        </a>
-        <a class="btn btn-large" href={link(lang, 'lessons')}>
-          {t.toLessons}
-        </a>
-      </p>
-      <p class="terms">{t.terms}</p>
-    </div>
-    <div class="live">
-      <div class="task">
-        <h2>{t.puzzleTitle}</h2>
-        <p id="hero-lead">{t.puzzleText}</p>
-      </div>
-      <Hero client:visible={{ rootMargin: '500px' }} lang={lang} t={benchTexts(all, lang)} />
-    </div>
-  </div>
+  <House client:load t={t.house} more={link(lang, 'consumer-unit')}>
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <p class="go">
+      <a class="btn btn-main btn-large" href={link(lang, 'course')}>
+        {t.toCourse}
+      </a>
+      <a class="btn btn-large ghost" href={link(lang, 'bench')}>
+        {t.toBench}
+      </a>
+    </p>
+    <p class="terms">{t.terms}</p>
+  </House>
 </section>
 
 <style>
   .opening {
-    padding-block: clamp(1.8rem, 3vw, 2.6rem);
-    border-bottom: 1px solid var(--line);
-    background: var(--plate-low);
-  }
-  .shell {
-    display: grid;
-    gap: 2rem 3.4rem;
+    --focus: #ffffff;
+    background: #0a1620;
+    color: #ffffff;
   }
   h1 {
-    font-size: clamp(2.05rem, 1.35rem + 1.95vw, 3.1rem);
-    line-height: 1.1;
+    font-size: clamp(1.85rem, 1.45rem + 1.7vw, 2.95rem);
+    line-height: 1.08;
+    text-wrap: balance;
   }
   .lead {
-    max-width: 46ch;
-    margin-top: 1.2rem;
-    color: var(--ink-soft);
+    max-width: 44ch;
+    margin-top: 1.1rem;
+    color: #e6edf1;
     font-size: var(--step-lead);
-    line-height: 1.6;
+    line-height: 1.55;
   }
   .go {
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
-    margin-top: 1.7rem;
+    margin-top: 1.5rem;
+  }
+  .ghost {
+    --key-face: transparent;
+    border-color: #c3d0d8;
+    color: #ffffff;
+  }
+  .ghost:hover {
+    --key-face: rgb(255 255 255 / 0.14);
+    border-color: #ffffff;
   }
   .terms {
-    margin-top: 1rem;
-    color: var(--ink-soft);
+    margin-top: 0.9rem;
+    color: #d3dde3;
     font-size: 0.95rem;
-  }
-  .live {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--main);
-    background: var(--plate);
-  }
-  .task {
-    padding: 1rem 1.2rem 0.9rem;
-  }
-  h2 {
-    font-size: 1.2rem;
-    letter-spacing: -0.01em;
-  }
-  .task p {
-    max-width: 68ch;
-    margin-top: 0.25rem;
-    color: var(--ink-soft);
-    font-size: 0.98rem;
-    line-height: 1.5;
-  }
-  .live :global(.stage) {
-    height: clamp(20rem, 30vw, 24rem);
-  }
-  .live :global(.hero-board) {
-    border-width: 1px 0 0;
-  }
-  @media (min-width: 64rem) {
-    .shell {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-      align-items: center;
-    }
   }
 </style>

@@ -14,7 +14,7 @@ const phone = { viewport: { width: 390, height: 844 } };
 
 for (const colorScheme of ['light', 'dark']) {
   const home = await open(browser, '/en/', { colorScheme });
-  await home.waitForTimeout(600);
+  await home.waitForTimeout(6000);
   await home.screenshot(file(`home-${colorScheme}`));
   await home.context().close();
 

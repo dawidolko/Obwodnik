@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.jpg" alt="Obwodnik: home electrics, from the first circuit to the consumer unit, beside an electrician at a control cabinet" width="100%"></a>
+  <a href="https://obwodnik.dawidolko.pl/"><img src="docs/readme/banner.jpg" alt="Obwodnik: home electrics, from the first circuit to the consumer unit, beside a house cut open at dusk with every lamp on" width="100%"></a>
 </p>
 
 # Obwodnik
@@ -113,7 +113,7 @@ Why this stack: [`.docs/architecture.md`](.docs/architecture.md).
 
 ## Design
 
-The site reads like a textbook. The home page opens with a plain title beside a circuit that works, then the syllabus of the course and three lists of what else there is. Real photographs show real devices, on white paper with black type and square corners. The one accent is the green of the protective conductor; its yellow is only a thin stripe under the header and beside the safety notice. Cable colours keep their meaning in the drawings. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. Headings are set in the normal width of Mona Sans, the wide cut is the logo alone, and everything else is in Onest; both are cut down to the Polish and English letters (`.tools/fonts/subset.py`) and served from the site. Every photograph names its author and licence next to it.
+The site reads like a textbook. The home page opens with a house cut open at dusk: its consumer unit works, every breaker lights a real part of the house and a tap on a room turns its lamp. The pictures come from our own 3D scene in `.tools/house`. Below stand a circuit with one wire missing, the syllabus of the course and three lists of what else there is. Real photographs show real devices, on white paper with black type and square corners. The one accent is the green of the protective conductor; its yellow is only a thin stripe under the header and beside the safety notice. Cable colours keep their meaning in the drawings. A live wire has a yellow halo and moving dashes, and the text list names it in words, so colour never says it alone. Headings are set in the normal width of Mona Sans, the wide cut is the logo alone, and everything else is in Onest; both are cut down to the Polish and English letters (`.tools/fonts/subset.py`) and served from the site. Every photograph names its author and licence next to it.
 
 ## Getting Started
 

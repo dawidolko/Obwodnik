@@ -1010,7 +1010,40 @@
     "toCourse": "Zacznij kurs od zera",
     "terms": "Za darmo, bez konta i bez reklam. Postęp zostaje w tej przeglądarce.",
     "courseTitle": "Program kursu",
-    "courseAll": "Zobacz cały kurs"
+    "courseAll": "Zobacz cały kurs",
+    "house": {
+      "scene": "Dom w przekroju",
+      "board": "Rozdzielnica",
+      "main": "Główny",
+      "circuits": {
+        "down": "Światło, parter",
+        "up": "Światło, piętro",
+        "sockets": "Gniazda",
+        "kitchen": "Kuchnia",
+        "bath": "Łazienka"
+      },
+      "rooms": {
+        "bath": "Łazienka",
+        "landing": "Korytarz na piętrze",
+        "bed": "Sypialnia",
+        "kitchen": "Kuchnia",
+        "hall": "Przedpokój",
+        "living": "Salon"
+      },
+      "light": "Światło: {name}",
+      "start": "Przełącz wyłącznik albo dotknij pokoju.",
+      "circuitOn": "{name}: obwód załączony.",
+      "circuitOff": "{name}: obwód wyłączony.",
+      "roomOn": "{name}: światło się świeci.",
+      "roomOff": "{name}: światło zgaszone.",
+      "roomDead": "{name}: lampa nie ma zasilania, bo obwód „{circuit}” jest wyłączony.",
+      "dark": "Wyłącznik główny odciął cały dom.",
+      "power": "Dom ma zasilanie.",
+      "noMain": "Najpierw załącz wyłącznik główny.",
+      "note": "To uproszczenie. W prawdziwej rozdzielnicy są jeszcze wyłączniki różnicowoprądowe i ochronnik przepięć.",
+      "noteLink": "Zobacz, co jest w środku"
+    },
+    "toBench": "Otwórz stół do łączenia"
   },
   "knowledge": {
     "intro": "Trzynaście rozdziałów, od napięcia po pomiary i usterki. Każdy ma rysunki, symbole i źródła.",
@@ -1231,7 +1264,11 @@
   },
   "photoCredits": {
     "title": "Autorzy zdjęć",
-    "text": "Wszystkie zdjęcia aparatów pochodzą z Wikimedia Commons. Zostały pomniejszone i zapisane w formacie WebP, a poza tym są bez zmian. Jedno, na górze strony głównej, ma też kopię powiększoną do 2000 pikseli i lekko wyostrzoną. Licencja MIT kodu strony ich nie obejmuje: każde ma własną."
+    "text": "Wszystkie zdjęcia aparatów pochodzą z Wikimedia Commons. Zostały pomniejszone i zapisane w formacie WebP, a poza tym są bez zmian. Jedno, na górze strony głównej, ma też kopię powiększoną do 2000 pikseli i lekko wyostrzoną. Licencja MIT kodu strony ich nie obejmuje: każde ma własną.",
+    "house": {
+      "title": "Dom na stronie głównej",
+      "text": "Dom w przekroju na początku strony to własna scena 3D, wyrenderowana w programie Blender. Meble i tekstury w niej pochodzą z biblioteki Poly Haven na licencji CC0, reszta jest wymodelowana dla Obwodnika."
+    }
   },
   "credit": {
     "line": "Uwagi merytoryczne: inż. Łukasz Karpiński",

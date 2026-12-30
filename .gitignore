@@ -7,3 +7,5 @@ dist/
 *.log
 test-results/
 .tmp/
+.tools/house/models/
+.tools/house/tex/

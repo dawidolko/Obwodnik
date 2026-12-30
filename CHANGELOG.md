@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.3.0 (2026-12-30)
+
+A house you can switch on.
+
+- The home page opens with a house cut open at dusk and its consumer unit. The main switch goes up, the breakers follow, a pulse runs along the cables behind the walls and the rooms light up one after another.
+- Every breaker is a switch: lights downstairs and upstairs, sockets, kitchen and bathroom each feed what they would feed at home. A tap on a room turns its own lamp, and when the circuit is off the page says why the lamp stays dark.
+- It works from the keyboard and with a screen reader, and with reduced motion the lights simply are on.
+- The circuit with one missing wire has a section of its own right below.
+- The 3D scene is our own, with CC0 furniture and textures from Poly Haven; the scripts that render it are in `.tools/house`.
+
 ## 3.2.0 (2026-12-30)
 
 Motors in star and delta, and wires with a length.

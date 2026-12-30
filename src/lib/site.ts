@@ -91,6 +91,7 @@ export const posterUrl = (type: string, side: 'front' | 'ends' = 'front'): strin
   at(`/models/${type}-${side}.webp`);
 export const photoUrl = (id: string, small = false): string =>
   at(`/photos/${id}${small ? '-s' : ''}.webp`);
+export const houseUrl = (name: string): string => at(`/house/${name}.webp`);
 
 export const CARDS: readonly string[] = [...ARTICLES, ...GUIDES, ...TOOLS, 'project'];
 export const cardOf = (lang: Lang, page: string): string =>

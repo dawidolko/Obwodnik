@@ -37,6 +37,29 @@ for (const viewport of SIZES) {
   };
 
   {
+    const page = await visit('/', { reducedMotion: 'reduce' });
+    await page.waitForSelector('astro-island:not([ssr]) .house');
+    const lit = () => page.locator('.lamp.on').count();
+    const said = page.locator('.house .said');
+    check((await lit()) === 11, `${at} house: every lamp is on at the start`, String(await lit()));
+    const breaker = page.getByRole('switch', { name: 'Światło, parter' });
+    await press(breaker);
+    check((await lit()) === 8, `${at} house: a breaker darkens its three lamps`);
+    const salon = page.getByRole('button', { name: 'Światło: Salon' });
+    await salon.focus();
+    await page.keyboard.press('Enter');
+    check(/nie ma zasilania/.test(await said.innerText()), `${at} house: a dead lamp is explained`);
+    await press(breaker);
+    await page.keyboard.press('Tab');
+    await salon.focus();
+    await page.keyboard.press('Space');
+    check((await lit()) === 10, `${at} house: a room turns its own lamp`);
+    await press(page.getByRole('switch', { name: 'Główny' }));
+    check((await lit()) === 0, `${at} house: the main switch cuts off everything`);
+    await done(page, 'house');
+  }
+
+  {
     const page = await visit('/');
     const kitchen = page.getByRole('button', { name: 'Światło: Aneks' });
     await kitchen.scrollIntoViewIfNeeded();
