@@ -8,9 +8,11 @@ import PageHead from '../../components/PageHead.astro';
 import Photos from '../../components/Photos.astro';
 import Prose from '../../components/Prose.astro';
 import Reviewer from '../../components/Reviewer.astro';
+import Ask from '../../components/course/Ask.svelte';
 import Layout from '../../layouts/Layout.astro';
 import { ARTICLES_EN } from '../../lib/content/articles.en';
 import { ARTICLES_PL } from '../../lib/content/articles.pl';
+import { asksOf, besideAll } from '../../lib/content/chapters';
 import { faqOf, GUIDE_LINKS, guide } from '../../lib/content/guides';
 import { ABOUT, ACCESSIBILITY } from '../../lib/content/pages';
 import { ARTICLE_PHOTOS } from '../../lib/content/photos';
@@ -45,7 +47,10 @@ const article = short
       : (lang === 'pl' ? ARTICLES_PL : ARTICLES_EN)[id as ArticleId];
 const headings = article.blocks.flatMap((block) => ('h' in block ? [block] : []));
 const next = chapter ? ARTICLES[ARTICLES.indexOf(id as ArticleId) + 1] : undefined;
-const [cover, ...photos] = ARTICLE_PHOTOS[id] ?? [];
+const [cover, ...rest] = ARTICLE_PHOTOS[id] ?? [];
+const shown = besideAll(id);
+const photos = rest.filter((photo) => !shown.includes(photo.id));
+const asks = asksOf(id);
 const read = sourcesIn(article.blocks).map(checkedOn).sort().at(-1) ?? CHECKED;
 const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   dateStyle: 'long',
@@ -113,6 +118,11 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
               <a href="#review">{t.credit.short}</a>
             </li>
           )}
+          {asks.length > 0 && (
+            <li>
+              <a href="#asks">{t.knowledge.asks}</a>
+            </li>
+          )}
           {photos.length > 0 && (
             <li>
               <a href="#photos">{t.knowledge.photos}</a>
@@ -122,7 +132,7 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
       </details>
     </nav>
     <div>
-      <Prose lang={lang} article={article}>
+      <Prose lang={lang} article={article} id={id}>
         <Fragment slot="checked">{fill(t.knowledge.checked, { date: checked })}.</Fragment>
       </Prose>
       {id === 'about' && <Reviewer lang={lang} />}
@@ -130,6 +140,24 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
         <section class="photos" aria-labelledby="photos">
           <h2 id="photos">{t.knowledge.photos}</h2>
           <Photos lang={lang} photos={photos} />
+        </section>
+      )}
+      {asks.length > 0 && (
+        <section class="asks" aria-labelledby="asks">
+          <h2 id="asks">{t.knowledge.asks}</h2>
+          {asks.map(({ key, step }) => (
+            <Ask
+              client:visible={{ rootMargin: '300px' }}
+              ask={step.ask}
+              id={key}
+              lang={lang}
+              step={false}
+              t={t.course}
+            />
+          ))}
+          <p>
+            <a href={link(lang, `course/${asks[0]!.key.split('/')[0]}`)}>{t.knowledge.course}</a>
+          </p>
         </section>
       )}
       {short && (
@@ -225,8 +253,18 @@ const checked = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
     min-height: var(--control);
     line-height: 1.35;
   }
-  .photos {
+  .photos,
+  .asks {
     margin-top: 2.6rem;
+  }
+  .asks {
+    display: grid;
+    gap: 1.8rem;
+    padding: clamp(1.2rem, 2.4vw, 2rem);
+    background: var(--tint);
+  }
+  .asks :global(astro-island) {
+    display: block;
   }
   .next {
     margin-top: 2.5rem;

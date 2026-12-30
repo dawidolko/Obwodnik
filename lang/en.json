@@ -976,6 +976,8 @@
   "knowledge": {
     "intro": "Thirteen chapters, from voltage to measurements and faults. Each has drawings, symbols and sources.",
     "more": "Close at hand",
+    "asks": "Check yourself",
+    "course": "The course module with these questions",
     "checked": "Sources checked {date}",
     "sources": "Sources of this chapter",
     "toc": "In this chapter",

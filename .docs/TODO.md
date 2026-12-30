@@ -28,7 +28,7 @@
 - [x] A shelf of official documents and data sheets with what to look for in each. Done 2026-12-30.
 - [x] Sheets to print and a search over the whole site. Done 2026-12-30.
 - [x] Modules: motors, solar panels and car charging, the trade. Done 2026-12-30.
-- [ ] Cut the long chapters into shorter blocks with more pictures.
+- [x] Cut the long chapters into shorter blocks with more pictures. Done 2026-12-30.
 - [ ] Limits for touch currents, once a source that can be named is found. Left out for now.
 - [ ] Replace the guessed phrases in `docs/seo.md` once Search Console has data.
 

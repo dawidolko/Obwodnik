@@ -976,6 +976,8 @@
   "knowledge": {
     "intro": "Trzynaście rozdziałów, od napięcia po pomiary i usterki. Każdy ma rysunki, symbole i źródła.",
     "more": "Pod ręką",
+    "asks": "Sprawdź się",
+    "course": "Moduł kursu z tymi pytaniami",
     "checked": "Źródła sprawdzone {date}",
     "sources": "Źródła tego rozdziału",
     "toc": "W tym rozdziale",

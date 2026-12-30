@@ -9,6 +9,8 @@ Learning from zero, in short steps.
 - A question bank with repeats. 149 questions by subject; a bad answer comes back in the same round, a good one after 1, 3, 7, 21 and 60 days.
 - A safety page: a shock and a fire step by step, the five steps before work, what current does to a body, eight signs, and six photographs of real faults to judge.
 - A page of documents: 24 acts, guides, data sheets and exam papers on five shelves with what to look for in each, eleven standards with their status, and one data sheet read line by line.
+- Chapters in sections: the words on the left, a drawing or a photograph on the right, terms as a list of definitions, steps with large numbers, and three questions at the end. The texts stay the same.
+- The menu folds below 1152 px, where its entries would run into the name.
 - Ten cheat sheets to print, one at a time or all together.
 - A search over chapters, steps, parts, tasks, questions, terms and documents. It forgives missing Polish letters and works offline.
 - Eight new drawings: star and delta on a motor, its nameplate, a star start, the place of a thermal relay, types of residual current, a solar installation, the place of an inverter and the circuit of a car charger.

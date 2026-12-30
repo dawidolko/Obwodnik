@@ -1,0 +1,185 @@
+---
+/*
+ * One block of a long text. A list of terms becomes a list of definitions, a
+ * link to a task becomes a button. Prose places the headings and the pictures.
+ * @media (max-width: 40rem) in Prose: on a phone every row of a table is a card.
+ */
+import { termsOf } from '../lib/content/chapters';
+import { inline, type InlineContext } from '../lib/content/render';
+import { HOUSEHOLD_PRICE } from '../lib/content/sources';
+import type { Block } from '../lib/content/types';
+import { texts } from '../lib/i18n';
+import { lessonWords } from '../lib/lesson-texts';
+import { lessonById, solvedCircuit } from '../lib/lessons';
+import { type Lang, link } from '../lib/site';
+import Calculators from './Calculators.svelte';
+import Drawing from './Drawing.astro';
+import PartSymbols from './PartSymbols.astro';
+import Safety from './Safety.astro';
+import Scene from './Scene.astro';
+
+interface Props {
+  lang: Lang;
+  block: Block;
+  context: InlineContext;
+  codes: Map<string, string>;
+}
+const { lang, block, context, codes } = Astro.props;
+const all = texts(lang);
+const t = all.knowledge;
+const mark = (value: string) => inline(value, context);
+---
+
+{(() => {
+  if ('p' in block) return <p set:html={mark(block.p)} />;
+  if ('list' in block) {
+    const terms = termsOf(block.list);
+    if (terms)
+      return (
+        <dl class="terms">
+          {terms.map(([term, text]) => (
+            <div>
+              <dt set:html={mark(term)} />
+              <dd set:html={mark(text)} />
+            </div>
+          ))}
+        </dl>
+      );
+    return (
+      <ul>
+        {block.list.map((item) => (
+          <li set:html={mark(item)} />
+        ))}
+      </ul>
+    );
+  }
+  if ('steps' in block)
+    return (
+      <ol>
+        {block.steps.map((item) => (
+          <li set:html={mark(item)} />
+        ))}
+      </ol>
+    );
+  if ('formula' in block)
+    return (
+      <div class="formula">
+        <p class="law">{block.formula}</p>
+        <p set:html={mark(block.where)} />
+      </div>
+    );
+  if ('note' in block)
+    return block.note === 'safety' ? (
+      <Safety lang={lang} text={block.text} />
+    ) : (
+      <aside class="limit" aria-label={t.limit}>
+        <p>
+          <strong>{t.limit}.</strong> {block.text}
+        </p>
+      </aside>
+    );
+  if ('lesson' in block)
+    return (
+      <p class="try">
+        <a class="btn" href={context.lesson(block.lesson)}>
+          {t.try}: {lessonWords(lang, block.lesson).title}
+        </a>
+      </p>
+    );
+  if ('open' in block)
+    return (
+      <p class="open">
+        <a class="btn btn-main" href={`${link(lang, 'bench')}#c=${codes.get(block.open)}`}>
+          {all.guide.open}
+        </a>
+        <span class="soft">{all.guide.openNote}</span>
+      </p>
+    );
+  if ('views' in block) {
+    const circuit = solvedCircuit(lessonById(block.views)!);
+    return (
+      <figure class="drawing both">
+        {(['picture', 'schematic'] as const).map((view) => (
+          <div
+            class="scroll"
+            tabindex="0"
+            role="group"
+            aria-label={`${view === 'picture' ? all.guide.picture : all.guide.diagram}: ${block.caption}`}
+          >
+            <Scene circuit={circuit} view={view} label={block.caption} />
+          </div>
+        ))}
+        <figcaption>{block.caption}</figcaption>
+      </figure>
+    );
+  }
+  if ('calc' in block)
+    return (
+      <Calculators
+        client:load
+        lang={lang}
+        t={all.calculators}
+        price={HOUSEHOLD_PRICE}
+        only={block.calc}
+      />
+    );
+  if ('faq' in block)
+    return (
+      <section class="faq" aria-labelledby="faq">
+        <h2 id="faq">{all.guide.faq}</h2>
+        {block.faq.map((item) => (
+          <details class="sheet">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </section>
+    );
+  if ('symbols' in block) return <PartSymbols lang={lang} types={block.symbols} named />;
+  if ('scene' in block)
+    return (
+      <figure class="drawing">
+        <div class="scroll" tabindex="0" role="group" aria-label={block.caption}>
+          <Scene
+            circuit={solvedCircuit(lessonById(block.scene)!)}
+            on={['S1']}
+            label={block.caption}
+          />
+        </div>
+        <figcaption>{block.caption}</figcaption>
+      </figure>
+    );
+  if ('figure' in block)
+    return <Drawing lang={lang} id={block.figure} caption={mark(block.caption)} />;
+  if (!('table' in block)) return null;
+  const { caption, head, rows } = block.table;
+  return (
+    <div class="scroll" tabindex="0" role="group" aria-label={caption.replace(/ ?\[\^\w+\]/g, '')}>
+      <table>
+        <caption set:html={mark(caption)} />
+        <thead>
+          <tr>
+            {head.map((cell) => (
+              <th scope="col">{cell}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              {row.map((cell, i) =>
+                i === 0 ? (
+                  <th scope="row" set:html={mark(cell)} />
+                ) : (
+                  <td data-label={head[i]}>
+                    <span set:html={mark(cell)} />
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+})()}

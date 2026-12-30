@@ -35,6 +35,8 @@ A visitor's own task (`own-task.ts`) travels after `#z=`: the finished circuit, 
 
 `course/` holds five stages of modules. A step has a picture (`Show`: a photograph, a figure of the chapters, a circuit of a task or a part in 3D), a text of at most 330 characters and one question. `advisor.ts` is a tree: a symptom, questions, and the id of a cause; the unit test walks every way to its end. `questions.ts` joins the questions of the course and of the tasks to choose into one list by subject, and `src/lib/repeat.ts` counts when each comes back. `storage.ts` keeps the answers and writes or opens the whole memory of the site as one file. `names.ts` turns a path kept in data into the name of the page and stops the build at one that does not exist.
 
+`chapters.ts` cuts a chapter into sections and names the photograph of each heading and three questions for the end; `Prose.astro` lays them out and `ProseBlock.astro` draws one block.
+
 `safety.ts`, `documents.ts` and `cheat-sheets.ts` are the data of the three pages of the same names; every row names a source, and `tests/unit/shelf.test.ts` checks it. `src/lib/search-index.ts` gathers entries from all the data files, `search-[lang].json.ts` writes them at build time as one file per language, and `src/lib/search.ts` ranks them in the browser.
 
 ## The flat project (`src/lib/project/`)

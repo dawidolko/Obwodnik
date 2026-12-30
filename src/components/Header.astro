@@ -3,7 +3,7 @@
  * The header: one white row with the name, two tools, three wide menus,
  * the way to the bench, both languages and the day and night switch. The
  * menus are native popovers, so they work without scripts; a line of script
- * only sets them right under the row. Below 64rem everything moves into a
+ * only sets them right under the row. Below 72rem everything moves into a
  * full-height sheet laid out like a circuit schedule: a breaker lever before
  * every line, with the current page switched on. Under the row runs a thin
  * protective conductor, the only place for its yellow.
@@ -318,7 +318,7 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
     menu.addEventListener('click', (event) => {
       if ((event.target as Element).closest('a[href]')) menu.close();
     });
-    matchMedia('(min-width: 64rem)').addEventListener('change', (wide) => {
+    matchMedia('(min-width: 72rem)').addEventListener('change', (wide) => {
       if (wide.matches) menu.close();
     });
   }
@@ -611,7 +611,7 @@ const current = (id: string) => (place === id ? (page === id ? 'page' : 'true') 
     flex: none;
   }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 72rem) {
     .row > nav {
       display: block;
     }
