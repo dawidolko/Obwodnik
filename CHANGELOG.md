@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 3.2.0 (2026-12-30)
+
+Motors in star and delta, and wires with a length.
 
 - A motor with six terminals: both ends of every winding are on the board, the links go in star or in delta, and the plate says 400/690 V or 230/400 V. The wrong pair burns the windings or leaves a third of the power, and the bench says which.
 - Every wire has a length. The longer and thinner it is, the more voltage it takes, and above 3% the bench says so.
