@@ -32,6 +32,14 @@ const ROWS: Row[] = [
     'protection',
   ],
   [
+    'motor-switch',
+    'Wyłącznik silnikowy',
+    'Motor protection switch',
+    'Trójbiegunowy aparat na szynę TH 35 z nastawianym wyzwalaczem przeciążeniowym, wyzwalaczem zwarciowym i ochroną przed zanikiem fazy.',
+    'A three-pole TH 35 rail device with an adjustable overload release, a short-circuit release and protection against losing a phase.',
+    'protection',
+  ],
+  [
     'capacity',
     'Obciążalność długotrwała',
     'Current-carrying capacity',

@@ -73,6 +73,17 @@ export const PARTS_EN: Record<PartType, PartGuide> = {
     look: 'Three modules in one case, 54 mm, with the levers joined into one.',
     sources: ['eti'],
   },
+  motorSwitch: {
+    uses: 'A three-pole, manually operated switch for direct starting, stopping and protection of three-phase and single-phase AC motors at line-to-line voltages up to 690 V. It has an adjustable overload release and a short-circuit release that does not act below 11 times the setting, so it lets through the start of a cage motor drawing 3 to 10 times the setting for 2 to 15 s. It also opens the circuit when one phase is lost.',
+    wiring:
+      'Three lines from the supply to the upper terminals and from the lower ones to the motor or a contactor; the exact terminal marks are given in the data sheet of the given device. Set the dial to the rated current from the motor nameplate. Over the whole MS18 series settings run from 0.10 to 18 A, and the model on the bench offers a few positions within that range. In the model all three poles have to carry current, because an empty pole counts as a lost phase.',
+    check:
+      'After setting the nameplate current, check the voltage on all three outputs when switched on and compare the currents in the three lines. At what multiple of the setting and after what time the overload or phase-loss release acts is given in the data sheet of the given device.',
+    mistake:
+      'Setting the dial with a margin “for starting” instead of the motor nameplate current. A properly chosen overload release does not act before a normal start ends, while too high a setting leaves the windings unprotected.',
+    look: 'A device for a TH 35 rail with two push buttons and a round dial showing the current setting in amperes.',
+    sources: ['motorSwitch'],
+  },
   fuse: {
     uses: 'At home you meet it in the service connection, before the meter and in old boards with screw caps. The element inside the link melts on a short or a long overload.',
     wiring:

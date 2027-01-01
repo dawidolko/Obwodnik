@@ -27,6 +27,8 @@ export {
   MODEL,
   network,
   overloads,
+  phaseLosses,
+  ratingOf,
   simulate,
   soundCircuit,
 } from './engine.ts';

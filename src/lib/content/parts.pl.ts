@@ -73,6 +73,17 @@ export const PARTS_PL: Record<PartType, PartGuide> = {
     look: 'Trzy moduły w jednej obudowie, 54 mm, dźwignie sprzęgnięte w jedną.',
     sources: ['eti'],
   },
+  motorSwitch: {
+    uses: 'Trójbiegunowy aparat sterowany ręcznie do bezpośredniego załączania, wyłączania i ochrony silników prądu przemiennego, trójfazowych i jednofazowych, przy napięciu międzyfazowym do 690 V. Ma nastawiany wyzwalacz przeciążeniowy i wyzwalacz zwarciowy, który nie działa poniżej 11-krotności nastawy, więc przepuszcza rozruch silnika klatkowego trwający 2 do 15 s przy prądzie 3 do 10 razy większym od nastawy. Otwiera obwód także przy zaniku jednej fazy.',
+    wiring:
+      'Trzy fazy z zasilania na górne zaciski, z dolnych do silnika albo do stycznika; dokładne oznaczenia zacisków podaje karta katalogowa konkretnego aparatu. Na pokrętle ustawia się prąd znamionowy silnika z tabliczki. W całej serii MS18 nastawy sięgają od 0,10 do 18 A, a model na stole daje kilka położeń w tym zakresie. W modelu prąd musi płynąć wszystkimi trzema biegunami, bo pusty biegun liczy się jako zanik fazy.',
+    check:
+      'Po nastawieniu prądu z tabliczki sprawdź napięcie na wszystkich trzech wyjściach po załączeniu i porównaj prądy w trzech fazach. Przy jakiej krotności nastawy i po jakim czasie zadziała wyzwalacz przeciążeniowy albo reagujący na zanik fazy, podaje karta katalogowa danego aparatu.',
+    mistake:
+      'Ustawienie pokrętła z zapasem „na rozruch” zamiast na prąd z tabliczki silnika. Wyzwalacz przeciążeniowy dobrany do prądu znamionowego i tak nie wyłączy przed końcem prawidłowego rozruchu, a zawyżona nastawa zostawia uzwojenia bez ochrony.',
+    look: 'Aparat na szynę TH 35 z dwoma przyciskami oraz okrągłą tarczą ze skalą nastawy prądu w amperach.',
+    sources: ['motorSwitch'],
+  },
   fuse: {
     uses: 'W domu spotkasz go w złączu budynku, przed licznikiem i w starych tablicach z główkami. Topik we wkładce przepala się przy zwarciu i długim przeciążeniu.',
     wiring:

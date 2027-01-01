@@ -15,6 +15,7 @@ export type PartType =
   | 'isolator'
   | 'mcb'
   | 'mcb3'
+  | 'motorSwitch'
   | 'fuse'
   | 'rcd2'
   | 'rcd4'
@@ -79,7 +80,7 @@ export interface Circuit {
   wires: Wire[];
 }
 
-export type TripCause = 'short' | 'overload' | 'residual';
+export type TripCause = 'short' | 'overload' | 'residual' | 'phaseLoss';
 
 export interface PartState {
   on?: boolean;
