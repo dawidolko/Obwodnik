@@ -62,5 +62,12 @@
     "svelte-check": "^4.8.2",
     "typescript": "5.9",
     "typescript-eslint": "^8.77.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0",
+      "domutils": "^4.2.0"
+    }
   }
 }
