@@ -138,6 +138,7 @@ export const TERMINALS: Record<PartType, Record<string, Both>> = {
   isolator: TWO_POLE,
   mcb: { i1: LINE_IN, o1: LINE_OUT },
   mcb3: THREE_POLE,
+  motorSwitch: THREE_POLE,
   fuse: { i1: LINE_IN, o1: LINE_OUT },
   rcd2: TWO_POLE,
   rcd4: { ...THREE_POLE, ni: N_IN, no: N_OUT },

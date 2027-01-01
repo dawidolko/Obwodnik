@@ -886,6 +886,7 @@ export const PHOTOS: Record<PartType, Photo[]> = {
   isolator: [SHOTS.mainSwitchHager, SHOTS.mainSwitch3],
   mcb: [SHOTS.mcbAbb, SHOTS.mcbHager],
   mcb3: [SHOTS.mcb3],
+  motorSwitch: [],
   fuse: [SHOTS.fuseLinks, SHOTS.fuseBoard],
   rcd2: [SHOTS.rcdEaton],
   rcd4: [SHOTS.rcdEti, SHOTS.rcdAbb, SHOTS.rcdLegrand],

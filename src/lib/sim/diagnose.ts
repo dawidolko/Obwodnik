@@ -15,7 +15,7 @@
  */
 import { DROP_LIMIT } from '../calc.ts';
 import { specOf, numberParam, param, splitRef } from './catalog.ts';
-import { contactPairs, isOvercurrent, MODEL, overloads, polesOf } from './engine.ts';
+import { contactPairs, isOvercurrent, MODEL, overloads, polesOf, ratingOf } from './engine.ts';
 import {
   buildNets,
   everyContact,
@@ -86,12 +86,19 @@ function describeEvents(circuit: Circuit, events: SimEvent[]): Diagnosis[] {
           parts: [event.part],
           values: { milliamps: Math.round(event.amps * 1000) },
         });
-      else if (event.cause === 'overload')
+      else if (event.cause === 'overload') {
+        const motor = typeOf(event.part) === 'motorSwitch';
         out.push({
-          code: 'tripOverload',
+          code: motor ? 'tripMotorOverload' : 'tripOverload',
           severity: 'warning',
           parts: [event.part],
-          values: { amps: Math.round(event.amps) },
+          values: { amps: motor ? Math.round(event.amps * 10) / 10 : Math.round(event.amps) },
+        });
+      } else if (event.cause === 'phaseLoss')
+        out.push({
+          code: 'tripPhaseLoss',
+          severity: 'warning',
+          parts: [event.part],
         });
       else
         out.push({
@@ -278,11 +285,14 @@ export function diagnose(circuit: Circuit, result: SimResult): Diagnosis[] {
     }
   }
 
-  for (const item of overloads(circuit, result))
-    say(item.certain ? 'overload' : 'overloadEdge', 'warning', [item.part], {
+  for (const item of overloads(circuit, result)) {
+    const motor = parts.find((part) => part.id === item.part)?.type === 'motorSwitch';
+    const code = motor ? 'motorOverload' : item.certain ? 'overload' : 'overloadEdge';
+    say(code, 'warning', [item.part], {
       amps: Math.round(item.amps * 10) / 10,
       rating: item.rating,
     });
+  }
 
   if (mains) {
     const wrong = { line: [] as string[], neutral: [] as string[], earth: [] as string[] };
@@ -314,7 +324,7 @@ export function diagnose(circuit: Circuit, result: SimResult): Diagnosis[] {
   }
 
   for (const part of parts.filter((item) => isOvercurrent(item.type))) {
-    const rating = numberParam(part, 'rating');
+    const rating = ratingOf(part);
     const downstream: Through = (other) => (isOvercurrent(other.type) ? [] : everyContact(other));
     const region = buildNets(circuit, downstream);
     const thin = circuit.wires.filter(
@@ -326,7 +336,12 @@ export function diagnose(circuit: Circuit, result: SimResult): Diagnosis[] {
     if (thin.length > 0) {
       const mm2 = Math.min(...thin.map((wire) => wire.mm2));
       say('cableTooThin', 'danger', [part.id], {
-        rating: `${part.type === 'fuse' ? 'gG' : param(part, 'curve')}${rating}`,
+        rating:
+          part.type === 'fuse'
+            ? `gG${rating}`
+            : part.type === 'motorSwitch'
+              ? `${rating} A`
+              : `${param(part, 'curve')}${rating}`,
         mm2,
         capacity: CAPACITY[mm2]!,
       });

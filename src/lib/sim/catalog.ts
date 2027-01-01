@@ -64,6 +64,15 @@ const breakerParams = (rating: number): Record<string, ParamSpec> => ({
   rating: { default: rating, options: [6, 10, 13, 16, 20, 25, 32], unit: 'A' },
 });
 
+const threePoleTerminals: Terminal[] = [
+  up('i1', '1', 30, 'line'),
+  up('i2', '3', 90, 'line'),
+  up('i3', '5', 150, 'line'),
+  bottom130('o1', '2', 30, 'line'),
+  bottom130('o2', '4', 90, 'line'),
+  bottom130('o3', '6', 150, 'line'),
+];
+
 const busTerminals = (role: TerminalRole, mark: string) =>
   [1, 2, 3, 4, 5, 6].map((n) => t(String(n), mark, 20 + (n - 1) * 40, 40, 'down', role));
 
@@ -128,15 +137,17 @@ export const CATALOG: Record<PartType, PartSpec> = {
     w: 180,
     h: 130,
     din: true,
-    terminals: [
-      up('i1', '1', 30, 'line'),
-      up('i2', '3', 90, 'line'),
-      up('i3', '5', 150, 'line'),
-      bottom130('o1', '2', 30, 'line'),
-      bottom130('o2', '4', 90, 'line'),
-      bottom130('o3', '6', 150, 'line'),
-    ],
+    terminals: threePoleTerminals,
     params: breakerParams(16),
+  },
+  motorSwitch: {
+    group: 'protection',
+    prefix: 'Q',
+    w: 180,
+    h: 130,
+    din: true,
+    terminals: threePoleTerminals,
+    params: { setting: { default: 3.4, options: [1.1, 2.2, 3.4, 4.4, 6, 10, 18], unit: 'A' } },
   },
   fuse: {
     group: 'protection',

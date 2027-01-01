@@ -37,6 +37,10 @@ export const ABOUT: Record<Lang, Article> = {
               'Wyłącznik przy przeciążeniu',
               `powyżej 1,45 In wyłącza po ${MODEL.overloadSeconds} sekundach; prawdziwy może potrzebować godziny`,
             ],
+            [
+              'Wyłącznik silnikowy',
+              `wyłącza od razu od ${MODEL.motorInstantFactor} razy nastawa; w modelu wyłącza po ${MODEL.overloadSeconds} sekundach już powyżej samej nastawy i przy zaniku fazy, a progi i czasy prawdziwego aparatu podaje jego karta katalogowa`,
+            ],
             ['Wyłącznik różnicowoprądowy', 'działa przy 30 mA'],
             ['Człowiek dotykający obudowy', '1000 Ω do ziemi'],
           ],
@@ -93,6 +97,10 @@ export const ABOUT: Record<Lang, Article> = {
             [
               'A breaker on overload',
               `above 1.45 In it trips after ${MODEL.overloadSeconds} seconds; a real one may need an hour`,
+            ],
+            [
+              'Motor protection switch',
+              `trips at once from ${MODEL.motorInstantFactor} times the setting; in the model it trips after ${MODEL.overloadSeconds} seconds already above the setting itself and on phase loss, while the data sheet of a given device gives its real thresholds and times`,
             ],
             ['Residual-current device', 'acts at 30 mA'],
             ['A person touching a case', '1000 Ω to earth'],

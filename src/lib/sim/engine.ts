@@ -54,6 +54,7 @@ export const MODEL = {
   coilPullIn: 0.8,
   noTripFactor: 1.13,
   tripFactor: 1.45,
+  motorInstantFactor: 11,
   overloadSeconds: 6,
   bellVolts: 8,
   lampOhms: 135_000,
@@ -103,33 +104,33 @@ export const platesOf = (part: Part): Pair[] =>
 const windingVolts = (part: Part) =>
   param(part, 'plate') === '400/690' ? MODEL.volts * Math.sqrt(3) : MODEL.volts;
 
+const THREE_POLES: [string, string][] = [
+  ['i1', 'o1'],
+  ['i2', 'o2'],
+  ['i3', 'o3'],
+];
+
 const POLES: Partial<Record<PartType, [string, string][]>> = {
   isolator: [
     ['li', 'lo'],
     ['ni', 'no'],
   ],
   mcb: [['i1', 'o1']],
-  mcb3: [
-    ['i1', 'o1'],
-    ['i2', 'o2'],
-    ['i3', 'o3'],
-  ],
+  mcb3: THREE_POLES,
+  motorSwitch: THREE_POLES,
   fuse: [['i1', 'o1']],
   rcd2: [
     ['li', 'lo'],
     ['ni', 'no'],
   ],
-  rcd4: [
-    ['i1', 'o1'],
-    ['i2', 'o2'],
-    ['i3', 'o3'],
-    ['ni', 'no'],
-  ],
+  rcd4: [...THREE_POLES, ['ni', 'no']],
 };
 
 export const polesOf = (type: PartType): [string, string][] => POLES[type] ?? [];
 export const isOvercurrent = (type: PartType) =>
-  type === 'mcb' || type === 'mcb3' || type === 'fuse';
+  type === 'mcb' || type === 'mcb3' || type === 'fuse' || type === 'motorSwitch';
+export const ratingOf = (part: Part): number =>
+  numberParam(part, part.type === 'motorSwitch' ? 'setting' : 'rating');
 export const isResidual = (type: PartType) => type === 'rcd2' || type === 'rcd4';
 export const isProtective = (type: PartType) =>
   isOvercurrent(type) || isResidual(type) || type === 'isolator';
@@ -435,22 +436,27 @@ function poleCurrents(r: Run, part: Part): Phasor[] {
 
 const worst = (list: Phasor[]) => Math.max(0, ...list.map(size));
 
-function faultPath(circuit: Circuit, r: Run): FaultPath {
+function faultPath(circuit: Circuit, r: Run, amps: number): FaultPath {
   let neutral = 0;
   let earth = 0;
   for (const part of circuit.parts.filter((item) => isSupply(item.type))) {
     neutral += size(r.current(`${part.id}:N`));
     earth += size(r.current(`${part.id}:PE`));
   }
-  if (earth > 40 && earth > neutral * 0.5) return 'LPE';
-  if (neutral > 40) return 'LN';
+  const share = amps * 0.2;
+  if (earth > share && earth > neutral * 0.5) return 'LPE';
+  if (neutral > share) return 'LN';
   return 'LL';
 }
 
 function instantRatio(part: Part, amps: number): number {
   const factor =
-    part.type === 'fuse' ? FUSE_INSTANT_FACTOR : INSTANT_FACTOR[String(param(part, 'curve'))]!;
-  return amps / (numberParam(part, 'rating') * factor);
+    part.type === 'fuse'
+      ? FUSE_INSTANT_FACTOR
+      : part.type === 'motorSwitch'
+        ? MODEL.motorInstantFactor
+        : INSTANT_FACTOR[String(param(part, 'curve'))]!;
+  return amps / (ratingOf(part) * factor);
 }
 
 function reactProtection(circuit: Circuit, state: SimState, r: Run, events: SimEvent[]): boolean {
@@ -484,7 +490,7 @@ function reactProtection(circuit: Circuit, state: SimState, r: Run, events: SimE
       }
     }
   }
-  const path = first ? faultPath(circuit, r) : 'load';
+  const path = first ? faultPath(circuit, r, first.amps) : 'load';
   if (first) trip(first.part, 'short', path, first.amps);
   if (!changed) {
     for (const part of circuit.parts.filter((item) => isSupply(item.type))) {
@@ -492,7 +498,7 @@ function reactProtection(circuit: Circuit, state: SimState, r: Run, events: SimE
       const amps = worst(['L', 'L1', 'L2', 'L3'].map((id) => r.current(`${part.id}:${id}`)));
       if (own.tripped || amps < MODEL.mainFuseAmps) continue;
       own.tripped = 'short';
-      events.push({ kind: 'mainFuse', part: part.id, path: faultPath(circuit, r), amps });
+      events.push({ kind: 'mainFuse', part: part.id, path: faultPath(circuit, r, amps), amps });
       changed = true;
     }
   }
@@ -794,18 +800,41 @@ export function simulate(input: Circuit, previous?: SimState): SimResult {
   return { state, solution: solutionOf(circuit, state, r), events };
 }
 
+function poleAmps(part: Part, solution: Solution): number[] {
+  return polesOf(part.type).map(([a, b]) => {
+    const va = solution.volts[`${part.id}.${a}`];
+    const vb = solution.volts[`${part.id}.${b}`];
+    if (!va || !vb) return 0;
+    return size(subtract(va, vb)) / MODEL.contactOhms;
+  });
+}
+
 export function overloads(
   circuit: Circuit,
   result: SimResult,
 ): { part: string; amps: number; rating: number; certain: boolean }[] {
   return circuit.parts
     .filter((part) => isOvercurrent(part.type) && closedNow(result.state.parts[part.id] ?? {}))
-    .map((part) => {
+    .flatMap((part) => {
       const amps = result.solution.readings[part.id]!.current;
-      const rating = numberParam(part, 'rating');
-      return { part: part.id, amps, rating, certain: amps > rating * MODEL.tripFactor };
-    })
-    .filter((item) => item.amps > item.rating * MODEL.noTripFactor);
+      const rating = ratingOf(part);
+      if (part.type === 'motorSwitch')
+        return amps > rating ? [{ part: part.id, amps, rating, certain: true }] : [];
+      return amps > rating * MODEL.noTripFactor
+        ? [{ part: part.id, amps, rating, certain: amps > rating * MODEL.tripFactor }]
+        : [];
+    });
+}
+
+export function phaseLosses(circuit: Circuit, result: SimResult): { part: string; amps: number }[] {
+  return circuit.parts
+    .filter((part) => part.type === 'motorSwitch' && closedNow(result.state.parts[part.id] ?? {}))
+    .flatMap((part) => {
+      const currents = poleAmps(part, result.solution);
+      const carrying = currents.some((amps) => amps >= FLOW_AMPS);
+      const empty = currents.some((amps) => amps < FLOW_AMPS);
+      return carrying && empty ? [{ part: part.id, amps: Math.max(...currents) }] : [];
+    });
 }
 
 export function advance(circuit: Circuit, previous: SimState, seconds: number): SimResult {
@@ -813,23 +842,22 @@ export function advance(circuit: Circuit, previous: SimState, seconds: number): 
   const state = before.state;
   state.now += seconds;
   const events = [...before.events];
-  const hot = new Set(
-    overloads(circuit, before)
-      .filter((item) => item.certain)
-      .map((item) => item.part),
-  );
+  const hot = new Map<string, TripCause>();
+  for (const item of overloads(circuit, before)) if (item.certain) hot.set(item.part, 'overload');
+  for (const item of phaseLosses(circuit, before)) hot.set(item.part, 'phaseLoss');
   for (const part of circuit.parts) {
     const own = state.parts[part.id]!;
-    if (!hot.has(part.id)) {
+    const cause = hot.get(part.id);
+    if (!cause) {
       if (own.heat) own.heat = Math.max(0, own.heat - seconds);
       continue;
     }
     own.heat = (own.heat ?? 0) + seconds;
     if (own.heat >= MODEL.overloadSeconds) {
       const amps = before.solution.readings[part.id]!.current;
-      own.tripped = 'overload';
+      own.tripped = cause;
       own.heat = 0;
-      events.push({ kind: 'trip', part: part.id, cause: 'overload', path: 'load', amps });
+      events.push({ kind: 'trip', part: part.id, cause, path: 'load', amps });
     }
   }
   const after = simulate(circuit, state);
@@ -840,6 +868,7 @@ export function isWaiting(circuit: Circuit, result: SimResult): boolean {
   const { state } = result;
   return (
     overloads(circuit, result).some((item) => item.certain) ||
+    phaseLosses(circuit, result).length > 0 ||
     circuit.parts.some((part) => {
       const own = state.parts[part.id] ?? {};
       return (

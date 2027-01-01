@@ -355,7 +355,17 @@ export function autoColour(circuit: Circuit, a: string, b: string): WireColor {
   const feeds =
     roles.includes('line') &&
     ends.some(({ part }) =>
-      ['supply1', 'supply3', 'mcb', 'fuse', 'rcd2', 'isolator', 'meter'].includes(part?.type ?? ''),
+      [
+        'supply1',
+        'supply3',
+        'mcb',
+        'mcb3',
+        'motorSwitch',
+        'fuse',
+        'rcd2',
+        'isolator',
+        'meter',
+      ].includes(part?.type ?? ''),
     );
   if (second) return 'grey';
   return feeds ? 'brown' : 'black';
