@@ -2,7 +2,7 @@
 
 ## State (2027-01-02)
 
-Version 3.3.0, live at https://obwodnik.dawidolko.pl. The site is not reviewed as a whole by an electrician; what was read and what was not is in [the review](review-2026-12.md).
+Version 3.4.0, live at https://obwodnik.dawidolko.pl. The site is not reviewed as a whole by an electrician; what was read and what was not is in [the review](review-2026-12.md).
 
 Progress: 58% (14 of 24 tasks of this list are done, each counts as one).
 
