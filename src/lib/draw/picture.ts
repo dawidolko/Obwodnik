@@ -170,7 +170,7 @@ const PICTURES: Record<Part['type'], Drawing> = {
           (state.on ? '' : path('M12 88L48 42', 'a-broken')),
       ) + text(30, 111, `gG ${numberParam(part, 'rating')}`, 'a-print'),
     ),
-  rcd2: (_, { state }) =>
+  rcd2: (part, { state }) =>
     module(
       120,
       lever(36, 34, state.on === true, Boolean(state.tripped)) +
@@ -180,9 +180,9 @@ const PICTURES: Record<Part['type'], Drawing> = {
         ) +
         small(91, 76, 'IΔn') +
         small(91, 90, '30 mA') +
-        text(60, 111, 'RCD', 'a-print'),
+        text(60, 111, `RCD ${param(part, 'type')}`, 'a-print'),
     ),
-  rcd4: (_, { state }) =>
+  rcd4: (part, { state }) =>
     module(
       240,
       lever(70, 74, state.on === true, Boolean(state.tripped)) +
@@ -192,7 +192,7 @@ const PICTURES: Record<Part['type'], Drawing> = {
         ) +
         small(179, 76, 'IΔn') +
         small(179, 90, '30 mA') +
-        text(120, 111, 'RCD', 'a-print'),
+        text(120, 111, `RCD ${param(part, 'type')}`, 'a-print'),
     ),
   meter: (_, { reading }) =>
     module(

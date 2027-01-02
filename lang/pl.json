@@ -462,6 +462,7 @@
     "curve": "Charakterystyka",
     "rating": "Prąd znamionowy",
     "setting": "Nastawa",
+    "type": "Typ",
     "level": "Jasność",
     "hold": "Czas świecenia",
     "device": "Włączone urządzenie",
@@ -486,7 +487,9 @@
     "fault": {
       "none": "sprawny",
       "leak": "upływ prądu do obudowy",
-      "short": "faza dotyka obudowy"
+      "short": "faza dotyka obudowy",
+      "leakDc": "upływ prądu stałego do obudowy",
+      "leakDcSmall": "mały upływ prądu stałego (do 6 mA)"
     },
     "colour": {
       "red": "czerwony",
@@ -738,6 +741,11 @@
       "title": "{parts} wyłączył: prąd ucieka do ziemi",
       "why": "Różnica prądów w L i N to {milliamps} mA, a aparat reaguje na 30 mA. Tyle prądu płynie przez PE albo przez człowieka.",
       "fix": "Znajdź odbiornik z uszkodzoną izolacją i go odłącz. Dopiero potem załącz aparat."
+    },
+    "rcdDcLeak": {
+      "title": "{parts} (typ {type}) może nie zadziałać przy upływie prądu stałego",
+      "why": "Przez {parts} płynie gładki prąd różnicowy stały około {milliamps} mA. Typ AC wykrywa tylko prąd przemienny sinusoidalny, a typ A nie traci czułości tylko przy gładkim prądzie stałym do 6 mA, więc ten aparat może nie zadziałać na upływ stały, a nawet na jednoczesny upływ przemienny.",
+      "fix": "Zastosuj wyłącznik różnicowoprądowy typu B albo dla typu A urządzenie, które utrzymuje gładki prąd stały na poziomie najwyżej 6 mA."
     },
     "tripOverload": {
       "title": "{parts} wyłączył: przeciążenie",

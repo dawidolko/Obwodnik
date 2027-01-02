@@ -63,8 +63,10 @@ const READ_LATEST = new Set([
   'mcbSheet',
   'contactorSheet',
 ]);
+const NEWER = '2027-01-02';
+const READ_NEWER = new Set(['beama']);
 export const checkedOn = (id: string): string =>
-  READ_LATEST.has(id) ? LATEST : READ_LATER.has(id) ? LATER : CHECKED;
+  READ_NEWER.has(id) ? NEWER : READ_LATEST.has(id) ? LATEST : READ_LATER.has(id) ? LATER : CHECKED;
 
 export const CHECKED = '2026-12-21';
 
@@ -296,6 +298,18 @@ export const SOURCES = {
     'https://assets1.sc.hager.com/poland/pdf/25PL128_Ulotka_info%20RCCB.pdf',
     ['Hager, wyłączniki różnicowoprądowe typu A', 'Różnica między typem AC i A.'],
     ['Hager, type A residual-current devices', 'The difference between types AC and A.'],
+  ),
+  beama: source(
+    'BEAMA, March 2025',
+    'https://www.beama.org.uk/static/fbf52c82-78e8-4b89-8e7cf271aa9dd8bb/BEAMA-GUIDE-TO-THE-SELECTION-AND-APPLICATION-OF-RESIDUAL-CURRENT-DEVICES-4RCDs5.pdf',
+    [
+      'BEAMA RCD Handbook (marzec 2025)',
+      'Typy wyłączników różnicowoprądowych AC, A i B: prąd przemienny sinusoidalny, pulsujący prąd stały, gładki prąd stały do 6 mA bez utraty czułości dla typu A oraz gładki prąd stały i przemienny nałożony na stały dla typu B (s. 19).',
+    ],
+    [
+      'BEAMA RCD Handbook (March 2025)',
+      'Residual-current device types AC, A and B: sinusoidal alternating current, pulsating direct current, smooth direct current up to 6 mA without desensitising type A, and smooth direct current as well as alternating current superimposed on smooth direct current for type B (p. 19).',
+    ],
   ),
   abb: source(
     'ABB',
