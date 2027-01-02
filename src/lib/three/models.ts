@@ -547,6 +547,44 @@ const BUILD: Record<PartType, () => Model> = {
     }),
   mcb: () => breaker('mcb', 1, 'B16'),
   mcb3: () => breaker('mcb3', 3, 'B16'),
+  motorSwitch: () =>
+    railDevice('motorSwitch', (root) => {
+      root.add(at(box(4.8, 3.6, 0.14, MAT.bodyLow, 0.08), 0, 0, NOSE + 0.05));
+      root.add(at(disc(0.92, 0.22, MAT.dark, 0.86), -1.15, 0.25, NOSE + 0.18));
+      root.add(at(disc(0.72, 0.34, MAT.white, 0.66), -1.15, 0.25, NOSE + 0.32));
+      const pointer = box(0.14, 0.68, 0.08, MAT.orange, 0.02);
+      pointer.rotation.z = -0.35;
+      root.add(at(pointer, -1.07, 0.42, NOSE + 0.5));
+      for (let i = 0; i < 7; i++) {
+        const angle = Math.PI * (1.15 - (i / 6) * 1.3);
+        const tick = box(0.05, 0.18, 0.03, MAT.dark, 0.01);
+        tick.rotation.z = angle - Math.PI / 2;
+        root.add(
+          at(tick, -1.15 + Math.cos(angle) * 1.08, 0.25 + Math.sin(angle) * 1.08, NOSE + 0.13),
+        );
+      }
+      root.add(at(box(1.45, 0.9, 0.36, MAT.red, 0.08), 1.2, 0.8, NOSE + 0.27));
+      root.add(
+        at(
+          print(0.9, 0.6, 'O', { size: 0.5, color: '#ffffff', weight: 800 }),
+          1.2,
+          0.8,
+          NOSE + 0.46,
+        ),
+      );
+      root.add(at(box(1.45, 0.9, 0.52, MAT.dark, 0.08), 1.2, -0.35, NOSE + 0.35));
+      root.add(
+        at(
+          print(0.9, 0.6, 'I', { size: 0.5, color: '#ffffff', weight: 800 }),
+          1.2,
+          -0.35,
+          NOSE + 0.62,
+        ),
+      );
+      root.add(
+        at(print(4.4, 0.45, '3,4 A   690 V~', { size: 0.34, weight: 800 }), 0, -1.45, NOSE + 0.132),
+      );
+    }),
   fuse: () =>
     railDevice('fuse', (root) => {
       const cap = new Group();

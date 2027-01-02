@@ -20,6 +20,7 @@ export type { Group, PartSpec, Side, Terminal, TerminalRole } from './catalog.ts
 export {
   act,
   advance,
+  dcLeaks,
   initialState,
   isProtective,
   isWaiting,
@@ -27,6 +28,8 @@ export {
   MODEL,
   network,
   overloads,
+  phaseLosses,
+  ratingOf,
   simulate,
   soundCircuit,
 } from './engine.ts';

@@ -73,6 +73,17 @@ export const PARTS_EN: Record<PartType, PartGuide> = {
     look: 'Three modules in one case, 54 mm, with the levers joined into one.',
     sources: ['eti'],
   },
+  motorSwitch: {
+    uses: 'A three-pole, manually operated switch for direct starting, stopping and protection of three-phase and single-phase AC motors at line-to-line voltages up to 690 V. It has an adjustable overload release and a short-circuit release that does not act below 11 times the setting, so it lets through the start of a cage motor drawing 3 to 10 times the setting for 2 to 15 s. It also opens the circuit when one phase is lost.',
+    wiring:
+      'Three lines from the supply to the upper terminals and from the lower ones to the motor or a contactor; the exact terminal marks are given in the data sheet of the given device. Set the dial to the rated current from the motor nameplate. Over the whole MS18 series settings run from 0.10 to 18 A, and the model on the bench offers a few positions within that range. In the model all three poles have to carry current, because an empty pole counts as a lost phase.',
+    check:
+      'After setting the nameplate current, check the voltage on all three outputs when switched on and compare the currents in the three lines. At what multiple of the setting and after what time the overload or phase-loss release acts is given in the data sheet of the given device.',
+    mistake:
+      'Setting the dial with a margin “for starting” instead of the motor nameplate current. A properly chosen overload release does not act before a normal start ends, while too high a setting leaves the windings unprotected.',
+    look: 'A device for a TH 35 rail with two push buttons and a round dial showing the current setting in amperes.',
+    sources: ['motorSwitch'],
+  },
   fuse: {
     uses: 'At home you meet it in the service connection, before the meter and in old boards with screw caps. The element inside the link melts on a short or a long overload.',
     wiring:
@@ -85,18 +96,18 @@ export const PARTS_EN: Record<PartType, PartGuide> = {
     sources: ['measuring'],
   },
   rcd2: {
-    uses: 'Protects people in single-phase circuits. It compares the current in L with that in N and trips when the difference reaches 30 mA. Required for sockets up to 20 A and for bathrooms.',
+    uses: 'Protects people in single-phase circuits. It compares the current in L with that in N and trips when the difference reaches 30 mA. Required for sockets up to 20 A and for bathrooms. Type AC detects only sinusoidal alternating current, type A also pulsating direct current and tolerates smooth direct current up to 6 mA without losing sensitivity, and type B also reacts to smooth direct current and alternating current superimposed on smooth direct current.',
     wiring:
       'L to 1, from 2 to the breakers. N to the upper terminal N, from the lower one to a separate N bar of this group. PE goes past the device.',
     check:
       'Press TEST with the power on, it should trip. ABB advises a test every six months. The tripping current and time need an instrument, the button does not check them.',
     mistake:
       'Using it instead of a breaker. On a short between L and N the whole current returns through the device, there is no difference and nothing trips. You need both.',
-    look: 'Two modules, a T or TEST button, 30 mA or 0.03 A, and the symbol of type AC or A.',
-    sources: ['rcdUse', 'abb', 'hager'],
+    look: 'Two modules, a T or TEST button, 30 mA or 0.03 A, and the symbol of type AC, A or B.',
+    sources: ['rcdUse', 'abb', 'hager', 'beama'],
   },
   rcd4: {
-    uses: 'The same for three lines: the currents in L1, L2, L3 and N should add up to zero. It stands before a group of breakers or before one three-phase circuit.',
+    uses: 'The same for three lines: the currents in L1, L2, L3 and N should add up to zero. It stands before a group of breakers or before one three-phase circuit. As in the two-pole version, type AC sees only sinusoidal alternating current, type A also pulsating current with smooth direct current up to 6 mA, and type B smooth direct current as well.',
     wiring:
       'Lines to 1, 3, 5, out at 2, 4, 6. N passes its own pair of terminals and goes to the N bar of this group only.',
     check:
@@ -104,7 +115,7 @@ export const PARTS_EN: Record<PartType, PartGuide> = {
     mistake:
       'The N of a load in the bar of another group. The current returns beside the device, a difference appears with the first appliance and it trips although the insulation is good.',
     look: 'Four modules, four terminals at the top and four at the bottom, one lever and a TEST button.',
-    sources: ['zpe'],
+    sources: ['zpe', 'hager', 'beama'],
   },
   spd: {
     uses: 'Leads short voltage peaks from lightning and switching in the network to earth. Normally it does not conduct; at a peak it joins L and N to PE for microseconds. Polish regulations require one in the installation of a building.',

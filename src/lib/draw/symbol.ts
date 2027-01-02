@@ -54,6 +54,10 @@ const coil = (x: number, energised: boolean) =>
 
 function breaker(part: Part, state: PartState): string {
   const xs = polesOf(part.type).map((_, i) => 30 + i * 60);
+  const motor = part.type === 'motorSwitch';
+  const mark = motor
+    ? `${numberParam(part, 'setting')} A`
+    : `${param(part, 'curve')}${numberParam(part, 'rating')}`;
   return (
     xs
       .map(
@@ -66,8 +70,9 @@ function breaker(part: Part, state: PartState): string {
           text(x, 112, 'I >', 's-text s-small'),
       )
       .join('') +
-    (xs.length > 1 ? dashed(`M${xs[0]! - 9} 62H${xs.at(-1)! - 9}`) : '') +
-    label(xs.at(-1)! + 8, 62, `${param(part, 'curve')}${numberParam(part, 'rating')}`, 'start') +
+    (xs.length > 1 ? dashed(`M${motor ? 10 : xs[0]! - 9} 62H${xs.at(-1)! - 9}`) : '') +
+    (motor ? line('M10 54v16') : '') +
+    label(xs.at(-1)! + 8, 62, mark, 'start') +
     act('toggle', 6, 30, xs.length * 60 - 12, 60)
   );
 }
@@ -120,6 +125,7 @@ const SYMBOLS: Record<Part['type'], Symbol> = {
     act('toggle', 6, 30, 108, 70),
   mcb: (part, { state }) => breaker(part, state),
   mcb3: (part, { state }) => breaker(part, state),
+  motorSwitch: (part, { state }) => breaker(part, state),
   fuse: (part, { state }) =>
     line('M30 0V130') +
     rect(20, 44, 20, 42, 's-box s-clear') +

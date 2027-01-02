@@ -321,6 +321,10 @@
       "name": "Three-pole circuit breaker",
       "does": "Three poles on one lever. A short on one line switches off all three."
     },
+    "motorSwitch": {
+      "name": "Motor protection switch",
+      "does": "Protects a motor against shorts, overload and phase loss. The dial sets the current across a few positions of the model."
+    },
     "fuse": {
       "name": "Fuse gG",
       "does": "The element in the link melts on a short or an overload. The link is replaced with a new one of the same kind."
@@ -457,6 +461,8 @@
   "params": {
     "curve": "Characteristic",
     "rating": "Rated current",
+    "setting": "Setting",
+    "type": "Type",
     "level": "Brightness",
     "hold": "Light stays on for",
     "device": "Appliance plugged in",
@@ -481,7 +487,9 @@
     "fault": {
       "none": "healthy",
       "leak": "current leaks to the case",
-      "short": "line touches the case"
+      "short": "line touches the case",
+      "leakDc": "direct current leaks to the case",
+      "leakDcSmall": "small direct-current leak (up to 6 mA)"
     },
     "colour": {
       "red": "red",
@@ -734,10 +742,25 @@
       "why": "The currents in L and N differ by {milliamps} mA and the device reacts to 30 mA. That much flows through PE or through a person.",
       "fix": "Find the load with damaged insulation and disconnect it. Only then switch the device on."
     },
+    "rcdDcLeak": {
+      "title": "{parts} (type {type}) may not trip on a direct-current leak",
+      "why": "A smooth direct residual current of about {milliamps} mA flows through {parts}. Type AC detects only sinusoidal alternating current, and type A is only guaranteed not to be desensitised by smooth direct current up to 6 mA, so this device may not trip on the direct leak or even on an alternating leak at the same time.",
+      "fix": "Fit a type B residual-current device, or for type A use an appliance that keeps smooth direct current at or below 6 mA."
+    },
     "tripOverload": {
       "title": "{parts} tripped: overload",
       "why": "The loads drew {amps} A together, more than the rating of the breaker. A real breaker needs from a few seconds to an hour for that; the time is shortened here.",
       "fix": "Put the large loads on separate circuits. Do not fit a larger breaker to the same cable."
+    },
+    "tripMotorOverload": {
+      "title": "{parts} tripped: overload",
+      "why": "The motor drew {amps} A, more than the setting. The model trips already above the setting after a few seconds; the real threshold and time are in the data sheet of the device.",
+      "fix": "Check that the setting matches the rated current on the nameplate of the motor, and if it does, look for what overloads the motor (a jammed machine, a missing phase). Do not raise the setting to get rid of the trips."
+    },
+    "tripPhaseLoss": {
+      "title": "{parts} tripped: phase loss",
+      "why": "Current flowed through only some poles of the motor protection switch. Without one phase a three-phase motor hums and heats up, so the device opens the circuit. In the model this takes a few seconds; the data sheet of a given device gives its real time.",
+      "fix": "Check that all three lines reach the switch and the motor, and only then switch it on again."
     },
     "neutralEarthJoined": {
       "title": "N and PE are joined",
@@ -868,6 +891,11 @@
       "title": "{parts} is slightly overloaded",
       "why": "{amps} A flow with a rating of {rating} A. A breaker may put up with such a small excess for a long time while the cable heats up.",
       "fix": "Split the large loads between two circuits."
+    },
+    "motorOverload": {
+      "title": "Too much current in {parts}",
+      "why": "The motor draws {amps} A, more than the setting of {rating} A. The model trips already above the setting after a few seconds; the real threshold and time are in the data sheet of the device.",
+      "fix": "Check that the setting matches the rated current on the nameplate of the motor, and if it does, look for what overloads the motor (a jammed machine, a missing phase). Do not raise the setting to get rid of the trips."
     },
     "colourGreenLive": {
       "title": "A green and yellow wire carries current",
@@ -1061,7 +1089,7 @@
     "photos": "What it really looks like"
   },
   "symbols": {
-    "intro": "Thirty-eight parts of a home installation and of battery circuits. On the page of a part: a model to turn, both symbols, terminals, wiring, checking and photographs.",
+    "intro": "Forty parts of a home installation and of battery circuits. On the page of a part: a model to turn, both symbols, terminals, wiring, checking and photographs.",
     "looks": "on the bench",
     "symbol": "in the diagram of the bench",
     "terminals": "Terminals",

@@ -63,6 +63,7 @@ Every source below was opened and read on the date given with it. The same list 
 - **Minimum wage for 2027 (Poland)** (`wage`), Dziennik Ustaw 2026 poz. 1213. Read on 2026-12-30. PLN 4950, the base of the exam fee, which is 10% of it. <https://api.sejm.gov.pl/eli/acts/DU/2026/1213/text.pdf>
 - **ESC225, data sheet of a 25 A contactor (in Polish)** (`contactorSheet`), Hager. Read on 2026-12-30. 25 A in category AC-1 and 8.5 A in AC-3, for motors. <https://assets.hager.com/step-content/P/PDS_159055343301PL/Document/std.lang.all/ESC225_3301_pl-PL.pdf>
 - **MBN116E, data sheet of a B16 breaker (in Polish)** (`mcbSheet`), Hager. Read on 2026-12-30. Breaking capacity 6 kA, current at -15 to 70 °C, torque 2.8 Nm, terminals 1 to 35 mm². <https://assets.hager.com/step-content/P/PDS_397598653301PL/Document/std.lang.all/MBN116E_3301_pl-PL.pdf>
+- **BEAMA RCD Handbook (March 2025)** (`beama`), BEAMA, March 2025. Read on 2027-01-02. Residual-current device types AC, A and B: sinusoidal alternating current, pulsating direct current, smooth direct current up to 6 mA without desensitising type A, and smooth direct current as well as alternating current superimposed on smooth direct current for type B (p. 19). <https://www.beama.org.uk/static/fbf52c82-78e8-4b89-8e7cf271aa9dd8bb/BEAMA-GUIDE-TO-THE-SELECTION-AND-APPLICATION-OF-RESIDUAL-CURRENT-DEVICES-4RCDs5.pdf>
 
 ## What came with the technical review of December 2026
 

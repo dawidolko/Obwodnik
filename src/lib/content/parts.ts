@@ -35,6 +35,7 @@ export const PART_CHAPTER: Partial<Record<PartType, ArticleId>> = {
   isolator: 'consumer-unit',
   mcb: 'protection',
   mcb3: 'protection',
+  motorSwitch: 'protection',
   fuse: 'protection',
   rcd2: 'protection',
   rcd4: 'protection',

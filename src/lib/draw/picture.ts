@@ -128,6 +128,35 @@ const PICTURES: Record<Part['type'], Drawing> = {
     module(120, lever(60, 58, state.on === true, false) + text(60, 111, '40 A', 'a-print')),
   mcb: breaker(1),
   mcb3: breaker(3),
+  motorSwitch: (part, { state }) => {
+    const options = CATALOG.motorSwitch.params.setting!.options;
+    const setting = numberParam(part, 'setting');
+    const index = Math.max(0, options.indexOf(setting));
+    const turn = (i: number) => ((-210 + (i / (options.length - 1)) * 240) * Math.PI) / 180;
+    const at = (a: number, r: number) =>
+      `${(46 + Math.cos(a) * r).toFixed(1)} ${(65 + Math.sin(a) * r).toFixed(1)}`;
+    const angle = turn(index);
+    const ticks = options.map((_, i) => `M${at(turn(i), 23)}L${at(turn(i), 27)}`).join('');
+    const on = state.on === true && !state.tripped;
+    const tripped = Boolean(state.tripped);
+    return module(
+      180,
+      path(ticks, 'a-line') +
+        circle(46, 65, 21, 'a-button') +
+        circle(46, 65, 4, 'a-recess') +
+        path(`M${at(angle, -6)}L${at(angle, 16)}`, 'a-line a-bold') +
+        act(
+          'toggle',
+          rect(86, 38, 86, 56, 'a-hit') +
+            rect(92, 42, 34, 32, !on && !tripped ? 'a-lever a-lever-off' : 'a-button', 3) +
+            text(109, 63, 'O', !on && !tripped ? 'a-lever-mark' : 'a-print') +
+            rect(132, 42, 34, 32, on ? 'a-lever' : 'a-button', 3) +
+            text(149, 63, 'I', on ? 'a-lever-mark' : 'a-print') +
+            (tripped ? rect(108, 78, 42, 14, 'a-flag', 2) + small(129, 89, '!') : ''),
+        ) +
+        text(90, 111, `${setting} A`, 'a-print'),
+    );
+  },
   fuse: (part, { state }) =>
     module(
       60,
@@ -141,7 +170,7 @@ const PICTURES: Record<Part['type'], Drawing> = {
           (state.on ? '' : path('M12 88L48 42', 'a-broken')),
       ) + text(30, 111, `gG ${numberParam(part, 'rating')}`, 'a-print'),
     ),
-  rcd2: (_, { state }) =>
+  rcd2: (part, { state }) =>
     module(
       120,
       lever(36, 34, state.on === true, Boolean(state.tripped)) +
@@ -151,9 +180,9 @@ const PICTURES: Record<Part['type'], Drawing> = {
         ) +
         small(91, 76, 'IΔn') +
         small(91, 90, '30 mA') +
-        text(60, 111, 'RCD', 'a-print'),
+        text(60, 111, `RCD ${param(part, 'type')}`, 'a-print'),
     ),
-  rcd4: (_, { state }) =>
+  rcd4: (part, { state }) =>
     module(
       240,
       lever(70, 74, state.on === true, Boolean(state.tripped)) +
@@ -163,7 +192,7 @@ const PICTURES: Record<Part['type'], Drawing> = {
         ) +
         small(179, 76, 'IΔn') +
         small(179, 90, '30 mA') +
-        text(120, 111, 'RCD', 'a-print'),
+        text(120, 111, `RCD ${param(part, 'type')}`, 'a-print'),
     ),
   meter: (_, { reading }) =>
     module(

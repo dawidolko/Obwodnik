@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+## 3.4.0 (2027-01-02)
+
+A motor protection switch, and residual-current devices with their types.
+
+- Types AC, A and B on two-pole and four-pole residual-current devices, with smooth direct-current leaks (above and up to 6 mA) on sockets and heaters: type AC may not trip when any direct residual current flows, type A tolerates smooth direct current up to 6 mA without losing sensitivity to alternating leaks, type B trips on both alternating and smooth direct residual currents at 30 mA in the model, and the bench explains when a direct-current leak may keep a type AC or A device from tripping.
+- Motor protection switch on the bench, in 3D and in the atlas: three poles, a setting dial with model positions from 1.1 to 18 A, instantaneous short-circuit tripping from 11 times the setting, overload tripping above the setting in the model, and tripping on phase loss.
+- Development packages without known advisories: newer css-select, css-what and domutils under svgo, and minimatch under the linter. The site does not ship any of them.
+
 ## 3.3.0 (2026-12-30)
 
 A house you can switch on.

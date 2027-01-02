@@ -321,6 +321,10 @@
       "name": "Wyłącznik nadprądowy 3-biegunowy",
       "does": "Trzy bieguny na jednej dźwigni. Zwarcie na jednej fazie wyłącza wszystkie trzy."
     },
+    "motorSwitch": {
+      "name": "Wyłącznik silnikowy",
+      "does": "Chroni silnik przed zwarciem, przeciążeniem i zanikiem fazy. Pokrętło ustawia prąd w kilku położeniach modelu."
+    },
     "fuse": {
       "name": "Bezpiecznik topikowy gG",
       "does": "Topik we wkładce przepala się przy zwarciu lub przeciążeniu. Wkładkę wymienia się na nową, taką samą."
@@ -457,6 +461,8 @@
   "params": {
     "curve": "Charakterystyka",
     "rating": "Prąd znamionowy",
+    "setting": "Nastawa",
+    "type": "Typ",
     "level": "Jasność",
     "hold": "Czas świecenia",
     "device": "Włączone urządzenie",
@@ -481,7 +487,9 @@
     "fault": {
       "none": "sprawny",
       "leak": "upływ prądu do obudowy",
-      "short": "faza dotyka obudowy"
+      "short": "faza dotyka obudowy",
+      "leakDc": "upływ prądu stałego do obudowy",
+      "leakDcSmall": "mały upływ prądu stałego (do 6 mA)"
     },
     "colour": {
       "red": "czerwony",
@@ -734,10 +742,25 @@
       "why": "Różnica prądów w L i N to {milliamps} mA, a aparat reaguje na 30 mA. Tyle prądu płynie przez PE albo przez człowieka.",
       "fix": "Znajdź odbiornik z uszkodzoną izolacją i go odłącz. Dopiero potem załącz aparat."
     },
+    "rcdDcLeak": {
+      "title": "{parts} (typ {type}) może nie zadziałać przy upływie prądu stałego",
+      "why": "Przez {parts} płynie gładki prąd różnicowy stały około {milliamps} mA. Typ AC wykrywa tylko prąd przemienny sinusoidalny, a typ A nie traci czułości tylko przy gładkim prądzie stałym do 6 mA, więc ten aparat może nie zadziałać na upływ stały, a nawet na jednoczesny upływ przemienny.",
+      "fix": "Zastosuj wyłącznik różnicowoprądowy typu B albo dla typu A urządzenie, które utrzymuje gładki prąd stały na poziomie najwyżej 6 mA."
+    },
     "tripOverload": {
       "title": "{parts} wyłączył: przeciążenie",
       "why": "Odbiorniki pobierały razem {amps} A, więcej niż prąd wyłącznika. Prawdziwy wyłącznik potrzebuje na to od kilku sekund do godziny, tu czas jest skrócony.",
       "fix": "Rozdziel duże odbiorniki na osobne obwody. Nie zakładaj większego wyłącznika na ten sam przewód."
+    },
+    "tripMotorOverload": {
+      "title": "{parts} wyłączył: przeciążenie",
+      "why": "Silnik pobierał {amps} A, więcej niż nastawa. Model wyłącza już powyżej nastawy po kilku sekundach, a prawdziwy próg i czas podaje karta katalogowa aparatu.",
+      "fix": "Sprawdź, czy nastawa odpowiada prądowi znamionowemu z tabliczki silnika; jeśli tak, szukaj przyczyny przeciążenia (zablokowana maszyna, brak fazy). Nie podnoś nastawy, żeby pozbyć się wyłączeń."
+    },
+    "tripPhaseLoss": {
+      "title": "{parts} wyłączył: zanik fazy",
+      "why": "Prąd płynął tylko częścią biegunów wyłącznika silnikowego. Bez jednej fazy silnik trójfazowy buczy i się grzeje, więc aparat otwiera obwód. W modelu dzieje się to po kilku sekundach; czas dla prawdziwego aparatu podaje karta katalogowa.",
+      "fix": "Sprawdź, czy wszystkie trzy fazy dochodzą do wyłącznika i do silnika, a dopiero potem go załącz."
     },
     "neutralEarthJoined": {
       "title": "N i PE są połączone",
@@ -868,6 +891,11 @@
       "title": "{parts} jest lekko przeciążony",
       "why": "Płynie {amps} A przy {rating} A znamionowych. Tak małe przekroczenie wyłącznik może znosić długo, a przewód się grzeje.",
       "fix": "Rozdziel duże odbiorniki na dwa obwody."
+    },
+    "motorOverload": {
+      "title": "Za duży prąd w {parts}",
+      "why": "Silnik pobiera {amps} A, więcej niż nastawa {rating} A. Model wyłącza już powyżej nastawy po kilku sekundach, a prawdziwy próg i czas podaje karta katalogowa aparatu.",
+      "fix": "Sprawdź, czy nastawa odpowiada prądowi znamionowemu z tabliczki silnika; jeśli tak, szukaj przyczyny przeciążenia (zablokowana maszyna, brak fazy). Nie podnoś nastawy, żeby pozbyć się wyłączeń."
     },
     "colourGreenLive": {
       "title": "Żółto-zielony przewód prowadzi prąd",
@@ -1061,7 +1089,7 @@
     "photos": "Tak to wygląda naprawdę"
   },
   "symbols": {
-    "intro": "Trzydzieści osiem części domowej instalacji i układów na baterię. Na karcie części: model do obracania, oba symbole, zaciski, sposób łączenia, sprawdzanie i zdjęcia.",
+    "intro": "Czterdzieści części domowej instalacji i układów na baterię. Na karcie części: model do obracania, oba symbole, zaciski, sposób łączenia, sprawdzanie i zdjęcia.",
     "looks": "na stole",
     "symbol": "na schemacie stołu",
     "terminals": "Zaciski",

@@ -96,20 +96,23 @@ const releases = (x: number) =>
   l(`M${x} 122v5h9v14h-9v5`) +
   text(x, 163, 'I >', 'p-text p-mid', 'middle');
 
-function breaker(poles: number): Printed {
-  const xs = Array.from({ length: poles }, (_, i) => 60 + i * 64);
+function breaker(poles: number, manual = false): Printed {
+  const start = manual ? 78 : 60;
+  const xs = Array.from({ length: poles }, (_, i) => start + i * 64);
   const last = xs.at(-1)!;
   return wide(
     last + 46,
     xs
       .map((x, i) => contact(x) + cross(x) + releases(x) + ends(x, `${i * 2 + 1}`, `${i * 2 + 2}`))
       .join('') +
-      link(`M${last - 11} 85H18V146H43`) +
+      (manual
+        ? link(`M${last - 11} 85H18M36 85V146H61`) + l('M18 76v18')
+        : link(`M${last - 11} 85H18V146H43`)) +
       xs
         .slice(1)
         .map((x) => link(`M${x - 47} 146H${x - 17}`))
         .join(''),
-    '07-13-05',
+    manual ? undefined : '07-13-05',
   );
 }
 
@@ -232,6 +235,7 @@ export const SYMBOLS: Record<PartType, SymbolPair> = {
   },
   mcb: { plan: board, circuit: breaker(1) },
   mcb3: { plan: board, circuit: breaker(3) },
+  motorSwitch: { plan: board, circuit: breaker(3, true) },
   fuse: {
     plan: board,
     circuit: wide(100, l('M50 6V194') + box(37, 66, 26, 68) + ends(50, '1', '2'), '07-21-01'),
