@@ -7,6 +7,15 @@
  * the supply has a small internal resistance, every wire counts as a few
  * metres of copper unless a length is set, a breaker trips at the upper limit of its instantaneous
  * band, a residual-current device trips at its rated residual current.
+ * Residual-current devices come in types AC, A and B. Direct-current leaks are
+ * separated from the alternating residual current by linearity (with minus
+ * without the DC leak branches): type AC trips only on alternating residual
+ * current when no direct share flows, type A trips on alternating residual
+ * current while the direct share is at most 6 mA, and type B trips when either
+ * share reaches 30 mA. No source here gives the exact smooth direct current at
+ * which type B trips, so the model uses the rated residual current as a
+ * simplification.
+ * dcLeaks: Closed type AC or A residual-current devices carrying a smooth direct-current leak that may keep them from tripping.
  * contactPairs: Every pair of terminals a part can ever connect, whatever its position.
  * The drops of one bar share a tag, so each gets a number behind it.
  * Every new pulse on the coil turns the contact over, and there it stays.
@@ -47,8 +56,10 @@ export const MODEL = {
   copperOhmMm2PerM: 1 / 56,
   mainFuseAmps: 200,
   residualAmps: 0.03,
+  dcLimitAmps: 0.006,
   bodyOhms: 1000,
   leakOhms: 2000,
+  smallDcLeakOhms: 40_000,
   deadFaultOhms: 0.05,
   coilOhms: 15000,
   coilPullIn: 0.8,
@@ -245,18 +256,31 @@ function contactsOf(part: Part, state: PartState, now: number): [string, string]
   }
 }
 
-function faultBranches(part: Part, state: PartState, node: (id: string) => string): Branch[] {
+const isDcFault = (fault: string | number) => fault === 'leakDc' || fault === 'leakDcSmall';
+const hasDcLeak = (circuit: Circuit) =>
+  circuit.parts.some((part) => isDcFault(param(part, 'fault')));
+
+function faultBranches(
+  part: Part,
+  state: PartState,
+  node: (id: string) => string,
+  includeDc = true,
+): Branch[] {
   const fault = param(part, 'fault');
   const list: Branch[] = [];
   if (fault === 'leak')
     list.push({ a: node('L'), b: node('PE'), ohms: MODEL.leakOhms, tag: 'fault' });
   if (fault === 'short')
     list.push({ a: node('L'), b: node('PE'), ohms: MODEL.deadFaultOhms, tag: 'fault' });
+  if (includeDc && fault === 'leakDc')
+    list.push({ a: node('L'), b: node('PE'), ohms: MODEL.leakOhms, tag: 'fault' });
+  if (includeDc && fault === 'leakDcSmall')
+    list.push({ a: node('L'), b: node('PE'), ohms: MODEL.smallDcLeakOhms, tag: 'fault' });
   if (state.touched) list.push({ a: node('PE'), b: GROUND, ohms: MODEL.bodyOhms, tag: 'body' });
   return list;
 }
 
-function branchesOf(part: Part, state: PartState, now: number): Branch[] {
+function branchesOf(part: Part, state: PartState, now: number, includeDc = true): Branch[] {
   const node = (id: string) => `${part.id}.${id}`;
   const load = (a: string, b: string, ohms: number, tag = 'load'): Branch => ({
     a: node(a),
@@ -306,12 +330,12 @@ function branchesOf(part: Part, state: PartState, now: number): Branch[] {
     case 'socket': {
       const watts = DEVICE_WATTS[String(param(part, 'device'))] ?? 0;
       if (watts > 0 && !state.damaged) list.push(load('L', 'N', ohmsFor(watts)));
-      list.push(...faultBranches(part, state, node));
+      list.push(...faultBranches(part, state, node, includeDc));
       break;
     }
     case 'heater':
       if (!state.damaged) list.push(load('L', 'N', ohmsFor(numberParam(part, 'watts'))));
-      list.push(...faultBranches(part, state, node));
+      list.push(...faultBranches(part, state, node, includeDc));
       break;
     case 'motor': {
       const ohms = ohmsFor(numberParam(part, 'watts') / 3);
@@ -401,13 +425,13 @@ export function network(circuit: Circuit, state: SimState): Map<string, Branch> 
   return tagged;
 }
 
-function run(circuit: Circuit, state: SimState): Run {
+function run(circuit: Circuit, state: SimState, includeDc = true): Run {
   const branches: Branch[] = [];
   const tagged = new Map<string, Branch>();
   for (const part of circuit.parts) {
     for (const terminal of specOf(part).terminals)
       branches.push({ a: `${part.id}.${terminal.id}`, b: GROUND, ohms: 1e9 });
-    for (const branch of branchesOf(part, state.parts[part.id] ?? {}, state.now)) {
+    for (const branch of branchesOf(part, state.parts[part.id] ?? {}, state.now, includeDc)) {
       branches.push(branch);
       tagged.set(`${part.id}:${branch.tag}`, branch);
     }
@@ -459,8 +483,34 @@ function instantRatio(part: Part, amps: number): number {
   return amps / (ratingOf(part) * factor);
 }
 
+function residualOf(r: Run, part: Part): Phasor {
+  return poleCurrents(r, part).reduce(add, [0, 0, 0] as Phasor);
+}
+
+function residualShares(r: Run, rAc: Run | undefined, part: Part): { ac: number; dc: number } {
+  const total = residualOf(r, part);
+  if (!rAc) return { ac: size(total), dc: 0 };
+  const ac = residualOf(rAc, part);
+  return { ac: size(ac), dc: size(subtract(total, ac)) };
+}
+
+function residualTripAmps(part: Part, own: PartState, r: Run, rAc: Run | undefined): number {
+  if (own.test) return size(r.current(`${part.id}:test`));
+  const { ac, dc } = residualShares(r, rAc, part);
+  const kind = String(param(part, 'type'));
+  if (kind === 'AC') return dc >= FLOW_AMPS ? 0 : ac;
+  if (kind === 'B') return Math.max(ac, dc);
+  return dc > MODEL.dcLimitAmps ? 0 : ac;
+}
+
 function reactProtection(circuit: Circuit, state: SimState, r: Run, events: SimEvent[]): boolean {
   let changed = false;
+  let rAc: Run | undefined;
+  const acRun = () => {
+    if (!hasDcLeak(circuit)) return undefined;
+    if (!rAc) rAc = run(circuit, state, false);
+    return rAc;
+  };
   const trip = (part: Part, cause: TripCause, path: FaultPath, amps: number) => {
     const own = state.parts[part.id]!;
     own.tripped = cause;
@@ -478,9 +528,7 @@ function reactProtection(circuit: Circuit, state: SimState, r: Run, events: SimE
       if (ratio >= 1 && (!first || ratio > first.ratio)) first = { part, ratio, amps };
     }
     if (isResidual(part.type)) {
-      const passing = poleCurrents(r, part).reduce(add, [0, 0, 0] as Phasor);
-      const residual = add(passing, scale(r.current(`${part.id}:test`), own.test ? 1 : 0));
-      const amps = size(own.test ? r.current(`${part.id}:test`) : residual);
+      const amps = residualTripAmps(part, own, r, own.test ? undefined : acRun());
       if (amps >= MODEL.residualAmps) {
         const earth = circuit.parts
           .filter((item) => isSupply(item.type))
@@ -824,6 +872,29 @@ export function overloads(
         ? [{ part: part.id, amps, rating, certain: amps > rating * MODEL.tripFactor }]
         : [];
     });
+}
+
+export function dcLeaks(
+  circuit: Circuit,
+  result: SimResult,
+): { part: string; type: 'AC' | 'A'; amps: number }[] {
+  if (!hasDcLeak(circuit)) return [];
+  const clean = soundCircuit(circuit);
+  const closed = clean.parts.filter(
+    (part) =>
+      isResidual(part.type) &&
+      closedNow(result.state.parts[part.id] ?? {}) &&
+      param(part, 'type') !== 'B',
+  );
+  if (closed.length === 0) return [];
+  const r = run(clean, result.state, true);
+  const rAc = run(clean, result.state, false);
+  return closed.flatMap((part) => {
+    const type = param(part, 'type') === 'AC' ? 'AC' : 'A';
+    const { dc } = residualShares(r, rAc, part);
+    const blocked = type === 'AC' ? dc >= FLOW_AMPS : dc > MODEL.dcLimitAmps;
+    return blocked ? [{ part: part.id, type, amps: dc }] : [];
+  });
 }
 
 export function phaseLosses(circuit: Circuit, result: SimResult): { part: string; amps: number }[] {

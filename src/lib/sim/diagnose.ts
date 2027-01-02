@@ -15,7 +15,15 @@
  */
 import { DROP_LIMIT } from '../calc.ts';
 import { specOf, numberParam, param, splitRef } from './catalog.ts';
-import { contactPairs, isOvercurrent, MODEL, overloads, polesOf, ratingOf } from './engine.ts';
+import {
+  contactPairs,
+  dcLeaks,
+  isOvercurrent,
+  MODEL,
+  overloads,
+  polesOf,
+  ratingOf,
+} from './engine.ts';
 import {
   buildNets,
   everyContact,
@@ -291,6 +299,14 @@ export function diagnose(circuit: Circuit, result: SimResult): Diagnosis[] {
     say(code, 'warning', [item.part], {
       amps: Math.round(item.amps * 10) / 10,
       rating: item.rating,
+    });
+  }
+
+  for (const item of dcLeaks(circuit, result)) {
+    const ma = item.amps * 1000;
+    say('rcdDcLeak', 'danger', [item.part], {
+      type: item.type,
+      milliamps: ma < 10 ? Math.round(ma * 10) / 10 : Math.round(ma),
     });
   }
 

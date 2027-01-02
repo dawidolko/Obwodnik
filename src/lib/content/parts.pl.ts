@@ -96,18 +96,18 @@ export const PARTS_PL: Record<PartType, PartGuide> = {
     sources: ['measuring'],
   },
   rcd2: {
-    uses: 'Chroni ludzi w obwodach jednofazowych. Porównuje prąd w L z prądem w N i wyłącza, gdy różnica dojdzie do 30 mA. Obowiązkowy dla gniazd do 20 A i dla łazienki.',
+    uses: 'Chroni ludzi w obwodach jednofazowych. Porównuje prąd w L z prądem w N i wyłącza, gdy różnica dojdzie do 30 mA. Obowiązkowy dla gniazd do 20 A i dla łazienki. Typ AC wykrywa tylko prąd przemienny sinusoidalny, typ A także pulsujący prąd stały i znosi gładki prąd stały do 6 mA bez utraty czułości, a typ B reaguje również na gładki prąd stały oraz przemienny nałożony na stały.',
     wiring:
       'L na 1, z 2 do wyłączników nadprądowych. N na górny zacisk N, z dolnego na osobną szynę N tej grupy. PE omija aparat.',
     check:
       'Naciśnij TEST pod napięciem, aparat ma opaść. ABB zaleca próbę co pół roku. Sam prąd i czas zadziałania mierzy się miernikiem, przycisk tego nie sprawdza.',
     mistake:
       'Zamiana wyłącznika nadprądowego na różnicowoprądowy. Przy zwarciu L z N cały prąd wraca przez aparat, różnicy nie ma i nic nie wyłącza. Potrzebne są oba.',
-    look: 'Dwa moduły, przycisk T lub TEST, napis 30 mA albo 0,03 A i symbol typu AC lub A.',
-    sources: ['rcdUse', 'abb', 'hager'],
+    look: 'Dwa moduły, przycisk T lub TEST, napis 30 mA albo 0,03 A i symbol typu AC, A lub B.',
+    sources: ['rcdUse', 'abb', 'hager', 'beama'],
   },
   rcd4: {
-    uses: 'To samo dla trzech faz: suma prądów w L1, L2, L3 i N ma wynosić zero. Stoi przed grupą wyłączników albo przed jednym obwodem trójfazowym.',
+    uses: 'To samo dla trzech faz: suma prądów w L1, L2, L3 i N ma wynosić zero. Stoi przed grupą wyłączników albo przed jednym obwodem trójfazowym. Jak w wersji dwubiegunowej, typ AC widzi tylko prąd przemienny sinusoidalny, typ A także pulsujący przy gładkim prądzie stałym do 6 mA, a typ B również gładki prąd stały.',
     wiring:
       'Fazy na 1, 3, 5, wyjścia 2, 4, 6. N przechodzi przez własną parę zacisków i idzie na szynę N tylko tej grupy.',
     check:
@@ -115,7 +115,7 @@ export const PARTS_PL: Record<PartType, PartGuide> = {
     mistake:
       'N odbiornika wpięty w szynę innej grupy. Prąd wraca obok aparatu, różnica pojawia się przy pierwszym włączonym urządzeniu i aparat opada, choć izolacja jest dobra.',
     look: 'Cztery moduły, po cztery zaciski na górze i na dole, jedna dźwignia i przycisk TEST.',
-    sources: ['zpe'],
+    sources: ['zpe', 'hager', 'beama'],
   },
   spd: {
     uses: 'Odprowadza do ziemi krótkie skoki napięcia po wyładowaniach i łączeniach w sieci. Na co dzień nie przewodzi, a przy skoku na mikrosekundy zwiera L i N z PE. Przepisy wymagają go w instalacji budynku.',

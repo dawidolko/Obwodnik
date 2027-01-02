@@ -94,7 +94,7 @@ Obwodnik is a learning site about home electrical installations. You put breaker
 
 This is a site for learning. Work on a real installation belongs to a person with the required qualifications, with the supply switched off, locked and checked for no voltage, and the installation has to be measured before use. Nothing here encourages work on live parts.
 
-The simulation treats every load as a resistance and every wire as five metres of copper. It leaves out reactance, starting currents, surges, tripping times in milliseconds, selectivity, the way cables are laid, the fault loop of a real installation, the types of residual-current devices, and everything mechanical. "No mistakes found" is a statement about the drawing, not an acceptance of an installation. The full list is on the page [How the simulation works](https://obwodnik.dawidolko.pl/en/about/).
+The simulation treats every load as a resistance and every wire as five metres of copper. It leaves out reactance, starting currents, surges, tripping times in milliseconds, selectivity, the way cables are laid, the fault loop of a real installation, and everything mechanical. "No mistakes found" is a statement about the drawing, not an acceptance of an installation. The full list is on the page [How the simulation works](https://obwodnik.dawidolko.pl/en/about/).
 
 The site describes rules in its own words and does not reproduce the text of any standard. Sources: Polish regulations from Dziennik Ustaw, manufacturers' catalogues, SEP and trade publications, Eurostat. The list with addresses and dates is in [`.docs/data-sources.md`](.docs/data-sources.md) and on the site.
 

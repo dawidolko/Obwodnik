@@ -65,9 +65,16 @@ const times = (n: number, change: (circuit: Circuit) => Circuit, circuit: Circui
 
 test('links and saved boards of version 2.3.1 open and look exactly as they did', async () => {
   for (const old of OLD) {
+    const expected: Circuit = {
+      ...old.circuit,
+      parts: old.circuit.parts.map((item) => ({
+        ...item,
+        params: { ...defaultParams(item.type), ...item.params },
+      })),
+    };
     const fromLink = await decodeCircuit(old.code);
-    assert.deepEqual(fromLink, old.circuit, old.name);
-    assert.deepEqual(unpack(old.packed), old.circuit, old.name);
+    assert.deepEqual(fromLink, expected, old.name);
+    assert.deepEqual(unpack(old.packed), expected, old.name);
     assert.deepEqual(drawn(fromLink!), old.routes, old.name);
     assert.deepEqual(pack(old.circuit), old.packed, old.name);
     assert.equal(await encodeCircuit(old.circuit), old.code, old.name);

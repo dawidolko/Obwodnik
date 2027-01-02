@@ -20,6 +20,7 @@ export type { Group, PartSpec, Side, Terminal, TerminalRole } from './catalog.ts
 export {
   act,
   advance,
+  dcLeaks,
   initialState,
   isProtective,
   isWaiting,

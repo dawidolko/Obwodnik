@@ -170,7 +170,7 @@ export const CATALOG: Record<PartType, PartSpec> = {
       bottom130('lo', '2', 30, 'line'),
       bottom130('no', 'N', 90, 'neutral'),
     ],
-    params: {},
+    params: { type: { default: 'A', options: ['AC', 'A', 'B'] } },
   },
   rcd4: {
     group: 'protection',
@@ -188,7 +188,7 @@ export const CATALOG: Record<PartType, PartSpec> = {
       bottom130('o3', '6', 150, 'line'),
       bottom130('no', 'N', 210, 'neutral'),
     ],
-    params: {},
+    params: { type: { default: 'A', options: ['AC', 'A', 'B'] } },
   },
   meter: {
     group: 'supply',
@@ -348,7 +348,7 @@ export const CATALOG: Record<PartType, PartSpec> = {
     ],
     params: {
       device: { default: 'lamp', options: ['none', 'lamp', 'laptop', 'kettle', 'heaters'] },
-      fault: { default: 'none', options: ['none', 'leak', 'short'] },
+      fault: { default: 'none', options: ['none', 'leak', 'short', 'leakDc', 'leakDcSmall'] },
     },
   },
   lamp: {
@@ -388,7 +388,7 @@ export const CATALOG: Record<PartType, PartSpec> = {
     ],
     params: {
       watts: { default: 2000, options: [1500, 2000, 3500], unit: 'W' },
-      fault: { default: 'none', options: ['none', 'leak', 'short'] },
+      fault: { default: 'none', options: ['none', 'leak', 'short', 'leakDc', 'leakDcSmall'] },
     },
   },
   motor: {
