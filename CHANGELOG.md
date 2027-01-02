@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Motor protection switch on the bench, in 3D and in the atlas: three poles, a setting dial with model positions from 1.1 to 18 A, instantaneous short-circuit tripping from 11 times the setting, overload tripping above the setting in the model, and tripping on phase loss.
+- Development packages without known advisories: newer css-select, css-what and domutils under svgo, and minimatch under the linter. The site does not ship any of them.
 
 ## 3.3.0 (2026-12-30)
 
